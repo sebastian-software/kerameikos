@@ -62,5 +62,13 @@
     "status": "open-source",
     "license": "Apache-2.0",
     "metrics": "naos-ui"
+  },
+  "talros": {
+    "name": "Talros",
+    "homepage": null,
+    "repository": null,
+    "status": "commercial",
+    "license": null,
+    "metrics": null
   }
 }

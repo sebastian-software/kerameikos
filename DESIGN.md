@@ -83,7 +83,7 @@ layout:
 # Design system: the Greek product family
 
 This is the shared identity of our products with ancient-Greek names: Palamedes, Tereon,
-Stentaro, Terminaro, Gramano, Curano, Agoros, and Naos. It covers what makes them recognizable
+Stentaro, Terminaro, Gramano, Curano, Agoros, Naos, and Talros. It covers what makes them recognizable
 as one family: the marks, the lockups, the typeface for their names, the palette, and the page
 style of their websites. Each product's own content, artwork, and product UI stay with the
 product.
