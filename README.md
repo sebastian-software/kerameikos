@@ -127,7 +127,7 @@ What the marks so far have taught:
 | [Curano](marks/curano/README.md)       | A wheelwright fitting a new spoke                  | Replacing one part so that the whole keeps running |
 | [Agoros](marks/agoros/README.md)       | A woman at her market stall, with a shop sign      | The place where customers find a small business    |
 | [Naos](marks/naos/README.md)           | A master builder setting a block into a wall       | Uniform building blocks that fit together          |
-| [Talros](marks/talros/README.md)       | Talos striding along the Cretan shore              | Returning to check each change in a pull request   |
+| [Talros](marks/talros/README.md)       | Talos holding a boulder above the approaching Argo | A guardian at the entrance to the harbor           |
 
 Each product's page records the idea behind its mark, what the colors mean, and what was tried
 and dropped.
