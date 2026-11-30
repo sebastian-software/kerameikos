@@ -16,4 +16,4 @@ The detailed mark places the top of the helmet near y = 42 on the 240-unit grid.
 
 The two raster drawings record the initial illustrations. The SVGs contain the final placement, coastline, galley and colors. Edit the SVG masters for changes to the finished artwork. Regenerate the lockups and icons with the repository tools.
 
-The Talros AI GitHub App avatar uses [icon-512.png](icons/icon-512.png), rendered from [the small mark with its paper disc](mark-small-on-dark.svg).
+For the Talros AI GitHub App, upload [github-avatar.png](icons/github-avatar.png) and set the badge background color to ink navy (`#0E2A4D`). The 256 × 256 PNG frames [the small mark](mark-small-on-dark.svg) at the outer edge of its bronze ring. GitHub centers it in a 24-pixel image slot on the 56-pixel app badge.
