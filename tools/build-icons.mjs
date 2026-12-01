@@ -4,7 +4,7 @@
 //   marks/<product>/icons/apple-touch-icon.png  180 px opaque paper square, small mark at 148 px
 //   marks/<product>/icons/icon-192.png          web app manifest, small mark with paper disc
 //   marks/<product>/icons/icon-512.png          the same at 512 px
-//   marks/talros/icons/github-avatar.png        256 px, outer ring fills the GitHub logo slot
+//   marks/talros/icons/github-avatar.png        200 px, outer ring fills the GitHub logo slot
 //   marks/<product>/png/mark.png                1024 px full mark, transparent, for documents
 //   marks/<product>/png/mark-on-dark.png        1024 px full mark with paper disc
 //   marks/<product>/png/lockup.png              lockup, mark 256 px high
@@ -100,7 +100,7 @@ try {
     if (product === "talros") {
       // GitHub supplies the outer badge. Frame the 234-unit paper disc edge to edge.
       const avatar = smallOnDark.replace('viewBox="0 0 240 240"', 'viewBox="3 3 234 234"')
-      write(join(dir, "icons/github-avatar.png"), await shoot(sized(avatar, 256, 256), 256, 256))
+      write(join(dir, "icons/github-avatar.png"), await shoot(sized(avatar, 200, 200), 200, 200))
     }
 
     for (const name of ["mark", "mark-on-dark"]) {
