@@ -8,20 +8,43 @@ to. Each product also gets a zip file with everything a site or document needs. 
 products and their motifs come from the members table in README.md, so a new member appears here
 once it is listed there; their links and status come from products.json. Live numbers for open-source
 products are fetched in the browser from oss-metrics. Needs only the Python standard library.
+
+The site is built in a sibling directory and moved into place only when complete, so a failed build
+leaves the previous site as it was. An existing outdir is replaced only when it is empty or was
+written by this script (it holds the MARKER file); any other directory is left alone.
 """
 import html
 import re
 import shutil
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_site"
+OUT = (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_site").resolve()
+MARKER = ".kerameikos-site"
 REPO = "https://github.com/sebastian-software/kerameikos"
 SITE = "https://kerameikos.design/"
 SITE_DESCRIPTION = "Marks, small versions, lockups, palette, and typeface of the products with ancient-Greek names."
 YEAR = __import__("datetime").date.today().year
+
+
+def owned(path):
+    """Whether this script may replace path: absent, empty, a site it wrote before, or the
+    default _site, which .gitignore reserves for it (older builds wrote no marker)."""
+    if not path.exists():
+        return True
+    if not path.is_dir() or path.is_symlink():
+        return False
+    return path == ROOT / "_site" or (path / MARKER).is_file() or not any(path.iterdir())
+
+
+if not owned(OUT):
+    sys.exit(
+        f"{OUT} exists and was not written by this script; refusing to replace it.\n"
+        "Choose a new or empty directory, or remove this one yourself."
+    )
 
 readme = (ROOT / "README.md").read_text()
 members = re.findall(
@@ -151,10 +174,10 @@ outside its products. The typeface is licensed under the SIL Open Font License (
 """
 
 
-def package(name, slug):
+def package(out, name, slug):
     """A zip with every file of one product, a short guide, and the typeface."""
     src = ROOT / "marks" / slug
-    path = OUT / "packages" / f"{slug}.zip"
+    path = out / "packages" / f"{slug}.zip"
     path.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(src.glob("*.svg")):
@@ -448,28 +471,40 @@ import {{ KERAMEIKOS_ARDO_THEME }} from "kerameikos/ardo"</pre>
   }} catch {{
     return
   }}
+  if (!data || typeof data !== "object") return
   const number = new Intl.NumberFormat("en-US")
   const date = new Intl.DateTimeFormat("en-US", {{ dateStyle: "medium" }})
+  // One figure summed over the repository's packages; null when it is absent from any of them.
   const sum = (map, repo, read) => {{
-    const values = Object.values(map || {{}}).filter((p) => p.repo === repo).map(read)
-    if (!values.length || values.some((v) => typeof v !== "number")) return null
+    const values = Object.values(map || {{}}).filter((p) => p && p.repo === repo).map(read)
+    if (!values.length || values.some((v) => !Number.isFinite(v))) return null
     return values.reduce((a, b) => a + b, 0)
   }}
+  // An unusable date drops only the date, not the version or the other figures.
+  const release = (r) => {{
+    if (!r || !r.version) return null
+    const published = new Date(r.publishedAt ?? NaN)
+    return Number.isNaN(published.getTime()) ? `v${{r.version}}` : `v${{r.version}}, ${{date.format(published)}}`
+  }}
   for (const row of rows) {{
-    const repo = row.dataset.repo
-    const gh = (data.github || {{}})[repo]
-    const parts = []
-    if (gh && gh.release) {{
-      parts.push(`v${{gh.release.version}}, ${{date.format(new Date(gh.release.publishedAt))}}`)
+    // Each product on its own, so one bad entry cannot hide the figures of the others.
+    try {{
+      const repo = row.dataset.repo
+      const gh = (data.github || {{}})[repo]
+      const parts = []
+      const version = release(gh && gh.release)
+      if (version) parts.push(version)
+      if (gh && Number.isFinite(gh.stars)) parts.push(`${{number.format(gh.stars)}} stars`)
+      const npm = sum(data.npm, repo, (p) => p.monthlyDownloads)
+      if (npm !== null) parts.push(`${{number.format(npm)}} npm downloads a month`)
+      const crates = sum(data.crates, repo, (p) => p.downloads30Days && p.downloads30Days.count)
+      if (crates !== null) parts.push(`${{number.format(crates)}} crate downloads in 30 days`)
+      if (!parts.length) continue
+      row.textContent = parts.join(" · ")
+      row.hidden = false
+    }} catch (error) {{
+      console.warn(`No metrics for ${{row.dataset.repo}}:`, error)
     }}
-    if (gh && typeof gh.stars === "number") parts.push(`${{number.format(gh.stars)}} stars`)
-    const npm = sum(data.npm, repo, (p) => p.monthlyDownloads)
-    if (npm) parts.push(`${{number.format(npm)}} npm downloads a month`)
-    const crates = sum(data.crates, repo, (p) => p.downloads30Days && p.downloads30Days.count)
-    if (crates) parts.push(`${{number.format(crates)}} crate downloads in 30 days`)
-    if (!parts.length) continue
-    row.textContent = parts.join(" · ")
-    row.hidden = false
   }}
 }})()
 </script>
@@ -477,23 +512,48 @@ import {{ KERAMEIKOS_ARDO_THEME }} from "kerameikos/ardo"</pre>
 </html>
 """
 
+
+def build(out):
+    """Write the whole site into out, which exists and is empty."""
+    (out / "index.html").write_text(page)
+    for name in ("CinzelHellenic-Regular.woff2", "CinzelHellenic-Regular.ttf", "OFL.txt", "products.json"):
+        shutil.copy2(ROOT / name, out / name)
+    shutil.copytree(ROOT / "frame", out / "frame", ignore=shutil.ignore_patterns("*.png"))
+    shutil.copytree(ROOT / "theme", out / "theme")
+    shutil.copytree(ROOT / "brands", out / "brands", ignore=shutil.ignore_patterns("*.md"))
+    for name, slug, _, _ in members:
+        dst = out / "marks" / slug
+        dst.mkdir(parents=True)
+        for f in (ROOT / "marks" / slug).glob("*.svg"):
+            shutil.copy2(f, dst / f.name)
+        for sub in ("icons", "png"):
+            if (ROOT / "marks" / slug / sub).exists():
+                shutil.copytree(ROOT / "marks" / slug / sub, dst / sub)
+        package(out, name, slug)
+    (out / ".nojekyll").write_text("")
+    (out / MARKER).write_text("Written by tools/build-site.py, which replaces this directory on the next run.\n")
+
+
+# Build beside the destination, so the final move is a rename on the same file system.
+OUT.parent.mkdir(parents=True, exist_ok=True)
+stage = Path(tempfile.mkdtemp(prefix=f".{OUT.name}.", dir=OUT.parent))
+try:
+    build(stage)
+except BaseException:
+    shutil.rmtree(stage, ignore_errors=True)
+    raise
+stage.chmod(0o755)
+old = None
 if OUT.exists():
-    shutil.rmtree(OUT)
-OUT.mkdir(parents=True)
-(OUT / "index.html").write_text(page)
-for name in ("CinzelHellenic-Regular.woff2", "CinzelHellenic-Regular.ttf", "OFL.txt", "products.json"):
-    shutil.copy2(ROOT / name, OUT / name)
-shutil.copytree(ROOT / "frame", OUT / "frame", ignore=shutil.ignore_patterns("*.png"))
-shutil.copytree(ROOT / "theme", OUT / "theme")
-shutil.copytree(ROOT / "brands", OUT / "brands", ignore=shutil.ignore_patterns("*.md"))
-for name, slug, _, _ in members:
-    dst = OUT / "marks" / slug
-    dst.mkdir(parents=True)
-    for f in (ROOT / "marks" / slug).glob("*.svg"):
-        shutil.copy2(f, dst / f.name)
-    for sub in ("icons", "png"):
-        if (ROOT / "marks" / slug / sub).exists():
-            shutil.copytree(ROOT / "marks" / slug / sub, dst / sub)
-    package(name, slug)
-(OUT / ".nojekyll").write_text("")
+    old = OUT.with_name(stage.name + ".old")
+    OUT.rename(old)
+try:
+    stage.rename(OUT)
+except BaseException:
+    if old:
+        old.rename(OUT)
+    shutil.rmtree(stage, ignore_errors=True)
+    raise
+if old:
+    shutil.rmtree(old)
 print(f"{len(members)} products, written to {OUT}")
