@@ -21,7 +21,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_site").resolve()
+OUT = Path(os.path.abspath(sys.argv[1])) if len(sys.argv) > 1 else ROOT / "_site"
 SITE_MARKER = ".kerameikos-site"
 GENERATED_TOP_LEVEL = {
     SITE_MARKER,
@@ -570,6 +570,7 @@ def publish(out):
     except BaseException:
         shutil.rmtree(stage, ignore_errors=True)
         raise
+    stage.chmod(0o755)
     backup = None
     try:
         if out.exists():

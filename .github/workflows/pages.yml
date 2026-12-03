@@ -1,8 +1,8 @@
 name: Publish asset overview
 
-# Checks that theme/ matches DESIGN.md, builds the asset overview page and the brand packages
-# with tools/build-site.py, and publishes them to GitHub Pages. Nothing in the repository is
-# changed.
+# Checks that theme/ matches DESIGN.md, tests the build tools, builds the asset overview page
+# and the brand packages with tools/build-site.py, and publishes them to GitHub Pages. Nothing in
+# the repository is changed.
 
 on:
   push:
@@ -34,6 +34,9 @@ jobs:
 
       - name: Check that the theme matches DESIGN.md
         run: python3 tools/build-theme.py --check
+
+      - name: Test the build tools
+        run: node --test tools/tests/*.test.mjs
 
       - name: Build the overview page
         run: python3 tools/build-site.py _site
