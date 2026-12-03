@@ -65,6 +65,11 @@ typography:
     fontSize: "0.6875rem"
     textTransform: uppercase
     letterSpacing: "0.22em"
+  label:
+    fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
+    fontSize: "0.6875rem"
+    textTransform: uppercase
+    letterSpacing: "0.14em"
   code:
     fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
     fontVariantNumeric: tabular-nums
@@ -76,6 +81,9 @@ lockup:
 layout:
   lede: "42rem"
   band-header: "54rem"
+  page: "80rem"
+  gutter: "clamp(1.25rem, 4vw, 2.5rem)"
+  band: "clamp(3rem, 6vw, 5rem)"
   rules: "1px hairlines"
   corners: "0 for marketing actions; the documentation framework keeps its own"
 ---
@@ -194,10 +202,16 @@ The palette has two bronzes, and the difference matters:
 | `accent-wash`        | `#f4ecda`            | `#2a2416`            | A selected row, a highlighted line                        |
 | `on-accent`          | `#ffffff`            | `#0c1724`            | Text on a bronze action                                   |
 
-These tokens exist as code in `theme/`: `theme.css` as `--kr-*` custom properties, `ardo.js` as
+These tokens exist as code in `theme/`: `tokens.css` as `--kr-*` custom properties, `ardo.js` as
 the Ardo theme with the names Ardo uses (`paper` is `bg`, `accent` is `brand`, `listing` is
-`codeBg`), and `tokens.json`. They are generated from this file's front matter by
-`tools/build-theme.py`; change a color here, never there.
+`codeBg`), `tailwind.css` as a Tailwind theme, and `tokens.json`. They are generated from this
+file's front matter by `tools/build-theme.py`; change a color here, never there. The type scale
+and the measures of the front matter are tokens in the same way (`--kr-text-headline`,
+`--kr-tracking-wordmark`, `--kr-measure-lede`).
+
+A part of a page can stand in the other scheme: `class="kr-dark"` sets a band in the night
+palette on a light page, and `class="kr-light"` keeps a surface light on a dark one, as the
+ground under the company logos must be.
 
 Terminal green and amber are reserved for real CLI output. No gradients, no glow, no purple.
 
@@ -208,7 +222,8 @@ Terminal green and amber are reserved for real CLI output. No gradients, no glow
   1.25 rem.
 - **The system UI face** for everything that is read: ledes, body text, navigation, labels.
 - **The system monospace face** for code, numbers in tables and specimens (tabular figures),
-  eyebrows, and file names.
+  eyebrows, and file names. The eyebrow above a headline is spaced 0.22 em; small labels such
+  as badges, captions, and table heads are spaced 0.14 em.
 - No third-party font service is contacted; Cinzel Hellenic is self-hosted with
   `font-display: swap`.
 
@@ -225,6 +240,9 @@ measure of 42 rem.
   breakpoints, and focus. Products theme it through its public options and do not restyle its
   internals.
 - A site links to the family once, in its header, rather than listing sibling products.
+- These blocks exist as classes in `theme/components.css` (`kr-band`, `kr-band-header`,
+  `kr-grid`, `kr-rail`, `kr-action`, and the rest) and as React components in `react/`. A
+  product's site uses them instead of writing its own; a block that is missing is added there.
 
 ## Shape, elevation, and motion
 

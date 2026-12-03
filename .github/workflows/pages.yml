@@ -1,6 +1,6 @@
 name: Publish asset overview
 
-# Checks that theme/ matches DESIGN.md, tests the build tools, builds the asset overview page
+# Checks that theme/ matches DESIGN.md, tests the build tools and the React components, builds the asset overview page
 # and the brand packages with tools/build-site.py, and publishes them to GitHub Pages. Nothing in
 # the repository is changed.
 
@@ -35,7 +35,10 @@ jobs:
       - name: Check that the theme matches DESIGN.md
         run: python3 tools/build-theme.py --check
 
-      - name: Test the build tools
+      - name: Install the test dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Test the build tools and the components
         run: node --test tools/tests/*.test.mjs
 
       - name: Build the overview page

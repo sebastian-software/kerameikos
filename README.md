@@ -15,9 +15,10 @@ whose style these marks follow.
 - **Style guide:** [`DESIGN.md`](DESIGN.md): lockups, typography, colors, layout, and voice.
 - **Brand package per product:** a zip with every file of the product (marks, lockups, favicon,
   app icons, PNG files, and the typeface) on the overview page.
-- **Theme for websites:** `theme/theme.css` (custom properties, light and dark, the typeface,
-  the lockup as live text) and `theme/ardo.js` (the Ardo theme). The repository is an npm
-  package; see [Using the theme](#using-the-theme).
+- **Theme for websites:** `theme/theme.css` (the tokens as custom properties, light and dark,
+  the typeface, and the page style as classes), `react/` (the same building blocks as React
+  components), and `theme/ardo.js` (the Ardo theme). The repository is an npm package; see
+  [Using the theme](#using-the-theme).
 - **Making a new mark:** the skill in [`.claude/skills/family-mark/`](.claude/skills/family-mark/SKILL.md).
 
 The marks, lockups, style guide, and tools are the brand of Sebastian Software and are not
@@ -45,8 +46,11 @@ licensed for use outside its products. The typeface Cinzel Hellenic is free soft
 | [`tools/build-lockups.py`](tools/build-lockups.py)                                                   | Builds the lockups from the marks and the font                                          |
 | [`products.json`](products.json)                                                                     | Each product's homepage, repository, open source or commercial, and its oss-metrics key |
 | [`brands/`](brands)                                                                                  | The Sebastian Software and Sebastian Consulting logos for the page's foot               |
-| [`theme/`](theme)                                                                                    | `theme.css`, `ardo.js`, `tokens.json`, generated from `DESIGN.md`                       |
-| [`tools/build-theme.py`](tools/build-theme.py)                                                       | Writes `theme/` from the tokens in `DESIGN.md`; `--check` runs in CI                    |
+| [`theme/`](theme)                                                                                    | Tokens, typeface, classes, Tailwind and Ardo themes, generated from `DESIGN.md`         |
+| [`tools/components.css`](tools/components.css)                                                       | The page style as classes (`.kr-*`), the source of `theme/components.css`               |
+| [`react/`](react)                                                                                    | The building blocks as React components, with their types                               |
+| [`tools/build-theme.py`](tools/build-theme.py)                                                       | Writes `theme/` from `DESIGN.md` and `tools/components.css`; `--check` runs in CI       |
+| [`tools/build-og.mjs`](tools/build-og.mjs)                                                           | Renders `site/og-image.png`, the picture a shared link to the overview page shows       |
 | [`tools/build-icons.mjs`](tools/build-icons.mjs)                                                     | Renders `icons/` and `png/` of every mark                                               |
 | [`tools/build-site.py`](tools/build-site.py)                                                         | Builds the overview page and the brand packages that GitHub Pages publishes             |
 | [`tools/tests/`](tools/tests)                                                                        | Tests of the build tools, run in CI with `node --test tools/tests/*.test.mjs`           |
@@ -64,24 +68,77 @@ pnpm add github:sebastian-software/kerameikos
 ```
 
 ```ts
-import "kerameikos/theme.css"; // --kr-* colors, light and dark, Cinzel Hellenic, .kr-lockup
+import "kerameikos/theme.css"; // tokens, Cinzel Hellenic, and the .kr-* classes in one file
 import { KERAMEIKOS_ARDO_THEME } from "kerameikos/ardo"; // <ArdoRoot theme={KERAMEIKOS_ARDO_THEME}>
+import { Band, BandHeader, Action, Lockup } from "kerameikos/react";
 import mark from "kerameikos/marks/tereon/mark-small.svg";
 ```
 
-`theme.css` follows the system's dark mode unless the page sets `class="light"` or
+`theme.css` also comes apart, for a site that needs only a part or loads the font itself:
+
+| Import                      | What it holds                                                               |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `kerameikos/tokens.css`     | The `--kr-*` custom properties: colors light and dark, type scale, measures |
+| `kerameikos/font.css`       | The `@font-face` of Cinzel Hellenic                                         |
+| `kerameikos/components.css` | The page style as classes                                                   |
+| `kerameikos/tailwind.css`   | The tokens as a Tailwind CSS 4 theme (`bg-paper`, `text-ink-2`, ...)        |
+| `kerameikos/brands/*`       | The Sebastian Software and Sebastian Consulting logos for a page's foot     |
+
+The tokens follow the system's dark mode unless the page sets `class="light"` or
 `data-theme="light"`, and `class="dark"` (as Ardo sets it) or `data-theme="dark"` forces dark.
-The lockup as live text:
+Inside a page, `class="kr-light"` or `class="kr-dark"` sets one part in that scheme whatever
+the page is in, and `kr-only-light` and `kr-only-dark` show an element in one scheme only.
+
+### Building blocks
+
+Each block of the page style in [`DESIGN.md`](DESIGN.md) is one class, colored and sized by the
+tokens only. The [overview page](https://kerameikos.design/) is built from them and shows each
+with its HTML.
+
+| Class                                  | React                        | What it is                                             |
+| -------------------------------------- | ---------------------------- | ------------------------------------------------------ |
+| `kr-page`                              |                              | The page ground: paper, ink, bronze links, focus ring  |
+| `kr-lockup`, `kr-wordmark`             | `Lockup`, `Wordmark`         | The small mark beside the name, and the name alone     |
+| `kr-display`, `kr-headline`, `kr-lede` | `Headline`, `Lede`           | Headlines in Cinzel Hellenic and the paragraph below   |
+| `kr-eyebrow`, `kr-kicker`              | `Eyebrow`                    | The monospaced line above a headline, quiet or bronze  |
+| `kr-label`, `kr-nums`                  |                              | Small capitals for labels; tabular figures             |
+| `kr-band`, `kr-wrap`, `kr-band-header` | `Band`, `BandHeader`         | Full-width bands, the page measure, a band's opening   |
+| `kr-grid`, `kr-rail`                   | `Grid`, `Rail`               | A framed grid with hairline gaps; an aside on one rule |
+| `kr-action`, `kr-badge`, `kr-listing`  | `Action`, `Badge`, `Listing` | Square bronze actions, framed labels, code like print  |
+| `kr-workshop`                          | `Workshop`                   | The two company logos at a page's foot                 |
+| `kr-light`, `kr-dark`                  | `Scheme`                     | One part of a page in one scheme                       |
+
+The lockup as live text, with the mark that follows the page into dark mode:
 
 ```html
 <a class="kr-lockup" href="/">
-  <img class="kr-lockup-mark" src="mark-small.svg" alt="" />
+  <img class="kr-lockup-mark kr-only-light" src="mark-small.svg" alt="" />
+  <img class="kr-lockup-mark kr-only-dark" src="mark-small-on-dark.svg" alt="" />
   <span class="kr-lockup-name">Tereon</span>
 </a>
 ```
 
-The colors live in the front matter of [`DESIGN.md`](DESIGN.md). After changing one, run
-`python3 tools/build-theme.py`; CI fails while `theme/` is out of date. After changing a mark,
+The same in React, where `as` takes a router's own link:
+
+```tsx
+import mark from "kerameikos/marks/tereon/mark-small.svg";
+import markOnDark from "kerameikos/marks/tereon/mark-small-on-dark.svg";
+
+<Lockup as={Link} to="/" name="Tereon" mark={mark} markOnDark={markOnDark} />
+<Band tone="parchment" aria-labelledby="proof">
+  <BandHeader id="proof" kicker="Proof" title="Measured, not claimed" lede="Every number comes from a checked-in run." />
+  <Action href="/proof">See the runs</Action>
+</Band>
+```
+
+The components render the classes and nothing else, so they need the stylesheet. They are plain
+JavaScript and run on the server as they are. The classes are unlayered; a site with cascade
+layers places them with `@import "kerameikos/components.css" layer(components)`.
+
+The tokens live in the front matter of [`DESIGN.md`](DESIGN.md) and the classes in
+[`tools/components.css`](tools/components.css). After changing either, run
+`python3 tools/build-theme.py`; CI fails while `theme/` is out of date. `npm ci && npm test`
+runs the checks CI runs. After changing a mark,
 run `NODE_PATH=$(npm root -g) node tools/build-icons.mjs <product>` to render its icons again;
 a name it does not know stops it before anything is written.
 

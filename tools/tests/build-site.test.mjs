@@ -25,6 +25,8 @@ import vm from "node:vm"
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..")
 const SOURCES = [
   "README.md",
+  "DESIGN.md",
+  "site",
   "products.json",
   "OFL.txt",
   "CinzelHellenic-Regular.woff2",
@@ -138,6 +140,60 @@ test("a failed build keeps the previous site", () => {
   assert.deepEqual(siblings(join(root, "kept")), [])
 })
 
+/** The page of a fresh build. */
+function page() {
+  const out = join(root, "page")
+  const result = build(out)
+  assert.equal(result.status, 0, result.stderr)
+  return readFileSync(join(out, "index.html"), "utf8")
+}
+
+test("the page has one main heading, no skipped level, and its landmarks", () => {
+  const html = page()
+  const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]))
+  assert.equal(levels.filter((level) => level === 1).length, 1)
+  levels.reduce((previous, level) => {
+    assert.ok(level <= previous + 1, `h${level} follows h${previous}`)
+    return level
+  }, 0)
+  assert.equal(html.match(/<main[\s>]/g).length, 1)
+  assert.match(html, /<nav class="family" aria-label="Products">/)
+})
+
+test("every file is one link, and every image it links exists", () => {
+  const html = page()
+  const tiles = [...html.matchAll(/<a class="tile [^"]*" href="([^"]+)" download/g)].map((m) => m[1])
+  assert.equal(tiles.length, new Set(tiles).size)
+  assert.ok(tiles.length >= 80)
+  for (const src of new Set([...html.matchAll(/ src="([^"]+)"/g)].map((m) => m[1]))) {
+    // The lockup specimen shows the HTML a product writes, with that product's own paths.
+    if (!src.includes("/")) continue
+    assert.ok(existsSync(join(root, "page", src)), `missing ${src}`)
+  }
+})
+
+test("the palette lists every token of the theme with both values", () => {
+  const html = page()
+  const tokens = JSON.parse(readFileSync(join(REPO, "theme", "tokens.json"), "utf8"))
+  for (const [name, light] of Object.entries(tokens.light)) {
+    const row = html.match(new RegExp(`<tr><th scope="row"><code>--kr-${name}</code></th>(.*?)</tr>`))
+    assert.ok(row, `no row for ${name}`)
+    assert.ok(row[1].includes(light))
+    assert.ok(row[1].includes(tokens.dark[name] ?? light))
+  }
+})
+
+test("the page styles itself with tokens only and ships what a shared link shows", () => {
+  const html = page()
+  const style = html.match(/<style>([\s\S]*?)<\/style>/)[1]
+  assert.deepEqual(style.match(/#[0-9a-fA-F]{3,8}\b/g), null)
+  assert.match(html, /<meta property="og:image" content="https:\/\/kerameikos\.design\/og-image\.png">/)
+  assert.ok(existsSync(join(root, "page", "og-image.png")))
+  for (const name of ["theme.css", "tokens.css", "font.css", "components.css", "tailwind.css"]) {
+    assert.ok(existsSync(join(root, "page", "theme", name)), name)
+  }
+})
+
 /** Runs the page's metrics script against a made-up response and returns the rows. */
 async function metrics(data, repos) {
   const out = join(root, "metrics")
@@ -195,6 +251,11 @@ test("downloads that are not measured are left out, not shown as zero", async ()
     ["acme/one"],
   )
   assert.equal(rows[0].textContent, "4 stars")
+})
+
+test("one star is not counted in the plural", async () => {
+  const rows = await metrics({ github: { "acme/one": { stars: 1 } } }, ["acme/one"])
+  assert.equal(rows[0].textContent, "1 star")
 })
 
 test("a response that is not an object leaves the rows hidden", async () => {

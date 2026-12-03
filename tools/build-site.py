@@ -3,8 +3,9 @@
 usage: python3 tools/build-site.py [outdir]   (default: _site)
 
 Writes one static index.html that shows every product's marks, small versions, and lockups with
-download links, the palette, the typeface, the theme, and the frame, and copies the files it links
-to. Each product also gets a zip file with everything a site or document needs. The
+download links, the palette, the building blocks, the theme, the typeface, and the frame, and
+copies the files it links to. The page is built from the classes of theme/components.css, and its
+palette comes from theme/tokens.json and the token table of DESIGN.md. Each product also gets a zip file with everything a site or document needs. The
 products and their motifs come from the members table in README.md, so a new member appears here
 once it is listed there; their links and status come from products.json. Live numbers for open-source
 products are fetched in the browser from oss-metrics. Needs only the Python standard library.
@@ -27,6 +28,7 @@ GENERATED_TOP_LEVEL = {
     SITE_MARKER,
     ".nojekyll",
     "index.html",
+    "og-image.png",
     "CinzelHellenic-Regular.woff2",
     "CinzelHellenic-Regular.ttf",
     "OFL.txt",
@@ -56,6 +58,10 @@ if missing:
 
 METRICS = "https://metrics.sebastian-software.com/v1/metrics.json"
 
+design = (ROOT / "DESIGN.md").read_text()
+tokens = json.loads((ROOT / "theme" / "tokens.json").read_text())
+light_paper, dark_paper = tokens["light"]["paper"], tokens["dark"]["paper"]
+
 # Each file is shown on the background it is made for.
 FILES = [
     ("mark.svg", "Mark", "light"),
@@ -67,20 +73,38 @@ FILES = [
 ]
 LOCKUPS = [("lockup.svg", "Lockup", "light"), ("lockup-on-dark.svg", "Lockup on dark", "dark")]
 
-PALETTE = [
-    ("Navy", "#0E2A4D", "Ink and the mass of every motif"),
-    ("Mark bronze", "#BC8A45", "The ring and accents in the marks; not for text"),
-    ("Accent bronze", "#866026", "Links, actions, focus"),
-    ("Paper", "#FAF9F4", "The ground of every page"),
-    ("Parchment", "#F3EFE3", "Alternate bands"),
-    ("Mist", "#E8EDF2", "Cool bands"),
-    ("Night", "#0C1724", "The ground in dark mode"),
-]
+# The three mark colors are no page colors, so DESIGN.md's token table does not list them.
+MARK_USES = {
+    "mark-navy": "The mass of every motif; the same in light and dark",
+    "mark-bronze": "The ring and the accents in the marks; never for text",
+    "mark-paper": "The paper disc under a mark on dark surfaces",
+}
 
 e = html.escape
 
 
-def tile(product, file, label, bg, cls="tile"):
+def palette_rows():
+    """Every token with its light and dark value and the use DESIGN.md's token table gives it."""
+    uses = dict(MARK_USES)
+    for names, use in re.findall(r"^\| ((?:`[a-z0-9-]+`(?:, )?)+)\s*\|[^|]*\|[^|]*\|\s*(.+?)\s*\|$", design, re.M):
+        for name in re.findall(r"`([a-z0-9-]+)`", names):
+            uses[name] = use
+    missing = [name for name in tokens["light"] if name not in uses]
+    if missing:
+        sys.exit("DESIGN.md's token table lacks: " + ", ".join(missing))
+
+    def value(hexv):
+        return f'<span class="chip" style="background:{hexv}"></span><code>{hexv}</code>'
+
+    return "".join(
+        f'<tr><th scope="row"><code>--kr-{name}</code></th><td>{value(light)}</td>'
+        f'<td>{value(tokens["dark"].get(name, light))}</td><td>{e(uses[name])}</td></tr>'
+        for name, light in tokens["light"].items()
+    )
+
+
+def tile(product, name, file, label, scheme, cls=""):
+    """One file as a download link, on the ground it is made for, whatever the page is in."""
     path = f"marks/{product}/{file}"
     if not (ROOT / path).exists():
         return ""
@@ -88,9 +112,26 @@ def tile(product, file, label, bg, cls="tile"):
     if "small" in file:
         cls += " small"
     return (
-        f'<figure class="{cls} {bg}"><a href="{path}" download>'
-        f'<img src="{path}" alt="{e(label)}" loading="lazy"></a>'
-        f'<figcaption><a href="{path}" download>{e(label)}</a></figcaption></figure>'
+        f'<a class="tile kr-{scheme}{cls}" href="{path}" download aria-label="{e(label)}: {e(name)}, {file}">'
+        f'<img src="{path}" alt="" loading="lazy"><span class="kr-label">{e(label)}</span></a>'
+    )
+
+
+def mark_img(slug, cls="", file="mark"):
+    """A mark that gets its paper disc when the page is dark. Only the one shown is loaded."""
+    c = f" {cls}" if cls else ""
+    return (
+        f'<img class="kr-only-light{c}" src="marks/{slug}/{file}.svg" alt="" loading="lazy">'
+        f'<img class="kr-only-dark{c}" src="marks/{slug}/{file}-on-dark.svg" alt="" loading="lazy">'
+    )
+
+
+def lockup(name, slug, href=None):
+    """The lockup as live text, as a product's site sets it in its header."""
+    tag, target = ("a", f' href="{href}"') if href else ("span", "")
+    return (
+        f'<{tag} class="kr-lockup"{target}>{mark_img(slug, "kr-lockup-mark", "mark-small")}'
+        f'<span class="kr-lockup-name">{e(name)}</span></{tag}>'
     )
 
 
@@ -189,22 +230,14 @@ def package(name, slug, out_dir):
 
 
 
-def mark_img(slug, cls=""):
-    """The mark, with its paper disc when the page is dark."""
-    c = f' class="{cls}"' if cls else ""
-    return (
-        f'<picture><source srcset="marks/{slug}/mark-on-dark.svg" media="(prefers-color-scheme: dark)">'
-        f'<img{c} src="marks/{slug}/mark.svg" alt=""></picture>'
-    )
-
 
 def facts(slug):
     """Status badge and links to the product's homepage and repository."""
     p = products[slug]
     if p["status"] == "open-source":
-        badge = f'<span class="badge open">Open source · {e(p["license"])}</span>'
+        badge = f'<span class="kr-badge kr-badge-accent">Open source · {e(p["license"])}</span>'
     else:
-        badge = '<span class="badge">Commercial</span>'
+        badge = '<span class="kr-badge">Commercial</span>'
     links = [badge]
     if p.get("homepage"):
         host = re.sub(r"^https?://|/$", "", p["homepage"])
@@ -214,7 +247,7 @@ def facts(slug):
     if not p.get("homepage") and not p.get("repository"):
         links.append('<span class="quiet">No public page yet</span>')
     live = (
-        f'<p class="metrics" data-repo="{e(p["metrics"])}" hidden></p>' if p.get("metrics") else ""
+        f'<p class="metrics kr-nums" data-repo="{e(p["metrics"])}" hidden></p>' if p.get("metrics") else ""
     )
     return f'<p class="facts">{"".join(links)}</p>{live}'
 
@@ -231,36 +264,166 @@ def description(slug):
     line = e(line[0].upper() + line[1:])
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", line)
 
-
 sections = []
 for name, slug, motif, stands in members:
     sections.append(
         f"""
-<section class="product" id="{slug}">
-  <header>
-    {mark_img(slug, "lead")}
+<section class="kr-band product" id="{slug}" aria-labelledby="{slug}-name"><div class="kr-wrap">
+  <header class="product-head">
+    {mark_img(slug, "lead", "mark-small")}
     <div>
-      <h2>{e(name)}</h2>
+      <h2 class="kr-wordmark" id="{slug}-name">{e(name)}</h2>
       <p class="what">{description(slug)}</p>
       {facts(slug)}
-      <p class="motif"><span class="label">Mark</span> {e(motif)}: {e(stands[0].lower() + stands[1:])}.</p>
-      <p class="links"><a class="package" href="packages/{slug}.zip" download>Brand package (.zip)</a>
-      <a href="{REPO}/blob/main/marks/{slug}/README.md">Idea and history</a></p>
+      <p class="motif"><span class="kr-label">Mark</span> {e(motif)}: {e(stands[0].lower() + stands[1:])}.</p>
+      <p class="links"><a class="kr-action kr-action-small" href="packages/{slug}.zip" download>Brand package (.zip)</a>
+      <a href="{REPO}/blob/main/marks/{slug}/README.md">Idea and history<span class="visually-hidden"> of the {e(name)} mark</span></a></p>
     </div>
   </header>
-  <div class="grid">{''.join(tile(slug, *f) for f in FILES)}</div>
-  <div class="grid lockups">{''.join(tile(slug, *f, cls="tile wide") for f in LOCKUPS)}</div>
+  <div class="kr-grid kr-grid-columns tiles">{''.join(tile(slug, name, *f) for f in FILES)}</div>
+  <div class="kr-grid kr-grid-columns tiles lockups">{''.join(tile(slug, name, *f, cls=" wide") for f in LOCKUPS)}</div>
   {rasters(slug)}
-</section>"""
+</div></section>"""
     )
 
-swatches = "".join(
-    f'<li><span class="chip" style="background:{hexv}"></span><strong>{e(n)}</strong>'
-    f"<code>{hexv}</code><small>{e(use)}</small></li>"
-    for n, hexv, use in PALETTE
+family = "".join(
+    f'<a href="#{slug}">{mark_img(slug, "full")}{mark_img(slug, "small", "mark-small")}<span>{e(name)}</span></a>'
+    for name, slug, _, _ in members
 )
-nav = "".join(f'<a href="#{slug}">{e(name)}</a>' for name, slug, _, _ in members)
+first_name, first = members[0][0], members[0][1]
 
+SPECIMEN_LOCKUP = f"""<a class="kr-lockup" href="/">
+  <img class="kr-lockup-mark kr-only-light" src="mark-small.svg" alt="">
+  <img class="kr-lockup-mark kr-only-dark" src="mark-small-on-dark.svg" alt="">
+  <span class="kr-lockup-name">{first_name}</span>
+</a>"""
+SPECIMEN_HEADER = """<header class="kr-band-header">
+  <p class="kr-kicker">Proof</p>
+  <h2 class="kr-headline">Measured, not claimed</h2>
+  <p class="kr-lede">Every number on the page comes from a checked-in run.</p>
+</header>"""
+SPECIMEN_ACTIONS = """<a class="kr-action" href="/start">Get started</a>
+<a class="kr-action kr-action-quiet" href="/docs">Read the docs</a>
+<a class="kr-action kr-action-small" href="/x.zip">Download</a>"""
+SPECIMEN_BADGES = """<span class="kr-badge kr-badge-accent">Open source · MIT</span>
+<span class="kr-badge">Commercial</span>
+<span class="kr-nums">v2.2.0 · 47,091 a month</span>"""
+SPECIMEN_RAIL = """<aside class="kr-rail kr-rail-emphasis">
+  <p class="kr-label">In plain words</p>
+  <p>An aside stands beside what it explains, set off by one rule.</p>
+</aside>"""
+SPECIMEN_GRID = """<div class="kr-grid kr-grid-columns" style="--kr-grid-columns: 3">
+  <div>Extract</div><div>Translate</div><div>Ship</div>
+</div>"""
+
+
+def specimen(title, markup, classes="", shown=None):
+    """A building block as it renders, above the HTML that makes it."""
+    return (
+        f'<div class="specimen"><h3 class="kr-label">{e(title)}</h3>'
+        f'<div class="shown{classes}">{shown or markup}</div>'
+        f'<pre class="kr-listing" tabindex="0" role="region" aria-label="HTML of {e(title)}"><code>{e(markup)}</code></pre></div>'
+    )
+
+
+specimens = "".join(
+    (
+        specimen("Lockup", SPECIMEN_LOCKUP, shown=lockup(first_name, first, f"#{first}")),
+        specimen("Band header", SPECIMEN_HEADER),
+        specimen("Actions", SPECIMEN_ACTIONS, " row"),
+        specimen("Badges and figures", SPECIMEN_BADGES, " row"),
+        specimen("Rail", SPECIMEN_RAIL),
+        specimen("Hairline grid", SPECIMEN_GRID, " cells"),
+    )
+)
+
+STYLE = """
+* { box-sizing: border-box; }
+body { margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; padding: 0.5rem 0.75rem; background: var(--kr-paper); }
+.kr-eyebrow a { color: inherit; text-decoration: none; }
+.kr-eyebrow a:hover { color: var(--kr-accent); }
+.title { margin-top: 0.75rem; letter-spacing: var(--kr-tracking-wordmark); text-transform: uppercase; }
+.top .kr-lede { margin-top: 1.25rem; }
+.section-title { margin-bottom: 1.5rem; }
+.family { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem 1.5rem; margin-top: 2.5rem; }
+.family a { display: block; color: var(--kr-ink); text-align: center; text-decoration: none; }
+.family a:hover span { color: var(--kr-accent); text-decoration: underline; }
+.family img { width: 100%; aspect-ratio: 1; margin-bottom: 0.6rem; }
+.product-head { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.75rem; }
+.product-head .lead { flex: none; width: 6rem; height: 6rem; }
+.product-head h2 { margin: 0; font-size: 1.6rem; }
+.what { max-width: 46rem; margin: 0.6rem 0 0; font-size: 1.0625rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; align-items: center; margin: 0.6rem 0 0; font-size: 0.9375rem; }
+.quiet { color: var(--kr-ink-3); }
+.metrics { margin: 0.45rem 0 0; color: var(--kr-ink-2); font-size: 0.8125rem; }
+.motif { max-width: 46rem; margin: 0.5rem 0 0; color: var(--kr-ink-2); }
+.motif .kr-label { margin-right: 0.35rem; color: var(--kr-accent); }
+.links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; align-items: center; margin: 0.75rem 0 0; font-size: 0.875rem; }
+.tiles { --kr-grid-columns: 6; }
+.tiles.lockups { --kr-grid-columns: 2; margin-top: 1rem; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1rem; text-decoration: none; }
+.tile:hover .kr-label { text-decoration: underline; }
+.tile img { width: 100%; max-width: 12rem; aspect-ratio: 1; }
+.tile.small { justify-content: flex-end; }
+.tile.small img { width: 4rem; margin-block: auto; }
+.tile.wide img { width: auto; max-width: 100%; height: 3.5rem; aspect-ratio: auto; }
+.files { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 1rem 0 0; }
+.files a, .links a, .foot a { display: inline-flex; align-items: center; min-height: 1.5rem; }
+.product .files { font: 0.75rem/1.4 var(--kr-font-mono); }
+.usage { display: grid; grid-template-columns: 9rem 1fr; gap: 0.75rem 1.5rem; max-width: 56rem; margin: 0; }
+.usage dt { color: var(--kr-accent); line-height: 1.9; }
+.usage dd { margin: 0; color: var(--kr-ink-2); }
+.scroll { overflow-x: auto; }
+.palette { width: 100%; min-width: 44rem; border-collapse: collapse; font-size: 0.9375rem; }
+.palette th, .palette td { padding: 0.5rem 1.5rem 0.5rem 0; border-bottom: 1px solid var(--kr-hair-2); text-align: left; font-weight: 400; white-space: nowrap; }
+.palette td:last-child { padding-right: 0; color: var(--kr-ink-2); white-space: normal; }
+.palette thead th { border-bottom: var(--kr-rule); color: var(--kr-ink-3); }
+.palette code { font-size: 0.8125rem; }
+.chip { display: inline-block; width: 1.5rem; height: 1.5rem; margin-right: 0.6rem; border: var(--kr-rule); vertical-align: middle; }
+.specimens { --kr-grid-columns: 3; }
+.specimen { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; }
+.specimen h3 { margin: 0; color: var(--kr-ink-3); font-weight: 400; }
+.specimen .shown { flex: 1; }
+.specimen .shown p { margin: 0.4rem 0 0; }
+.specimen .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; align-content: flex-start; }
+.specimen .cells .kr-grid > * { padding: 0.75rem 1rem; }
+.specimen .kr-listing { font-size: 0.75rem; }
+.files-note { max-width: 56rem; }
+.type { margin: 0 0 1rem; font-family: var(--kr-font-display); font-size: clamp(1.75rem, 5vw, 3rem); letter-spacing: var(--kr-tracking-wordmark); line-height: 1.2; }
+.frame { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
+.frame img { display: block; width: 12rem; height: 12rem; }
+.frame a { background: var(--kr-paper); }
+.frame p { flex: 1 1 18rem; max-width: 36rem; margin: 0; }
+.workshop { max-width: 52rem; }
+.foot { padding: 2rem 0 3rem; color: var(--kr-ink-3); font-size: 0.875rem; }
+.foot .kr-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; }
+.foot .copy { margin-left: auto; }
+/* Full marks need room: from 64rem a column is about 192 pixels wide, below it the small version. */
+@media (min-width: 64.0625rem) { .family .small { display: none; } }
+@media (max-width: 64rem) {
+  .family .full { display: none; }
+  .tiles { --kr-grid-columns: 3; }
+  .specimens { --kr-grid-columns: 2; }
+}
+@media (max-width: 40rem) {
+  .family { grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; }
+  .family a { display: flex; gap: 0.6rem; align-items: center; text-align: left; }
+  .family img { flex: none; width: 2.75rem; margin: 0; }
+  .product-head { align-items: flex-start; }
+  .product-head .lead { width: 4rem; height: 4rem; }
+  .tiles { --kr-grid-columns: 2; }
+  .tiles.lockups, .specimens { --kr-grid-columns: 1; }
+  .tile.wide img { height: 2.75rem; }
+  .usage { grid-template-columns: 1fr; gap: 0.2rem; }
+  .usage dd { margin-bottom: 0.75rem; }
+  .foot .copy { margin-left: 0; }
+}
+"""
+
+ICONS = f"marks/{first}/icons"
 page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -273,180 +436,132 @@ page = f"""<!doctype html>
 <meta property="og:title" content="Kerameikos">
 <meta property="og:description" content="{SITE_DESCRIPTION}">
 <meta property="og:url" content="{SITE}">
-<link rel="icon" href="marks/palamedes/mark-small.svg">
+<meta property="og:image" content="{SITE}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The marks of the ten products, each a figure in navy inside a bronze ring">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="{light_paper}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{dark_paper}" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{ICONS}/favicon.ico" sizes="48x48">
+<link rel="icon" href="marks/{first}/mark-small-on-dark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{ICONS}/apple-touch-icon.png">
 <link rel="stylesheet" href="theme/theme.css">
-<style>
-:root {{ --night: #0c1724; }}
-* {{ box-sizing: border-box; }}
-body {{ margin: 0; background: var(--kr-paper); color: var(--kr-ink);
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }}
-a {{ color: var(--kr-accent); }}
-.wrap {{ max-width: 80rem; margin: 0 auto; padding: 0 1.25rem; }}
-.top {{ border-bottom: 1px solid var(--kr-hair); padding: 3.5rem 0 2rem; }}
-.eyebrow {{ font: 0.6875rem/1 var(--kr-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--kr-ink-3); }}
-h1, h2 {{ font-family: var(--kr-display); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; }}
-h1 {{ font-size: clamp(1.9rem, 4.5vw, 3.1rem); line-height: 1.15; margin-top: 0.75rem; }}
-h2 {{ font-size: 1.6rem; letter-spacing: 0.16em; }}
-h3 {{ font: 0.75rem/1 var(--kr-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--kr-ink-3); margin: 0 0 1rem; }}
-.lede {{ max-width: 42rem; color: var(--kr-ink-2); font-size: 1.125rem; }}
-nav {{ display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1.5rem; font-size: 0.9375rem; }}
-.family {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 1rem; margin-top: 2rem; }}
-.family a {{ text-decoration: none; color: var(--kr-ink); text-align: center; font-size: 0.8125rem;
-  letter-spacing: 0.12em; text-transform: uppercase; }}
-.family img {{ width: 100%; display: block; margin-bottom: 0.4rem; }}
-.band {{ padding: 3rem 0; border-bottom: 1px solid var(--kr-hair); }}
-.band.parchment {{ background: var(--kr-parchment); }}
-.product {{ padding: 5rem 0; }}
-.product header {{ display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.75rem; }}
-.product .lead {{ width: 6rem; height: 6rem; flex: none; }}
-.facts {{ margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; align-items: center; font-size: 0.9375rem; }}
-.badge {{ font: 0.6875rem/1 var(--kr-mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 0.55rem;
-  border: 1px solid var(--kr-hair); color: var(--kr-ink-2); }}
-.badge.open {{ border-color: var(--kr-accent); color: var(--kr-accent); }}
-.quiet {{ color: var(--kr-ink-3); }}
-.metrics {{ margin: 0.45rem 0 0; font: 0.8125rem/1.5 var(--kr-mono); color: var(--kr-ink-2); }}
-.family picture, .product picture {{ display: contents; }}
-.what {{ margin: 0.4rem 0 0; font-size: 1.0625rem; max-width: 46rem; }}
-.what code {{ font: 0.9em var(--kr-mono); }}
-.motif {{ margin: 0.45rem 0 0; color: var(--kr-ink-2); max-width: 46rem; }}
-.label {{ font: 0.6875rem/1 var(--kr-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--kr-accent);
-  margin-right: 0.35rem; }}
-.links {{ margin: 0.5rem 0 0; font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; align-items: center; }}
-.package {{ background: var(--kr-accent); color: var(--kr-on-accent); padding: 0.35rem 0.75rem; text-decoration: none; }}
-.product .files {{ margin: 1rem 0 0; font: 0.75rem/1.4 var(--kr-mono); }}
-pre {{ font: 0.8125rem/1.6 var(--kr-mono); background: var(--kr-listing); border: 1px solid var(--kr-hair); padding: 1rem; overflow-x: auto; }}
-p code {{ font: 0.9em var(--kr-mono); }}
-.grid {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
-  background: var(--kr-hair); border: 1px solid var(--kr-hair); }}
-.grid.lockups {{ grid-template-columns: repeat(2, 1fr); margin-top: 1rem; }}
-.tile {{ margin: 0; padding: 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }}
-.tile.light {{ background: var(--kr-mark-paper); }}
-.tile.light figcaption a {{ color: #866026; }}
-.tile.dark {{ background: var(--night); }}
-.tile img {{ width: 100%; max-width: 12rem; aspect-ratio: 1; display: block; }}
-.tile.small {{ justify-content: flex-end; }}
-.tile.small img {{ width: 4rem; height: 4rem; margin-block: auto; }}
-.tile.wide img {{ max-width: 100%; aspect-ratio: auto; height: 3.5rem; width: auto; }}
-.tile figcaption {{ font: 0.6875rem/1 var(--kr-mono); letter-spacing: 0.14em; text-transform: uppercase; }}
-.tile.dark figcaption a {{ color: #d2a660; }}
-.palette {{ list-style: none; padding: 0; margin: 0; display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }}
-.palette li {{ display: grid; grid-template-columns: 3rem 1fr; column-gap: 0.75rem; align-items: center; }}
-.chip {{ grid-row: span 3; width: 3rem; height: 3rem; border: 1px solid var(--kr-hair); }}
-.palette code {{ font: 0.8125rem var(--kr-mono); color: var(--kr-ink-2); }}
-.palette small {{ color: var(--kr-ink-3); line-height: 1.35; }}
-.type {{ font-family: var(--kr-display); font-size: clamp(1.75rem, 5vw, 3rem); letter-spacing: 0.16em; margin: 0.5rem 0; }}
-.files {{ display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }}
-.frame {{ display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }}
-.frame img {{ width: 12rem; height: 12rem; background: var(--kr-mark-paper); }}
-.usage {{ display: grid; grid-template-columns: 9rem 1fr; gap: 0.75rem 1.5rem; margin: 0; max-width: 56rem; }}
-.usage dt {{ font: 0.75rem/1.9 var(--kr-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--kr-accent); }}
-.usage dd {{ margin: 0; color: var(--kr-ink-2); }}
-@media (max-width: 40rem) {{ .usage {{ grid-template-columns: 1fr; gap: 0.2rem; }} .usage dd {{ margin-bottom: 0.75rem; }} }}
-.eyebrow a {{ color: inherit; text-decoration: none; }}
-.eyebrow a:hover {{ color: var(--kr-accent); }}
-.workshop {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem; max-width: 52rem; }}
-.workshop a {{ display: block; height: 100%; background: #fff; padding: 1.4rem 1.5rem; border: 1px solid var(--kr-hair);
-  color: #3f5471; text-decoration: none; font-size: 0.9375rem; line-height: 1.5; }}
-.workshop a:hover {{ color: #0e2a4d; }}
-.workshop img {{ display: block; height: 2.8rem; width: auto; max-width: 100%; margin-bottom: 0.75rem; }}
-footer {{ padding: 2rem 0 3rem; color: var(--kr-ink-3); font-size: 0.875rem; }}
-footer .wrap {{ display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; }}
-footer .copy {{ margin-left: auto; }}
-@media (max-width: 40rem) {{ .workshop {{ grid-template-columns: 1fr; }} footer .copy {{ margin-left: 0; }} }}
-@media (max-width: 64rem) {{ .grid {{ grid-template-columns: repeat(3, 1fr); }} }}
-@media (max-width: 40rem) {{ .grid {{ grid-template-columns: repeat(2, 1fr); }} .grid.lockups {{ grid-template-columns: 1fr; }} .tile.wide img {{ height: 2.75rem; }} .product header {{ align-items: flex-start; }} .product .lead {{ width: 4rem; height: 4rem; }} }}
-</style>
+<style>{STYLE}</style>
 </head>
-<body>
-<div class="top"><div class="wrap">
-  <div class="eyebrow"><a href="https://sebastian-software.com">Sebastian Software</a> · Brand assets</div>
-  <h1>Kerameikos</h1>
-  <p class="lede">The brand assets of our products with ancient-Greek names: marks, small versions,
+<body class="kr-page">
+<a class="skip" href="#main">Skip to the products</a>
+<header class="kr-band top"><div class="kr-wrap">
+  <p class="kr-eyebrow"><a href="https://sebastian-software.com">Sebastian Software</a> · Brand assets</p>
+  <h1 class="kr-headline title">Kerameikos</h1>
+  <p class="kr-lede">The brand assets of our products with ancient-Greek names: marks, small versions,
   lockups, icons, palette, typeface, and theme, and a brand package per product. We make these
   products at <a href="https://sebastian-software.com">Sebastian Software</a> in Mainz. The Kerameikos was the potters' quarter of Athens, where the
   painted vases were made whose style the marks follow. Click any file to download it. The rules are in the
   <a href="{REPO}/blob/main/DESIGN.md">style guide</a> and the
   <a href="{REPO}/blob/main/README.md">frame rule</a>.</p>
-  <div class="family">{''.join(f'<a href="#{slug}">{mark_img(slug)}{e(name)}</a>' for name, slug, _, _ in members)}</div>
-</div></div>
+  <nav class="family" aria-label="Products">{family}</nav>
+</div></header>
 
-<div class="band parchment"><div class="wrap">
-  <h3>Which file to use</h3>
+<main id="main">
+<section class="kr-band kr-band-parchment" aria-labelledby="which"><div class="kr-wrap">
+  <h2 class="kr-eyebrow section-title" id="which">Which file to use</h2>
   <dl class="usage">
-    <dt>Mark</dt>
+    <dt class="kr-label">Mark</dt>
     <dd>For 192 pixels and more, on paper or another light surface. Inside the ring the file is
     transparent: sky, skin, and the paper ring are not drawn, the page shows through.</dd>
-    <dt>On dark</dt>
+    <dt class="kr-label">On dark</dt>
     <dd>For dark surfaces. It looks the same as the mark but has a paper disc under it. Without
     the disc the dark page would show through those transparent parts, and the navy figure
     would vanish into it.</dd>
-    <dt>One color</dt>
+    <dt class="kr-label">One color</dt>
     <dd>Where only one color can be printed or embossed.</dd>
-    <dt>Small</dt>
+    <dt class="kr-label">Small</dt>
     <dd>Below 192 pixels: favicons, app icons, avatars. The same figure redrawn with less detail
     and without the paper ring, so it stays readable at 32 to 64 pixels. Also on dark and in
     one color.</dd>
-    <dt>Lockup</dt>
+    <dt class="kr-label">Lockup</dt>
     <dd>The small mark beside the name in Cinzel Hellenic, for headers, emails, and slides. On
     websites set the name as live text instead and use the small mark beside it.</dd>
   </dl>
-</div></div>
+</div></section>
 
-<div class="wrap">{''.join(sections)}</div>
+{''.join(sections)}
 
-<div class="band parchment"><div class="wrap">
-  <h3>Palette</h3>
-  <ul class="palette">{swatches}</ul>
-</div></div>
+<section class="kr-band kr-band-parchment" aria-labelledby="palette"><div class="kr-wrap">
+  <h2 class="kr-eyebrow section-title" id="palette">Palette</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="palette">
+  <table class="palette">
+    <thead><tr><th scope="col" class="kr-label">Token</th><th scope="col" class="kr-label">Light</th>
+    <th scope="col" class="kr-label">Dark</th><th scope="col" class="kr-label">Use</th></tr></thead>
+    <tbody>{palette_rows()}</tbody>
+  </table>
+  </div>
+</div></section>
 
-<div class="band"><div class="wrap">
-  <h3>Theme</h3>
-  <p>The palette as code, generated from the style guide, for websites of the family:</p>
+<section class="kr-band" aria-labelledby="blocks"><div class="kr-wrap">
+  <h2 class="kr-eyebrow section-title" id="blocks">Building blocks</h2>
+  <p class="files-note">The page style as classes, one per block, colored and sized by the tokens only. This page is
+  built from them. <code>kr-light</code> and <code>kr-dark</code> set any part of a page in one scheme, as the
+  tiles above do; <code>kr-only-light</code> and <code>kr-only-dark</code> show an element in one scheme only.</p>
+  <div class="kr-grid kr-grid-columns specimens">{specimens}</div>
+</div></section>
+
+<section class="kr-band kr-band-parchment" aria-labelledby="theme"><div class="kr-wrap">
+  <h2 class="kr-eyebrow section-title" id="theme">Theme</h2>
+  <p class="files-note">Tokens, typeface, and building blocks as code, generated from the style guide, for the websites
+  of the family. <code>theme.css</code> holds all three; they also come apart.</p>
   <p class="files"><a href="theme/theme.css" download>theme.css</a>
+  <a href="theme/tokens.css" download>tokens.css</a>
+  <a href="theme/font.css" download>font.css</a>
+  <a href="theme/components.css" download>components.css</a>
+  <a href="theme/tailwind.css" download>tailwind.css</a>
   <a href="theme/ardo.js" download>ardo.js</a>
   <a href="theme/tokens.json" download>tokens.json</a></p>
-  <p><code>theme.css</code> sets the colors as <code>--kr-*</code> custom properties, light and
-  dark, loads Cinzel Hellenic, and styles the lockup as live text (<code>.kr-lockup</code>).
-  <code>ardo.js</code> is the theme for sites built with Ardo. Both come with the package:</p>
-  <pre>pnpm add github:sebastian-software/kerameikos
+  <pre class="kr-listing" tabindex="0" role="region" aria-label="Installing and importing the theme">pnpm add github:sebastian-software/kerameikos
 
+// tokens, typeface, and building blocks
 import "kerameikos/theme.css"
-import {{ KERAMEIKOS_ARDO_THEME }} from "kerameikos/ardo"</pre>
-</div></div>
+// the theme for sites built with Ardo
+import {{ KERAMEIKOS_ARDO_THEME }} from "kerameikos/ardo"
+// the building blocks as React components
+import {{ Band, BandHeader, Action, Lockup }} from "kerameikos/react"
+// a mark, as a URL for an image
+import mark from "kerameikos/marks/{first}/mark-small.svg"</pre>
+</div></section>
 
-<div class="band parchment"><div class="wrap">
-  <h3>Typeface</h3>
+<section class="kr-band" aria-labelledby="typeface"><div class="kr-wrap">
+  <h2 class="kr-eyebrow section-title" id="typeface">Typeface</h2>
   <p class="type">ΑΒΓΔ PALAMEDES TEREON</p>
   <p>Cinzel Hellenic, for product names and headlines only, in capitals with 0.16 em spacing.
   Licensed under the SIL Open Font License.</p>
   <p class="files"><a href="CinzelHellenic-Regular.woff2" download>CinzelHellenic-Regular.woff2</a>
   <a href="CinzelHellenic-Regular.ttf" download>CinzelHellenic-Regular.ttf</a>
   <a href="OFL.txt">OFL.txt</a></p>
-</div></div>
+</div></section>
 
-<div class="band"><div class="wrap">
-  <h3>Frame</h3>
+<section class="kr-band kr-band-parchment" aria-labelledby="frame"><div class="kr-wrap">
+  <h2 class="kr-eyebrow section-title" id="frame">Frame</h2>
   <div class="frame">
-    <a href="frame/ring-template.svg" download><img src="frame/ring-template.svg" alt="Ring frame with guides"></a>
-    <a href="frame/ring-blank.svg" download><img src="frame/ring-blank.svg" alt="Empty ring frame"></a>
+    <a class="kr-light" href="frame/ring-template.svg" download><img src="frame/ring-template.svg" alt="Ring frame with guides" loading="lazy"></a>
+    <a class="kr-light" href="frame/ring-blank.svg" download><img src="frame/ring-blank.svg" alt="Empty ring frame" loading="lazy"></a>
     <p>The frame with its guides and empty, to draw a new mark into. A mark is made from a drawn
     emblem as described in the <a href="{REPO}/blob/main/README.md#making-a-mark-from-a-drawing">README</a>.</p>
   </div>
-</div></div>
+</div></section>
 
-<div class="band parchment"><div class="wrap">
-  <h3>The workshop</h3>
-  <ul class="workshop">
-    <li><a href="https://sebastian-software.com"><img src="brands/sebastian-software.svg" alt="Sebastian Software">
+<section class="kr-band" aria-labelledby="workshop"><div class="kr-wrap">
+  <h2 class="kr-eyebrow section-title" id="workshop">The workshop</h2>
+  <ul class="kr-workshop workshop">
+    <li><a class="kr-workshop-card kr-light" href="https://sebastian-software.com"><img class="kr-workshop-logo" src="brands/sebastian-software.svg" alt="Sebastian Software" loading="lazy">
       <span>The product company behind this family, in Mainz: software we build and use ourselves.</span></a></li>
-    <li><a href="https://sebastian-consulting.com"><img src="brands/sebastian-consulting.svg" alt="Sebastian Consulting">
+    <li><a class="kr-workshop-card kr-light" href="https://sebastian-consulting.com"><img class="kr-workshop-logo" src="brands/sebastian-consulting.svg" alt="Sebastian Consulting" loading="lazy">
       <span>The people behind the products, for hire: architecture, integration, and long-term maintenance.</span></a></li>
   </ul>
-</div></div>
+</div></section>
+</main>
 
-<footer><div class="wrap">
+<footer class="foot"><div class="kr-wrap">
   <span>Kerameikos, generated from <a href="{REPO}">sebastian-software/kerameikos</a></span>
   <a href="https://sebastian-software.com/imprint">Imprint</a>
   <a href="https://sebastian-software.com/privacy-policy">Privacy</a>
@@ -496,7 +611,7 @@ import {{ KERAMEIKOS_ARDO_THEME }} from "kerameikos/ardo"</pre>
         parts.push(published ? `v${{gh.release.version}}, ${{published}}` : `v${{gh.release.version}}`)
       }}
       if (gh && typeof gh.stars === "number" && Number.isFinite(gh.stars)) {{
-        parts.push(`${{number.format(gh.stars)}} stars`)
+        parts.push(`${{number.format(gh.stars)}} ${{gh.stars === 1 ? "star" : "stars"}}`)
       }}
       const npm = sum(data.npm, repo, (p) => p.monthlyDownloads)
       if (npm !== null) parts.push(`${{number.format(npm)}} npm downloads a month`)
@@ -542,6 +657,7 @@ def ensure_safe_destination(out):
 def populate(stage):
     """Write the complete site into an isolated staging directory."""
     (stage / "index.html").write_text(page)
+    shutil.copy2(ROOT / "site" / "og-image.png", stage / "og-image.png")
     for name in ("CinzelHellenic-Regular.woff2", "CinzelHellenic-Regular.ttf", "OFL.txt", "products.json"):
         shutil.copy2(ROOT / name, stage / name)
     shutil.copytree(ROOT / "frame", stage / "frame", ignore=shutil.ignore_patterns("*.png"))
