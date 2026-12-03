@@ -1,0 +1,571 @@
+/*
+ * The overview page's own layout. Everything a product site could use is a .kr-* class of the
+ * package; what remains here (.ks-*) arranges this one page, with the tokens only.
+ */
+
+.ks-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ks-brand {
+  color: var(--kr-ink);
+  font-size: 1.25rem;
+}
+.ks-home :where(p, figure) {
+  margin: 0;
+}
+.ks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+.ks-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1rem;
+  font: 0.75rem/1.4 var(--kr-font-mono);
+}
+.ks-downloads a,
+.ks-plate-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+.ks-section-title {
+  margin-bottom: 1.5rem;
+}
+
+/* Hero: the statement beside one mark shown at the size it is drawn for. */
+.ks-hero {
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3rem);
+}
+.ks-hero-grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+.ks-hero-text .kr-display {
+  margin-top: 1.25rem;
+}
+.ks-hero-text .kr-lede {
+  margin-top: 1.5rem;
+}
+.ks-hero-figure {
+  justify-self: center;
+  width: 100%;
+  max-width: 26rem;
+  margin: 0;
+}
+.ks-hero-figure img {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.ks-hero-figure figcaption,
+.ks-sizes figcaption {
+  margin-top: 1rem;
+  color: var(--kr-ink-2);
+  font-size: 0.9375rem;
+}
+.ks-hero-figure figcaption {
+  text-align: center;
+}
+.ks-hero-figure .kr-label,
+.ks-sizes .kr-label,
+.ks-motif .kr-label {
+  margin-right: 0.35rem;
+  color: var(--kr-accent);
+}
+@media (min-width: 60rem) {
+  .ks-hero-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 4rem;
+  }
+}
+
+/* The frieze: every member at a glance, and the way to its plate. */
+.ks-frieze {
+  display: grid;
+  grid-template-columns: repeat(var(--ks-count), minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: var(--kr-rule);
+  padding-top: 1.75rem;
+}
+.ks-frieze a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--kr-ink);
+  font-size: 0.8125rem;
+  text-align: center;
+  text-decoration: none;
+}
+.ks-frieze img {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.ks-frieze a:hover span {
+  color: var(--kr-accent);
+  text-decoration: underline;
+}
+@media (max-width: 64rem) {
+  .ks-frieze {
+    grid-template-columns: repeat(round(up, var(--ks-count) / 2, 1), minmax(0, 1fr));
+  }
+}
+@media (max-width: 36rem) {
+  .ks-frieze {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
+  }
+  .ks-frieze a {
+    flex-direction: row;
+    gap: 0.6rem;
+    font-size: 0.9375rem;
+    text-align: left;
+  }
+  .ks-frieze img {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/* The idea: a ledger of what the marks have taught, one row per lesson. */
+.ks-ledger {
+  max-width: 64rem;
+  margin-bottom: 0;
+  border-top: var(--kr-rule);
+  padding: 0;
+  list-style: none;
+}
+.ks-ledger li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 20rem) minmax(0, 1fr);
+  gap: 0.4rem 2rem;
+  align-items: baseline;
+  border-bottom: var(--kr-rule);
+  padding: 1.25rem 0;
+}
+.ks-ledger-number {
+  color: var(--kr-accent);
+  font-size: 0.8125rem;
+}
+.ks-ledger strong {
+  font-weight: 600;
+}
+.ks-ledger li > span:last-child {
+  color: var(--kr-ink-2);
+}
+@media (max-width: 48rem) {
+  .ks-ledger li {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+  .ks-ledger li > span:last-child {
+    grid-column: 2;
+  }
+}
+
+/* The family: one plate per product, with its files behind a disclosure. */
+.ks-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem;
+  scroll-margin-top: 5rem;
+}
+.ks-plate-head {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+}
+.ks-plate-mark img {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.ks-plate h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.ks-what {
+  margin-top: 0.7rem;
+}
+.ks-motif {
+  margin-top: 0.5rem;
+  color: var(--kr-ink-2);
+  font-size: 0.9375rem;
+}
+.ks-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  align-items: center;
+  margin-top: 0.8rem;
+  font-size: 0.9375rem;
+}
+.ks-quiet {
+  color: var(--kr-ink-3);
+}
+.ks-metrics {
+  margin-top: 0.5rem;
+  color: var(--kr-ink-2);
+  font-size: 0.8125rem;
+}
+.ks-plate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  margin-top: auto;
+  font-size: 0.875rem;
+}
+.ks-files,
+.ks-tokens {
+  border-top: var(--kr-rule);
+}
+.ks-files {
+  margin: 0 -2rem -2rem;
+  padding: 0 2rem;
+}
+.ks-files[open] {
+  padding-bottom: 2rem;
+}
+.ks-files summary,
+.ks-tokens summary {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.9rem 0;
+  color: var(--kr-ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+.ks-files summary::-webkit-details-marker,
+.ks-tokens summary::-webkit-details-marker {
+  display: none;
+}
+.ks-files summary::before,
+.ks-tokens summary::before {
+  width: 1ch;
+  color: var(--kr-accent);
+  font-family: var(--kr-font-mono);
+  content: "+";
+}
+.ks-files[open] summary::before,
+.ks-tokens[open] summary::before {
+  content: "−";
+}
+.ks-files summary:hover,
+.ks-tokens summary:hover {
+  color: var(--kr-accent);
+}
+.ks-lockups {
+  margin-top: 1rem;
+}
+.ks-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.9rem 0.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+.ks-tile img {
+  width: 100%;
+  max-width: 8rem;
+  aspect-ratio: 1;
+}
+.ks-tile-small {
+  justify-content: flex-end;
+}
+.ks-tile-small img {
+  width: 3rem;
+  margin-block: auto;
+}
+.ks-tile-wide img {
+  width: auto;
+  max-width: 100%;
+  height: 2.5rem;
+  aspect-ratio: auto;
+}
+.ks-tile:hover .kr-label {
+  text-decoration: underline;
+}
+@media (max-width: 60rem) {
+  .ks-plates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 36rem) {
+  .ks-plate {
+    padding: 1.5rem 1.25rem;
+  }
+  .ks-plate-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .ks-plate-mark {
+    width: 9rem;
+  }
+  .ks-files {
+    margin: 0 -1.25rem -1.5rem;
+    padding: 0 1.25rem;
+  }
+  .ks-files[open] {
+    padding-bottom: 1.5rem;
+  }
+  .ks-lockups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The frame: the ring with its guides beside the rules it sets. */
+.ks-split {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+.ks-frame {
+  display: block;
+  border: var(--kr-rule);
+  padding: 1.5rem;
+  background: var(--kr-paper);
+}
+.ks-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.ks-rules {
+  margin: 2rem 0 0;
+  border-top: var(--kr-rule);
+}
+.ks-rules > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+  border-bottom: var(--kr-rule);
+  padding: 0.75rem 0;
+}
+.ks-rules dt {
+  color: var(--kr-accent);
+  line-height: 1.9;
+}
+.ks-rules dd {
+  margin: 0;
+  color: var(--kr-ink-2);
+}
+.ks-sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2.5rem 4rem;
+  align-items: end;
+  margin-top: 3.5rem;
+  border-top: var(--kr-rule);
+  padding-top: 2.5rem;
+}
+.ks-sizes figure {
+  margin: 0;
+}
+.ks-size-full {
+  width: 12rem;
+  height: 12rem;
+}
+.ks-size-row {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-end;
+}
+.ks-size-row img {
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 60rem) {
+  .ks-split {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    gap: 4.5rem;
+  }
+}
+@media (max-width: 36rem) {
+  .ks-rules > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Palette: the three colors of the marks as fields, the tokens as a table behind them. */
+.ks-colors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+.ks-colors li {
+  display: grid;
+  gap: 0.2rem;
+}
+.ks-color {
+  display: block;
+  aspect-ratio: 5 / 3;
+  margin-bottom: 0.9rem;
+  border: var(--kr-rule);
+}
+.ks-colors strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.ks-colors code,
+.ks-tokens code {
+  font-size: 0.8125rem;
+}
+.ks-colors code,
+.ks-colors li > span:last-child {
+  color: var(--kr-ink-2);
+}
+.ks-tokens {
+  margin-top: 2.5rem;
+  border-bottom: var(--kr-rule);
+}
+.ks-tokens[open] {
+  padding-bottom: 1rem;
+}
+.ks-scroll {
+  overflow-x: auto;
+}
+.ks-tokens table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.ks-tokens th,
+.ks-tokens td {
+  border-bottom: 1px solid var(--kr-hair-2);
+  padding: 0.5rem 1.5rem 0.5rem 0;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+.ks-tokens td:last-child {
+  padding-right: 0;
+  color: var(--kr-ink-2);
+  white-space: normal;
+}
+.ks-tokens thead th {
+  border-bottom: var(--kr-rule);
+  color: var(--kr-ink-3);
+}
+.ks-chip {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.6rem;
+  border: var(--kr-rule);
+  vertical-align: middle;
+}
+@media (max-width: 36rem) {
+  .ks-colors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ks-color {
+    aspect-ratio: 3 / 1;
+  }
+}
+
+/* Typeface: the night band, with the letters as large as the page allows. */
+.ks-type-specimen {
+  margin-top: 1.5rem;
+  overflow: hidden;
+  font-family: var(--kr-font-display);
+  font-size: clamp(4rem, 16.5vw, 15rem);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.ks-type-names {
+  margin-top: 1.75rem;
+  color: var(--kr-ink-2);
+  font-family: var(--kr-font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.9;
+  letter-spacing: var(--kr-tracking-wordmark);
+  text-transform: uppercase;
+}
+.ks-type-note {
+  display: grid;
+  gap: 1rem 4rem;
+  margin-top: 2.5rem;
+  border-top: var(--kr-rule);
+  padding-top: 2rem;
+}
+@media (min-width: 60rem) {
+  .ks-type-note {
+    grid-template-columns: minmax(0, 42rem) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+/* Building blocks: each as it renders, above the code that makes it. */
+.ks-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+.ks-specimen h3 {
+  margin: 0;
+  color: var(--kr-ink-3);
+  font-weight: 400;
+}
+.ks-specimen-shown {
+  flex: 1;
+}
+.ks-specimen-shown .ks-actions {
+  margin-top: 0;
+}
+.ks-specimen .kr-rail p + p {
+  margin-top: 0.4rem;
+}
+.ks-specimen .kr-listing {
+  font-size: 0.75rem;
+}
+.ks-cells > * {
+  padding: 0.75rem 1rem;
+}
+.ks-install {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+}
+.ks-workshop {
+  max-width: 52rem;
+}
+@media (max-width: 64rem) {
+  .ks-specimens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 40rem) {
+  .ks-specimens {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A mark's own page opens with the mark, at a size where its details count. */
+img[src^="/marks/"][src$="/mark-on-dark.svg"]:not([class]) {
+  width: 16rem;
+  height: 16rem;
+}

@@ -43,9 +43,19 @@ def name_path(text: str) -> tuple[str, float]:
     return pen.getCommands(), x
 
 
-def inner(svg: str) -> str:
-    """The mark's content without its outer <svg> element."""
-    return re.sub(r"^.*?<svg[^>]*>", "", svg, count=1, flags=re.S).rsplit("</svg>", 1)[0]
+def inner(svg: str, slug: str, variant: str) -> str:
+    """The mark's content without its outer <svg> element, with ids of the lockup's own.
+
+    A lockup and the mark it embeds may be set inline into the same page, so the ids must
+    differ: <slug>-small-window becomes <slug>-lockup-window, and so on.
+    """
+    body = re.sub(r"^.*?<svg[^>]*>", "", svg, count=1, flags=re.S).rsplit("</svg>", 1)[0]
+    dark = "dark-" if variant.endswith("on-dark") else ""
+    for name in sorted(set(re.findall(r'\bid="([^"]+)"', body)), key=len, reverse=True):
+        rest = re.sub(rf"^{slug}-(small-)?({dark})?", "", name)
+        own = f"{slug}-{variant.replace('-on-dark', '-dark')}-{rest}"
+        body = body.replace(f'id="{name}"', f'id="{own}"').replace(f"url(#{name})", f"url(#{own})")
+    return body
 
 
 for product in PRODUCTS:
@@ -64,7 +74,7 @@ for product in PRODUCTS:
         svg = (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total:.1f} {MARK}" role="img" '
             f'aria-label="{product}">'
-            f'<svg x="0" y="0" width="{MARK}" height="{MARK}" viewBox="0 0 240 240">{inner(mark)}</svg>'
+            f'<svg x="0" y="0" width="{MARK}" height="{MARK}" viewBox="0 0 240 240">{inner(mark, product.lower(), variant)}</svg>'
             f'<path fill="{ink}" transform="translate({MARK + GAP:.2f} {baseline:.2f})" d="{d}"/>'
             "</svg>\n"
         )

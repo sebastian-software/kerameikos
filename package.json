@@ -1,7 +1,7 @@
 {
   "name": "kerameikos",
-  "version": "0.1.0",
-  "description": "The Greek product family of Sebastian Software: marks, lockups, icons, typeface, CSS and Ardo theme",
+  "version": "0.2.0",
+  "description": "The Greek product family of Sebastian Software: marks, lockups, icons, typeface, tokens, CSS and React building blocks, and Ardo theme",
   "homepage": "https://kerameikos.design/",
   "repository": {
     "type": "git",
@@ -14,10 +14,12 @@
   ],
   "files": [
     "theme",
+    "react",
+    "brands/*.svg",
     "products.json",
     "marks/*/*.svg",
-    "marks/*/icons",
-    "marks/*/png",
+    "marks/*/icons/*",
+    "marks/*/png/*",
     "CinzelHellenic-Regular.woff2",
     "CinzelHellenic-Regular.ttf",
     "OFL.txt",
@@ -25,23 +27,46 @@
   ],
   "exports": {
     "./theme.css": "./theme/theme.css",
+    "./tokens.css": "./theme/tokens.css",
+    "./font.css": "./theme/font.css",
+    "./components.css": "./theme/components.css",
+    "./tailwind.css": "./theme/tailwind.css",
     "./tokens.json": "./theme/tokens.json",
     "./products.json": "./products.json",
     "./ardo": {
       "types": "./theme/ardo.d.ts",
       "default": "./theme/ardo.js"
     },
+    "./react": {
+      "types": "./react/index.d.ts",
+      "default": "./react/index.js"
+    },
     "./marks/*": "./marks/*",
+    "./brands/*": "./brands/*",
     "./fonts/CinzelHellenic-Regular.woff2": "./CinzelHellenic-Regular.woff2",
     "./fonts/CinzelHellenic-Regular.ttf": "./CinzelHellenic-Regular.ttf",
     "./package.json": "./package.json"
   },
+  "scripts": {
+    "build": "python3 tools/build-theme.py && npm --prefix site run build",
+    "test": "python3 tools/build-theme.py --check && node --test tools/tests/*.test.mjs"
+  },
   "peerDependencies": {
-    "ardo": ">=6.6.0"
+    "ardo": ">=6.6.0",
+    "react": ">=18"
   },
   "peerDependenciesMeta": {
     "ardo": {
       "optional": true
+    },
+    "react": {
+      "optional": true
     }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
   }
 }

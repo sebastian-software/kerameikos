@@ -1,8 +1,8 @@
 name: Publish asset overview
 
-# Checks that theme/ matches DESIGN.md, tests the build tools, builds the asset overview page
-# and the brand packages with tools/build-site.py, and publishes them to GitHub Pages. Nothing in
-# the repository is changed.
+# Checks that theme/ matches DESIGN.md, prepares the downloads and pages with tools/build-site.py,
+# builds the overview page with Ardo (site/), tests the tools, the components, and the built page,
+# and publishes it to GitHub Pages. Nothing in the repository is changed.
 
 on:
   push:
@@ -32,19 +32,36 @@ jobs:
         with:
           enablement: true
 
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+
       - name: Check that the theme matches DESIGN.md
         run: python3 tools/build-theme.py --check
 
-      - name: Test the build tools
-        run: node --test tools/tests/*.test.mjs
+      - name: Install the test dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install the site's dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: site
 
       - name: Build the overview page
-        run: python3 tools/build-site.py _site
+        run: npm run build
+        working-directory: site
+
+      - name: Test the tools, the components, and the built page
+        run: node --test tools/tests/*.test.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
-          path: _site
+          path: site/build/client
 
   deploy:
     needs: build
