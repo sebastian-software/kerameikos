@@ -65,5 +65,5 @@ Three decisions should survive any redrawing:
 - **Small version (`mark-small.svg`):** redrawn for 32–64 px (`drawing-small.png`) with chunky
   hair, reduced garment folds, simplified blank drafting board carrying only the bold bronze arc,
   and bolder compass and straightedge. Traced with `CLEAN_SMALL=1` (`CLEAN_SIGMA=1.2`), scaled to
-  105% (`dx = -1`, `dy = -2`), with `trace-edit-small.py` extending the lower robe base and
-  lectern support flush into the `r = 107` window clip.
+  118% (`dx = -1`, `dy = 3`, `top y = 36.5`) so the figure fills the `r = 107` window and meets
+  the bronze ring flush on the left, bottom, and right without any inner paper margin.
