@@ -70,5 +70,13 @@
     "status": "commercial",
     "license": null,
     "metrics": null
+  },
+  "talros": {
+    "name": "Talros",
+    "homepage": null,
+    "repository": null,
+    "status": "commercial",
+    "license": null,
+    "metrics": null
   }
 }

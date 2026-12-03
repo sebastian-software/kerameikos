@@ -83,6 +83,7 @@ RASTERS = [
     ("icons/apple-touch-icon.png", "apple-touch-icon.png"),
     ("icons/icon-192.png", "icon-192.png"),
     ("icons/icon-512.png", "icon-512.png"),
+    ("icons/github-avatar.png", "github-avatar.png"),
     ("png/mark.png", "mark.png"),
     ("png/mark-on-dark.png", "mark-on-dark.png"),
     ("png/lockup.png", "lockup.png"),

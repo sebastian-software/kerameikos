@@ -1,12 +1,13 @@
 """Build the horizontal lockups: each product's mark beside its name in Cinzel Hellenic.
 
 usage: python3 tools/build-lockups.py
-Writes marks/<product>/lockup.svg (on paper) and lockup-on-dark.svg for every product listed
-below, with the small version of the mark (mark-small.svg), which reads better at the size a
+Writes marks/<product>/lockup.svg (on paper) and lockup-on-dark.svg for every product in
+products.json, with the small version of the mark (mark-small.svg), which reads better at the size a
 lockup is shown at. The name is converted to outlines, so the files need no font. Proportions follow the
 Tereon and Palamedes headers: the name's font size is 0.625 of the mark's height, letters are
 spaced 0.16 em apart, and the gap between mark and name is 0.35 of the mark's height.
 """
+import json
 import re
 from pathlib import Path
 from fontTools.ttLib import TTFont
@@ -14,7 +15,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
 ROOT = Path(__file__).resolve().parent.parent
-PRODUCTS = ["Palamedes", "Tereon", "Stentaro", "Terminaro", "Gramano", "Curano", "Agoros", "Naos", "Hermogen"]
+PRODUCTS = [p["name"] for p in json.loads((ROOT / "products.json").read_text()).values()]
 MARK = 240                 # the mark's height in lockup units
 SIZE = 0.625 * MARK        # font size of the name
 TRACKING = 0.16            # letter spacing in em

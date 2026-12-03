@@ -4,6 +4,7 @@
 //   marks/<product>/icons/apple-touch-icon.png  180 px opaque paper square, small mark at 148 px
 //   marks/<product>/icons/icon-192.png          web app manifest, small mark with paper disc
 //   marks/<product>/icons/icon-512.png          the same at 512 px
+//   marks/talros/icons/github-avatar.png        200 px, unframed artwork for GitHub reviews
 //   marks/<product>/png/mark.png                1024 px full mark, transparent, for documents
 //   marks/<product>/png/mark-on-dark.png        1024 px full mark with paper disc
 //   marks/<product>/png/lockup.png              lockup, mark 256 px high
@@ -95,6 +96,10 @@ try {
     write(join(dir, "icons/apple-touch-icon.png"), await shoot(sized(small, 148, 148), 180, 180, PAPER))
     for (const size of [192, 512]) {
       write(join(dir, `icons/icon-${size}.png`), await shoot(sized(smallOnDark, size, size), size, size))
+    }
+    if (existsSync(join(dir, "github-avatar.svg"))) {
+      const avatar = sized(read("github-avatar"), 200, 200)
+      write(join(dir, "icons/github-avatar.png"), await shoot(avatar, 200, 200, PAPER))
     }
 
     for (const name of ["mark", "mark-on-dark"]) {
