@@ -27,16 +27,28 @@ test("the home page has one main heading and skips no level", { skip }, () => {
   assert.match(html, /<nav class="ks-frieze" aria-label="Products"/)
 })
 
-test("every product has its plate under its anchor, with each file as one link", { skip }, () => {
+test("every product has its plate under its anchor, with each file as a download", { skip }, () => {
   for (const [slug, product] of Object.entries(products)) {
     assert.match(html, new RegExp(`<article class="ks-plate" id="${slug}"`), slug)
     assert.ok(html.includes(`href="/packages/${slug}.zip"`), `${slug} package`)
     assert.ok(html.includes(`>${product.name}</span>`), `${slug} name`)
   }
-  const tiles = [...html.matchAll(/<a class="ks-tile [^"]*" href="([^"]+)"/g)].map((m) => m[1])
-  assert.equal(tiles.length, new Set(tiles).size)
-  assert.equal(tiles.length, Object.keys(products).length * 8)
-  for (const tile of tiles) assert.ok(existsSync(join(OUT, tile)), tile)
+  // The tiles show the versions for paper; the ones for dark grounds look the same there.
+  const tiles = [...html.matchAll(/<a class="ks-tile ([^"]*)" href="([^"]+)"/g)]
+  assert.equal(tiles.length, Object.keys(products).length * 5)
+  assert.equal(new Set(tiles.map((m) => m[2])).size, tiles.length)
+  for (const [, classes, href] of tiles) {
+    assert.match(classes, /\bkr-light\b/, href)
+    assert.doesNotMatch(href, /on-dark/, href)
+  }
+  const downloads = new Set([...html.matchAll(/href="(\/marks\/[^"]+)" download/g)].map((m) => m[1]))
+  for (const slug of Object.keys(products)) {
+    for (const file of ["mark", "mark-on-dark", "mark-mono", "mark-small", "mark-small-on-dark", "mark-small-mono", "lockup", "lockup-on-dark"]) {
+      const path = `/marks/${slug}/${file}.svg`
+      assert.ok(downloads.has(path), `${path} is not offered`)
+      assert.ok(existsSync(join(OUT, path)), path)
+    }
+  }
 })
 
 test("a shared link shows the family's picture, and the icons are the family's own", { skip }, () => {

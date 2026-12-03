@@ -51,3 +51,11 @@ test("the font file the stylesheet points at is in the package", () => {
   assert.equal(url, "../CinzelHellenic-Regular.woff2")
   assert.ok(manifest.files.includes("CinzelHellenic-Regular.woff2"))
 })
+
+test("Cinzel Hellenic is never shown in a bold the browser imitates", () => {
+  // The one regular file covers every weight, so a bold request shows the regular cut.
+  assert.match(read("font.css"), /font-weight: 100 900;/)
+  const ardo = read("ardo.css")
+  assert.match(ardo, /:where\(h1, h2, h3, h4, h5, h6\) \{\n  font-weight: 400;\n  letter-spacing: normal;\n\}/)
+  assert.doesNotMatch(ardo, /@layer/)
+})

@@ -1,4 +1,5 @@
 import "kerameikos/theme.css"
+import "kerameikos/ardo.css"
 import "./site.css"
 
 import { ArdoFooter, ArdoHeader, ArdoHeaderActions, ArdoNav, ArdoNavLink, ArdoRoot, ArdoSocialLink } from "ardo/ui"

@@ -6,7 +6,8 @@
 //
 // The page ground carries header and sidebar, Cinzel Hellenic sets the headings, and the
 // dark variant is the "night watch" of the Tereon homepage. Load the font with
-// "kerameikos/theme.css" or the site's own @font-face.
+// "kerameikos/theme.css" or the site's own @font-face, and set the headings' weight and spacing
+// with "kerameikos/ardo.css".
 export const KERAMEIKOS_ARDO_THEME = {
   "color": "amber",
   "accent": "amber",

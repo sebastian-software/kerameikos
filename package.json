@@ -37,6 +37,7 @@
       "types": "./theme/ardo.d.ts",
       "default": "./theme/ardo.js"
     },
+    "./ardo.css": "./theme/ardo.css",
     "./react": {
       "types": "./react/index.d.ts",
       "default": "./react/index.js"
