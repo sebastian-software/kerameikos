@@ -49,6 +49,7 @@ licensed for use outside its products. The typeface Cinzel Hellenic is free soft
 | [`tools/build-theme.py`](tools/build-theme.py)                                                       | Writes `theme/` from the tokens in `DESIGN.md`; `--check` runs in CI                    |
 | [`tools/build-icons.mjs`](tools/build-icons.mjs)                                                     | Renders `icons/` and `png/` of every mark                                               |
 | [`tools/build-site.py`](tools/build-site.py)                                                         | Builds the overview page and the brand packages that GitHub Pages publishes             |
+| [`tools/tests/`](tools/tests)                                                                        | Tests of the build tools, run in CI with `node --test tools/tests/*.test.mjs`           |
 | [`tools/sheet.mjs`](tools/sheet.mjs), [`tools/split-sheet.py`](tools/split-sheet.py)                 | Put all marks on one sheet for an image model, and cut its answer apart                 |
 | [`frame/style-reference.png`](frame/style-reference.png)                                             | Three finished marks, to attach to an image prompt                                      |
 | [`frame/sheet.png`](frame/sheet.png)                                                                 | All marks on one sheet, to send to an image model; rebuilt by `tools/sheet.mjs`         |
@@ -81,7 +82,8 @@ The lockup as live text:
 
 The colors live in the front matter of [`DESIGN.md`](DESIGN.md). After changing one, run
 `python3 tools/build-theme.py`; CI fails while `theme/` is out of date. After changing a mark,
-run `NODE_PATH=$(npm root -g) node tools/build-icons.mjs <product>` to render its icons again.
+run `NODE_PATH=$(npm root -g) node tools/build-icons.mjs <product>` to render its icons again;
+a name it does not know stops it before anything is written.
 
 ## Products and live numbers
 
