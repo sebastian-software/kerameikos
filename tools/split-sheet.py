@@ -3,7 +3,7 @@
 usage: python3 tools/split-sheet.py sheet.png outdir
 The emblems are found by their bronze rings, sorted into rows and columns, and saved as
 <product>.png in the order of tools/sheet.mjs (palamedes, tereon, stentaro, terminaro, gramano,
-curano, agoros, naos, talros), each with a margin of paper around it. Trace each one afterwards, for
+curano, agoros, naos, hermogen, talros), each with a margin of paper around it. Trace each one afterwards, for
 example: CLEAN_SMALL=1 python3 tools/trace-mark.py outdir/naos.png marks/naos Naos 1.02 0 2
 """
 import json
