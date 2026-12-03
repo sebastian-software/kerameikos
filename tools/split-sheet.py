@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-ORDER = ["palamedes", "tereon", "stentaro", "terminaro", "gramano", "curano", "agoros", "naos"]
+ORDER = ["palamedes", "tereon", "stentaro", "terminaro", "gramano", "curano", "agoros", "naos", "hermogen"]
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 im = Image.open(src).convert("RGB")

@@ -16,6 +16,7 @@ export const SHEET_ORDER = [
   "curano",
   "agoros",
   "naos",
+  "hermogen",
 ]
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const [, , out, file = "mark.svg"] = process.argv

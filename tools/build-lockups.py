@@ -14,7 +14,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
 ROOT = Path(__file__).resolve().parent.parent
-PRODUCTS = ["Palamedes", "Tereon", "Stentaro", "Terminaro", "Gramano", "Curano", "Agoros", "Naos"]
+PRODUCTS = ["Palamedes", "Tereon", "Stentaro", "Terminaro", "Gramano", "Curano", "Agoros", "Naos", "Hermogen"]
 MARK = 240                 # the mark's height in lockup units
 SIZE = 0.625 * MARK        # font size of the name
 TRACKING = 0.16            # letter spacing in em
