@@ -30,25 +30,34 @@ const build = (...args) =>
 /** Hidden entries beside the output: staging or backup directories left behind. */
 const siblings = (dir) => readdirSync(dir).filter((name) => name.startsWith("."))
 
-test("rebuilding a site it wrote removes obsolete files", () => {
+/** Generated files of a product that has since left the family. */
+function retire(out) {
+  mkdirSync(join(out, "marks", "retired"), { recursive: true })
+  writeFileSync(join(out, "marks", "retired", "mark.svg"), "<svg/>")
+  writeFileSync(join(out, "packages", "retired.zip"), "old")
+}
+
+test("rebuilding a site it wrote removes obsolete generated files", () => {
   const out = join(root, "out", "site")
   assert.equal(build(out).status, 0)
-  writeFileSync(join(out, "obsolete.png"), "old")
+  retire(out)
   const result = build(out)
   assert.equal(result.status, 0, result.stderr)
   assert.ok(existsSync(join(out, "index.html")))
-  assert.ok(!existsSync(join(out, "obsolete.png")))
+  assert.ok(!existsSync(join(out, "marks", "retired")))
+  assert.ok(!existsSync(join(out, "packages", "retired.zip")))
   assert.deepEqual(siblings(join(root, "out")), [])
 })
 
-test("the default _site is regenerated, also from builds before the marker", () => {
+test("a site from before the marker is regenerated", () => {
   const out = join(root, "_site")
-  mkdirSync(out, { recursive: true })
-  writeFileSync(join(out, "index.html"), "older build")
-  writeFileSync(join(out, "obsolete.png"), "old")
+  mkdirSync(join(out, "packages"), { recursive: true })
+  writeFileSync(join(out, ".nojekyll"), "")
+  writeFileSync(join(out, "index.html"), "generated from sebastian-software/kerameikos")
+  retire(out)
   const result = build()
   assert.equal(result.status, 0, result.stderr)
-  assert.ok(!existsSync(join(out, "obsolete.png")))
+  assert.ok(!existsSync(join(out, "marks", "retired")))
   assert.match(readFileSync(join(out, "index.html"), "utf8"), /<title>Kerameikos<\/title>/)
 })
 
@@ -58,8 +67,19 @@ test("an existing directory with other files is refused and kept", () => {
   writeFileSync(join(out, "notes.txt"), "keep me")
   const result = build(out)
   assert.notEqual(result.status, 0)
-  assert.match(result.stderr, /not written by this script; refusing to replace it/)
+  assert.match(result.stderr, /refusing to overwrite non-empty directory not owned by build-site\.py/)
+  assert.match(result.stderr, /unexpected entries: notes\.txt/)
   assert.deepEqual(readdirSync(out), ["notes.txt"])
+  assert.equal(readFileSync(join(out, "notes.txt"), "utf8"), "keep me")
+})
+
+test("a site it wrote is refused once someone adds their own files to it", () => {
+  const out = join(root, "shared")
+  assert.equal(build(out).status, 0)
+  writeFileSync(join(out, "notes.txt"), "keep me")
+  const result = build(out)
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /unexpected entries: notes\.txt/)
   assert.equal(readFileSync(join(out, "notes.txt"), "utf8"), "keep me")
 })
 

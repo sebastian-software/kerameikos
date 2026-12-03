@@ -16,12 +16,13 @@
 //
 //   NODE_PATH=$(npm root -g) node tools/build-icons.mjs [product ...]
 //
-// Without arguments it renders every product. A name that is not a product with a small mark
-// stops the run before anything is written. It needs Playwright with Chromium and no other tool.
+// It needs Playwright with Chromium and no other tool.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { createRequire } from "node:module"
+
+const require = createRequire(import.meta.url)
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const MARKS = join(ROOT, "marks")
@@ -63,20 +64,22 @@ function write(path, content) {
   console.log(`wrote ${path.slice(ROOT.length + 1)}`)
 }
 
-const known = readdirSync(MARKS)
+const available = readdirSync(MARKS)
   .filter((name) => existsSync(join(MARKS, name, "mark-small.svg")))
   .sort()
+const availableSet = new Set(available)
+
 const wanted = process.argv.slice(2)
-const unknown = wanted.filter((name) => !known.includes(name))
-if (unknown.length) {
-  console.error(`unknown product: ${unknown.join(", ")}`)
-  console.error(`products: ${known.join(", ")}`)
+const unknown = [...new Set(wanted.filter((name) => !availableSet.has(name)))]
+if (unknown.length > 0) {
+  console.error(
+    `unknown product${unknown.length === 1 ? "" : "s"}: ${unknown.join(", ")} (available: ${available.join(", ")})`,
+  )
   process.exit(1)
 }
-const products = wanted.length ? known.filter((name) => wanted.includes(name)) : known
+const products = wanted.length === 0 ? available : [...new Set(wanted)]
 
-// Loaded only after the names are checked, so a typo fails fast even without Playwright.
-const { chromium } = createRequire(import.meta.url)("playwright")
+const { chromium } = require("playwright")
 const browser = await chromium.launch()
 try {
   const page = await browser.newPage()
