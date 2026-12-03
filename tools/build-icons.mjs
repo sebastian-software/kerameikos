@@ -23,7 +23,6 @@ import { fileURLToPath } from "node:url"
 import { createRequire } from "node:module"
 
 const require = createRequire(import.meta.url)
-const { chromium } = require("playwright")
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const MARKS = join(ROOT, "marks")
@@ -65,12 +64,22 @@ function write(path, content) {
   console.log(`wrote ${path.slice(ROOT.length + 1)}`)
 }
 
-const wanted = process.argv.slice(2)
-const products = readdirSync(MARKS)
+const available = readdirSync(MARKS)
   .filter((name) => existsSync(join(MARKS, name, "mark-small.svg")))
-  .filter((name) => wanted.length === 0 || wanted.includes(name))
   .sort()
+const availableSet = new Set(available)
 
+const wanted = process.argv.slice(2)
+const unknown = [...new Set(wanted.filter((name) => !availableSet.has(name)))]
+if (unknown.length > 0) {
+  console.error(
+    `unknown product${unknown.length === 1 ? "" : "s"}: ${unknown.join(", ")} (available: ${available.join(", ")})`,
+  )
+  process.exit(1)
+}
+const products = wanted.length === 0 ? available : [...new Set(wanted)]
+
+const { chromium } = require("playwright")
 const browser = await chromium.launch()
 try {
   const page = await browser.newPage()
