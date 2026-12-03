@@ -1,7 +1,7 @@
 # Kerameikos
 
 The shared identity of Sebastian Software's products with ancient-Greek names: Palamedes,
-Tereon, Stentaro, Terminaro, Gramano, Curano, Agoros, Naos, Hermogen, and Talros. Each has a mark that shows a
+Tereon, Stentaro, Terminaro, Gramano, Curano, Agoros, Naos, Hermogen, Talros, and Cassia. Each has a mark that shows a
 figure from the Greek world at work, drawn like the painting on a Greek vase, in navy and bronze
 on paper inside one shared ring. This repository is the single source for those marks, their
 small versions and lockups, the typeface, the palette, and the style guide; the products take
@@ -209,7 +209,8 @@ What the marks so far have taught:
 | [Agoros](marks/agoros/README.md)       | A woman at her market stall, with a shop sign      | The place where customers find a small business    |
 | [Naos](marks/naos/README.md)           | A master builder setting a block into a wall       | Uniform building blocks that fit together          |
 | [Hermogen](marks/hermogen/README.md)   | A young architect drafting a plan with dividers    | Reducing complexity to clean geometric primitives  |
-| [Talros](marks/talros/README.md)       | Talos holding a boulder above the approaching Argo | A guardian at the entrance to the harbor           |
+| [Talros](marks/talros/README.md)       | Talos holding a boulder above the approaching Argo  | A guardian at the entrance to the harbor           |
+| [Cassia](marks/cassia/README.md)       | A vase painter applying a bronze band to an amphora | Styling and refining structure into finished form  |
 
 Each product's page records the idea behind its mark, what the colors mean, and what was tried
 and dropped.

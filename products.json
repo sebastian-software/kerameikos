@@ -78,5 +78,13 @@
     "status": "commercial",
     "license": null,
     "metrics": null
+  },
+  "cassia": {
+    "name": "Cassia",
+    "homepage": null,
+    "repository": null,
+    "status": "open-source",
+    "license": null,
+    "metrics": null
   }
 }
