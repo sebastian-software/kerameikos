@@ -48,7 +48,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "python3 tools/build-theme.py && python3 tools/build-site.py",
+    "build": "python3 tools/build-theme.py && npm --prefix site run build",
     "test": "python3 tools/build-theme.py --check && node --test tools/tests/*.test.mjs"
   },
   "peerDependencies": {
