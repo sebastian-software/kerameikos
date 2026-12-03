@@ -87,10 +87,14 @@ T = f'transform="translate({tx:.4f} {ty:.4f}) scale({k:.7f}) translate(0 {h}) sc
 np_, ap = trace(navy, 'navy'), trace(accent_draw, 'accent')
 nodes = sum(len(re.findall(r'[clm]', p)) for p in np_+ap)
 slug = label.lower()
-def svg(navyc, bronzec, disc=False):
+# Every file has its own clip-path id, so that two versions set inline into one page do not
+# take each other's window: <slug>-window, -dark-window, -mono-window, and -small-... for each.
+def window(variant):
+    return f"{slug}-{'small-' if SMALL else ''}{variant + '-' if variant else ''}window"
+def svg(navyc, bronzec, disc=False, variant=''):
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="{label}">']
     if disc: p.append('<circle cx="120" cy="120" r="117" fill="#FAF9F4"/>')
-    p += [f'<clipPath id="{slug}-window"><circle cx="120" cy="120" r="{WIN:g}"/></clipPath>', f'<g clip-path="url(#{slug}-window)">']
+    p += [f'<clipPath id="{window(variant)}"><circle cx="120" cy="120" r="{WIN:g}"/></clipPath>', f'<g clip-path="url(#{window(variant)})">']
     p += [f'<path fill="{bronzec}" fill-rule="evenodd" {T} d="{" ".join(ap)}"/>'] if ap else []
     p += [f'<path fill="{navyc}" fill-rule="evenodd" {T} d="{" ".join(np_)}"/>']
     for arc in filter(None, os.environ.get('CLEAN_ARCS', '').split(',')):
@@ -100,12 +104,13 @@ def svg(navyc, bronzec, disc=False):
           f'<circle cx="120" cy="120" r="112" fill="none" stroke="{bronzec}" stroke-width="10"/>', '</svg>']
     return '\n'.join(p)
 BASE = 'mark-small' if SMALL else 'mark'
-for name, s in ((BASE, svg('#0E2A4D', '#BC8A45')), (BASE + '-on-dark', svg('#0E2A4D', '#BC8A45', True)), (BASE + '-mono', svg('#0E2A4D', '#0E2A4D'))):
+VARIANTS = ((BASE, ''), (BASE + '-on-dark', 'dark'), (BASE + '-mono', 'mono'))
+for name, s in ((BASE, svg('#0E2A4D', '#BC8A45')), (BASE + '-on-dark', svg('#0E2A4D', '#BC8A45', True, 'dark')), (BASE + '-mono', svg('#0E2A4D', '#0E2A4D', variant='mono'))):
     open(f'{out}/{name}.svg', 'w').write(s)
 subprocess.run(['npx', '--yes', 'svgo@4', '--multipass', '-p', '2', *[f'{out}/{n}.svg' for n in (BASE, BASE + '-on-dark', BASE + '-mono')]], capture_output=True)
-for name in (BASE, BASE + '-on-dark', BASE + '-mono'):
+for name, variant in VARIANTS:
     p = f'{out}/{name}.svg'; s = open(p).read()
     s = s.replace('<svg xmlns="http://www.w3.org/2000/svg"', '<svg xmlns="http://www.w3.org/2000/svg" role="img"', 1) if 'role=' not in s else s
-    s = re.sub(r'id="a"', f'id="{slug}-window"', s); s = s.replace('url(#a)', f'url(#{slug}-window)')
+    s = re.sub(r'id="a"', f'id="{window(variant)}"', s); s = s.replace('url(#a)', f'url(#{window(variant)})')
     open(p, 'w').write(s)
 print(f'{nodes} curve segments, {os.path.getsize(f"{out}/{BASE}.svg")} bytes')
