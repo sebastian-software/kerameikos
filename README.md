@@ -10,8 +10,9 @@ what they need from here.
 The Kerameikos was the potters' quarter of ancient Athens, where the painted vases were made
 whose style these marks follow.
 
-- **Overview with downloads:** https://kerameikos.design/, published from
-  `main` by `.github/workflows/pages.yml`.
+- **Overview with downloads:** https://kerameikos.design/, an [Ardo](https://ardo-docs.dev) site
+  in [`site/`](site), published from `main` by `.github/workflows/pages.yml`. It also holds the
+  style guide, the frame rule, and each mark's idea and history as pages.
 - **Style guide:** [`DESIGN.md`](DESIGN.md): lockups, typography, colors, layout, and voice.
 - **Brand package per product:** a zip with every file of the product (marks, lockups, favicon,
   app icons, PNG files, and the typeface) on the overview page.
@@ -52,7 +53,8 @@ licensed for use outside its products. The typeface Cinzel Hellenic is free soft
 | [`tools/build-theme.py`](tools/build-theme.py)                                                       | Writes `theme/` from `DESIGN.md` and `tools/components.css`; `--check` runs in CI       |
 | [`tools/build-og.mjs`](tools/build-og.mjs)                                                           | Renders `site/og-image.png`, the picture a shared link to the overview page shows       |
 | [`tools/build-icons.mjs`](tools/build-icons.mjs)                                                     | Renders `icons/` and `png/` of every mark                                               |
-| [`tools/build-site.py`](tools/build-site.py)                                                         | Builds the overview page and the brand packages that GitHub Pages publishes             |
+| [`site/`](site)                                                                                      | The overview page: an Ardo site built from the package's own building blocks            |
+| [`tools/build-site.py`](tools/build-site.py)                                                         | Prepares the page's downloads, brand packages, product data, and Markdown pages         |
 | [`tools/tests/`](tools/tests)                                                                        | Tests of the build tools, run in CI with `node --test tools/tests/*.test.mjs`           |
 | [`tools/sheet.mjs`](tools/sheet.mjs), [`tools/split-sheet.py`](tools/split-sheet.py)                 | Put all marks on one sheet for an image model, and cut its answer apart                 |
 | [`frame/style-reference.png`](frame/style-reference.png)                                             | Three finished marks, to attach to an image prompt                                      |
@@ -152,6 +154,26 @@ release, stars, and downloads from `metrics.sebastian-software.com` in the brows
 fails, only the numbers are missing. oss-metrics lists public repositories with the
 `oss-project` topic; a commercial product has `"metrics": null`. The file is also exported as
 `kerameikos/products.json`. A new member needs an entry here, or the page build fails.
+
+## The overview page
+
+The page at https://kerameikos.design/ is an [Ardo](https://ardo-docs.dev) site in
+[`site/`](site). Its home page is written with the building blocks of this package, and
+[`tools/build-site.py`](tools/build-site.py) prepares what it shows: every download under
+`site/public/`, the products and the palette as data, and the Markdown pages made from
+`DESIGN.md`, this file, and each mark's page.
+
+```sh
+cd site
+npm ci
+npm run dev      # prepares the files, then serves the page and follows changes
+npm run build    # writes the static page to site/build/client and checks every link
+```
+
+The site takes this package as a packed copy, the way a product's site gets it, because Ardo does
+not follow a link to the directory that contains the site. `npm run dev` and `npm run build`
+renew that copy; after changing `theme/` or `react/` while the server runs, run
+`npm run package` and start it again. It needs Node.js 22.22 or newer.
 
 ## The idea
 
