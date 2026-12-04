@@ -84,8 +84,9 @@ const INSTALL = `pnpm add github:sebastian-software/kerameikos
 
 // tokens, typeface, and building blocks
 import "kerameikos/theme.css"
-// the theme for sites built with Ardo
+// the theme for sites built with Ardo, and its headings
 import { KERAMEIKOS_ARDO_THEME } from "kerameikos/ardo"
+import "kerameikos/ardo.css"
 // the building blocks as React components
 import { Band, BandHeader, Action, Lockup } from "kerameikos/react"`
 
@@ -395,7 +396,7 @@ export default function HomePage() {
               </Action>
             </p>
             <p className="ks-downloads">
-              {["theme.css", "tokens.css", "font.css", "components.css", "tailwind.css", "ardo.js", "tokens.json"].map(
+              {["theme.css", "tokens.css", "font.css", "components.css", "tailwind.css", "ardo.js", "ardo.css", "tokens.json"].map(
                 (file) => (
                   <a key={file} href={`/theme/${file}`} download>
                     {file}

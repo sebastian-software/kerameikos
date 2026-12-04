@@ -10,6 +10,7 @@ measures. This script turns it into:
   theme/theme.css       the three above in one file
   theme/tailwind.css    the tokens as a Tailwind CSS 4 theme
   theme/ardo.js         the Ardo theme every product site passes to <ArdoRoot theme={...}>
+  theme/ardo.css        the weight and spacing of an Ardo site's headings, to go with it
   theme/ardo.d.ts       its type
   theme/tokens.json     the same tokens for any other tool
 
@@ -190,12 +191,16 @@ def tokens_css(tokens: dict) -> str:
 FONT_CSS = f"""/*
  * Cinzel Hellenic, the typeface of product names and headlines, self-hosted.
  * {GENERATED}
+ *
+ * The face has one weight, regular, and DESIGN.md sets it at that weight only. It is declared
+ * for the whole weight range, so that a heading a framework sets bold still shows the regular
+ * cut instead of a bold the browser imitates by thickening it.
  */
 
 @font-face {{
   font-family: "Cinzel Hellenic";
   src: url("../CinzelHellenic-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }}
@@ -270,8 +275,27 @@ def ardo_js(tokens: dict) -> str:
 //
 // The page ground carries header and sidebar, Cinzel Hellenic sets the headings, and the
 // dark variant is the "night watch" of the Tereon homepage. Load the font with
-// "kerameikos/theme.css" or the site's own @font-face.
+// "kerameikos/theme.css" or the site's own @font-face, and set the headings' weight and spacing
+// with "kerameikos/ardo.css".
 export const KERAMEIKOS_ARDO_THEME = {body}
+"""
+
+
+ARDO_CSS = f"""/*
+ * The headings of an Ardo site in Cinzel Hellenic, as DESIGN.md sets them: regular weight and
+ * the face's own spacing. Ardo sets headings bold and a little tighter, which suits a sans-serif
+ * but not inscription capitals. {GENERATED}
+ *
+ *   import "kerameikos/theme.css"
+ *   import "kerameikos/ardo.css"
+ *
+ * The rules are unlayered, so they take precedence over Ardo's, which sit in the "ardo" layer.
+ */
+
+:where(h1, h2, h3, h4, h5, h6) {{
+  font-weight: 400;
+  letter-spacing: normal;
+}}
 """
 
 
@@ -291,6 +315,7 @@ def outputs() -> dict:
         "theme.css": theme_css(tokens),
         "tailwind.css": tailwind_css(tokens),
         "ardo.js": ardo_js(tokens),
+        "ardo.css": ARDO_CSS,
         "ardo.d.ts": ARDO_DTS,
         "tokens.json": json.dumps(tokens, indent=2) + "\n",
     }

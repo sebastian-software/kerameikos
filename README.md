@@ -72,6 +72,7 @@ pnpm add github:sebastian-software/kerameikos
 ```ts
 import "kerameikos/theme.css"; // tokens, Cinzel Hellenic, and the .kr-* classes in one file
 import { KERAMEIKOS_ARDO_THEME } from "kerameikos/ardo"; // <ArdoRoot theme={KERAMEIKOS_ARDO_THEME}>
+import "kerameikos/ardo.css"; // with the Ardo theme: headings at regular weight
 import { Band, BandHeader, Action, Lockup } from "kerameikos/react";
 import mark from "kerameikos/marks/tereon/mark-small.svg";
 ```
@@ -84,6 +85,7 @@ import mark from "kerameikos/marks/tereon/mark-small.svg";
 | `kerameikos/font.css`       | The `@font-face` of Cinzel Hellenic                                         |
 | `kerameikos/components.css` | The page style as classes                                                   |
 | `kerameikos/tailwind.css`   | The tokens as a Tailwind CSS 4 theme (`bg-paper`, `text-ink-2`, ...)        |
+| `kerameikos/ardo.css`       | With the Ardo theme: headings at regular weight, without tighter spacing    |
 | `kerameikos/brands/*`       | The Sebastian Software and Sebastian Consulting logos for a page's foot     |
 
 The tokens follow the system's dark mode unless the page sets `class="light"` or

@@ -188,6 +188,20 @@
   gap: 1.75rem;
   align-items: center;
 }
+.ks-plate-marks {
+  display: grid;
+  gap: 0.5rem;
+}
+/* The small version stands at the lower right of the full mark, at the size it is made for. */
+.ks-plate-small {
+  justify-self: end;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.ks-plate-small img {
+  width: 100%;
+  height: 100%;
+}
 .ks-plate-mark img {
   width: 100%;
   aspect-ratio: 1;
@@ -316,7 +330,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
-  .ks-plate-mark {
+  .ks-plate-marks {
     width: 9rem;
   }
   .ks-files {
@@ -326,8 +340,8 @@
   .ks-files[open] {
     padding-bottom: 1.5rem;
   }
-  .ks-lockups {
-    grid-template-columns: minmax(0, 1fr);
+  .ks-tiles:not(.ks-lockups) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
