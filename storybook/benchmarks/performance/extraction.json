@@ -1,0 +1,687 @@
+{
+  "sourceRevision": "b02d1bb9e46f8b12e4000e3f2c93629cf00337de",
+  "machine": {
+    "cpu": "Apple M1 Ultra",
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "27.2.0",
+    "node": "v24.23.0"
+  },
+  "schemaVersion": 2,
+  "benchmark": "palamedes-e2e-extract-update-workflow",
+  "generatedAt": "2026-12-07T12:09:30.060Z",
+  "machineLocal": true,
+  "seed": 20260703,
+  "warmup": 3,
+  "runs": 7,
+  "validateOnly": false,
+  "environment": {
+    "nodeVersion": "v24.23.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "generatedAt": "2026-12-07T12:09:30.060Z"
+  },
+  "versions": {
+    "benchmarkPackage": "kerameikos-palamedes-benchmarks",
+    "palamedes": {
+      "cli": "pmds (Palamedes) v2.2.0"
+    },
+    "lingui": {
+      "cli": "6.12.0"
+    },
+    "formatjs": {
+      "cli": "6.23.2"
+    },
+    "fbtee": {
+      "cli": "6.0.1",
+      "runtime": "6.0.1"
+    },
+    "i18nextCli": {
+      "cli": "1.97.0"
+    },
+    "gt": {
+      "cli": "2.29.0",
+      "react": "11.4.26"
+    }
+  },
+  "methodology": {
+    "toolOrder": [
+      "palamedes",
+      "lingui",
+      "formatjs",
+      "fbtee",
+      "i18nextCli",
+      "gt"
+    ],
+    "scope": "scan sources, extract messages, update catalogs, and write catalog files",
+    "corpus": "same generated logical message inventory rendered into each tool's idiomatic source shape",
+    "reset": "catalog files and tool caches are reset to the same baseline state before every cold warmup and measured run",
+    "semanticCheck": "active catalog messages are normalized after each tool run and compared with the generated current inventory",
+    "toolScopes": {
+      "formatjs": "source scan, extraction, content-hash ID generation, and one aggregated extracted-message JSON write; the React Intl extraction workflow does not update locale translation catalogs, so this lane covers less work than every other lane in the table",
+      "fbtee": "two-command local workflow: fbtee collect scans sources and writes source_strings.json, then fbtee prepare-translations merges/updates existing en/de JSON catalogs; both Node process startups are inside the timed boundary",
+      "gt": "source scan, extraction, content-hash keying, and merge/update of existing en/de catalogs; gtx-cli generate runs fully locally, seeds new entries with the source text, and drops removed entries immediately instead of marking them obsolete",
+      "otherTools": "source scan, extraction, merge/update of existing en/de catalogs, and catalog writes"
+    }
+  },
+  "profiles": [
+    {
+      "profile": "realistic",
+      "corpus": {
+        "fileCount": 1500,
+        "messagesPerFile": 4,
+        "sourceMessageCount": 6000,
+        "baselineMessageCount": 5850,
+        "changedCount": 450,
+        "newCount": 600,
+        "removedCount": 450,
+        "sourceBytes": 220653
+      },
+      "validation": {
+        "expectedActiveMessages": 6000,
+        "tools": {
+          "palamedes": {
+            "activeMessagesByTarget": {
+              "en": 6000,
+              "de": 6000
+            }
+          },
+          "lingui": {
+            "activeMessagesByTarget": {
+              "en": 6000,
+              "de": 6000
+            }
+          },
+          "formatjs": {
+            "activeMessagesByTarget": {
+              "source": 6000
+            }
+          },
+          "fbtee": {
+            "activeMessagesByTarget": {
+              "en": 6000,
+              "de": 6000
+            },
+            "preservedTranslations": 4950
+          },
+          "i18nextCli": {
+            "activeMessagesByTarget": {
+              "en": 6000,
+              "de": 6000
+            }
+          },
+          "gt": {
+            "activeMessagesByTarget": {
+              "en": 6000,
+              "de": 6000
+            },
+            "preservedTranslations": 4950
+          }
+        }
+      },
+      "results": [
+        {
+          "tool": "palamedes",
+          "version": "pmds (Palamedes) v2.2.0",
+          "profile": "realistic",
+          "fileCount": 1500,
+          "sourceMessageCount": 6000,
+          "baselineMessageCount": 5850,
+          "changedCount": 450,
+          "newCount": 600,
+          "removedCount": 450,
+          "sourceBytes": 220653,
+          "warmup": 3,
+          "runs": 7,
+          "medianMs": 71.960958,
+          "rawSamplesMs": [
+            69.180833,
+            69.543417,
+            70.7755,
+            71.960958,
+            72.170792,
+            72.761208,
+            73.511709
+          ],
+          "stdoutBytes": 184,
+          "stderrBytes": 0,
+          "palamedesTiming": {
+            "totalMs": 59,
+            "globMs": 4,
+            "extractMs": 46,
+            "writeMs": 8,
+            "totalMessages": 6000,
+            "totalFiles": 1500
+          },
+          "warm": {
+            "medianMs": 34.459875,
+            "samplesMs": [
+              32.9355,
+              34.024917,
+              34.095708,
+              34.459875,
+              35.009625,
+              35.289416,
+              35.951917
+            ],
+            "touchedFiles": 5,
+            "palamedesTiming": {
+              "engine": "ferrocat",
+              "totalMs": 20,
+              "globMs": 4,
+              "extractMs": 6,
+              "writeMs": 9,
+              "totalMessages": 6000,
+              "totalFiles": 1500
+            }
+          }
+        },
+        {
+          "tool": "lingui",
+          "version": "6.12.0",
+          "profile": "realistic",
+          "fileCount": 1500,
+          "sourceMessageCount": 6000,
+          "baselineMessageCount": 5850,
+          "changedCount": 450,
+          "newCount": 600,
+          "removedCount": 450,
+          "sourceBytes": 220653,
+          "warmup": 3,
+          "runs": 7,
+          "medianMs": 2169.400334,
+          "rawSamplesMs": [
+            2112.104042,
+            2139.450542,
+            2141.946208,
+            2169.400334,
+            2193.153458,
+            2219.350292,
+            2237.216292
+          ],
+          "stdoutBytes": 785,
+          "stderrBytes": 15,
+          "warm": {
+            "medianMs": 2254.794584,
+            "samplesMs": [
+              2201.13325,
+              2220.339583,
+              2245.691083,
+              2254.794584,
+              2259.668541,
+              2271.564625,
+              2404.365041
+            ],
+            "touchedFiles": 5,
+            "palamedesTiming": null
+          }
+        },
+        {
+          "tool": "formatjs",
+          "version": "6.23.2",
+          "profile": "realistic",
+          "fileCount": 1500,
+          "sourceMessageCount": 6000,
+          "baselineMessageCount": 5850,
+          "changedCount": 450,
+          "newCount": 600,
+          "removedCount": 450,
+          "sourceBytes": 220653,
+          "warmup": 3,
+          "runs": 7,
+          "medianMs": 195.534959,
+          "rawSamplesMs": [
+            187.889042,
+            189.315333,
+            194.639708,
+            195.534959,
+            197.213125,
+            201.637875,
+            201.994375
+          ],
+          "stdoutBytes": 0,
+          "stderrBytes": 0,
+          "warm": {
+            "medianMs": 190.949291,
+            "samplesMs": [
+              185.745416,
+              187.5035,
+              188.570083,
+              190.949291,
+              191.49525,
+              192.852459,
+              194.702625
+            ],
+            "touchedFiles": 5,
+            "palamedesTiming": null
+          }
+        },
+        {
+          "tool": "fbtee",
+          "version": "6.0.1",
+          "profile": "realistic",
+          "fileCount": 1500,
+          "sourceMessageCount": 6000,
+          "baselineMessageCount": 5850,
+          "changedCount": 450,
+          "newCount": 600,
+          "removedCount": 450,
+          "sourceBytes": 220653,
+          "warmup": 3,
+          "runs": 7,
+          "medianMs": 291.34725,
+          "rawSamplesMs": [
+            286.863208,
+            287.377125,
+            291.07775,
+            291.34725,
+            292.966333,
+            293.840083,
+            297.130333
+          ],
+          "stdoutBytes": 44,
+          "stderrBytes": 0,
+          "warm": {
+            "medianMs": 293.255958,
+            "samplesMs": [
+              288.206291,
+              290.208458,
+              292.699042,
+              293.255958,
+              293.596709,
+              293.914542,
+              296.954834
+            ],
+            "touchedFiles": 5,
+            "palamedesTiming": null
+          }
+        },
+        {
+          "tool": "i18nextCli",
+          "version": "1.97.0",
+          "profile": "realistic",
+          "fileCount": 1500,
+          "sourceMessageCount": 6000,
+          "baselineMessageCount": 5850,
+          "changedCount": 450,
+          "newCount": 600,
+          "removedCount": 450,
+          "sourceBytes": 220653,
+          "warmup": 3,
+          "runs": 7,
+          "medianMs": 6171.5895,
+          "rawSamplesMs": [
+            6083.123125,
+            6131.900292,
+            6163.892333,
+            6171.5895,
+            6188.603917,
+            6193.002875,
+            6401.72775
+          ],
+          "stdoutBytes": 300,
+          "stderrBytes": 0,
+          "warm": {
+            "medianMs": 6182.400042,
+            "samplesMs": [
+              6023.321833,
+              6117.0155,
+              6174.523583,
+              6182.400042,
+              6240.407208,
+              6283.4625,
+              6611.758458
+            ],
+            "touchedFiles": 5,
+            "palamedesTiming": null
+          }
+        },
+        {
+          "tool": "gt",
+          "version": "2.29.0",
+          "profile": "realistic",
+          "fileCount": 1500,
+          "sourceMessageCount": 6000,
+          "baselineMessageCount": 5850,
+          "changedCount": 450,
+          "newCount": 600,
+          "removedCount": 450,
+          "sourceBytes": 220653,
+          "warmup": 3,
+          "runs": 7,
+          "medianMs": 3711.535083,
+          "rawSamplesMs": [
+            3592.195292,
+            3668.225084,
+            3673.25125,
+            3711.535083,
+            3723.631459,
+            3803.5225,
+            3852.571125
+          ],
+          "stdoutBytes": 0,
+          "stderrBytes": 0,
+          "warm": {
+            "medianMs": 3616.96825,
+            "samplesMs": [
+              3460.018541,
+              3496.110708,
+              3562.087916,
+              3616.96825,
+              3651.984917,
+              3676.342208,
+              3736.966458
+            ],
+            "touchedFiles": 5,
+            "palamedesTiming": null
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "tool": "palamedes",
+      "version": "pmds (Palamedes) v2.2.0",
+      "profile": "realistic",
+      "fileCount": 1500,
+      "sourceMessageCount": 6000,
+      "baselineMessageCount": 5850,
+      "changedCount": 450,
+      "newCount": 600,
+      "removedCount": 450,
+      "sourceBytes": 220653,
+      "warmup": 3,
+      "runs": 7,
+      "medianMs": 71.960958,
+      "rawSamplesMs": [
+        69.180833,
+        69.543417,
+        70.7755,
+        71.960958,
+        72.170792,
+        72.761208,
+        73.511709
+      ],
+      "stdoutBytes": 184,
+      "stderrBytes": 0,
+      "palamedesTiming": {
+        "totalMs": 59,
+        "globMs": 4,
+        "extractMs": 46,
+        "writeMs": 8,
+        "totalMessages": 6000,
+        "totalFiles": 1500
+      },
+      "warm": {
+        "medianMs": 34.459875,
+        "samplesMs": [
+          32.9355,
+          34.024917,
+          34.095708,
+          34.459875,
+          35.009625,
+          35.289416,
+          35.951917
+        ],
+        "touchedFiles": 5,
+        "palamedesTiming": {
+          "engine": "ferrocat",
+          "totalMs": 20,
+          "globMs": 4,
+          "extractMs": 6,
+          "writeMs": 9,
+          "totalMessages": 6000,
+          "totalFiles": 1500
+        }
+      }
+    },
+    {
+      "tool": "lingui",
+      "version": "6.12.0",
+      "profile": "realistic",
+      "fileCount": 1500,
+      "sourceMessageCount": 6000,
+      "baselineMessageCount": 5850,
+      "changedCount": 450,
+      "newCount": 600,
+      "removedCount": 450,
+      "sourceBytes": 220653,
+      "warmup": 3,
+      "runs": 7,
+      "medianMs": 2169.400334,
+      "rawSamplesMs": [
+        2112.104042,
+        2139.450542,
+        2141.946208,
+        2169.400334,
+        2193.153458,
+        2219.350292,
+        2237.216292
+      ],
+      "stdoutBytes": 785,
+      "stderrBytes": 15,
+      "warm": {
+        "medianMs": 2254.794584,
+        "samplesMs": [
+          2201.13325,
+          2220.339583,
+          2245.691083,
+          2254.794584,
+          2259.668541,
+          2271.564625,
+          2404.365041
+        ],
+        "touchedFiles": 5,
+        "palamedesTiming": null
+      }
+    },
+    {
+      "tool": "formatjs",
+      "version": "6.23.2",
+      "profile": "realistic",
+      "fileCount": 1500,
+      "sourceMessageCount": 6000,
+      "baselineMessageCount": 5850,
+      "changedCount": 450,
+      "newCount": 600,
+      "removedCount": 450,
+      "sourceBytes": 220653,
+      "warmup": 3,
+      "runs": 7,
+      "medianMs": 195.534959,
+      "rawSamplesMs": [
+        187.889042,
+        189.315333,
+        194.639708,
+        195.534959,
+        197.213125,
+        201.637875,
+        201.994375
+      ],
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "warm": {
+        "medianMs": 190.949291,
+        "samplesMs": [
+          185.745416,
+          187.5035,
+          188.570083,
+          190.949291,
+          191.49525,
+          192.852459,
+          194.702625
+        ],
+        "touchedFiles": 5,
+        "palamedesTiming": null
+      }
+    },
+    {
+      "tool": "fbtee",
+      "version": "6.0.1",
+      "profile": "realistic",
+      "fileCount": 1500,
+      "sourceMessageCount": 6000,
+      "baselineMessageCount": 5850,
+      "changedCount": 450,
+      "newCount": 600,
+      "removedCount": 450,
+      "sourceBytes": 220653,
+      "warmup": 3,
+      "runs": 7,
+      "medianMs": 291.34725,
+      "rawSamplesMs": [
+        286.863208,
+        287.377125,
+        291.07775,
+        291.34725,
+        292.966333,
+        293.840083,
+        297.130333
+      ],
+      "stdoutBytes": 44,
+      "stderrBytes": 0,
+      "warm": {
+        "medianMs": 293.255958,
+        "samplesMs": [
+          288.206291,
+          290.208458,
+          292.699042,
+          293.255958,
+          293.596709,
+          293.914542,
+          296.954834
+        ],
+        "touchedFiles": 5,
+        "palamedesTiming": null
+      }
+    },
+    {
+      "tool": "i18nextCli",
+      "version": "1.97.0",
+      "profile": "realistic",
+      "fileCount": 1500,
+      "sourceMessageCount": 6000,
+      "baselineMessageCount": 5850,
+      "changedCount": 450,
+      "newCount": 600,
+      "removedCount": 450,
+      "sourceBytes": 220653,
+      "warmup": 3,
+      "runs": 7,
+      "medianMs": 6171.5895,
+      "rawSamplesMs": [
+        6083.123125,
+        6131.900292,
+        6163.892333,
+        6171.5895,
+        6188.603917,
+        6193.002875,
+        6401.72775
+      ],
+      "stdoutBytes": 300,
+      "stderrBytes": 0,
+      "warm": {
+        "medianMs": 6182.400042,
+        "samplesMs": [
+          6023.321833,
+          6117.0155,
+          6174.523583,
+          6182.400042,
+          6240.407208,
+          6283.4625,
+          6611.758458
+        ],
+        "touchedFiles": 5,
+        "palamedesTiming": null
+      }
+    },
+    {
+      "tool": "gt",
+      "version": "2.29.0",
+      "profile": "realistic",
+      "fileCount": 1500,
+      "sourceMessageCount": 6000,
+      "baselineMessageCount": 5850,
+      "changedCount": 450,
+      "newCount": 600,
+      "removedCount": 450,
+      "sourceBytes": 220653,
+      "warmup": 3,
+      "runs": 7,
+      "medianMs": 3711.535083,
+      "rawSamplesMs": [
+        3592.195292,
+        3668.225084,
+        3673.25125,
+        3711.535083,
+        3723.631459,
+        3803.5225,
+        3852.571125
+      ],
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "warm": {
+        "medianMs": 3616.96825,
+        "samplesMs": [
+          3460.018541,
+          3496.110708,
+          3562.087916,
+          3616.96825,
+          3651.984917,
+          3676.342208,
+          3736.966458
+        ],
+        "touchedFiles": 5,
+        "palamedesTiming": null
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "profile": "realistic",
+      "baselineTool": "palamedes",
+      "comparedTool": "lingui",
+      "fasterTool": "palamedes",
+      "palamedesMedianMs": 71.960958,
+      "comparedMedianMs": 2169.400334,
+      "speedupFactor": 30.146907354957666
+    },
+    {
+      "profile": "realistic",
+      "baselineTool": "palamedes",
+      "comparedTool": "formatjs",
+      "fasterTool": "palamedes",
+      "palamedesMedianMs": 71.960958,
+      "comparedMedianMs": 195.534959,
+      "speedupFactor": 2.7172367410672877
+    },
+    {
+      "profile": "realistic",
+      "baselineTool": "palamedes",
+      "comparedTool": "fbtee",
+      "fasterTool": "palamedes",
+      "palamedesMedianMs": 71.960958,
+      "comparedMedianMs": 291.34725,
+      "speedupFactor": 4.048684982765237
+    },
+    {
+      "profile": "realistic",
+      "baselineTool": "palamedes",
+      "comparedTool": "i18nextCli",
+      "fasterTool": "palamedes",
+      "palamedesMedianMs": 71.960958,
+      "comparedMedianMs": 6171.5895,
+      "speedupFactor": 85.76302583409186
+    },
+    {
+      "profile": "realistic",
+      "baselineTool": "palamedes",
+      "comparedTool": "gt",
+      "fasterTool": "palamedes",
+      "palamedesMedianMs": 71.960958,
+      "comparedMedianMs": 3711.535083,
+      "speedupFactor": 51.57706603905968
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "kerameikos-palamedes-benchmarks",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@formatjs/cli": "6.23.2",
+    "@lingui/cli": "6.12.0",
+    "@lingui/conf": "6.12.0",
+    "@lingui/format-po": "6.12.0",
+    "@nkzw/fbtee-compiler": "6.0.1",
+    "@palamedes/cli": "2.2.0",
+    "@palamedes/core": "2.2.0",
+    "@palamedes/runtime": "2.2.0",
+    "fbtee": "6.0.1",
+    "gt-react": "11.4.26",
+    "gtx-cli": "2.29.0",
+    "i18next-cli": "1.97.0"
+  }
+}

@@ -26,6 +26,21 @@ The marks, lockups, style guide, and tools are the brand of Sebastian Software a
 licensed for use outside its products. The typeface Cinzel Hellenic is free software under the
 [SIL Open Font License](OFL.txt).
 
+## Storybook
+
+Run `npm ci` and `npm run storybook` from the repository root, then open
+<http://localhost:6006>. Use **Designs / Palamedes / Inschrift** for the composed page, **Sections /
+Palamedes** for individual sections, and **Components** for the building blocks.
+
+The icon story links to the original Ultimate Light motifs. Local development
+can display licensed SVGs placed in `storybook/local/ultimate-light/`, named
+`<role>.svg` according to `storybook/product-icons.json`. This folder is ignored
+by Git. The stories and their artwork are outside the published Kerameikos package.
+
+Use `npm run build-storybook` to build the static site into `storybook-static/`.
+The [Inschrift design notes](storybook/design/DESIGN.md) and
+[ImageGen archive](storybook/design/IMAGEGEN.md) record the layout, sources and prompts.
+
 ## Contents
 
 | Path                                                                                                 | What it is                                                                              |

@@ -1,0 +1,41 @@
+{
+  "sourceRevision": "b02d1bb9e46f8b12e4000e3f2c93629cf00337de",
+  "machine": {
+    "cpu": "Apple M1 Ultra",
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "27.2.0",
+    "node": "v24.23.0"
+  },
+  "measuredAt": "2026-12-07T12:14:30.539Z",
+  "palamedesRuntime": "2.2.0",
+  "fixture": {
+    "localeCount": 8,
+    "messageCount": 2000,
+    "requestCount": 2000
+  },
+  "samples": [
+    {
+      "sharedBytes": 3110816,
+      "copiedMapBytes": 200175768
+    },
+    {
+      "sharedBytes": 3110768,
+      "copiedMapBytes": 200175792
+    },
+    {
+      "sharedBytes": 3110720,
+      "copiedMapBytes": 200175792
+    },
+    {
+      "sharedBytes": 3110696,
+      "copiedMapBytes": 200175792
+    },
+    {
+      "sharedBytes": 3110768,
+      "copiedMapBytes": 200175792
+    }
+  ],
+  "sharedBytes": 3110768,
+  "copiedMapBytes": 200175792
+}

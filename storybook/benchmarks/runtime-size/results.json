@@ -1,0 +1,217 @@
+{
+  "node": "v24.23.0",
+  "vite": "8.4.1",
+  "zlib": "1.2.12",
+  "dependencies": {
+    "@formatjs/icu-messageformat-parser": "3.5.23",
+    "@formatjs/intl": "6.2.1",
+    "@lingui/core": "6.12.0",
+    "@lingui/react": "6.12.0",
+    "@lingui/vue": "6.12.0",
+    "@palamedes/core": "2.2.0",
+    "@palamedes/react": "2.2.0",
+    "@palamedes/remix": "2.2.0",
+    "@palamedes/runtime": "2.2.0",
+    "@palamedes/solid": "2.2.0",
+    "@sdxc/i18n": "2026.11.22",
+    "@solid-primitives/i18n": "3.0.1",
+    "fbtee": "6.0.1",
+    "gt-i18n": "1.0.47",
+    "gt-react": "11.4.26",
+    "gt-vue": "0.1.31",
+    "i18next": "27.2.11",
+    "i18next-vue": "5.4.0",
+    "lingui-for-svelte": "0.7.3",
+    "react-i18next": "18.0.3",
+    "react-intl": "12.2.3",
+    "svelte": "5.60.2",
+    "svelte-i18n": "4.0.1",
+    "svelte-i18next": "2.2.2",
+    "sveltekit-i18n": "3.5.0",
+    "vite": "8.4.1",
+    "vue-i18n": "11.4.26"
+  },
+  "measurements": {
+    "core": {
+      "palamedes": {
+        "rawBytes": 10985,
+        "gzipBytes": 3871,
+        "sha256": "3cd15140cd62e0f8a86601465ed219c5e294a842c6260fbbd525a81589d70a32",
+        "exports": [
+          "createI18n",
+          "defineCompiledCatalog",
+          "getI18n",
+          "initializeClientI18n"
+        ],
+        "packages": [
+          "@palamedes/core",
+          "@palamedes/runtime"
+        ]
+      },
+      "lingui": {
+        "rawBytes": 7286,
+        "gzipBytes": 2662,
+        "sha256": "ea5ed9cff227b6a90bcd13ed4b5d547f13db9b8e3458d01f06b0043fa829d183",
+        "exports": [
+          "setupI18n"
+        ],
+        "packages": [
+          "@lingui/core"
+        ]
+      },
+      "generalTranslation": {
+        "rawBytes": 49652,
+        "gzipBytes": 15228,
+        "sha256": "3aaece252301914fa18e929b2006f2ffa9e0fae2adbd7805664ee89e9a2f83f4",
+        "exports": [
+          "getLocale",
+          "msg",
+          "t"
+        ],
+        "packages": [
+          "@generaltranslation/format",
+          "@generaltranslation/icu",
+          "@noble/hashes",
+          "generaltranslation",
+          "gt-i18n"
+        ]
+      },
+      "i18next": {
+        "rawBytes": 61879,
+        "gzipBytes": 17422,
+        "sha256": "9c97b7e4c8a526cb2bb818997a6c7baacaebce40d49f6df3e2fdd8ad4f2e2ee4",
+        "exports": [
+          "createInstance"
+        ],
+        "packages": [
+          "i18next"
+        ]
+      },
+      "formatjs": {
+        "rawBytes": 23783,
+        "gzipBytes": 6398,
+        "sha256": "a12acc20804c7faa69040770ab1a76df67d063d1729b27d5a1d4e6019f25ac57",
+        "exports": [
+          "createIntl",
+          "createIntlCache"
+        ],
+        "packages": [
+          "@formatjs/fast-memoize",
+          "@formatjs/icu-messageformat-parser",
+          "@formatjs/intl",
+          "intl-messageformat"
+        ]
+      }
+    },
+    "react": {
+      "palamedes": {
+        "rawBytes": 12946,
+        "gzipBytes": 4530,
+        "sha256": "d286755b0ab608a73867e132520b4f93e8d0faf6341edb3cb1805ca70007e83f"
+      },
+      "lingui": {
+        "rawBytes": 12441,
+        "gzipBytes": 4573,
+        "sha256": "24a3385013c8efe3ec71306a7068d94b7a8e39d2efcdc47aa425cb9ce151e854"
+      },
+      "generalTranslation": {
+        "rawBytes": 158064,
+        "gzipBytes": 43358,
+        "sha256": "c46612d784f9900cf6e216aa8ac67a27031b6b3b77cd5729e69a882a37ea0db0"
+      },
+      "i18next": {
+        "rawBytes": 84273,
+        "gzipBytes": 24878,
+        "sha256": "6dc57c548e098aae02cf87233990c27130c05f5371a160e5750c1351e1374237"
+      },
+      "formatjs": {
+        "rawBytes": 28125,
+        "gzipBytes": 7649,
+        "sha256": "5f7f16ec8f208b1181f68813bb41967758baab88e86419bea9303bbe96be94fa"
+      },
+      "fbtee": {
+        "rawBytes": 28038,
+        "gzipBytes": 8988,
+        "sha256": "3dbf616faf0c6a0f52f8da724940a0d33e516b53f7acb343ee27839443a1902b"
+      }
+    },
+    "vue": {
+      "palamedes": {
+        "rawBytes": 10985,
+        "gzipBytes": 3871,
+        "sha256": "3cd15140cd62e0f8a86601465ed219c5e294a842c6260fbbd525a81589d70a32"
+      },
+      "lingui": {
+        "rawBytes": 12778,
+        "gzipBytes": 4551,
+        "sha256": "2367291f7e453b4b5b0b9aa59c03ee9e952fbedeabb55f6427f7097be2bdf9cf"
+      },
+      "generalTranslation": {
+        "rawBytes": 81745,
+        "gzipBytes": 23936,
+        "sha256": "1e67cbfb5ef1a432345a0e249ff4b685df6688990ec66bbbe56078884b379ca1"
+      },
+      "i18next": {
+        "rawBytes": 64160,
+        "gzipBytes": 18260,
+        "sha256": "75555ccc81217f5d4d8cc40e88be098538da50060e9e2872c29b7e1037919e48"
+      },
+      "vueI18n": {
+        "rawBytes": 57602,
+        "gzipBytes": 18119,
+        "sha256": "62387bb27356c95f9499935d527c52d5ebfebf35d9c56692836ac38bc77962e2"
+      }
+    },
+    "svelte": {
+      "palamedes": {
+        "rawBytes": 10985,
+        "gzipBytes": 3871,
+        "sha256": "3cd15140cd62e0f8a86601465ed219c5e294a842c6260fbbd525a81589d70a32"
+      },
+      "lingui": {
+        "rawBytes": 13302,
+        "gzipBytes": 4442,
+        "sha256": "0b6ca24b4f186ef27e0f2a38afabcdf9b5b2e4d49994ea2da331c431e3142ef2"
+      },
+      "i18next": {
+        "rawBytes": 62561,
+        "gzipBytes": 17588,
+        "sha256": "3ed47f9637ad3b50cba5374ff30b7c56ea24fd95c7dcc191c05a60ba1c00bdc7"
+      },
+      "svelteI18n": {
+        "rawBytes": 23078,
+        "gzipBytes": 6755,
+        "sha256": "cdfd30c27e2eb5464a67e2910fab969d62ab42329a2611f5facf163cba3dba3d"
+      },
+      "svelteKitI18n": {
+        "rawBytes": 69606,
+        "gzipBytes": 20813,
+        "sha256": "4f7a84cc99716cf0deefc1500d232bcaa32847c71da8729202aa207e964e60c7"
+      }
+    },
+    "solid": {
+      "palamedes": {
+        "rawBytes": 12295,
+        "gzipBytes": 4244,
+        "sha256": "eebdf5bb3974831ddb9867c30a451b24ed1a4551291c3105335a663179a5be5a"
+      },
+      "solidPrimitives": {
+        "rawBytes": 1871,
+        "gzipBytes": 961,
+        "sha256": "420ccb09ca3693fd35a0738f7e6894d7d61d9c0c89ffaa82b90baabf4a8996b4"
+      }
+    },
+    "remix": {
+      "palamedes": {
+        "rawBytes": 12928,
+        "gzipBytes": 4469,
+        "sha256": "d7e8a110f6b4a706feec8919c32c61a75c88e05cf19178d00d683a10cf569ca9"
+      },
+      "sdxcI18n": {
+        "rawBytes": 28236,
+        "gzipBytes": 8665,
+        "sha256": "52da8f86b159833cd5b78f1dd82b11f5c12af093f9acf54d0f76602eeec94545"
+      }
+    }
+  }
+}

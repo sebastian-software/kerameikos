@@ -50,7 +50,9 @@
   },
   "scripts": {
     "build": "python3 tools/build-theme.py && npm --prefix site run build",
-    "test": "python3 tools/build-theme.py --check && node --test tools/tests/*.test.mjs"
+    "test": "python3 tools/build-theme.py --check && node --test tools/tests/*.test.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "peerDependencies": {
     "ardo": ">=6.6.0",
@@ -65,9 +67,12 @@
     }
   },
   "devDependencies": {
+    "@storybook/react-vite": "11.0.2",
     "@types/react": "^19.3.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "^5.9.3"
+    "storybook": "11.0.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
   }
 }

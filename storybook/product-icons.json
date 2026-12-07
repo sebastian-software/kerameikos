@@ -1,0 +1,65 @@
+[
+  {
+    "role": "write",
+    "label": "Writing",
+    "purpose": "Compose a source message.",
+    "asset": "Pencil 1",
+    "source": "https://www.streamlinehq.com/icons/download/pencil-1--8275"
+  },
+  {
+    "role": "extract",
+    "label": "Extraction",
+    "purpose": "Locate messages in source files.",
+    "asset": "Data File Search",
+    "source": "https://www.streamlinehq.com/icons/download/data-file-search--8373"
+  },
+  {
+    "role": "translate",
+    "label": "Translation",
+    "purpose": "Edit a localized message.",
+    "asset": "File Code Edit 1",
+    "source": "https://www.streamlinehq.com/icons/download/file-code-edit-1--8351"
+  },
+  {
+    "role": "compile",
+    "label": "Compilation",
+    "purpose": "Build the translated code.",
+    "asset": "File Code",
+    "source": "https://www.streamlinehq.com/icons/download/file-code--8351"
+  },
+  {
+    "role": "catalog",
+    "label": "Catalog",
+    "purpose": "Group messages in a language catalog.",
+    "asset": "Book Open Bookmark",
+    "source": "https://www.streamlinehq.com/icons/download/book-open-bookmark--8411"
+  },
+  {
+    "role": "browser",
+    "label": "Browser",
+    "purpose": "Show what the client receives.",
+    "asset": "Browser Com",
+    "source": "https://www.streamlinehq.com/icons/download/browser-com--8344"
+  },
+  {
+    "role": "inline",
+    "label": "Inlining",
+    "purpose": "Embed messages in code.",
+    "asset": "Curly Brackets",
+    "source": "https://www.streamlinehq.com/icons/download/curly-brackets--8339"
+  },
+  {
+    "role": "time",
+    "label": "Timing",
+    "purpose": "Call out benchmark duration.",
+    "asset": "Stopwatch",
+    "source": "https://www.streamlinehq.com/icons/download/stopwatch--8271"
+  },
+  {
+    "role": "chart",
+    "label": "Measurement",
+    "purpose": "Introduce a chart or evidence section.",
+    "asset": "App Window Pie Chart",
+    "source": "https://www.streamlinehq.com/icons/download/app-window-pie-chart--8350"
+  }
+]
