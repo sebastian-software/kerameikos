@@ -65,10 +65,10 @@
   "naos": {
     "chapter": "The first course of limestone extends out from the corner",
     "tools": "A dressed limestone sample, a chisel, a mallet and a mason’s square",
-    "lead": "Two complete courses give the upper row a level bed",
-    "action": "The mason aligns the next block at the open end of the upper course",
-    "finished": "Three finished courses of dressed limestone in the olive grove",
-    "detail": "The alternating dry joints at the finished corner",
+    "lead": "Two level courses with an opening reserved for the entrance",
+    "action": "The mason aligns the next block with the upper course beside a stockpile",
+    "finished": "Three finished courses of limestone around an open entrance",
+    "detail": "The upper corner joint ends above a continuous middle-course block",
     "history": "An imagined frontal limestone relief showing the entrance to a temple’s inner chamber"
   },
   "hermogen": {

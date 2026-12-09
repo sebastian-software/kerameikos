@@ -15,6 +15,7 @@ ROOT = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
 ROOT.mkdir(parents=True, exist_ok=True)
 WIDTH, LENGTH, DEPTH, HEIGHT = 0.42, 6.30, 4.62, 0.24
 JOINT = 0.005
+DOOR = (2.61, 3.69)
 
 
 def cuts(start, stop, first):
@@ -22,7 +23,7 @@ def cuts(start, stop, first):
     step = first
     while stop - p > 0.0001:
         end = min(p + step, stop)
-        if 0 < stop - end < 0.25:
+        if 0 < stop - end < WIDTH - 0.0001:
             end = stop
         yield p, end
         p, step = end, 2 * WIDTH
@@ -34,16 +35,18 @@ def wall_course(level):
         for x in (0, l - t):
             for a, b in cuts(0, d, 2 * t):
                 yield x, a, x + t, b
-        for y in (0, d - t):
-            for a, b in cuts(t, l - t, 1.5 * t):
-                yield a, y, b, y + t
+        start, stop, first = t, l - t, 1.5 * t
     else:
-        for y in (0, d - t):
-            for a, b in cuts(0, l, (1 if level == 0 else 1.5) * t):
-                yield a, y, b, y + t
+        start, stop, first = 0, l, (1 if level == 0 else 1.5) * t
         for x in (0, l - t):
             for a, b in cuts(t, d - t, (2 if level == 0 else 1.5) * t):
                 yield x, a, x + t, b
+    for a, b in cuts(start, stop, first):
+        yield a, 0, b, t
+    # Each course stops at the same two jambs, leaving the entry clear down to the ground.
+    for lo, hi in ((start, DOOR[0]), (DOOR[1], stop)):
+        for a, b in cuts(lo, hi, first):
+            yield a, d - t, b, d
 
 
 def normal_cube(name, location, size, material, bevel=0):
@@ -90,7 +93,10 @@ def make_model():
         boxes = list(wall_course(level))
         area = sum((x2 - x1) * (y2 - y1) for x1, y1, x2, y2 in boxes)
         ring_area = LENGTH * DEPTH - (LENGTH - 2 * WIDTH) * (DEPTH - 2 * WIDTH)
-        assert math.isclose(area, ring_area)
+        assert math.isclose(area, ring_area - (DOOR[1] - DOOR[0]) * WIDTH)
+        near_corner = next(box for box in boxes if math.isclose(box[2], LENGTH) and math.isclose(box[1], 0))
+        right_face_joint = near_corner[3]
+        assert math.isclose(right_face_joint, WIDTH * (2 if level % 2 else 1))
         for i, (x1, y1, x2, y2) in enumerate(boxes):
             assert math.isclose(min(x2 - x1, y2 - y1), WIDTH)
             assert 0 <= x1 < x2 <= LENGTH and 0 <= y1 < y2 <= DEPTH
@@ -98,6 +104,8 @@ def make_model():
                 min(x2, LENGTH - WIDTH) - max(x1, WIDTH) < 0.0001
                 or min(y2, DEPTH - WIDTH) - max(y1, WIDTH) < 0.0001
             )
+            if y2 > DEPTH - WIDTH + 0.0001:
+                assert min(x2, DOOR[1]) - max(x1, DOOR[0]) < 0.0001
             for x3, y3, x4, y4 in boxes[:i]:
                 overlap = min(x2, x4) - max(x1, x3), min(y2, y4) - max(y1, y3)
                 assert min(overlap) < 0.0001, overlap
@@ -120,11 +128,22 @@ def make_model():
     turning = [stone for stone in courses[2] if stone.location.x > LENGTH - WIDTH and stone.location.y < 3.05]
     built = set(front[:5] + turning)
     moving = front[5]
-    stock = [
-        normal_cube("Dressed ashlar ready for the wall", (x, y, (HEIGHT - JOINT) / 2),
-                    (2 * WIDTH - JOINT, WIDTH - JOINT, HEIGHT - JOINT), limestone[i], bevel=.005)
-        for i, (x, y) in enumerate(((1.56, -1.02), (2.57, -1.12), (3.57, -1.02)))
-    ]
+    stock_locations = (
+        (1.37, -1.16, 0, .68, .47, HEIGHT, -.07),
+        (2.08, -1.10, 0, .71, .47, HEIGHT, .06),
+        (1.72, -1.13, HEIGHT, .94, .36, .20, .04),
+        (2.87, -.88, 0, .89, .41, HEIGHT, .24),
+        (1.19, -1.96, 0, .51, .39, .21, -.21),
+        (2.41, -1.76, 0, .45, .34, .18, .4),
+    )
+    stock = []
+    for i, (x, y, bed, length, depth, height, rotation) in enumerate(stock_locations):
+        stone = normal_cube(
+            "Dressed ashlar ready for the wall", (x, y, bed + height / 2),
+            (length, depth, height), limestone[i], bevel=.005,
+        )
+        stone.rotation_euler.z = rotation
+        stock.append(stone)
     bpy.ops.object.camera_add(location=(11.65, -7.3, 4.7))
     camera = bpy.context.object
     camera.data.lens = 40
