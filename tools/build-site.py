@@ -344,11 +344,12 @@ def photography(slug, has_hero):
         return ""
     history = ""
     figures = []
-    for role, height in PHOTO_HEIGHTS.items():
-        if role not in captions:
+    for role, caption in captions.items():
+        if role not in PHOTO_HEIGHTS:
             continue
+        height = PHOTO_HEIGHTS[role]
         path = f"/marks/{slug}/photos/{role}.webp"
-        caption = html.escape(captions[role])
+        caption = html.escape(caption)
         figure_class = ' class="ks-mark-photo-wide"' if role in ("chapter", "tools", "finished") else ""
         figure = (
             f"<figure{figure_class}>\n"

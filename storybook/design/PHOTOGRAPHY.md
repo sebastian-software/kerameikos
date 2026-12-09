@@ -1022,6 +1022,72 @@ Talros. The archaic small wooden galley that the human harbor keeper stopped has
 Cassia. Show the whole finished exact amphora formerly being painted. It is securely upright on the same limestone workshop ledge with both symmetrical open curved handles, continuous vase silhouette, foot and mouth fully visible and comfortable margins. The body is dark matte slate-blue Greek black slip on terracotta, with small authentic warm unglazed accents on the lip and foot. The one narrow matte muted bronze-colored stripe is now complete and continuous around the body at the same height as in the action photo, visibly traced across the whole front following the cylinder's curvature. The texture and a brief raking soft daylight accent distinguish the painted band without glossy metal, gilding or other decoration. Modest work space, soft-focus blue-grey shadows. No painter, hands, brush, half-painted section, neighboring vessel or overt set dressing.
 ```
 
+### Naos construction progression
+
+The farther-back finished photograph in commit `fb68874` established the enclosure, olive tree and bond as the series reference. The earlier lifted handgrip in `401886d` supplied the mason’s pose. There are three courses and one moving corner ashlar. The middle and bottom seams stay fixed through preparation, placement and completion.
+
+The chapter uses the first shared prompt and its chapter scene directly. The initial lead and mounting scenes use the same wide reference. The final action edit uses the initial lead, intermediate mounting scene and old wide finish in that order. The final lead and finished images use that action frame and the second continuity prompt. The wider chapter additionally supplies the open enclosure geometry for the lead. The detail uses the old wide finish for the close crop. The hero uses the previous hero for its light center and the wide finish for its setting.
+
+#### Shared geometry and lighting
+
+```text
+Naos construction photo sequence. Edit image 1, the established 3:2 wide photograph of the completed wall. Image 1 governs the same limestone enclosure, construction geometry, olive grove and exact joints. This is the same tripod position and daylight a short time earlier. The outside corner is to the right of center at 71% image width. Three staggered courses in the foreground. Preserve every fixed stone and its seam exactly: the left facing wall has its central middle-course vertical seam near 24% image width and its lower-course seam near 45%, and the upper-course joint left of the corner at 34.5% width. The upper return meets its next stone at about 86% width. Retain the olive trunk and the even diagonal shadow on the blocks, the 3/4 camera angle, level horizon and identical crop. The only stone that changes is the long upper corner ashlar that occupies the section between those top joints and makes the 90-degree external corner. It is a single rectangular block of the same pale limestone. No new vertical grooves across that block, no new course, wood, mortar, loss of dry seams, additional props, arrows, letters or graphics. All already visible unmodified stone, joints, setting and perspective remain fixed.
+```
+
+#### Chapter — construction site
+
+```text
+Show the same unfinished enclosure in an earlier, wide 2:1 establishing photograph. Pull back a little from the same three-quarter viewpoint, enough to see the plan of the open rectangular room and its olive-grove setting. Add room to both sides, preserve the left olive trunk and position, angle, texture, dimensions and bond of the front corner. Only the single upper corner ashlar is absent, showing its clean prepared rectangular bed, with the already fitted adjacent capstones stopping at the known top-course joints. Two very small craftsmen work a few paces away inside the site, in linen, without obscuring the chosen corner. No unrelated stones on the top of the selected wall, no rebuilding it from a different place. Compare the foreground bond to the reference, especially the first and second course seams near the chosen corner.
+```
+
+#### Intermediate lead — clearing the upper course
+
+```text
+Show a closer preparatory view from the same fixed camera position and angle as the reference before installation. The entire foreground and all fixed walls still have identical joint positions and dimensions. Remove just the one upper stone that wraps the corner, leaving a clear right-angled void in the top course from the existing front seam at 34.5% to the corner at 71%, and from that corner to the next existing top course seam on the return. The two lower courses stay intact, with their broad lit front faces and unchanged vertical joints. The finished upper blocks on either side neatly bound the one vacant seat. A calm empty construction scene, no men, no overhead held block, with the raised face of the ashlar bed and its square outline legible. Retain the old olive tree, warm limestone and same light; same landscape 3:2 framing.
+```
+
+#### Intermediate action — mounting pose
+
+```text
+Picture the instant when a Naos mason places the last capstone. The second image is only the appearance and movement reference for the same bearded man in simple pale linen with strong forearms. His two hands are visibly carrying the block, more in the manner of image 2 than steadying a block already set down. Let him reach from just behind the foreground wall, centered above the corner, with one continuous arm reaching each exterior free end. Fingers grip in distinct curled groups safely on the upper faces, with no finger below the bottom plane. A full hand-height opening of air and the completed bearing course are visible beneath the single level block, leaving room before he seats it. The left edge and the end on the return align with the fixed top-course joints. His face looks down quietly at that exact placement. All other masonry is just the original photo. The whole fixed wall runs and shot are framed exactly like image 1. No tightly cropped body at the image edge and no hand pinched between stones.
+```
+
+#### Action — fixed camera and aligned handgrip
+
+```text
+Create a precise localized edit of image 1, the 3:2 LEAD photograph of this exact limestone wall with one corner capstone absent. Image 1 controls the camera, every fixed block and its pixels. Keep its three-quarter view and the finished left neighbor fully intact down to its original front-facing right edge. Add only the man and that single missing block above its existing receiving bed. Use image 2 only for the pose of the bearded mason in cream linen, with his two hands visibly carrying the block by the still-exposed ends; DO NOT copy image 2's wrongly enlarged block or the moved left seam. Image 3 shows the actual final corner stone in its seat. Across the front plane of the wall, the original upright left joint in the finished upper row is at x=34.5% and the finished outside corner is at x=71%. The raised stone's left-front edge must be directly ABOVE that existing right edge of the immobile left neighbor in image 1, NEVER OVERLAP it and never make the neighbor shorter. The exterior right-facing end of the stone aligns over the same original return joint. The entire lifted block is one rectangle whose footprint EXACTLY fills the existing opening in image 1, visibly 36.5% of the image width across that front face and as long on the return as the finished block. He holds it a hand's breadth above its seating bed without tilting it, thumbs on top, fingers near the tops of the ends where they have room. The original upper neighbor remains visibly unchanged and the lower courses remain precisely where they are. Add the man only behind the block, leaning naturally into his work and watching its true landing position. Keep the 3:2 crop, pleasant Mediterranean side light, olive shadow, texture and exposure exactly the same. No change anywhere to fixed stonework nor to lower seam positions, no lettering or diagrams.
+```
+
+#### Shared continuity for the preparatory and finished views
+
+```text
+Precisely and locally edit input 1, the 3:2 Naos photograph of a mason holding the last block of a pale limestone enclosure. Same tripod, same camera crop, same staging, identical visible masonry. Every fixed stone remains exactly fixed. Preserve the three lower dry-joint lines and the exact positions of every seam and face on both runs of the wall. The two fixed upper neighbor blocks retain both their existing dimensions and their boundaries at the active gap, including the fixed left end at about 30% of image width. Leave the corner of the bearing course at about 70.7% width and the vertical joints halfway up the long middle course and in the bottom course at about 23.8 and 45.1% respectively. Do not remake the wall or derive a second perspective. Keep the olive tree, diagonal leaf shadows and existing chisel marks. Keep exactly three courses where they are finished. A real localized before/after edit, 3:2 landscape, no other composition changes, lettering or guides.
+```
+
+#### Lead — before the mason arrives
+
+```text
+This shows the vacant corner a moment before the mason brings the block in. Remove ONLY the man and the one suspended limestone block, including its cast shadow. Reveal the full top of the fixed middle course as the empty seat at that one corner. Keep unchanged the adjacent capstone ends leading TO that opening on the left and on the far right. The top course stops at both ends of this single gap. In the clean opening you naturally see the dirt floor just inside the enclosure and the true far wall several meters away; do not generate any close retaining wall or extra upper row spanning the gap behind it. Image 2 supplies that open geometry only. All other front and right faces and seams remain in their exact places. Small visible chisel traces on the level prepared bed, no tools or people.
+```
+
+#### Finished — after the capstone is seated
+
+```text
+This is the completed wall a moment later, seen with the same generous medium-wide composition showing the two runs and the enclosure in the olive grove. Completely remove the mason after he has stepped out, including just his two hands and their cast shadows. Move the single raised block STRAIGHT DOWN into its bed, preserving its exact width, shape, chisel texture and position along the wall. No lateral shift or relayout of seams. The block's left edge stays at the existing boundary with the fixed left neighbor around x=30%, and its far right end meets the existing fixed block at the return. The right outside edge aligns vertically with the arris below. The narrow shadow under the raised block closes to an ordinary hairline joint. Every other stone, plant and shadow is as before. Reconstruct only the background the worker was covering as a continuation of the adjacent quiet enclosure and olive grove.
+```
+
+#### Material detail
+
+```text
+Create a landscape 4:3 detail photograph by moving closer to the same precise limestone block corner in the supplied completed Naos exposure. Use the reference as the fixed structure, never invent a different wall. Frame the junction of the big top corner ashlar and the course directly below from the same three-quarter angle. The full front face span of the one top corner block starts at a single visible vertical seam near left edge, and its rightmost edge bends at the same clean vertical 90-degree external arris into its short receding right end face. One thin natural horizontal joint under it crosses both faces continuously and stays level in perspective. Below that joint, the long bearing block continues uninterrupted across the whole visible front width all the way to the same outside corner, with NO new vertical joints for that middle course in this crop because its existing vertical joint is farther to the left, out of frame. Leave a small area of the same top face in view. Bring the waxy pale grain, angled chisel traces and a little of the same olive-leaf shadow into focus. Preserve the actual lower course and upper block proportions. Bright Mediterranean side daylight and subdued shadows. No floating, new seams, hands, other objects, mortar or graphics. This is the close detail of the very same finished masonry, 4:3.
+```
+
+#### Hero
+
+```text
+Revise image 1, the existing ultra-wide 2:1 Naos hero background, to show the same open-air limestone enclosure as image 2, the Naos construction series' finished wall. Keep the existing Kerameikos hero treatment: warm sand-paper grain, atmospheric pale mineral blue etched shading, luminous ivory center reserved for the existing navy mark and title, same artistic softness, no lettering or marks in the raster. Keep foreground low walls and workshop motifs near the outer edges. Introduce the olive tree and recognizable ashlar corner of image 2 at the far left foreground, drawn as the same staggered pale dry masonry, with the low angled right-angle turn. Let the ruins-free open-air building site continue only at the very far right and bottom, with low enclosure walls and a pale far olive grove rather than a roof or upright temple portal. A mason in simple linen can be suggested only at the extreme left near the distinctive long corner block; keep the center clear. The clean empty central bright field occupies about 52 percent of the width, with engraved daylight texture continuous across the image. Keep 2:1, no new walls behind the headline, logos, text, sharply colored wood, paintings, frames or vignettes. The second image determines distinctive olive trunk, visible three-course wall, regular staggered joints and wall proportions; the first image determines the actual photographic-print-like hero art treatment and its readable negative space.
+```
+
 ## Historical motif photographs
 
 Built-in ImageGen, saved as 1440 × 960 WebPs. These are new interpretations of the myths, customs and historical design principles behind the marks. Each scene is carved into a single pale limestone slab. Relief depth and side light distinguish figures and objects from the stone field. The source links establish the story or artistic tradition. Each mark page places the motif with its explanation under The idea.

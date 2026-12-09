@@ -63,12 +63,12 @@
     "history": "An imagined limestone relief of a merchant welcoming a customer beneath a carved shop sign"
   },
   "naos": {
-    "lead": "Even courses of dressed limestone",
-    "action": "The mason guides the block along the course toward the open joint",
-    "detail": "A close-fitting joint between staggered limestone blocks",
-    "chapter": "The limestone courses trace the plan of the chamber",
+    "chapter": "The enclosure in the olive grove before the last corner block is set",
     "tools": "A dressed limestone sample, a chisel, a mallet and a mason’s square",
+    "lead": "The empty bed for the last limestone corner block",
+    "action": "The mason holds the last block over its prepared bed",
     "finished": "The last limestone block sits flush at the wall corner",
+    "detail": "The dry joint beneath the dressed corner block",
     "history": "An imagined frontal limestone relief showing the entrance to a temple’s inner chamber"
   },
   "hermogen": {
