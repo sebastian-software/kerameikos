@@ -8,7 +8,7 @@ Create a single image from the scene below. Imagine a lived-in place in the anci
 
 | Role | Aspect ratio | Direction |
 | --- | --- | --- |
-| `hero` | 2:1 | Atmospheric, paper-like photographic print. Pale ivory grain and softly engraved mineral-blue shadows. Bring the main motif in from one edge and let the place continue at the other. Keep the wide middle bright, quiet and open for the live product mark and wordmark. |
+| `hero` | 2:1 | Render the whole scene as a pale photogravure on warm ivory paper. Let fine paper grain and softly engraved mineral-blue shadows shape the view. Bring the main motif in from one edge and let the place continue at the other. Let both sides fade into a luminous low-detail middle for the live product mark and wordmark. |
 | `lead` | 3:2 | One recognizable object or figure in its setting at medium distance. Let the subject read promptly while keeping some sense of place. |
 | `action` | 3:2 | Show one handwork or human gesture at the instant something happens. Let the person, the work and the light feel like one photograph. |
 | `detail` | 4:3 | A bright, tactile close-up of one characteristic material, finish or contact point. Let the surface and its shape carry the image. |
@@ -151,10 +151,10 @@ A living harbor keeper watches a sheltered Cretan approach. The historical motif
 
 ### Cassia
 
-An Athenian vase painter brings a single restrained bronze-colored band to a dark amphora. The workshop belongs to the Kerameikos world of fired clay and everyday craft.
+A graceful young adult Athenian woman paints a restrained bronze-colored band on a dark amphora. Her workshop belongs to the Kerameikos world of fired clay and everyday craft.
 
 - **Hero**: The shoulder of a dark amphora and its narrow bronze-colored band enter from the edge of a pottery workshop. Pale walls, soft window light and the far outline of another pot frame the middle.
-- **Lead**: A dark amphora with one restrained metallic-toned painted band in natural workshop light. Let the edge of the terracotta rim and the broad clay surface carry the contrast.
+- **Lead**: A dark amphora with a single bronze-colored band and the young woman who painted it, seen together in the natural light of her workshop. Let the vessel and her presence share the frame.
 - **Action**: A vase painter guides the brush around the shoulder of an amphora. Catch the point where the painted band grows, with the hand and vessel in the same pool of light.
 - **Detail**: A thin bronze-colored line following the curved grain of fired clay. Give the transition from matte dark slip to the painted line a gentle raking light.
 - **Chapter**: An Athenian pottery workshop with vessels in several stages, from bare terracotta to finished dark ware. Let window light and the arrangement of the work connect the different pieces.
