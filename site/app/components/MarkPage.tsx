@@ -14,7 +14,7 @@ export function MarkPage({ children }: { children?: ReactNode }) {
   } as CSSProperties
 
   return (
-    <div className="ks-portrait-page" style={styles}>
+    <div className="ks-portrait-page" data-mark={slug} style={styles}>
       <ArdoDocContent contentWidth="page">{children}</ArdoDocContent>
     </div>
   )

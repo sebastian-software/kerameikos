@@ -63,12 +63,12 @@
     "history": "An imagined limestone relief of a merchant welcoming a customer beneath a carved shop sign"
   },
   "naos": {
-    "chapter": "The first course of limestone extends out from the corner",
+    "chapter": "Two masons check and dress the limestone courses around the chamber",
     "tools": "A dressed limestone sample, a chisel, a mallet and a mason’s square",
-    "lead": "Two level courses with an opening reserved for the entrance",
-    "action": "The mason aligns the next block with the upper course beside a stockpile",
-    "finished": "Three finished courses of limestone around an open entrance",
-    "detail": "The upper corner joint ends above a continuous middle-course block",
+    "lead": "Hand-dressed limestone blocks fitted into level courses",
+    "action": "A mason slides a limestone block toward the open joint",
+    "detail": "The curved pale vein identifies the same block after the joint is closed",
+    "finished": "The limestone walls rise around the chamber, with the entrance left open",
     "history": "An imagined frontal limestone relief showing the entrance to a temple’s inner chamber"
   },
   "hermogen": {
