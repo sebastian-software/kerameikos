@@ -5,6 +5,7 @@ import "./site.css"
 import { ArdoFooter, ArdoHeader, ArdoHeaderActions, ArdoNav, ArdoNavLink, ArdoRoot, ArdoSocialLink } from "ardo/ui"
 import { KERAMEIKOS_ARDO_THEME } from "kerameikos/ardo"
 import { Wordmark } from "kerameikos/react"
+import { MarkPage } from "./components/MarkPage"
 
 const REPOSITORY = "https://github.com/sebastian-software/kerameikos"
 
@@ -12,7 +13,11 @@ const REPOSITORY = "https://github.com/sebastian-software/kerameikos"
 // the home page is built from the family's own building blocks.
 export default function Root() {
   return (
-    <ArdoRoot theme={KERAMEIKOS_ARDO_THEME} logo={<Wordmark className="ks-brand">Kerameikos</Wordmark>}>
+    <ArdoRoot
+      theme={KERAMEIKOS_ARDO_THEME}
+      logo={<Wordmark className="ks-brand">Kerameikos</Wordmark>}
+      components={{ wrapper: MarkPage }}
+    >
       <ArdoHeader title="">
         <ArdoNav>
           <ArdoNavLink to="/#family">Family</ArdoNavLink>

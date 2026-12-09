@@ -583,3 +583,90 @@ img[src^="/marks/"][src$="/mark-on-dark.svg"]:not([class]) {
   width: 16rem;
   height: 16rem;
 }
+
+/* The mark and live title share the quiet center of the portrait background. */
+.ks-portrait-page .ardo-content-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: clamp(19rem, 26vw, 23rem);
+  padding: 1.5rem clamp(1rem, 12%, 7rem);
+  background: #f3efe6 var(--ks-portrait-photo) center / cover no-repeat;
+  color: #0e2a4d;
+  text-align: center;
+}
+.ks-portrait-page .ardo-content-header::before {
+  content: "";
+  width: clamp(5.5rem, 8vw, 7rem);
+  aspect-ratio: 1;
+  background:
+    var(--ks-portrait-mark) center / contain no-repeat,
+    radial-gradient(circle closest-side, #f3f1ea 97%, transparent 98%);
+}
+.ks-portrait-page .ardo-content-title {
+  margin: 0;
+  color: inherit;
+  font: 400 clamp(2rem, 3.6vw, 3.25rem)/1 var(--kr-font-display);
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+.ks-portrait-page .ardo-content-description {
+  max-width: 39ch;
+  margin: 0;
+  color: #364861;
+}
+.ks-portrait-page .ardo-page-actions {
+  justify-content: center;
+}
+.ks-portrait-page .ardo-page-action {
+  background: #faf6ed;
+  border-color: #9c8b73;
+  color: #132d41;
+}
+.ks-portrait-page .ardo-page-action:hover {
+  background: #eee5d4;
+  color: #132d41;
+}
+
+.ks-mark-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 9fr) minmax(0, 8fr);
+  gap: 1.75rem 1.25rem;
+  margin-block: 1.5rem;
+}
+.ardo-content-body .ks-mark-photos figure {
+  min-width: 0;
+  margin: 0;
+}
+.ks-mark-photos figure:first-child,
+.ks-mark-photos .ks-mark-photo-wide {
+  grid-column: 1 / -1;
+}
+.ks-mark-photos a {
+  display: block;
+}
+.ks-mark-photos a:focus-visible {
+  outline: var(--kr-focus-ring);
+  outline-offset: 4px;
+}
+.ardo-content-body .ks-mark-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.ks-mark-photos figcaption {
+  margin-top: .5rem;
+  color: var(--kr-ink-2);
+  font-size: .9rem;
+}
+@media (max-width: 37.5rem) {
+  .ks-portrait-page .ardo-content-header {
+    padding-inline: 1rem;
+  }
+  .ks-mark-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

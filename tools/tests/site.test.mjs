@@ -65,3 +65,21 @@ test("the style guide, the frame rule, and every mark have their own page", { sk
     assert.ok(existsSync(join(OUT, page, "index.html")), page)
   }
 })
+
+test("the mark pages embed their photographs and link to their full-size files", { skip }, () => {
+  const captions = JSON.parse(readFileSync(join(REPO, "marks", "photography.json"), "utf8"))
+  for (const [slug, photos] of Object.entries(captions)) {
+    const page = readFileSync(join(OUT, "marks", slug, "index.html"), "utf8")
+    assert.match(page, /<h2 id="photography">Photography<\/h2>/, slug)
+    assert.ok(page.includes('class="ks-mark-photos"'), slug)
+    for (const role of Object.keys(photos)) {
+      const path = `/marks/${slug}/photos/${role}.webp`
+      assert.ok(page.includes(`href="${path}"`), path)
+      assert.ok(page.includes(`src="${path}"`), path)
+      assert.ok(existsSync(join(OUT, path)), path)
+    }
+    if (existsSync(join(OUT, "marks", slug, "hero.webp"))) {
+      assert.ok(page.includes(`href="/marks/${slug}/hero.webp"`), slug)
+    }
+  }
+})
