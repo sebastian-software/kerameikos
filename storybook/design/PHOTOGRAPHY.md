@@ -1,19 +1,23 @@
 # Kerameikos photography
 
-For a new generation from text, use the [standalone photography briefs](PHOTO_BRIEFS.md).
+The [photography briefs](PHOTO_BRIEFS.md) capture the direction for a new
+Gemini Nano Banana 3 series. The [generation record](photo-generation.jsonl)
+records the exact prompt for each selected Gemini image, its input aspect
+ratio, size and any custom crop. For selected images from the ImageGen
+rounds, it records the prior revision and the reason for retaining the image.
 
 Plan eight images per product across the eleven product marks. Add a ninth or
 tenth when a specific page has a use for it. Existing images count when they
 serve a defined role.
 
-The approved hero and photographs are stored under `marks/<product>/`.
+The current hero and photographs are stored under `marks/<product>/`.
 The mark pages show the historical motif beside the mark's idea. The lead,
 action, detail, chapter, tools and finished work photographs follow in the
 gallery. Every image links to its full-size file.
 
 | Role | Placement and composition |
 | --- | --- |
-| Hero background | Wide, atmospheric print with a sand-colored grain and pale stone-blue engraved detail. Use a coherent scene with motifs at the sides and a bright, quiet title area in the middle |
+| Hero background | Wide, high-key photogravure on pale neutral ivory, using misty mineral blue and muted grey teal. Let the outer motifs fade toward the bright center behind the wordmark |
 | Lead photograph | Beside the introduction or in a large editorial block. One sharp subject in its setting at a medium distance. Hermogen’s [drafting table](../../marks/hermogen/photos/lead.webp) already serves this role |
 | Action | Workflow chapter or how-it-works page. Show one action at the moment it changes the work |
 | Material detail | Beside text, code or a diagram. A bright macro photograph of one surface or finish in controlled daylight |
@@ -29,8 +33,15 @@ One image can return to the mark’s scene directly. The others can follow its
 setting, process, materials or outcome.
 
 Use natural proportions in scenes with people. Keep hands in scale with the
-head and camera distance. Favor a slender build for the women in this series
-and visibly strong forearms and shoulders for the male craftspeople.
+head and camera distance. The briefs give each recurring character their
+own appearance and work clothes so they remain recognizable across scenes.
+
+The model delivers hero and chapter artwork at 16:9. Crop it to 2:1 at
+1774 × 887 and 1440 × 720 respectively. Publish the details at 1440 × 1080
+and the other photographs at 1440 × 960.
+
+The sections below record the earlier ImageGen rounds and the historical
+references behind the motifs.
 
 ## First pilot
 

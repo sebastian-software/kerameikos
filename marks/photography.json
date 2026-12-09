@@ -1,6 +1,6 @@
 {
   "palamedes": {
-    "lead": "An open wax tablet and bronze stylus",
+    "lead": "A scribe with his wax tablet on a terrace above the wetland",
     "action": "The stylus cuts a letter into the wax",
     "detail": "The grooves of a hand-cut alpha",
     "chapter": "A scribe’s terrace overlooking a wetland with cranes",
@@ -9,7 +9,7 @@
     "history": "An imagined relief of Palamedes looking from his wax tablet to a formation of cranes"
   },
   "tereon": {
-    "lead": "A bronze signal basin on the roof terrace",
+    "lead": "The watchman stands beside a bronze signal basin on the roof terrace",
     "action": "The watchman shades his eyes to pick out a distant beacon",
     "detail": "One ember glowing through pale ash",
     "chapter": "A rooftop watch post facing a distant beacon across the sea",
@@ -18,7 +18,7 @@
     "history": "An imagined relief of Aeschylus’s watchman sighting the beacon that carries news from Troy"
   },
   "stentaro": {
-    "lead": "A bronze salpinx resting on the stone platform",
+    "lead": "The herald sits on the stone steps beside his bronze salpinx",
     "action": "The herald raises the salpinx to his lips",
     "detail": "The hammered bronze rim of the trumpet",
     "chapter": "A herald on the speaking platform above a public square",
@@ -27,16 +27,16 @@
     "history": "An imagined relief of Stentor’s far-carrying call, represented by the salpinx of the mark"
   },
   "terminaro": {
-    "lead": "A flat wax calendar with numbered dates",
+    "lead": "Two women consult a wax calendar lying open on the table",
     "action": "A seated writer marks a date on the open calendar",
-    "detail": "The twelfth day circled below the Greek weekday headings",
+    "detail": "A circled date in the hinged wax calendar",
     "chapter": "Two people consult an open calendar in a shaded courtyard",
     "tools": "A wax calendar with a circled date, a stylus and a terracotta counter",
     "finished": "Two people confirm their appointment beside the marked calendar",
     "history": "An imagined Attic-style relief of two people joining right hands"
   },
   "gramano": {
-    "lead": "An open papyrus scroll on a reading table",
+    "lead": "The keeper reads an open papyrus scroll at the archive desk",
     "action": "A tied scroll slides into its archive niche",
     "detail": "Papyrus fibers along the rolled edge",
     "chapter": "A reading desk and rows of papyrus rolls inside an archive",
@@ -45,7 +45,7 @@
     "history": "An imagined relief of Clio reading from an open scroll"
   },
   "curano": {
-    "lead": "One pale new spoke in a weathered wheel",
+    "lead": "The wheelwright checks a new spoke against the weathered wheel",
     "action": "The wheelwright guides a replacement spoke into the hub",
     "detail": "The fitted end of the new spoke against the older wood",
     "chapter": "A wheelwright’s yard with a cart and a wheel under repair",
@@ -54,7 +54,7 @@
     "history": "An imagined relief of a shipwright replacing a plank on the ship of Theseus"
   },
   "agoros": {
-    "lead": "A bronze sign above the market stall",
+    "lead": "The merchant tends her stall beneath a bronze sign",
     "action": "The merchant lifts the sign onto its hook",
     "detail": "A worn bronze ring through the sign's mounting hole",
     "chapter": "The market colonnade with neighboring stalls and customers",
@@ -72,7 +72,7 @@
     "history": "An imagined frontal limestone relief showing the entrance to a temple’s inner chamber"
   },
   "hermogen": {
-    "lead": "Bronze dividers on a limestone construction drawing",
+    "lead": "The architect works with bronze dividers over an incised drawing",
     "action": "One point anchors the dividers as the other traces an arc",
     "detail": "The bronze point at the end of the scored arc",
     "chapter": "An architect’s workshop facing a colonnade under construction",
@@ -90,7 +90,7 @@
     "history": "An imagined limestone relief of Talos watching the Argo off Crete"
   },
   "cassia": {
-    "lead": "A dark amphora with a single painted band",
+    "lead": "The vase painter at her bench with a dark amphora and its painted band",
     "action": "The painter draws the bronze-colored band around the clay",
     "detail": "The painted band on the grain of fired clay",
     "chapter": "An Athenian pottery workshop with vessels at successive stages",

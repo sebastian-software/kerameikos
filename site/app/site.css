@@ -593,7 +593,9 @@ img[src^="/marks/"][src$="/mark-on-dark.svg"]:not([class]) {
   gap: .6rem;
   min-height: clamp(19rem, 26vw, 23rem);
   padding: 1.5rem clamp(1rem, 12%, 7rem);
-  background: #f3efe6 var(--ks-portrait-photo) center / cover no-repeat;
+  background:
+    radial-gradient(ellipse at center, #f3f0e7f2 10%, #f3f0e7d9 35%, transparent 76%),
+    #f3f0e7 var(--ks-portrait-photo) center / cover no-repeat;
   color: #0e2a4d;
   text-align: center;
 }
