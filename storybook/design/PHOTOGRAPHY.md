@@ -1,5 +1,7 @@
 # Kerameikos photography
 
+For a new generation from text, use the [standalone photography briefs](PHOTO_BRIEFS.md).
+
 Plan eight images per product across the eleven product marks. Add a ninth or
 tenth when a specific page has a use for it. Existing images count when they
 serve a defined role.
