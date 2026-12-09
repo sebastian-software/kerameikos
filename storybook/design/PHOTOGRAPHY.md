@@ -1250,6 +1250,18 @@ The background needs clear, easily legible live navy branding in the central are
 Precisely retouch this photograph and return a completely wordless photograph. Erase every printed letter: the large dark-blue lettering in the upper center and the small dark-blue line beneath it. Reconstruct the pale powder-blue sky and the subtle warm sunlight haze behind those letters with fully seamless natural tonal continuity. The entire result is photography only, with absolutely zero characters, lettering, titles, marks, copy, or graphics. Keep the newly restored soft olive grove behind the masonry, the foliage around the edges, the hazy pale middle, the open doorway, the course counts and masonry joints, and the same original ultra-wide framing. Preserve the material of the limestone below. Very gently soften the central upper masonry and adjacent trees in warm atmospheric light so there is no abrupt dark edge there. Leave the stone detail clear at the bottom of the frame.
 ```
 
+##### Final hero composition
+
+The final hero uses the [later construction photograph](../../marks/naos/photos/finished.webp) for the place and the [Palamedes](../../marks/palamedes/hero.webp) and [Hermogen](../../marks/hermogen/hero.webp) heroes for composition and paper treatment. The masonry enters from the lower left. Olive trees frame the open center, so the shared portrait layout places the wordmark directly over the artwork.
+
+```text
+Create a wordless, ultra-wide 2:1 landscape background artwork. The deliverable is the artwork alone, without any text, lettering, crest, logo, border or graphic overlay.
+
+Depict the same ancient Greek construction site in the olive grove as reference 1, but from a new ground-level viewpoint just to the outside of its near corner. In the lower far-left foreground, show only a close, partially cropped fragment of the existing dry-stacked wall, with large pale hand-chiseled limestone blocks, a single legible right-angle corner, alternating joints and a little visible thickness to the top. The masonry enters from the left and bottom edges and ends entirely within the leftmost 28 percent of the frame. The camera looks along the fragment and across open ground. The complete enclosure is outside the composition. Let tall, recognizably gnarled olive trees and some light branches frame the right edge, and use one quiet branch in the upper left. Through both sides the olive grove should read as the same setting as reference 1. The ground passes unobstructed through the middle and trails off into softly diffuse distant trees.
+
+Match the visual language of references 2 and 3. Treat the scene like an atmospheric photograph transferred to warm fine-grained ivory paper, with pale mineral-blue engraved shadows, soft silvery olive foliage, and hints of real honey limestone. Use more tactile definition and mild contrast only in the left corner and outer olive branches. Let peripheral forms fade gently and continuously inward. The entire middle half of the image, including the upper and lower center, is a calm, luminous ivory area with subtle grain and extremely faint spatial cues. No sharp skyline or recognizable object crosses that quiet area. Daylight is soft and natural. Preserve the subject's architectural geometry and the recognizability of the grove even as shadows fade into paper. Final output must remain entirely wordless.
+```
+
 #### Lead photograph
 
 [WebP](../../marks/naos/photos/lead.webp)

@@ -597,11 +597,6 @@ img[src^="/marks/"][src$="/mark-on-dark.svg"]:not([class]) {
   color: #0e2a4d;
   text-align: center;
 }
-.ks-portrait-page[data-mark="naos"] .ardo-content-header {
-  background-image:
-    radial-gradient(ellipse 58% 50% at 50% 57%, #f7f3eacc, #f7f3ea88 52%, transparent 95%),
-    var(--ks-portrait-photo);
-}
 .ks-portrait-page .ardo-content-header::before {
   content: "";
   width: clamp(5.5rem, 8vw, 7rem);
