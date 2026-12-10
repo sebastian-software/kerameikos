@@ -2,9 +2,11 @@
 
 The [photography briefs](PHOTO_BRIEFS.md) capture the direction for a new
 Gemini Nano Banana 3 series. The [generation record](photo-generation.jsonl)
-records the exact prompt for each selected Gemini image, its input aspect
-ratio, size and any custom crop. For selected images from the ImageGen
-rounds, it records the prior revision and the reason for retaining the image.
+records the exact Gemini prompt for each of the 88 published images, along
+with its input aspect ratio, size, and any references or custom crops. The
+Naos construction views use the [shared ground plan](naos-wall.py) and earlier
+photographs to carry the doorway, stone courses, and joints through the
+sequence.
 
 Plan eight images per product across the eleven product marks. Add a ninth or
 tenth when a specific page has a use for it. Existing images count when they
@@ -17,7 +19,7 @@ gallery. Every image links to its full-size file.
 
 | Role | Placement and composition |
 | --- | --- |
-| Hero background | Wide, high-key photogravure on pale neutral ivory, using misty mineral blue and muted grey teal. Let the outer motifs fade toward the bright center behind the wordmark |
+| Hero background | Wide, high-key photogravure on pale neutral ivory, using misty mineral blue and muted grey teal. Place motifs in the outer fifths and leave the middle half quiet over the full height behind the wordmark |
 | Lead photograph | Beside the introduction or in a large editorial block. One sharp subject in its setting at a medium distance. Hermogen’s [drafting table](../../marks/hermogen/photos/lead.webp) already serves this role |
 | Action | Workflow chapter or how-it-works page. Show one action at the moment it changes the work |
 | Material detail | Beside text, code or a diagram. A bright macro photograph of one surface or finish in controlled daylight |
@@ -1206,7 +1208,7 @@ Make one small continuity edit in the current 2:1 Naos hero background. In the F
 
 ### Naos masonry in the olive grove
 
-The current Naos set follows the building of one limestone chamber. The new Blender study established camera angles, the corner bond and the opening. The complete photographs were generated with ImageGen. Rough-picked faces, pale mineral veins, small chips and changes in block length distinguish the stones. The curved pale vein identifies the same working block in the handwork and joint-detail photographs. The result photograph shows the later stage of the masonry, with the doorway open to the ground.
+This ImageGen round followed the building of one limestone chamber. Its Blender study established camera angles, the corner bond and the opening. The complete photographs were generated with ImageGen. Rough-picked faces, pale mineral veins, small chips and changes in block length distinguish the stones. The curved pale vein identifies the same working block in the handwork and joint-detail photographs. The result photograph shows the later stage of the masonry, with the doorway open to the ground.
 
 The [tool study](../../marks/naos/photos/tools.webp) and [historical relief](../../marks/naos/photos/history.webp) complete the eight-image portrait. The blocks below record the final ImageGen prompts returned for the six new photographs.
 

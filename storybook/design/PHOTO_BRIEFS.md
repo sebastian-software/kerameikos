@@ -8,7 +8,7 @@ Create a single image from the scene below. Imagine a lived-in place in the anci
 
 | Role | Aspect ratio | Direction |
 | --- | --- | --- |
-| `hero` | 2:1 | One high-key photogravure from a collection printed on the same pale, neutral ivory stock (#F3F0E7). Grade the entire scene in two subdued inks: misty pale mineral blue (#A9C0CB) and low-saturation grey teal (#567F85). Ink the shadows, prop contours and distant scenery with these same cool hues. Even wood, clay, olive leaves, bronze, and evening scenes take on the common ink palette. Use cool diffuse daylight, soft tonal transitions and fine visible paper grain. Keep the brightest paper nearly neutral across the frame. Avoid golden or amber light, sepia, pink, saturated cyan, and deep navy blacks. Place recognizable motifs in the outer thirds and let both sides dissolve gradually into a luminous low-detail middle for the live product mark and wordmark. Keep the upper and lower edges light. |
+| `hero` | 2:1 | One pale photogravure in cool mineral blue (#A9C0CB) and muted grey teal (#567F85) on neutral ivory (#F3F0E7). Apply those inks to every material. Keep the central 52% of the width free of recognizable features from top to bottom. Crop the main motif into the outer 20% at one edge, balance it with a lighter trace at the other, and let both dissolve into paper. Render wide for a centered 2:1 crop. |
 | `lead` | 3:2 | One recognizable object or figure in its setting at medium distance. Let the subject read promptly while keeping some sense of place. |
 | `action` | 3:2 | Show one handwork or human gesture at the instant something happens. Let the person, the work and the light feel like one photograph. |
 | `detail` | 4:3 | A bright, tactile close-up of one characteristic material, finish or contact point. Let the surface and its shape carry the image. |
@@ -23,7 +23,7 @@ Create a single image from the scene below. Imagine a lived-in place in the anci
 
 A scribe on a limestone terrace above Greek wetlands links the act of writing to cranes in flight. His tools are a hinged wax tablet and a bronze stylus. The scribe is a lean Greek man in his early sixties, with a narrow face, a high receding hairline, short wavy silver hair and a short pointed grey beard. He wears a natural linen tunic with a faded ink-blue mantle.
 
-- **Hero**: A wax tablet and stylus at the edge of a low terrace wall. Pale water and reeds open into the middle, while a few cranes cross the distant sky toward the other edge.
+- **Hero**: At the left edge, an unoccupied wetland terrace, an open hinged wax writing tablet and a bronze stylus cropped into the bottom left corner. Reeds fall away at upper left. At the right edge, three tiny pale-blue cranes are barely discernible above far-away water. No visible scribe. The entire middle of the water dissolves into pale paper.
 - **Lead**: An open wax diptych in the light beside the scribe at his writing table. The wax impressions and the reeds beyond his shoulder suggest a place used for writing.
 - **Action**: The scribe draws a Greek letter into warm dark wax with a bronze stylus. Catch the concentration in his profile and the small movement of the tip.
 - **Detail**: Shallow grooves of an incised alpha seen in raking light. The dark wax has a quiet matte surface and a trace of displaced wax along the cut.
@@ -36,7 +36,7 @@ A scribe on a limestone terrace above Greek wetlands links the act of writing to
 
 A coastal watchman keeps an evening vigil for a beacon across the sea. The setting is a palace roof, a bronze brazier and a distant rocky ridge. The watchman is a tall, rangy Greek man in his mid-forties with a long clean-shaven face and shoulder-length, straight dark hair tied at the nape. His practical mantle is charcoal wool.
 
-- **Hero**: A cropped roof parapet and bronze signal basin at one edge. The sea fades into the center, with a far headland and one small beacon toward the opposite edge.
+- **Hero**: At the left edge, a cropped rooftop parapet and ancient bronze signal brazier. At the right edge, a faint far headland and one pinprick of cool smoke. Let the sea and horizon disappear in between.
 - **Lead**: The watchman at a hammered bronze signal basin at the edge of a limestone roof. Its rim catches the last natural light as the coast recedes beyond him.
 - **Action**: The watchman lifts a hand to shade his eyes when he catches the distant signal. Let his posture and the coastline carry the direction of his gaze.
 - **Detail**: One warm ember glowing through pale ash in a bronze basin. The surrounding ash and weathered metal give the small point of light scale.
@@ -49,7 +49,7 @@ A coastal watchman keeps an evening vigil for a beacon across the sea. The setti
 
 A Greek herald carries a message into a working market square. A long straight bronze salpinx and a blue cloak give him a recognizable presence. The herald is a broad-chested Greek man in his early thirties, with a square face, cropped dark tight curls and a neat short black beard. He wears a cobalt-blue wool cloak over an undyed tunic.
 
-- **Hero**: A folded blue cloak and long trumpet near the side of a speaking platform. Stoa columns and olive foliage recede around the open middle of the square.
+- **Hero**: The bronze bell of an ancient salpinx and a fold of wool are cropped at the left edge. A fragment of the plinth stays in the corner. A faint stoa column hugs the opposite edge.
 - **Lead**: The herald sitting on the pale steps of a speaking platform, the bronze salpinx resting alongside him. The market beyond remains gently present in the light and activity.
 - **Action**: The herald raises the salpinx to his lips on the platform. Catch the moment just before the note and give the long instrument space in the composition.
 - **Detail**: The flared bell of a bronze salpinx at close range. Raking light reveals the fine hammer marks, patina and worn rim.
@@ -62,7 +62,7 @@ A Greek herald carries a message into a working market square. A long straight b
 
 Two people make an appointment in a shaded Greek courtyard. A hinged wax calendar makes the date visible, while the agreement between them is the story. The writer is a Greek woman in her mid-thirties with dark brown wavy hair in a low knot, an oval face and a pale linen chiton. The visitor is a Greek woman in her late fifties with a greying braid and an olive-green wrap.
 
-- **Hero**: An open wax calendar lying on a stone table at the edge of a shady courtyard. A few architectural details and olive leaves frame the quiet middle.
+- **Hero**: At the left edge, a wax date planner lies open flat on a limestone table. Its two leaves are level and equally sized. Olive leaves and a wall frame the opposite edge.
 - **Lead**: A flat wax calendar on a courtyard table in soft light with the writer beside it. Read it as a calendar through its date grid and Greek weekday headings.
 - **Action**: A seated writer marks a date on the calendar while a visitor follows the choice. Frame the tablet where the conversation and the gesture meet.
 - **Detail**: Raking afternoon light across a circled date, a few calendar cells and part of the wax tablet's wooden frame.
@@ -75,7 +75,7 @@ Two people make an appointment in a shaded Greek courtyard. A hinged wax calenda
 
 A keeper of records works in a small archive. Papyrus, linen cord and the shaded niches of the archive connect reading with filing. The keeper of records is a slender Greek woman in her early forties, with a long face and straight dark hair in a single braid. Her pale grey linen tunic is belted with a plain cord.
 
-- **Hero**: An open papyrus scroll enters from a near edge. Shelves and stone niches fade into blue-grey shade and leave a bright opening down the middle.
+- **Hero**: At the left edge, a cropped papyrus scroll, partly unrolled on the end of a desk. At the right edge, a suggestion of shallow stone archive niches. The archive is unoccupied and the middle dissolves into paper.
 - **Lead**: The keeper reads an open papyrus scroll at the archive desk, between a shaft of daylight and the quiet depth of the archive.
 - **Action**: The keeper guides a tied scroll into its niche among other records. Give the scroll and the opening enough room to make the action immediately legible.
 - **Detail**: Papyrus fibers along a rolled edge, with the texture of the natural sheet visible in shallow daylight.
@@ -88,7 +88,7 @@ A keeper of records works in a small archive. Papyrus, linen cord and the shaded
 
 A wheelwright keeps a wooden cart wheel in service by replacing one part. His yard contains seasoned wood, stone, tools and the cart waiting to move again. The wheelwright is a stocky, muscular Greek man in his early fifties. He has thick forearms, a round face, a bare crown with cropped greying hair and a full salt-and-pepper beard. He wears a short rust-brown tunic belted at the waist.
 
-- **Hero**: A worn wooden wheel and the end of one pale replacement spoke enter from an edge in a wheelwright's yard. Soft light opens across the middle under timber shade.
+- **Hero**: At the left edge, a low cart wheel enters and is largely cropped by the side of the image. One pale replacement spoke is visible. At the right edge, a trace of the wheelwright’s yard. Nobody in the scene. The floor dissolves before the middle begins.
 - **Lead**: The wheelwright checks a weathered cart wheel supported at working height, with a freshly shaped spoke lying within reach. Keep the wheel and the new wood visible together.
 - **Action**: The wheelwright guides a new spoke into the hub during assembly. Show the grain, the hands at work and the point where the piece is taking its place.
 - **Detail**: The end of a new pale spoke meeting older wood. Let the cut surfaces and the surrounding grain make the quality of the fit visible.
@@ -101,7 +101,7 @@ A wheelwright keeps a wooden cart wheel in service by replacing one part. His ya
 
 A merchant runs a stall in a busy Greek market street. A bronze shop sign marks a place customers recognize and return to. The merchant is an elegant, slender Greek woman in her early thirties with a high dark braided bun, a deep olive linen wrap and an ecru chiton. Give her an alert expression and an easy, practiced reach.
 
-- **Hero**: A bronze shop sign and a glimpse of a merchant's stall enter from one edge. The neighboring colonnade dissolves toward a bright passage through the middle.
+- **Hero**: At the left edge, a small bronze market sign embossed with an olive sprig, attached to the edge of a cropped stone-and-linen stall. At the right edge, a whisper of distant colonnade and awnings. Let the street and its merchants recede fully outside the central wordmark area.
 - **Lead**: The merchant checks her wares below the shop sign among draped linen and stone. The shaded market passage gives the stall a sense of address.
 - **Action**: The merchant raises the bronze sign into place above the counter. Let the weight of the sign and her reach carry the gesture.
 - **Detail**: A worn bronze ring passing through the edge of the sign. Small scratches and a darkened contact point show how the sign has been used.
@@ -114,7 +114,7 @@ A merchant runs a stall in a busy Greek market street. A bronze shop sign marks 
 
 Masons build the limestone inner chamber of a small temple in an olive grove. Fitted ashlar and the opening for the entrance make the structure legible as it grows. The lead mason is a muscular Greek man in his late thirties, with powerful shoulders, a high forehead, short dark waves and a forked chin with light stubble. He wears a sleeveless sand-colored work tunic.
 
-- **Hero**: A cropped corner of hand-dressed limestone enters from one side. Gnarled olive trees frame the other side and fade into a bright open center.
+- **Hero**: At the left edge, an extremely cropped, low square corner of three even courses of dressed limestone from a small temple chamber in progress. At the right edge, the pale leaves of an olive grove. There is no tall facade, completed temple, stair or scaffolding. The ground and the orchard disappear into the quiet middle.
 - **Lead**: A close-to-middle view along fitted limestone courses, with the masonry receding gently into the olive grove. Leave the walls and their joints to establish the rhythm.
 - **Action**: The lead mason eases the next rectangular limestone block onto the open end of a partly laid upper course, before he slides it against the neighboring block. Show how the stone lies square on the lower course, the uniform wall thickness and clear space for his fingers.
 - **Detail**: One closely fitted joint between pale limestone blocks. Grazing daylight picks out the hand-dressed surface, the mineral grain and the narrow seam.
@@ -127,7 +127,7 @@ Masons build the limestone inner chamber of a small temple in an olive grove. Fi
 
 A Hellenistic architect uses a bronze divider and straightedge to reduce a colonnade to a few clear proportions. His working surface is a pale limestone slab near a stoa. The architect is a slim Greek man in his late twenties with an angular clean-shaven face, dense black curls worn to his ears and a simple blue-grey linen tunic.
 
-- **Hero**: A corner of a limestone drawing table and bronze dividers enters from one edge. A quiet colonnade recedes at the other side through pale mineral-blue daylight.
+- **Hero**: At the left edge, a cropped corner of a limestone drafting table and one set of bronze dividers resting on it. At the right edge, faint hints of receding colonnade. Nobody in the scene and no strong line leads through the middle.
 - **Lead**: The architect studies a pale incised architectural drawing, with bronze dividers at rest over the stone. Keep the drawing and a glimpse of the nearby workbench visible.
 - **Action**: An architect draws a short arc with a bronze divider on a flat limestone plate. Show the grip, the anchored point and the point drawing the arc in a single readable moment.
 - **Detail**: A fine bronze point at the end of a fresh incision in limestone. The meeting of metal, stone grain and a little dust is the subject.
@@ -140,7 +140,7 @@ A Hellenistic architect uses a bronze divider and straightedge to reduce a colon
 
 A living harbor keeper watches a sheltered Cretan approach. The historical motif recalls Talos and the Argo, while the working photographs follow an arrival at the quay. The living harbor keeper is a weathered Greek man in his late sixties. He is wiry, with swept-back shoulder-length white hair, a short white moustache and a slate-blue cloak fastened with a round bronze clasp.
 
-- **Hero**: A glimpse of a watchful bronze figure and pale parapet at the edge of a coastal lookout. The sea opens through the middle, with a small sail near the opposite margin.
+- **Hero**: At the left edge, the cropped outline of a bronze guardian looking over a coastal wall. At the right edge, a single tiny pale sail. The coastal outline and sea vanish into ivory mist.
 - **Lead**: A bronze guardian above a rocky Cretan shore. Let the weathered figure and the bay below establish a place of watching and passage.
 - **Action**: A harbor keeper signals to an approaching vessel from the height of the quay. Show the relationship between his raised hand, the distance and the boat.
 - **Detail**: A weathered bronze clasp against deep blue linen in sea air and slanting light.
@@ -153,7 +153,7 @@ A living harbor keeper watches a sheltered Cretan approach. The historical motif
 
 A graceful young adult Athenian woman paints a restrained bronze-colored band on a dark amphora. Her workshop belongs to the Kerameikos world of fired clay and everyday craft. The vase painter is a graceful young adult Athenian woman in her mid-twenties, with fine features, warm brown hair pinned into two braids, a slender build and an unbleached linen chiton.
 
-- **Hero**: The shoulder of a dark amphora and its narrow bronze-colored band enter from the edge of a pottery workshop. Pale walls, soft window light and the far outline of another pot frame the middle.
+- **Hero**: At the left edge, a cropped shoulder of a dark matte Greek amphora with one narrow pale painted band, on the edge of a pottery workbench. At the right edge, a whisper of shelves and pale stone in cool window light. No painter in the hero. All details of the workshop vanish before the middle.
 - **Lead**: A dark amphora with a single bronze-colored band and the young woman who painted it, seen together in the natural light of her workshop. Let the vessel and her presence share the frame.
 - **Action**: A vase painter guides the brush around the shoulder of an amphora. Catch the point where the painted band grows, with the hand and vessel in the same pool of light.
 - **Detail**: A thin bronze-colored line following the curved grain of fired clay. Give the transition from matte dark slip to the painted line a gentle raking light.
