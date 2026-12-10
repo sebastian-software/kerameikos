@@ -4,8 +4,8 @@ The [photography briefs](PHOTO_BRIEFS.md) capture the direction for a new
 Gemini Nano Banana 3 series. The [generation record](photo-generation.jsonl)
 records the exact Gemini prompt for each of the 88 published images, along
 with its input aspect ratio, size, and any references or custom crops. The
-Naos construction views come from one four-panel render made with the
-[shared ground plan](naos-wall.py).
+The Naos series follows one chamber from its first stone course to the roofed
+building, using the [shared ground plan](naos-wall.py) throughout.
 
 Plan eight images per product across the eleven product marks. Add a ninth or
 tenth when a specific page has a use for it. Existing images count when they
@@ -46,16 +46,19 @@ references behind the motifs.
 
 ## Naos construction sequence
 
-The four panels show the first course, the second course, the placement of a
-block in the upper course, and the chamber with three courses. The ground plan
-was the sole image reference. Use the same camera and light across the phases
-so the doorway and the changes to the masonry are easy to follow.
+The four-panel render established the first course, the second course,
+placement of a block in the third course, and the completed three-course
+base. The ground plan was the sole image reference. The chapter, handwork
+and material detail use crops from this render. The detail shows the pale
+vein on the seated block beside the corner.
 
-Crop the first panel wide for the chapter image, the second closer for the
-lead and the third around the mason. Use the fourth panel as the wide finished
-view and crop it again for the detail of the pale vein and its corner joint.
-The [generation record](photo-generation.jsonl) gives the crop rectangles in
-pixels relative to the 4992 × 3328 render.
+For the lead, use the two-course panel and ground plan to move the camera
+lower and along the wall. For the finished view, add the upper courses,
+stone lintel and tiled roof to the established rectangular base. Photograph
+the building from farther away on the entrance side so its scale reads against
+the olive grove. The [generation record](photo-generation.jsonl) documents
+both new viewpoints and gives the three crop rectangles in pixels relative
+to the 4992 × 3328 render.
 
 ## First pilot
 

@@ -115,12 +115,12 @@ A merchant runs a stall in a busy Greek market street. A bronze shop sign marks 
 Masons build the limestone inner chamber of a small temple in an olive grove. Fitted ashlar and the opening for the entrance make the structure legible as it grows. The lead mason is a muscular Greek man in his late thirties, with powerful shoulders, a high forehead, short dark waves and a forked chin with light stubble. He wears a sleeveless sand-colored work tunic.
 
 - **Hero**: At the left edge, an extremely cropped, low square corner of three even courses of dressed limestone from a small temple chamber in progress. At the right edge, the pale leaves of an olive grove. There is no tall facade, completed temple, stair or scaffolding. The ground and the orchard disappear into the quiet middle.
-- **Lead**: A close-to-middle view along fitted limestone courses, with the masonry receding gently into the olive grove. Leave the walls and their joints to establish the rhythm.
+- **Lead**: At the two-course stage, move the camera lower and a few paces along the wall. The fitted limestone recedes at a different angle through the same olive grove.
 - **Action**: The lead mason eases the next rectangular limestone block onto the open end of a partly laid upper course, before he slides it against the neighboring block. Show how the stone lies square on the lower course, the uniform wall thickness and clear space for his fingers.
 - **Detail**: One closely fitted joint between pale limestone blocks. Grazing daylight picks out the hand-dressed surface, the mineral grain and the narrow seam.
 - **Chapter**: A small building site in an olive grove with the outline of a temple chamber taking shape. Include the lead mason and a helper, level courses with a clear entrance at ground level, and loosely stacked blocks near the work.
 - **Tools**: A hand-dressed limestone sample, an iron chisel, a wooden mallet and a mason's square on a pale work surface.
-- **Finished**: A photograph from a few metres away of the chamber masonry after a day’s work. Level courses of fitted limestone blocks, a consistent wall thickness through its corners and a doorway open at ground level. Olive trees and warm earth tie it to the worksite.
+- **Finished**: The finished one-room limestone chamber seen from farther back on the entrance side. Tall ashlar walls, a stone lintel and a low tiled gable roof grow from the same footprint and base. Frame the whole building in the olive grove.
 - **History**: A shallow architectural relief of a temple entrance and the inner chamber beyond. Give the doorway and enclosing masonry the emphasis of the design.
 
 ### Hermogen
