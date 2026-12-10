@@ -38,6 +38,7 @@ const SOURCES = [
   "site/build-photos.mjs",
   "site/app/assets/homepage",
   "storybook/design/photo-generation.jsonl",
+  "storybook/design/photo-alternatives.jsonl",
   "tools/build-site.py",
 ]
 
@@ -74,7 +75,8 @@ test("without an argument the files go to site/public, under the addresses the p
   assert.equal(result.status, 0, result.stderr)
   const out = join(root, "site", "public")
   assert.ok(!existsSync(join(out, "marks", "palamedes", "hero.jpg")))
-  assert.ok(!existsSync(join(out, "marks", "palamedes", "photos", "alternatives")))
+  assert.ok(existsSync(join(out, "marks", "palamedes", "photos", "alternatives", "standort.webp")))
+  assert.ok(!existsSync(join(out, "marks", "palamedes", "photos", "alternatives", "standort.jpg")))
   for (const path of [
     ".kerameikos-site",
     "og-image.png",

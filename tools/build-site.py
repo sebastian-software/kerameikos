@@ -77,6 +77,25 @@ mark_photos = {
     for row in photo_records(ROOT / "storybook" / "design" / "photo-generation.jsonl")
 }
 home_photos = photo_records(SITE_DIR / "app" / "assets" / "homepage" / "prompts.jsonl")
+alternate_captions = json.loads((ROOT / "marks" / "alternative-photography.json").read_text())
+ALTERNATE_SIZES = {
+    "standort": (1600, 800),
+    "schulterblick": (1200, 800),
+    "austausch": (1200, 800),
+    "einsatz": (1200, 800),
+    "hochformat": (768, 1024),
+}
+alternate_photos = {}
+for row in photo_records(ROOT / "storybook" / "design" / "photo-alternatives.jsonl"):
+    slug, role = row["key"].split("/")
+    width, height = ALTERNATE_SIZES[role]
+    source = row["image"]
+    output = Path(source).with_suffix(".webp").as_posix()
+    alternate_photos.setdefault(slug, {})[output] = {
+        "source": source, "width": width, "height": height,
+        "caption": alternate_captions[slug][role],
+    }
+
 missing = [slug for _, slug, _, _ in members if slug not in products]
 if missing:
     sys.exit("products.json lacks: " + ", ".join(missing))
@@ -337,6 +356,19 @@ def page(title, description, body, source, order=None, *, mark_hero=None):
     return "---\n" + "\n".join(head) + f"\n---\n\n<!-- {note} -->\n\n" + body.strip() + "\n"
 
 
+def photo_figure(path, photo, caption, *, wide=False):
+    caption = html.escape(caption)
+    figure_class = ' class="ks-mark-photo-wide"' if wide else ""
+    width, height = photo["width"], photo["height"]
+    return (
+        f"<figure{figure_class}>\n"
+        f'<a href="{path}" aria-label="{caption}. View full image"><img src="{path}" alt="" '
+        f'width="{width}" height="{height}" loading="lazy" decoding="async" /></a>\n'
+        f"<figcaption>{caption}</figcaption>\n"
+        "</figure>"
+    )
+
+
 def photography(slug, has_hero):
     """The product's photographs, with direct links to the full-size files."""
     captions = photo_captions.get(slug, {})
@@ -347,15 +379,7 @@ def photography(slug, has_hero):
     for role, caption in captions.items():
         path = f"/marks/{slug}/photos/{role}.webp"
         photo = mark_photos[path[1:]]
-        caption = html.escape(caption)
-        figure_class = ' class="ks-mark-photo-wide"' if role in ("chapter", "tools", "finished") else ""
-        figure = (
-            f"<figure{figure_class}>\n"
-            f'<a href="{path}" aria-label="{caption}. View full image"><img src="{path}" alt="" '
-            f"""width="{photo['width']}" height="{photo['height']}" loading="lazy" decoding="async" /></a>\n"""
-            f"<figcaption>{caption}</figcaption>\n"
-            "</figure>"
-        )
+        figure = photo_figure(path, photo, caption, wide=role in ("chapter", "tools", "finished"))
         if role == "history":
             history = f'<div class="ks-mark-photos ks-mark-history">\n{figure}\n</div>\n\n'
         else:
@@ -365,6 +389,14 @@ def photography(slug, has_hero):
     hero = f"[Open the hero background](/marks/{slug}/hero.webp)\n\n" if has_hero else ""
     gallery = "\n".join(figures)
     return f'{history}## Photography\n\n<div class="ks-mark-photos">\n{gallery}\n</div>\n\n{hero}'
+
+
+def more_perspectives(slug):
+    photos = alternate_photos.get(slug, {})
+    if not photos:
+        return ""
+    gallery = "\n".join(photo_figure(f"/{path}", photo, photo["caption"]) for path, photo in photos.items())
+    return f'\n\n## More perspectives\n\n<div class="ks-mark-photos ks-mark-photos-alternate">\n{gallery}\n</div>\n'
 
 
 def pages():
@@ -383,6 +415,7 @@ def pages():
         photos = photography(slug, has_hero)
         if photos:
             text = text.replace("\n## The mark\n", f"\n{photos}## The mark\n", 1)
+        text = text.rstrip() + more_perspectives(slug)
         out[f"marks/{slug}.md"] = page(
             name, f"{motif}: {stands[0].lower() + stands[1:]}.", text, source, index,
             mark_hero=slug if has_hero else None,
@@ -473,6 +506,7 @@ def render_photos(stage):
         for role in photo_captions.get(slug, {}):
             path = f"marks/{slug}/photos/{role}.webp"
             outputs[path] = mark_photos[path]
+        outputs.update(alternate_photos.get(slug, {}))
     photos = [
         {key: row.get(key) for key in ("source", "width", "height", "crop")} | {"output": path}
         for path, row in outputs.items()

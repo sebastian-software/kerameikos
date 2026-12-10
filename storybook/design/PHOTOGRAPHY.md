@@ -44,13 +44,13 @@ and the other photographs at 1440 × 960.
 
 ## Additional viewpoints
 
-Five more scenes per product are available under
-`marks/<product>/photos/alternatives/` for future pages. The files are the
-original 2K JPEGs returned by Gemini Nano Banana 3. Wide views are
-2720 × 1530, other landscape images are 2496 × 1664, and portraits are
-1752 × 2336. Keep these files as sources and derive web sizes when a page
-uses an image. The [generation record](photo-alternatives.jsonl) maps every
-original to the exact prompt, aspect ratio, and SHA-256 checksum.
+Each mark page ends with a **More perspectives** gallery. Its five scenes
+come from the original 2K JPEGs under `marks/<product>/photos/alternatives/`.
+The site build crops the wide views to 1600 × 800 and generates WebPs at
+1200 × 800 for other landscape scenes and 768 × 1024 for portraits.
+The [generation record](photo-alternatives.jsonl) maps every original to the
+exact prompt, aspect ratio, and SHA-256 checksum. Captions are stored in
+[alternative-photography.json](../../marks/alternative-photography.json).
 
 | File | Viewpoint |
 | --- | --- |

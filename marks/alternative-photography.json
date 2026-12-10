@@ -1,0 +1,79 @@
+{
+  "palamedes": {
+    "standort": "Cranes cross above the scribe’s terrace, seen from the reed bank",
+    "schulterblick": "Proofreading the marks on an open wax tablet",
+    "austausch": "A scribe and a younger reader go over a line together",
+    "einsatz": "A boatman consults a wax tablet at the ferry landing",
+    "hochformat": "A resting stylus and tablet on the terrace wall"
+  },
+  "tereon": {
+    "standort": "The watch post above a sheltered bay at dusk",
+    "schulterblick": "A distant light across the bay, seen from beside the brazier",
+    "austausch": "The watchman points out the signal to an approaching runner",
+    "einsatz": "A second watch tends its fire across the water",
+    "hochformat": "The watchman beside the brazier as daylight fades"
+  },
+  "stentaro": {
+    "standort": "The herald raises his trumpet in a busy square",
+    "schulterblick": "From behind the herald, listeners look up at the platform",
+    "austausch": "Reading a dispatch together before the announcement",
+    "einsatz": "Stallholders pass the news on to someone who has just arrived",
+    "hochformat": "The herald with his dispatch and trumpet before the square"
+  },
+  "terminaro": {
+    "standort": "Two women sit at a table beyond a courtyard gate",
+    "schulterblick": "Turning the wax calendar so a visitor can read it",
+    "austausch": "A visitor points to a date on the calendar",
+    "einsatz": "The visitor arrives at the courtyard at the agreed time",
+    "hochformat": "Two women consult a wax calendar in the shade"
+  },
+  "gramano": {
+    "standort": "The reading desk glimpsed through the archive entrance",
+    "schulterblick": "Checking a papyrus roll and its label at the reading desk",
+    "austausch": "A visitor hands a rolled record back to the archivist",
+    "einsatz": "The archivist helps a reader find a passage in an open scroll",
+    "hochformat": "A scroll opened beside the archive shelves"
+  },
+  "curano": {
+    "standort": "The wheelwright’s yard, seen from under the work shelter",
+    "schulterblick": "The wheelwright checks a new spoke against the old ones",
+    "austausch": "An apprentice steadies the wheel as the wheelwright works",
+    "einsatz": "The repaired cart carries its load down the lane",
+    "hochformat": "The pale replacement spoke among the weathered ones"
+  },
+  "agoros": {
+    "standort": "The olive-sprig sign above a stall on the market lane",
+    "schulterblick": "Weighing olives at the market counter",
+    "austausch": "Two neighbors tighten the cords on a stall’s awning",
+    "einsatz": "Shoppers approach the stall beneath its bronze sign",
+    "hochformat": "The merchant arranges her wares under the linen awning"
+  },
+  "naos": {
+    "standort": "The roofed stone chamber among the olive trees",
+    "schulterblick": "A mason checks a limestone block with a wooden square",
+    "austausch": "Two masons sight along a cord stretched across a course",
+    "einsatz": "The doorway seen from inside the roofed chamber",
+    "hochformat": "The mason dresses a stone beside the unfinished wall"
+  },
+  "hermogen": {
+    "standort": "The architect’s drafting bench beside a colonnade under construction",
+    "schulterblick": "An architect checks a column plan with a straightedge",
+    "austausch": "The architect and a builder compare measurements on the plan",
+    "einsatz": "Marking the next column position on the stone base",
+    "hochformat": "Drawing an arc next to an unfinished column drum"
+  },
+  "talros": {
+    "standort": "A boat approaches the quay in a sheltered harbor",
+    "schulterblick": "The harbor keeper watches the boat’s approach from the quay",
+    "austausch": "A sailor hands a mooring line to the harbor keeper",
+    "einsatz": "The crew unloads terracotta vessels onto the quay",
+    "hochformat": "The harbor keeper beside a rope-wrapped mooring post"
+  },
+  "cassia": {
+    "standort": "A pottery workshop opens onto a quiet lane",
+    "schulterblick": "Following the ochre band around a dark amphora",
+    "austausch": "Two potters examine a pigment sample in the doorway",
+    "einsatz": "A drink poured from the amphora at a courtyard table",
+    "hochformat": "A vase painter at her bench in soft window light"
+  }
+}
