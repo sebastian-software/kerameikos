@@ -35,6 +35,9 @@ const SOURCES = [
   "theme",
   "brands",
   "site/og-image.png",
+  "site/build-photos.mjs",
+  "site/app/assets/homepage",
+  "storybook/design/photo-generation.jsonl",
   "tools/build-site.py",
 ]
 
@@ -42,6 +45,7 @@ let root
 before(() => {
   root = mkdtempSync(join(tmpdir(), "kerameikos-site-"))
   for (const path of SOURCES) cpSync(join(REPO, path), join(root, path), { recursive: true })
+  symlinkSync(join(REPO, "site", "node_modules"), join(root, "site", "node_modules"), "dir")
 })
 after(() => rmSync(root, { recursive: true, force: true }))
 
@@ -69,9 +73,13 @@ test("without an argument the files go to site/public, under the addresses the p
   const result = build()
   assert.equal(result.status, 0, result.stderr)
   const out = join(root, "site", "public")
+  assert.ok(!existsSync(join(out, "marks", "palamedes", "hero.jpg")))
+  assert.ok(!existsSync(join(out, "marks", "palamedes", "photos", "alternatives")))
   for (const path of [
     ".kerameikos-site",
     "og-image.png",
+    "homepage/hero-toepferviertel.webp",
+    "homepage/idee-figur-bei-der-arbeit.webp",
     "favicon.ico",
     "icon.svg",
     "apple-touch-icon.png",
@@ -234,7 +242,7 @@ test("every page has front matter, and no link still points into the repository"
   for (const { slug } of family.products) {
     const text = readFileSync(join(app, "routes", "marks", `${slug}.md`), "utf8")
     const hero = join(out, "marks", slug, "hero.webp")
-    if (existsSync(join(root, "marks", slug, "hero.webp"))) {
+    if (existsSync(join(root, "marks", slug, "hero.jpg"))) {
       assert.match(text, new RegExp(`^markHero: "${slug}"$`, "m"), slug)
       assert.ok(existsSync(hero), `${slug} hero image`)
       assert.ok(!text.includes(`/marks/${slug}/mark-on-dark.svg`), `${slug} duplicate mark`)

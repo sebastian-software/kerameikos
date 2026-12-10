@@ -24,7 +24,9 @@ test("every export points at a file", () => {
 test("the package holds the exports, every mark with its icons, and no working files", () => {
   const result = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: REPO, encoding: "utf8" })
   assert.equal(result.status, 0, result.stderr)
-  const packed = new Set(JSON.parse(result.stdout)[0].files.map((file) => file.path))
+  const packages = JSON.parse(result.stdout)
+  const metadata = Array.isArray(packages) ? packages[0] : packages[manifest.name]
+  const packed = new Set(metadata.files.map((file) => file.path))
   for (const path of targets) assert.ok(packed.has(path.replace(/^\.\//, "")), `${path} is not packed`)
   for (const product of Object.keys(JSON.parse(readFileSync(join(REPO, "products.json"), "utf8")))) {
     for (const file of ["mark.svg", "mark-small-on-dark.svg", "lockup.svg", "icons/favicon.ico", "png/mark.png"]) {
@@ -34,4 +36,6 @@ test("the package holds the exports, every mark with its icons, and no working f
   assert.ok(packed.has("brands/sebastian-software.svg"))
   const stray = [...packed].filter((path) => /drawing|\.py$|^tools\/|^frame\/|^site\//.test(path))
   assert.deepEqual(stray, [])
+  const photos = [...packed].filter((path) => /^marks\/[^/]+\/(photos\/|hero\.)/.test(path))
+  assert.deepEqual(photos, [])
 })

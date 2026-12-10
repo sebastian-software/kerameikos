@@ -165,8 +165,9 @@ The page at https://kerameikos.design/ is an [Ardo](https://ardo-docs.dev) site 
 `site/public/`, the products and the palette as data, and the Markdown pages made from
 `DESIGN.md`, this file, and each mark's page.
 
-The mark pages use `marks/<product>/hero.webp` and embed the full-size WebPs under
-`marks/<product>/photos/` with captions from `marks/photography.json`.
+The site build renders WebPs from the original photos in the repository. The mark pages
+use `/marks/<product>/hero.webp` and embed the WebPs under `/marks/<product>/photos/`,
+with captions from `marks/photography.json`.
 The [photography archive](storybook/design/PHOTOGRAPHY.md) records the series and prompts.
 
 ```sh

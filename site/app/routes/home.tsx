@@ -16,7 +16,6 @@ import {
   Workshop,
 } from "kerameikos/react"
 
-import ideaPhoto from "../assets/homepage/idee-figur-bei-der-arbeit.webp"
 import { Mark } from "../components/Mark"
 import { ProductPlate } from "../components/Product"
 import { palette, products } from "../family"
@@ -148,7 +147,7 @@ export default function HomePage() {
             />
             <img
               className="ks-idea-photo"
-              src={ideaPhoto}
+              src="/homepage/idee-figur-bei-der-arbeit.webp"
               alt="A vase painter brushes the figure of a craftsperson onto a dark clay vessel."
               width={1440}
               height={960}

@@ -6,13 +6,14 @@ light, limestone and matte clay.
 
 | Asset | Placement |
 | --- | --- |
-| [Potters’ quarter](hero-toepferviertel.webp) | Desktop light-theme hero background. The left stays clear for the heading and introduction. |
-| [Workshop](hero-werkstatt.webp) | A quieter hero alternative with a single vessel at the far edge. |
-| [A figure at work](idee-figur-bei-der-arbeit.webp) | A painter applying a figure to a vessel, alongside the explanation of the marks. |
-| [Bronze accent](palette-matter-bronzeakzent.webp) | A close view of clay, dark slip and one ochre detail for the palette story. |
-| [Drawing a circle](rahmen-geometrie.webp) | An optional workshop photograph alongside the actual ring diagram. |
-| [Stone and line](schrift-stein-und-linie.webp) | A carved form to accompany a live Cinzel Hellenic specimen. |
+| [Potters’ quarter](hero-toepferviertel.jpg) | Desktop light-theme hero background. The left stays clear for the heading and introduction. |
+| [Workshop](hero-werkstatt.jpg) | A quieter hero alternative with a single vessel at the far edge. |
+| [A figure at work](idee-figur-bei-der-arbeit.png) | A painter applying a figure to a vessel, alongside the explanation of the marks. |
+| [Bronze accent](palette-matter-bronzeakzent.jpg) | A close view of clay, dark slip and one ochre detail for the palette story. |
+| [Drawing a circle](rahmen-geometrie.jpg) | An optional workshop photograph alongside the actual ring diagram. |
+| [Stone and line](schrift-stein-und-linie.jpg) | A carved form to accompany a live Cinzel Hellenic specimen. |
 
-The hero assets are 1920 × 960 WebPs cropped from 16:9 originals. The
-editorial assets are 1440 × 960. The [generation record](prompts.jsonl) gives
-the Gemini Nano Banana 3 prompts, original aspect ratios and source hashes.
+The site build produces 1920 × 960 hero WebPs and 1440 × 960 editorial
+WebPs from these source files. The [generation record](prompts.jsonl) records
+the Gemini prompts and source hashes. The vase painter uses the approved
+retouched PNG. Its [Gemini JPEG](idee-figur-bei-der-arbeit.jpg) is also archived.

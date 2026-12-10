@@ -6,7 +6,7 @@ The overview page is an Ardo site (site/, built with `ardo build`). This script 
 
   site/public/                     every file the page offers, under its public address: the marks
                                    with their icons and PNG files, a brand package (zip) per product,
-                                   the theme, the typeface, the frame, the company logos,
+                                   the rendered photographs, theme, typeface, frame, company logos,
                                    products.json, and the picture a shared link shows
   site/app/generated/family.json   the products, their files, and the palette, for the home page
   site/app/routes/marks/<slug>.md  each mark's idea and history, from marks/<slug>/README.md
@@ -15,7 +15,8 @@ The overview page is an Ardo site (site/, built with `ardo build`). This script 
 
 The products and their motifs come from the members table in README.md, so a new member appears
 once it is listed there; their links and status come from products.json. The public directory is
-replaced as a whole and only if this script wrote it. Needs only the Python standard library.
+replaced as a whole and only if this script wrote it. Photo rendering uses Node.js and sharp
+from the site dependencies.
 """
 import html
 import json
@@ -23,6 +24,7 @@ import os
 import re
 import secrets
 import shutil
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -48,6 +50,7 @@ GENERATED_TOP_LEVEL = {
     "brands",
     "marks",
     "packages",
+    "homepage",
 }
 REPO = "https://github.com/sebastian-software/kerameikos"
 SITE = "https://kerameikos.design/"
@@ -63,15 +66,17 @@ if not members:
 
 products = json.loads((ROOT / "products.json").read_text())
 photo_captions = json.loads((ROOT / "marks" / "photography.json").read_text())
-PHOTO_HEIGHTS = {
-    "lead": 960,
-    "action": 960,
-    "detail": 1080,
-    "chapter": 720,
-    "tools": 960,
-    "finished": 960,
-    "history": 960,
+
+
+def photo_records(path):
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+mark_photos = {
+    row["asset"]: row
+    for row in photo_records(ROOT / "storybook" / "design" / "photo-generation.jsonl")
 }
+home_photos = photo_records(SITE_DIR / "app" / "assets" / "homepage" / "prompts.jsonl")
 missing = [slug for _, slug, _, _ in members if slug not in products]
 if missing:
     sys.exit("products.json lacks: " + ", ".join(missing))
@@ -297,19 +302,14 @@ def site_link(target, source_dir):
 
 def public_path(path):
     """Whether the site serves this repository file under the same path."""
+    if path in mark_photos:
+        return True
     file = ROOT / path
     if not file.is_file():
         return False
     parts = Path(path).parts
     if parts[0] == "marks" and len(parts) >= 3 and parts[1] in products:
-        return (
-            len(parts) == 3 and (file.suffix == ".svg" or file.name == "hero.webp")
-            or parts[2] in ("icons", "png")
-            or (
-                len(parts) == 4 and parts[2] == "photos" and file.suffix == ".webp"
-                and file.stem in photo_captions.get(parts[1], {})
-            )
-        )
+        return (len(parts) == 3 and file.suffix == ".svg") or parts[2] in ("icons", "png")
     if parts[0] in ("theme", "brands", "frame"):
         return file.suffix not in (".md", ".png")
     return path in ("OFL.txt", "products.json", "CinzelHellenic-Regular.woff2", "CinzelHellenic-Regular.ttf")
@@ -345,16 +345,14 @@ def photography(slug, has_hero):
     history = ""
     figures = []
     for role, caption in captions.items():
-        if role not in PHOTO_HEIGHTS:
-            continue
-        height = PHOTO_HEIGHTS[role]
         path = f"/marks/{slug}/photos/{role}.webp"
+        photo = mark_photos[path[1:]]
         caption = html.escape(caption)
         figure_class = ' class="ks-mark-photo-wide"' if role in ("chapter", "tools", "finished") else ""
         figure = (
             f"<figure{figure_class}>\n"
             f'<a href="{path}" aria-label="{caption}. View full image"><img src="{path}" alt="" '
-            f'width="1440" height="{height}" loading="lazy" decoding="async" /></a>\n'
+            f"""width="{photo['width']}" height="{photo['height']}" loading="lazy" decoding="async" /></a>\n"""
             f"<figcaption>{caption}</figcaption>\n"
             "</figure>"
         )
@@ -375,7 +373,7 @@ def pages():
     for index, (name, slug, motif, stands) in enumerate(members, start=1):
         source = f"marks/{slug}/README.md"
         text = rewrite_links((ROOT / source).read_text(), f"marks/{slug}")
-        has_hero = (ROOT / "marks" / slug / "hero.webp").is_file()
+        has_hero = f"marks/{slug}/hero.webp" in mark_photos
         # A photographed header includes the mark. Other pages open with the mark on its paper disc.
         mark = "" if has_hero else (
             f"![The {name} mark: {motif[0].lower() + motif[1:]}](/marks/{slug}/mark-on-dark.svg)\n\n"
@@ -465,6 +463,26 @@ def ensure_safe_destination(out):
         )
 
 
+def render_photos(stage):
+    """Derive the public WebPs at their existing URLs and published dimensions."""
+    outputs = {f"homepage/{row['file']}": row for row in home_photos}
+    for _, slug, _, _ in members:
+        hero = f"marks/{slug}/hero.webp"
+        if hero in mark_photos:
+            outputs[hero] = mark_photos[hero]
+        for role in photo_captions.get(slug, {}):
+            path = f"marks/{slug}/photos/{role}.webp"
+            outputs[path] = mark_photos[path]
+    photos = [
+        {key: row.get(key) for key in ("source", "width", "height", "crop")} | {"output": path}
+        for path, row in outputs.items()
+    ]
+    subprocess.run(
+        ["node", str(SITE_DIR / "build-photos.mjs"), str(stage)],
+        input=json.dumps(photos), text=True, cwd=ROOT, check=True,
+    )
+
+
 def populate(stage):
     """Write every public file into an isolated staging directory."""
     shutil.copy2(SITE_DIR / "og-image.png", stage / "og-image.png")
@@ -479,16 +497,11 @@ def populate(stage):
         dst.mkdir(parents=True)
         for f in src.glob("*.svg"):
             shutil.copy2(f, dst / f.name)
-        if (src / "hero.webp").is_file():
-            shutil.copy2(src / "hero.webp", dst / "hero.webp")
-        for role in photo_captions.get(slug, {}):
-            photo_dir = dst / "photos"
-            photo_dir.mkdir(exist_ok=True)
-            shutil.copy2(src / "photos" / f"{role}.webp", photo_dir / f"{role}.webp")
         for sub in ("icons", "png"):
             if (src / sub).exists():
                 shutil.copytree(src / sub, dst / sub)
         package(name, slug, stage)
+    render_photos(stage)
     # The favicon of the page is the first member's, under the addresses browsers ask for.
     first = members[0][1]
     for icon in ("favicon.ico", "apple-touch-icon.png"):
