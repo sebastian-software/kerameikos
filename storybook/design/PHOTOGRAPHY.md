@@ -41,6 +41,24 @@ The model delivers hero and chapter artwork at 16:9. Crop it to 2:1 at
 1774 × 887 and 1440 × 720 respectively. Publish the details at 1440 × 1080
 and the other photographs at 1440 × 960.
 
+## Additional viewpoints
+
+Five more scenes per product are available under
+`marks/<product>/photos/alternatives/` for future pages. The files are the
+original 2K JPEGs returned by Gemini Nano Banana 3. Wide views are
+2720 × 1530, other landscape images are 2496 × 1664, and portraits are
+1752 × 2336. Keep these files as sources and derive web sizes when a page
+uses an image. The [generation record](photo-alternatives.jsonl) maps every
+original to the exact prompt, aspect ratio, and SHA-256 checksum.
+
+| File | Viewpoint |
+| --- | --- |
+| `standort.jpg` | Wide view that establishes the place |
+| `schulterblick.jpg` | Over-the-shoulder view of the work |
+| `austausch.jpg` | People collaborating or exchanging information |
+| `einsatz.jpg` | The object or place in use |
+| `hochformat.jpg` | Portrait crop for a narrow column |
+
 The sections below record the earlier ImageGen rounds and the historical
 references behind the motifs.
 
