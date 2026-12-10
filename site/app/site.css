@@ -42,66 +42,39 @@
   margin-bottom: 1.5rem;
 }
 
-/* Hero: the statement beside one mark shown at the size it is drawn for. */
+/* Hero: the introduction against the potters’ quarter. */
 .ks-hero {
   padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3rem);
 }
-.ks-hero-grid {
-  display: grid;
-  gap: 3rem;
-  align-items: center;
-}
-.ks-hero-text .kr-display {
+.ks-hero-intro .kr-display {
   max-inline-size: 48rem;
   margin-top: 1.25rem;
   font-size: var(--kr-text-headline);
 }
 @media (min-width: 75rem) {
-  .ks-hero-text .kr-display {
+  .ks-hero-intro .kr-display {
     font-size: 3.375rem;
   }
 }
-.ks-hero-text .kr-lede {
+.ks-hero-intro .kr-lede {
   margin-top: 1.5rem;
 }
-.ks-hero-figure {
-  justify-self: center;
-  width: 100%;
-  max-width: 21rem;
-  margin: 0;
-}
-.ks-hero-figure a {
-  display: block;
-  width: min(100%, 16rem);
-  margin-inline: auto;
-}
-.ks-hero-figure img {
-  width: 100%;
-  aspect-ratio: 1;
-}
-.ks-hero-figure figcaption,
 .ks-sizes figcaption {
   margin-top: 1rem;
   color: var(--kr-ink-2);
   font-size: 0.9375rem;
 }
-.ks-hero-figure figcaption {
-  text-align: center;
-}
-.ks-hero-figure .kr-label,
 .ks-sizes .kr-label,
 .ks-motif .kr-label {
   margin-right: 0.35rem;
   color: var(--kr-accent);
 }
 @media (min-width: 60rem) {
-  .ks-hero-grid {
+  .ks-hero-intro {
     position: relative;
     isolation: isolate;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
-    gap: 4rem;
   }
-  .ks-hero-grid::before {
+  .ks-hero-intro::before {
     content: "";
     display: var(--kr-if-light, block);
     position: absolute;
@@ -109,11 +82,8 @@
     inset: -2rem 0 -1.5rem;
     background: url("./assets/homepage/hero-toepferviertel.webp") right center / cover no-repeat;
     mask-image: radial-gradient(ellipse 66% 51% at 86% 50%, #000 32%, transparent 98%);
-    opacity: 0.64;
+    opacity: 0.86;
     pointer-events: none;
-  }
-  .ks-hero-figure .kr-only-light {
-    background: radial-gradient(circle closest-side, var(--kr-mark-paper) 96%, transparent 97%);
   }
 }
 

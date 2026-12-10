@@ -6,7 +6,7 @@ light, limestone and matte clay.
 
 | Asset | Placement |
 | --- | --- |
-| [Potters’ quarter](hero-toepferviertel.webp) | Desktop light-theme hero background. The left stays clear for the live heading and the product mark sits on a paper disc. |
+| [Potters’ quarter](hero-toepferviertel.webp) | Desktop light-theme hero background. The left stays clear for the heading and introduction. |
 | [Workshop](hero-werkstatt.webp) | A quieter hero alternative with a single vessel at the far edge. |
 | [A figure at work](idee-figur-bei-der-arbeit.webp) | A painter applying a figure to a vessel, alongside the explanation of the marks. |
 | [Bronze accent](palette-matter-bronzeakzent.webp) | A close view of clay, dark slip and one ochre detail for the palette story. |

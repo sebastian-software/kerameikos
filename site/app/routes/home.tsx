@@ -108,33 +108,23 @@ export default function HomePage() {
     <div className="kr-page ks-home">
       <Band as="div" wrap={false} className="ks-hero">
         <ArdoContentContainer>
-          <div className="ks-hero-grid">
-            <div className="ks-hero-text">
-              <Eyebrow>Sebastian Software · The Greek product family</Eyebrow>
-              <Headline level={1} size="display">
-                {count} products, one potters’ quarter
-              </Headline>
-              <Lede>
-                Each of our products with an ancient-Greek name carries a figure from the Greek world at work, drawn
-                like the painting on a vase: navy on paper, one bronze accent, one shared ring. The Kerameikos was
-                the quarter of Athens where those vases were made. This is ours: the marks, the typeface, the
-                palette, and the building blocks of the family’s websites.
-              </Lede>
-              <p className="ks-actions">
-                <Action href="#family">Meet the family</Action>
-                <Action variant="quiet" href="/guide/theme/">
-                  Use the theme
-                </Action>
-              </p>
-            </div>
-            <figure className="ks-hero-figure">
-              <a href={`#${featured.slug}`} aria-label={`${featured.name}, the first of the family`}>
-                <Mark slug={featured.slug} eager />
-              </a>
-              <figcaption>
-                <span className="kr-label">{featured.name}</span> {featured.motif}: {featured.stands}.
-              </figcaption>
-            </figure>
+          <div className="ks-hero-intro">
+            <Eyebrow>Sebastian Software · The Greek product family</Eyebrow>
+            <Headline level={1} size="display">
+              {count} products, one potters’ quarter
+            </Headline>
+            <Lede>
+              Each of our products with an ancient-Greek name carries a figure from the Greek world at work, drawn
+              like the painting on a vase: navy on paper, one bronze accent, one shared ring. The Kerameikos was
+              the quarter of Athens where those vases were made. This is ours: the marks, the typeface, the
+              palette, and the building blocks of the family’s websites.
+            </Lede>
+            <p className="ks-actions">
+              <Action href="#family">Meet the family</Action>
+              <Action variant="quiet" href="/guide/theme/">
+                Use the theme
+              </Action>
+            </p>
           </div>
           <nav className="ks-frieze" aria-label="Products" style={{ "--ks-count": products.length } as CSSProperties}>
             {products.map((product) => (
