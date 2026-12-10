@@ -42,50 +42,48 @@
   margin-bottom: 1.5rem;
 }
 
-/* Hero: the statement beside one mark shown at the size it is drawn for. */
+/* Hero: the introduction against the potters’ quarter. */
 .ks-hero {
   padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3rem);
 }
-.ks-hero-grid {
-  display: grid;
-  gap: 3rem;
-  align-items: center;
-}
-.ks-hero-text .kr-display {
+.ks-hero-intro .kr-display {
+  max-inline-size: 48rem;
   margin-top: 1.25rem;
+  font-size: var(--kr-text-headline);
 }
-.ks-hero-text .kr-lede {
+@media (min-width: 75rem) {
+  .ks-hero-intro .kr-display {
+    font-size: 3.375rem;
+  }
+}
+.ks-hero-intro .kr-lede {
   margin-top: 1.5rem;
 }
-.ks-hero-figure {
-  justify-self: center;
-  width: 100%;
-  max-width: 26rem;
-  margin: 0;
-}
-.ks-hero-figure img {
-  width: 100%;
-  aspect-ratio: 1;
-}
-.ks-hero-figure figcaption,
 .ks-sizes figcaption {
   margin-top: 1rem;
   color: var(--kr-ink-2);
   font-size: 0.9375rem;
 }
-.ks-hero-figure figcaption {
-  text-align: center;
-}
-.ks-hero-figure .kr-label,
 .ks-sizes .kr-label,
 .ks-motif .kr-label {
   margin-right: 0.35rem;
   color: var(--kr-accent);
 }
 @media (min-width: 60rem) {
-  .ks-hero-grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 4rem;
+  .ks-hero-intro {
+    position: relative;
+    isolation: isolate;
+  }
+  .ks-hero-intro::before {
+    content: "";
+    display: var(--kr-if-light, block);
+    position: absolute;
+    z-index: -1;
+    inset: -2rem 0 -1.5rem;
+    background: url("./assets/homepage/hero-toepferviertel.webp") right center / cover no-repeat;
+    mask-image: radial-gradient(ellipse 66% 51% at 86% 50%, #000 32%, transparent 98%);
+    opacity: 0.86;
+    pointer-events: none;
   }
 }
 
@@ -139,7 +137,29 @@
   }
 }
 
-/* The idea: a ledger of what the marks have taught, one row per lesson. */
+/* The idea: the pottery scene beside the introduction, then the lessons. */
+.ks-idea-intro {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.ks-idea-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ks-idea-intro + .ks-ledger {
+  margin-top: 2.5rem;
+}
+@media (min-width: 54rem) {
+  .ks-idea-intro {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+  .ks-idea-photo {
+    width: min(100%, 34rem);
+    justify-self: end;
+  }
+}
 .ks-ledger {
   max-width: 64rem;
   margin-bottom: 0;

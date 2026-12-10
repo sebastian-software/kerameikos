@@ -16,6 +16,7 @@ import {
   Workshop,
 } from "kerameikos/react"
 
+import ideaPhoto from "../assets/homepage/idee-figur-bei-der-arbeit.webp"
 import { Mark } from "../components/Mark"
 import { ProductPlate } from "../components/Product"
 import { palette, products } from "../family"
@@ -107,33 +108,23 @@ export default function HomePage() {
     <div className="kr-page ks-home">
       <Band as="div" wrap={false} className="ks-hero">
         <ArdoContentContainer>
-          <div className="ks-hero-grid">
-            <div className="ks-hero-text">
-              <Eyebrow>Sebastian Software · The Greek product family</Eyebrow>
-              <Headline level={1} size="display">
-                {count} products, one potters’ quarter
-              </Headline>
-              <Lede>
-                Each of our products with an ancient-Greek name carries a figure from the Greek world at work, drawn
-                like the painting on a vase: navy on paper, one bronze accent, one shared ring. The Kerameikos was
-                the quarter of Athens where those vases were made. This is ours: the marks, the typeface, the
-                palette, and the building blocks of the family’s websites.
-              </Lede>
-              <p className="ks-actions">
-                <Action href="#family">Meet the family</Action>
-                <Action variant="quiet" href="/guide/theme/">
-                  Use the theme
-                </Action>
-              </p>
-            </div>
-            <figure className="ks-hero-figure">
-              <a href={`#${featured.slug}`} aria-label={`${featured.name}, the first of the family`}>
-                <Mark slug={featured.slug} eager />
-              </a>
-              <figcaption>
-                <span className="kr-label">{featured.name}</span> {featured.motif}: {featured.stands}.
-              </figcaption>
-            </figure>
+          <div className="ks-hero-intro">
+            <Eyebrow>Sebastian Software · The Greek product family</Eyebrow>
+            <Headline level={1} size="display">
+              {count} products, one potters’ quarter
+            </Headline>
+            <Lede>
+              Each of our products with an ancient-Greek name carries a figure from the Greek world at work, drawn
+              like the painting on a vase: navy on paper, one bronze accent, one shared ring. The Kerameikos was
+              the quarter of Athens where those vases were made. This is ours: the marks, the typeface, the
+              palette, and the building blocks of the family’s websites.
+            </Lede>
+            <p className="ks-actions">
+              <Action href="#family">Meet the family</Action>
+              <Action variant="quiet" href="/guide/theme/">
+                Use the theme
+              </Action>
+            </p>
           </div>
           <nav className="ks-frieze" aria-label="Products" style={{ "--ks-count": products.length } as CSSProperties}>
             {products.map((product) => (
@@ -148,12 +139,23 @@ export default function HomePage() {
 
       <Band tone="parchment" wrap={false} aria-labelledby="idea">
         <ArdoContentContainer>
-          <BandHeader
-            id="idea"
-            kicker="The idea"
-            title="A figure at work, older than software"
-            lede="Each product is named after a figure or a word from the ancient Greek world. Its mark shows that figure, or a scene from its story: something that stands for what the product does."
-          />
+          <div className="ks-idea-intro">
+            <BandHeader
+              id="idea"
+              kicker="The idea"
+              title="A figure at work, older than software"
+              lede="Each product is named after a figure or a word from the ancient Greek world. Its mark shows that figure, or a scene from its story: something that stands for what the product does."
+            />
+            <img
+              className="ks-idea-photo"
+              src={ideaPhoto}
+              alt="A vase painter brushes the figure of a craftsperson onto a dark clay vessel."
+              width={1440}
+              height={960}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <ol className="ks-ledger">
             {LESSONS.map((lesson, index) => (
               <li key={lesson.title}>
