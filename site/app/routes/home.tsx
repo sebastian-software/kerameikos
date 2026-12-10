@@ -16,6 +16,7 @@ import {
   Workshop,
 } from "kerameikos/react"
 
+import ideaPhoto from "../assets/homepage/idee-figur-bei-der-arbeit.webp"
 import { Mark } from "../components/Mark"
 import { ProductPlate } from "../components/Product"
 import { palette, products } from "../family"
@@ -148,12 +149,23 @@ export default function HomePage() {
 
       <Band tone="parchment" wrap={false} aria-labelledby="idea">
         <ArdoContentContainer>
-          <BandHeader
-            id="idea"
-            kicker="The idea"
-            title="A figure at work, older than software"
-            lede="Each product is named after a figure or a word from the ancient Greek world. Its mark shows that figure, or a scene from its story: something that stands for what the product does."
-          />
+          <div className="ks-idea-intro">
+            <BandHeader
+              id="idea"
+              kicker="The idea"
+              title="A figure at work, older than software"
+              lede="Each product is named after a figure or a word from the ancient Greek world. Its mark shows that figure, or a scene from its story: something that stands for what the product does."
+            />
+            <img
+              className="ks-idea-photo"
+              src={ideaPhoto}
+              alt="A vase painter brushes the figure of a craftsperson onto a dark clay vessel."
+              width={1440}
+              height={960}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <ol className="ks-ledger">
             {LESSONS.map((lesson, index) => (
               <li key={lesson.title}>
