@@ -218,7 +218,7 @@ test("the palette lists every token of the theme with both values and a use", ()
 })
 
 test("every page has front matter, and no link still points into the repository", () => {
-  const { app, pages, family } = sources()
+  const { app, pages, family, public: out } = sources()
   assert.ok(pages.includes("guide/style-guide.md"))
   assert.ok(pages.includes("guide/frame.md"))
   assert.ok(pages.includes("guide/theme.md"))
@@ -231,8 +231,18 @@ test("every page has front matter, and no link still points into the repository"
       assert.match(target, /^(https?:\/\/|\/|#)/, `${page} links to ${target}`)
     }
   }
+  for (const { slug } of family.products) {
+    const text = readFileSync(join(app, "routes", "marks", `${slug}.md`), "utf8")
+    const hero = join(out, "marks", slug, "hero.webp")
+    if (existsSync(join(root, "marks", slug, "hero.webp"))) {
+      assert.match(text, new RegExp(`^markHero: "${slug}"$`, "m"), slug)
+      assert.ok(existsSync(hero), `${slug} hero image`)
+      assert.ok(!text.includes(`/marks/${slug}/mark-on-dark.svg`), `${slug} duplicate mark`)
+    } else {
+      assert.ok(text.includes(`/marks/${slug}/mark-on-dark.svg`), `${slug} standalone mark`)
+    }
+  }
   const tereon = readFileSync(join(app, "routes", "marks", "tereon.md"), "utf8")
-  assert.match(tereon, /# Tereon\n\n!\[The Tereon mark: [^\]]+\]\(\/marks\/tereon\/mark-on-dark\.svg\)/)
   assert.match(tereon, /github\.com\/sebastian-software\/kerameikos\/blob\/main\/tools\/trace-mark\.py/)
   const style = readFileSync(join(app, "routes", "guide", "style-guide.md"), "utf8")
   assert.match(style, /\]\(\/guide\/frame\/\)/)

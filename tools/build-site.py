@@ -17,6 +17,7 @@ The products and their motifs come from the members table in README.md, so a new
 once it is listed there; their links and status come from products.json. The public directory is
 replaced as a whole and only if this script wrote it. Needs only the Python standard library.
 """
+import html
 import json
 import os
 import re
@@ -61,6 +62,16 @@ if not members:
     sys.exit("no members found in README.md")
 
 products = json.loads((ROOT / "products.json").read_text())
+photo_captions = json.loads((ROOT / "marks" / "photography.json").read_text())
+PHOTO_HEIGHTS = {
+    "lead": 960,
+    "action": 960,
+    "detail": 1080,
+    "chapter": 720,
+    "tools": 960,
+    "finished": 960,
+    "history": 960,
+}
 missing = [slug for _, slug, _, _ in members if slug not in products]
 if missing:
     sys.exit("products.json lacks: " + ", ".join(missing))
@@ -291,7 +302,14 @@ def public_path(path):
         return False
     parts = Path(path).parts
     if parts[0] == "marks" and len(parts) >= 3 and parts[1] in products:
-        return file.suffix == ".svg" and len(parts) == 3 or parts[2] in ("icons", "png")
+        return (
+            len(parts) == 3 and (file.suffix == ".svg" or file.name == "hero.webp")
+            or parts[2] in ("icons", "png")
+            or (
+                len(parts) == 4 and parts[2] == "photos" and file.suffix == ".webp"
+                and file.stem in photo_captions.get(parts[1], {})
+            )
+        )
     if parts[0] in ("theme", "brands", "frame"):
         return file.suffix not in (".md", ".png")
     return path in ("OFL.txt", "products.json", "CinzelHellenic-Regular.woff2", "CinzelHellenic-Regular.ttf")
@@ -306,15 +324,49 @@ def rewrite_links(text, source_dir):
     )
 
 
-def page(title, description, body, source, order=None):
+def page(title, description, body, source, order=None, *, mark_hero=None):
     """A Markdown page for Ardo: front matter, a note that it is generated, and the text."""
     head = [f"title: {json.dumps(title)}", f"description: {json.dumps(description)}"]
     if order is not None:
         head.append(f"order: {order}")
+    if mark_hero is not None:
+        head.append(f"markHero: {json.dumps(mark_hero)}")
     # The page is a copy; "Edit this page" and its date would point at the copy.
     head += ["editLink: false", "lastUpdated: false"]
     note = GENERATED_NOTE.format(source=source)
     return "---\n" + "\n".join(head) + f"\n---\n\n<!-- {note} -->\n\n" + body.strip() + "\n"
+
+
+def photography(slug, has_hero):
+    """The product's photographs, with direct links to the full-size files."""
+    captions = photo_captions.get(slug, {})
+    if not captions:
+        return ""
+    history = ""
+    figures = []
+    for role, caption in captions.items():
+        if role not in PHOTO_HEIGHTS:
+            continue
+        height = PHOTO_HEIGHTS[role]
+        path = f"/marks/{slug}/photos/{role}.webp"
+        caption = html.escape(caption)
+        figure_class = ' class="ks-mark-photo-wide"' if role in ("chapter", "tools", "finished") else ""
+        figure = (
+            f"<figure{figure_class}>\n"
+            f'<a href="{path}" aria-label="{caption}. View full image"><img src="{path}" alt="" '
+            f'width="1440" height="{height}" loading="lazy" decoding="async" /></a>\n'
+            f"<figcaption>{caption}</figcaption>\n"
+            "</figure>"
+        )
+        if role == "history":
+            history = f'<div class="ks-mark-photos ks-mark-history">\n{figure}\n</div>\n\n'
+        else:
+            figures.append(figure)
+    if not figures:
+        return history
+    hero = f"[Open the hero background](/marks/{slug}/hero.webp)\n\n" if has_hero else ""
+    gallery = "\n".join(figures)
+    return f'{history}## Photography\n\n<div class="ks-mark-photos">\n{gallery}\n</div>\n\n{hero}'
 
 
 def pages():
@@ -323,13 +375,20 @@ def pages():
     for index, (name, slug, motif, stands) in enumerate(members, start=1):
         source = f"marks/{slug}/README.md"
         text = rewrite_links((ROOT / source).read_text(), f"marks/{slug}")
-        # The mark itself opens its page, with its paper disc, so that it also stands on a dark page.
-        figure = (
+        has_hero = (ROOT / "marks" / slug / "hero.webp").is_file()
+        # A photographed header includes the mark. Other pages open with the mark on its paper disc.
+        mark = "" if has_hero else (
             f"![The {name} mark: {motif[0].lower() + motif[1:]}](/marks/{slug}/mark-on-dark.svg)\n\n"
-            f"[Brand package (.zip)](/packages/{slug}.zip) · [All files of {name}](/#{slug})\n\n"
         )
-        text = re.sub(r"\A(# .+\n\n)", lambda m: m.group(1) + figure, text, count=1)
-        out[f"marks/{slug}.md"] = page(name, f"{motif}: {stands[0].lower() + stands[1:]}.", text, source, index)
+        downloads = f"[Brand package (.zip)](/packages/{slug}.zip) · [All files of {name}](/#{slug})\n\n"
+        text = re.sub(r"\A(# .+\n\n)", lambda m: m.group(1) + mark + downloads, text, count=1)
+        photos = photography(slug, has_hero)
+        if photos:
+            text = text.replace("\n## The mark\n", f"\n{photos}## The mark\n", 1)
+        out[f"marks/{slug}.md"] = page(
+            name, f"{motif}: {stands[0].lower() + stands[1:]}.", text, source, index,
+            mark_hero=slug if has_hero else None,
+        )
     out["marks/index.md"] = page(
         "The marks",
         "The idea behind each mark and what was tried and dropped on the way.",
@@ -415,13 +474,20 @@ def populate(stage):
     shutil.copytree(ROOT / "theme", stage / "theme")
     shutil.copytree(ROOT / "brands", stage / "brands", ignore=shutil.ignore_patterns("*.md"))
     for name, slug, _, _ in members:
+        src = ROOT / "marks" / slug
         dst = stage / "marks" / slug
         dst.mkdir(parents=True)
-        for f in (ROOT / "marks" / slug).glob("*.svg"):
+        for f in src.glob("*.svg"):
             shutil.copy2(f, dst / f.name)
+        if (src / "hero.webp").is_file():
+            shutil.copy2(src / "hero.webp", dst / "hero.webp")
+        for role in photo_captions.get(slug, {}):
+            photo_dir = dst / "photos"
+            photo_dir.mkdir(exist_ok=True)
+            shutil.copy2(src / "photos" / f"{role}.webp", photo_dir / f"{role}.webp")
         for sub in ("icons", "png"):
-            if (ROOT / "marks" / slug / sub).exists():
-                shutil.copytree(ROOT / "marks" / slug / sub, dst / sub)
+            if (src / sub).exists():
+                shutil.copytree(src / sub, dst / sub)
         package(name, slug, stage)
     # The favicon of the page is the first member's, under the addresses browsers ask for.
     first = members[0][1]

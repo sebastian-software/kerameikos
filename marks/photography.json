@@ -1,0 +1,101 @@
+{
+  "palamedes": {
+    "lead": "A scribe with his wax tablet on a terrace above the wetland",
+    "action": "The stylus cuts a letter into the wax",
+    "detail": "The grooves of a hand-cut alpha",
+    "chapter": "A scribe’s terrace overlooking a wetland with cranes",
+    "tools": "A hinged wax tablet, a bronze stylus and a spare writing leaf",
+    "finished": "A completed line of Greek letters on the scribe’s wax tablet",
+    "history": "An imagined relief of Palamedes looking from his wax tablet to a formation of cranes"
+  },
+  "tereon": {
+    "lead": "The watchman stands beside a bronze signal basin on the roof terrace",
+    "action": "The watchman shades his eyes to pick out a distant beacon",
+    "detail": "One ember glowing through pale ash",
+    "chapter": "A rooftop watch post facing a distant beacon across the sea",
+    "tools": "A small bronze signal basin, charcoal and ember tongs",
+    "finished": "A rooftop beacon answers the signal on the distant ridge",
+    "history": "An imagined relief of Aeschylus’s watchman sighting the beacon that carries news from Troy"
+  },
+  "stentaro": {
+    "lead": "The herald sits on the stone steps beside his bronze salpinx",
+    "action": "The herald raises the salpinx to his lips",
+    "detail": "The hammered bronze rim of the trumpet",
+    "chapter": "A herald on the speaking platform above a public square",
+    "tools": "A straight bronze salpinx, a linen carrying strap and a rolled dispatch",
+    "finished": "The people in the square have turned to hear the herald",
+    "history": "An imagined relief of Stentor’s far-carrying call, represented by the salpinx of the mark"
+  },
+  "terminaro": {
+    "lead": "Two women consult a wax calendar lying open on the table",
+    "action": "A seated writer marks a date on the open calendar",
+    "detail": "A circled date in the hinged wax calendar",
+    "chapter": "Two people consult an open calendar in a shaded courtyard",
+    "tools": "A wax calendar with a circled date, a stylus and a terracotta counter",
+    "finished": "Two people confirm their appointment beside the marked calendar",
+    "history": "An imagined Attic-style relief of two people joining right hands"
+  },
+  "gramano": {
+    "lead": "The keeper reads an open papyrus scroll at the archive desk",
+    "action": "A tied scroll slides into its archive niche",
+    "detail": "Papyrus fibers along the rolled edge",
+    "chapter": "A reading desk and rows of papyrus rolls inside an archive",
+    "tools": "Papyrus rolls, a blank clay docket and loose archive cord",
+    "finished": "The tied scroll rests in its place in the archive",
+    "history": "An imagined relief of Clio reading from an open scroll"
+  },
+  "curano": {
+    "lead": "The wheelwright checks a new spoke against the weathered wheel",
+    "action": "The wheelwright guides a replacement spoke into the hub",
+    "detail": "The fitted end of the new spoke against the older wood",
+    "chapter": "A wheelwright’s yard with a cart and a wheel under repair",
+    "tools": "An old spoke, its replacement, a wooden mallet and a fitting wedge",
+    "finished": "A repaired cart wheel with one pale replacement spoke fitted flush",
+    "history": "An imagined relief of a shipwright replacing a plank on the ship of Theseus"
+  },
+  "agoros": {
+    "lead": "The merchant tends her stall beneath a bronze sign",
+    "action": "The merchant lifts the sign onto its hook",
+    "detail": "A worn bronze ring through the sign's mounting hole",
+    "chapter": "The market colonnade with neighboring stalls and customers",
+    "tools": "A bronze shop sign, a balance scale and market weights",
+    "finished": "The bronze shop sign hangs above the stall as a customer arrives",
+    "history": "An imagined limestone relief of a merchant welcoming a customer beneath a carved shop sign"
+  },
+  "naos": {
+    "chapter": "Two masons check the first course of the limestone chamber",
+    "lead": "Two level courses seen from a lower viewpoint along the wall",
+    "action": "The mason places a pale-veined block in the third course",
+    "detail": "The pale-veined block fitted beside the corner in the third course",
+    "finished": "The completed limestone chamber with an open entrance and tiled roof",
+    "tools": "A dressed limestone sample, a chisel, a mallet and a mason’s square",
+    "history": "An imagined frontal limestone relief showing the entrance to a temple’s inner chamber"
+  },
+  "hermogen": {
+    "lead": "The architect works with bronze dividers over an incised drawing",
+    "action": "One point anchors the dividers as the other traces an arc",
+    "detail": "The bronze point at the end of the scored arc",
+    "chapter": "An architect’s workshop facing a colonnade under construction",
+    "tools": "Bronze dividers, a wooden straightedge and an incised drafting plate",
+    "finished": "The finished colonnade drawing and its compass circle on the drafting stone",
+    "history": "An imagined incised plan with a single outer colonnade around the inner structure"
+  },
+  "talros": {
+    "lead": "A bronze guardian above the Cretan shore",
+    "action": "A harbor keeper gives an approaching boat a signal to wait",
+    "detail": "A weathered bronze clasp against blue linen",
+    "chapter": "A Cretan harbor keeper watches the approach to the quay",
+    "tools": "Folded blue linen, a round bronze cloak clasp and coiled harbor line",
+    "finished": "The boat that waited at the harbor entrance is now moored at the quay",
+    "history": "An imagined limestone relief of Talos watching the Argo off Crete"
+  },
+  "cassia": {
+    "lead": "The vase painter at her bench with a dark amphora and its painted band",
+    "action": "The painter draws the bronze-colored band around the clay",
+    "detail": "The painted band on the grain of fired clay",
+    "chapter": "An Athenian pottery workshop with vessels at successive stages",
+    "tools": "Plain and painted terracotta tiles, a pigment cup and a fine brush",
+    "finished": "The finished amphora has a single continuous bronze-colored band",
+    "history": "An imagined limestone relief of a vase painter at work in the Kerameikos tradition"
+  }
+}
