@@ -4,9 +4,8 @@ The [photography briefs](PHOTO_BRIEFS.md) capture the direction for a new
 Gemini Nano Banana 3 series. The [generation record](photo-generation.jsonl)
 records the exact Gemini prompt for each of the 88 published images, along
 with its input aspect ratio, size, and any references or custom crops. The
-Naos construction views use the [shared ground plan](naos-wall.py) and earlier
-photographs to carry the doorway, stone courses, and joints through the
-sequence.
+Naos construction views come from one four-panel render made with the
+[shared ground plan](naos-wall.py).
 
 Plan eight images per product across the eleven product marks. Add a ninth or
 tenth when a specific page has a use for it. Existing images count when they
@@ -44,6 +43,19 @@ and the other photographs at 1440 × 960.
 
 The sections below record the earlier ImageGen rounds and the historical
 references behind the motifs.
+
+## Naos construction sequence
+
+The four panels show the first course, the second course, the placement of a
+block in the upper course, and the chamber with three courses. The ground plan
+was the sole image reference. Use the same camera and light across the phases
+so the doorway and the changes to the masonry are easy to follow.
+
+Crop the first panel wide for the chapter image, the second closer for the
+lead and the third around the mason. Use the fourth panel as the wide finished
+view and crop it again for the detail of the pale vein and its corner joint.
+The [generation record](photo-generation.jsonl) gives the crop rectangles in
+pixels relative to the 4992 × 3328 render.
 
 ## First pilot
 
