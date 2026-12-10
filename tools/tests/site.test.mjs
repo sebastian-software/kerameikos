@@ -78,7 +78,7 @@ test("the mark pages embed their photographs and link to their full-size files",
       assert.ok(page.includes(`src="${path}"`), path)
       assert.ok(existsSync(join(OUT, path)), path)
     }
-    if (existsSync(join(OUT, "marks", slug, "hero.webp"))) {
+    if (existsSync(join(REPO, "marks", slug, "hero.jpg"))) {
       assert.ok(page.includes(`href="/marks/${slug}/hero.webp"`), slug)
     }
   }

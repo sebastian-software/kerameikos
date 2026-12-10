@@ -3,7 +3,7 @@
 The [photography briefs](PHOTO_BRIEFS.md) capture the direction for a new
 Gemini Nano Banana 3 series. The [generation record](photo-generation.jsonl)
 records the exact Gemini prompt for each of the 88 published images, along
-with its input aspect ratio, size, and any references or custom crops. The
+with the source file, image dimensions, and any references or custom crops.
 The Naos series follows one chamber from its first stone course to the roofed
 building, using the [shared ground plan](naos-wall.py) throughout.
 
@@ -11,7 +11,8 @@ Plan eight images per product across the eleven product marks. Add a ninth or
 tenth when a specific page has a use for it. Existing images count when they
 serve a defined role.
 
-The current hero and photographs are stored under `marks/<product>/`.
+The original hero and gallery JPEGs are stored under `marks/<product>/`.
+The site build generates WebP files from these originals at the sizes below.
 The mark pages show the historical motif beside the mark's idea. The lead,
 action, detail, chapter, tools and finished work photographs follow in the
 gallery. Every image links to its full-size file.
@@ -19,7 +20,7 @@ gallery. Every image links to its full-size file.
 | Role | Placement and composition |
 | --- | --- |
 | Hero background | Wide, high-key photogravure on pale neutral ivory, using misty mineral blue and muted grey teal. Place motifs in the outer fifths and leave the middle half quiet over the full height behind the wordmark |
-| Lead photograph | Beside the introduction or in a large editorial block. One sharp subject in its setting at a medium distance. Hermogen’s [drafting table](../../marks/hermogen/photos/lead.webp) already serves this role |
+| Lead photograph | Beside the introduction or in a large editorial block. One sharp subject in its setting at a medium distance. Hermogen’s [drafting table](../../marks/hermogen/photos/lead.jpg) already serves this role |
 | Action | Workflow chapter or how-it-works page. Show one action at the moment it changes the work |
 | Material detail | Beside text, code or a diagram. A bright macro photograph of one surface or finish in controlled daylight |
 | Chapter image | Full-width 2:1 section opener. Establish the working place with a foreground, middle distance and background |
@@ -40,6 +41,24 @@ own appearance and work clothes so they remain recognizable across scenes.
 The model delivers hero and chapter artwork at 16:9. Crop it to 2:1 at
 1774 × 887 and 1440 × 720 respectively. Publish the details at 1440 × 1080
 and the other photographs at 1440 × 960.
+
+## Additional viewpoints
+
+Five more scenes per product are available under
+`marks/<product>/photos/alternatives/` for future pages. The files are the
+original 2K JPEGs returned by Gemini Nano Banana 3. Wide views are
+2720 × 1530, other landscape images are 2496 × 1664, and portraits are
+1752 × 2336. Keep these files as sources and derive web sizes when a page
+uses an image. The [generation record](photo-alternatives.jsonl) maps every
+original to the exact prompt, aspect ratio, and SHA-256 checksum.
+
+| File | Viewpoint |
+| --- | --- |
+| `standort.jpg` | Wide view that establishes the place |
+| `schulterblick.jpg` | Over-the-shoulder view of the work |
+| `austausch.jpg` | People collaborating or exchanging information |
+| `einsatz.jpg` | The object or place in use |
+| `hochformat.jpg` | Portrait crop for a narrow column |
 
 The sections below record the earlier ImageGen rounds and the historical
 references behind the motifs.
@@ -143,7 +162,7 @@ the background as `/marks/<product>/hero.webp`.
 
 ### Hermogen
 
-[WebP](../../marks/hermogen/hero.webp)
+[Source JPEG](../../marks/hermogen/hero.jpg)
 
 ```text
 Create a brand-new ultra-wide 2:1 asset for a light-theme website hero, only the artwork. Use the supplied Palamedes hero strictly as the reference for the photographic print treatment, pale limestone color, hazy slate blue, restrained relief-like outer silhouettes, lightly tactile warm-ivory finish, and especially its natural sense of layered air and distance. Design a complete different place in one coherent camera view with consistent perspective, believable object scale and one direction of light. Render a tactile architectural photograph with the delicate tonal depth of a pale photogravure on ivory stock. Detailed and clearly legible at the outer edges, softly receding through blue-grey light, pale and quiet across the middle 55% for the real separate mark and live title. Edge motifs should wrap the title field like the reference, not be isolated like a product catalog cutout. Render full detail at the far left and right with no empty outer vignette, modest contrast, and a naturally even low-detail center. Keep the primary focal detail within the outer 20% and secondary detail in the opposite quarter. Give the subject real presence; it should feel like a place with air, even with no text. No generated typography, words, logo, badge, arbitrary overlays, cards, website UI, decorative frame, or unrelated motifs.
@@ -152,7 +171,7 @@ Hermogen scene: step inside the sheltered side of a Hellenistic architect's stoa
 
 ### Talros
 
-[WebP](../../marks/talros/hero.webp)
+[Source JPEG](../../marks/talros/hero.jpg)
 
 ```text
 Create a brand-new ultra-wide 2:1 asset for a light-theme website hero, only the artwork. Use the supplied Palamedes hero strictly as the reference for the photographic print treatment, pale limestone color, hazy slate blue, restrained relief-like outer silhouettes, lightly tactile warm-ivory finish, and especially its natural sense of layered air and distance. Design a complete different place in one coherent camera view with consistent perspective, believable object scale and one direction of light. Render a tactile architectural photograph with the delicate tonal depth of a pale photogravure on ivory stock. Detailed and clearly legible at the outer edges, softly receding through blue-grey light, pale and quiet across the middle 55% for the real separate mark and live title. Edge motifs should wrap the title field like the reference, not be isolated like a product catalog cutout. Render full detail at the far left and right with no empty outer vignette, modest contrast, and a naturally even low-detail center. Keep the primary focal detail within the outer 20% and secondary detail in the opposite quarter. Give the subject real presence; it should feel like a place with air, even with no text. No generated typography, words, logo, badge, arbitrary overlays, cards, website UI, decorative frame, or unrelated motifs.
@@ -161,7 +180,7 @@ Talros scene: a pale limestone lookout terrace on the Cretan shore at first ligh
 
 ### Cassia
 
-[WebP](../../marks/cassia/hero.webp)
+[Source JPEG](../../marks/cassia/hero.jpg)
 
 ```text
 Create a brand-new ultra-wide 2:1 asset for a light-theme website hero, only the artwork. Use the supplied Palamedes hero strictly as the reference for the photographic print treatment, pale limestone color, hazy slate blue, restrained relief-like outer silhouettes, lightly tactile warm-ivory finish, and especially its natural sense of layered air and distance. Design a complete different place in one coherent camera view with consistent perspective, believable object scale and one direction of light. Render a tactile architectural photograph with the delicate tonal depth of a pale photogravure on ivory stock. Detailed and clearly legible at the outer edges, softly receding through blue-grey light, pale and quiet across the middle 55% for the real separate mark and live title. Edge motifs should wrap the title field like the reference, not be isolated like a product catalog cutout. Render full detail at the far left and right with no empty outer vignette, modest contrast, and a naturally even low-detail center. Keep the primary focal detail within the outer 20% and secondary detail in the opposite quarter. Give the subject real presence; it should feel like a place with air, even with no text. No generated typography, words, logo, badge, arbitrary overlays, cards, website UI, decorative frame, or unrelated motifs.
@@ -179,7 +198,7 @@ Generate a new 2:1 ultra-wide standalone hero background for one of the Kerameik
 
 ### Palamedes
 
-[WebP](../../marks/palamedes/hero.webp) · [Visual reference](../../storybook/art/inschrift-hero.webp)
+[Source JPEG](../../marks/palamedes/hero.jpg) · [Visual reference](../../storybook/art/inschrift-hero.webp)
 
 ```text
 Palamedes, the origin of letters: left foreground, a real ancient Greek hinged diptych with two thin wooden frames, an inset matte pale wax writing surface, and a single slender bronze stylus laid on the near leaf. The open tablet is large enough to read as the narrative object at the left edge, on a stone sill with one or two spare abstract incisions in the wax. Look beyond the sill into the same airy riverside terrace, with a small formation of three true cranes in the upper right sky. The cranes have long extended necks and long trailing legs, distinct as silhouettes but subordinate to the writing tablet. A low waterline and three reed stems make the setting continuous and quiet, with everything else soft and ivory at the center. Stylus, wax, flight and observed form carry the story.
@@ -187,7 +206,7 @@ Palamedes, the origin of letters: left foreground, a real ancient Greek hinged d
 
 ### Tereon
 
-[WebP](../../marks/tereon/hero.webp) · [Visual reference](../../marks/talros/hero.webp)
+[Source JPEG](../../marks/tereon/hero.jpg) · [Visual reference](../../marks/talros/hero.jpg)
 
 ```text
 Tereon, the night watchman who notices a signal: the camera is just behind and beside a living watchman on a pale limestone palace roof. His cloaked shoulder, profile and the hand shading his eyes are at the far left, turned outward over the parapet. One recognizable warm ochre beacon flame sits on a distant mountaintop at the right edge, as seen across the same soft blue-grey coastal distance. Position the small but vivid flame well inside the right margin with no other fires. Quiet dawn light and blue haze, pale in the center. A watcher's posture and one beacon are the story. No statue, plinth, ship, violence, smoke columns, night-black atmosphere or ruined buildings.
@@ -195,7 +214,7 @@ Tereon, the night watchman who notices a signal: the camera is just behind and b
 
 ### Stentaro
 
-[WebP](../../marks/stentaro/hero.webp) · [Visual reference](../../marks/talros/hero.webp)
+[Source JPEG](../../marks/stentaro/hero.jpg) · [Visual reference](../../marks/talros/hero.jpg)
 
 ```text
 Stentaro, Stentor the herald: at the left edge a Greek herald in three-quarter profile lifts a plain straight bronze salpinx to his mouth while standing at a stone rostrum. The long narrow trumpet flares simply toward the open square, without valves or a curved horn, and stays within the leftmost third in the composition. Capture the recognizable gesture and one direct sightline. Pale civic steps and a few very distant listeners occupy the far right of the same Greek square, softened by daylight. The plaza's sunlit air is pale and low-detail through the center. A clear act of calling across a public space at the left, its receptive distance at the right. No military scene, parade, shield, helmet or banners.
@@ -203,7 +222,7 @@ Stentaro, Stentor the herald: at the left edge a Greek herald in three-quarter p
 
 ### Terminaro
 
-[WebP](../../marks/terminaro/hero.webp) · [Visual reference](../../marks/hermogen/hero.webp)
+[Source JPEG](../../marks/terminaro/hero.jpg) · [Visual reference](../../marks/hermogen/hero.jpg)
 
 ```text
 Terminaro, a meeting made firm by a handshake: at the far left a richly tactile but understated carved Attic relief in a stone wall shows two draped people facing each other and clearly clasping their right hands in a dexiosis. Show the joined hands distinctly and the figures in partial profile, all carved from the same stone slab and occupying the left quarter. The wall is part of the near facade of a real courtyard. To the right an empty stone bench and one low stone threshold frame the far end of that same courtyard, gently falling into pale stone-blue light. The clean pale sunlit plaster and courtyard air make the center quiet. Focus on the agreement expressed by the clasped hands, fine raised outlines and receding light, without modern calendar objects or writing.
@@ -211,7 +230,7 @@ Terminaro, a meeting made firm by a handshake: at the far left a richly tactile 
 
 ### Gramano
 
-[WebP](../../marks/gramano/hero.webp) · [Visual reference](../../marks/cassia/hero.webp)
+[Source JPEG](../../marks/gramano/hero.jpg) · [Visual reference](../../marks/cassia/hero.jpg)
 
 ```text
 Gramano, Clio reading and keeping the written record: in the leftmost quarter, a young woman in profile with bowed head holds a half-unrolled pale papyrus scroll at reading distance, both hands naturally engaged. Give the open paper and rolled ends the visual emphasis. No legible letters. The camera looks through the same cool Greek record room towards a few scrolls stored in orderly recessed wall niches far to the right, with a single pale limestone sill and diffuse natural daylight. Between these points is a quiet broad area of pale plaster in warm ivory with powder-blue shadows and atmospheric depth. Show quiet concentration and care without library ladders, stacks of books, paper piles or a row of identical props repeating across the frame.
@@ -219,7 +238,7 @@ Gramano, Clio reading and keeping the written record: in the leftmost quarter, a
 
 ### Curano
 
-[WebP](../../marks/curano/hero.webp) · [Visual reference](../../marks/cassia/hero.webp)
+[Source JPEG](../../marks/curano/hero.jpg) · [Visual reference](../../marks/cassia/hero.jpg)
 
 ```text
 Curano, maintaining the whole by replacing one part: a large upright ancient wooden wheel occupies the left foreground of a wheelwright's shop, cropped by the frame. The old spokes have muted blue-grey wood grain. A wheelwright's two clearly readable hands guide one visibly lighter new tapered wooden spoke into its place next to the others; let this one warm accent mark the new part. The hub, rim, radial spokes and placement make mechanical sense. In the far right of the same workshop a low bench and small cluster of simple timber offcuts recede toward a sunlit doorway. The space in the middle is softly luminous and calm, one continuous workshop, with quiet warm ivory and pale slate blue. No full vehicle, battle scene or floating objects.
@@ -227,7 +246,7 @@ Curano, maintaining the whole by replacing one part: a large upright ancient woo
 
 ### Agoros
 
-[WebP](../../marks/agoros/hero.webp) · [Visual reference](../../marks/cassia/hero.webp)
+[Source JPEG](../../marks/agoros/hero.jpg) · [Visual reference](../../marks/cassia/hero.jpg)
 
 ```text
 Agoros, the place where customers find a local business: near the far left of a real ancient Greek agora, a small open market stall under pale woven canvas. A single unobstructed bronze hanging shop sign with a simple unlettered face, held by a timber bracket, is recognizable against the blue-grey shadows. Below it a merchant welcomes someone from behind a table bearing a cloth and a few goods. Let the sign and active welcoming gesture carry this corner. On the far right, the same market court opens into a hazy receding covered promenade with two unobtrusive fabric awnings. The middle is a pale sunlit passage with broad warm-ivory quiet for the mark. Friendly human scale and modest outdoor craft. No ornate carnival, crowd at the center, letters, text, brands or generic mountain backdrop.
@@ -235,7 +254,7 @@ Agoros, the place where customers find a local business: near the far left of a 
 
 ### Naos
 
-[WebP](../../marks/naos/hero.webp) · [Visual reference](../../marks/hermogen/hero.webp)
+[Source JPEG](../../marks/naos/hero.jpg) · [Visual reference](../../marks/hermogen/hero.jpg)
 
 ```text
 Naos, the load-bearing building block: at the far left of a Hellenistic building site, a master builder's naturally positioned hands carefully lower one rectangular dressed limestone block onto the open end of a low dry-stacked wall. Crop the figure at the frame edge to give attention to the masonry and work. Every visible block is of the same module size and the courses are staggered; edges meet precisely, without mortar. The near wall runs in perspective out to the side, and on the far right unfinished masonry frames the doorway into that same temple's inner chamber. Keep separate the action at left and the quiet pale open space of the room at center. Powder blue in the receding architectural shadow, warm ivory in the daylight, one subtle warm accent on the new block. No compass, plans, grand row of columns, visitors or modern tools.
@@ -319,23 +338,23 @@ image. The graphite-blue shadows and small warm accents connect the series.
 
 | Product | Subject | WebP |
 | --- | --- | --- |
-| Palamedes | Wachstafel und Griffel | [Image](../../marks/palamedes/photos/lead.webp) |
-| Tereon | Das Signalfeuer | [Image](../../marks/tereon/photos/lead.webp) |
-| Stentaro | Bronzene Salpinx | [Image](../../marks/stentaro/photos/lead.webp) |
-| Terminaro | Wachskalender mit Datumsraster | [Image](../../marks/terminaro/photos/lead.webp) |
-| Gramano | Geöffnete Papyrusrolle | [Image](../../marks/gramano/photos/lead.webp) |
-| Curano | Rad mit neuer Speiche | [Image](../../marks/curano/photos/lead.webp) |
-| Agoros | Ladenschild am Marktstand | [Image](../../marks/agoros/photos/lead.webp) |
-| Naos | Passgenau gesetzte Steinblöcke | [Image](../../marks/naos/photos/lead.webp) |
-| Hermogen | Bronzezirkel und Konstruktionszeichnung | [Image](../../marks/hermogen/photos/lead.webp) |
-| Talros | Bronzener Wächter über der Küste | [Image](../../marks/talros/photos/lead.webp) |
-| Cassia | Amphore mit Bronzeborte | [Image](../../marks/cassia/photos/lead.webp) |
+| Palamedes | Wachstafel und Griffel | [Image](../../marks/palamedes/photos/lead.jpg) |
+| Tereon | Das Signalfeuer | [Image](../../marks/tereon/photos/lead.jpg) |
+| Stentaro | Bronzene Salpinx | [Image](../../marks/stentaro/photos/lead.jpg) |
+| Terminaro | Wachskalender mit Datumsraster | [Image](../../marks/terminaro/photos/lead.jpg) |
+| Gramano | Geöffnete Papyrusrolle | [Image](../../marks/gramano/photos/lead.jpg) |
+| Curano | Rad mit neuer Speiche | [Image](../../marks/curano/photos/lead.jpg) |
+| Agoros | Ladenschild am Marktstand | [Image](../../marks/agoros/photos/lead.jpg) |
+| Naos | Passgenau gesetzte Steinblöcke | [Image](../../marks/naos/photos/lead.jpg) |
+| Hermogen | Bronzezirkel und Konstruktionszeichnung | [Image](../../marks/hermogen/photos/lead.jpg) |
+| Talros | Bronzener Wächter über der Küste | [Image](../../marks/talros/photos/lead.jpg) |
+| Cassia | Amphore mit Bronzeborte | [Image](../../marks/cassia/photos/lead.jpg) |
 
 ### Shared prompt
 
-Supply the [Hermogen photograph](../../marks/hermogen/photos/lead.webp).
+Supply the [Hermogen photograph](../../marks/hermogen/photos/lead.jpg).
 Append the product scene below on a new line. For Terminaro, also supply
-the [calendar hero](../../marks/terminaro/hero.webp) as a reference for
+the [calendar hero](../../marks/terminaro/hero.jpg) as a reference for
 the object and its markings.
 
 ```text
@@ -418,17 +437,17 @@ setting. Hermogen uses its original drafting-table photograph.
 
 | Product | Moment | WebP |
 | --- | --- | --- |
-| Palamedes | Der Griffel zieht einen Buchstaben | [Image](../../marks/palamedes/photos/action.webp) |
-| Tereon | Der Wächter bemerkt das Signal | [Image](../../marks/tereon/photos/action.webp) |
-| Stentaro | Der Herold setzt zum Ruf an | [Image](../../marks/stentaro/photos/action.webp) |
-| Terminaro | Ein Datum wird eingetragen | [Image](../../marks/terminaro/photos/action.webp) |
-| Gramano | Eine Rolle kommt ins Archiv | [Image](../../marks/gramano/photos/action.webp) |
-| Curano | Eine neue Speiche wird eingesetzt | [Image](../../marks/curano/photos/action.webp) |
-| Agoros | Das Ladenschild wird aufgehängt | [Image](../../marks/agoros/photos/action.webp) |
-| Naos | Der Baumeister setzt den nächsten Stein | [Image](../../marks/naos/photos/action.webp) |
-| Hermogen | Der Zirkel zieht den Bogen | [Image](../../marks/hermogen/photos/action.webp) |
-| Talros | Der Wächter gibt ein Haltezeichen | [Image](../../marks/talros/photos/action.webp) |
-| Cassia | Der Pinsel zieht die Bronzeborte | [Image](../../marks/cassia/photos/action.webp) |
+| Palamedes | Der Griffel zieht einen Buchstaben | [Image](../../marks/palamedes/photos/action.jpg) |
+| Tereon | Der Wächter bemerkt das Signal | [Image](../../marks/tereon/photos/action.jpg) |
+| Stentaro | Der Herold setzt zum Ruf an | [Image](../../marks/stentaro/photos/action.jpg) |
+| Terminaro | Ein Datum wird eingetragen | [Image](../../marks/terminaro/photos/action.jpg) |
+| Gramano | Eine Rolle kommt ins Archiv | [Image](../../marks/gramano/photos/action.jpg) |
+| Curano | Eine neue Speiche wird eingesetzt | [Image](../../marks/curano/photos/action.jpg) |
+| Agoros | Das Ladenschild wird aufgehängt | [Image](../../marks/agoros/photos/action.jpg) |
+| Naos | Der Baumeister setzt den nächsten Stein | [Image](../../marks/naos/photos/construction-sequence.jpg) |
+| Hermogen | Der Zirkel zieht den Bogen | [Image](../../marks/hermogen/photos/action.jpg) |
+| Talros | Der Wächter gibt ein Haltezeichen | [Image](../../marks/talros/photos/action.jpg) |
+| Cassia | Der Pinsel zieht die Bronzeborte | [Image](../../marks/cassia/photos/action.jpg) |
 
 ### Shared prompt
 
@@ -541,17 +560,17 @@ The Cassia close-up in the first pilot records the earlier brush study.
 
 | Product | Detail | WebP |
 | --- | --- | --- |
-| Palamedes | Ein geritztes Alpha im Wachs | [Image](../../marks/palamedes/photos/detail.webp) |
-| Tereon | Eine Glutstelle unter heller Asche | [Image](../../marks/tereon/photos/detail.webp) |
-| Stentaro | Der gehämmerte Rand der Salpinx | [Image](../../marks/stentaro/photos/detail.webp) |
-| Terminaro | Der eingekreiste zwölfte Tag | [Image](../../marks/terminaro/photos/detail.webp) |
-| Gramano | Papyrusfasern an der Rollkante | [Image](../../marks/gramano/photos/detail.webp) |
-| Curano | Der Zapfen der neuen Speiche | [Image](../../marks/curano/photos/detail.webp) |
-| Agoros | Die Aufhängung des Ladenschilds | [Image](../../marks/agoros/photos/detail.webp) |
-| Naos | Eine passgenaue Kalksteinfuge | [Image](../../marks/naos/photos/detail.webp) |
-| Hermogen | Die Zirkelspitze am eingeschnittenen Bogen | [Image](../../marks/hermogen/photos/detail.webp) |
-| Talros | Eine bronzene Gewandfibel mit Salzpatina | [Image](../../marks/talros/photos/detail.webp) |
-| Cassia | Die Bronzeborte auf gebranntem Ton | [Image](../../marks/cassia/photos/detail.webp) |
+| Palamedes | Ein geritztes Alpha im Wachs | [Image](../../marks/palamedes/photos/detail.jpg) |
+| Tereon | Eine Glutstelle unter heller Asche | [Image](../../marks/tereon/photos/detail.jpg) |
+| Stentaro | Der gehämmerte Rand der Salpinx | [Image](../../marks/stentaro/photos/detail.jpg) |
+| Terminaro | Der eingekreiste zwölfte Tag | [Image](../../marks/terminaro/photos/detail.jpg) |
+| Gramano | Papyrusfasern an der Rollkante | [Image](../../marks/gramano/photos/detail.jpg) |
+| Curano | Der Zapfen der neuen Speiche | [Image](../../marks/curano/photos/detail.jpg) |
+| Agoros | Die Aufhängung des Ladenschilds | [Image](../../marks/agoros/photos/detail.jpg) |
+| Naos | Eine passgenaue Kalksteinfuge | [Image](../../marks/naos/photos/construction-sequence.jpg) |
+| Hermogen | Die Zirkelspitze am eingeschnittenen Bogen | [Image](../../marks/hermogen/photos/detail.jpg) |
+| Talros | Eine bronzene Gewandfibel mit Salzpatina | [Image](../../marks/talros/photos/detail.jpg) |
+| Cassia | Die Bronzeborte auf gebranntem Ton | [Image](../../marks/cassia/photos/detail.jpg) |
 
 ### Shared prompt
 
@@ -563,7 +582,7 @@ Create a fresh 4:3 landscape macro photograph for the Kerameikos material-detail
 
 ### Palamedes
 
-[Visual reference](../../marks/palamedes/photos/lead.webp)
+[Visual reference](../../marks/palamedes/photos/lead.jpg)
 
 ```text
 Palamedes. A large close-up of just one Greek capital Α incised by hand into warm pale beeswax inside an ancient writing tablet. All three scratches are tiny real grooves with wax slightly pushed aside along the edges, catching light and small blue-grey shadows. One edge of the weathered wooden tablet frame is visible along a single margin for scale. The gouged alpha occupies the central focus, with light scratches from previous erasures in the same wax surface. Near-overhead, focus on the texture and letter. No calendar grid, pen, other prominent letters or hand.
@@ -571,7 +590,7 @@ Palamedes. A large close-up of just one Greek capital Α incised by hand into wa
 
 ### Tereon
 
-[Visual reference](../../marks/tereon/photos/lead.webp)
+[Visual reference](../../marks/tereon/photos/lead.jpg)
 
 ```text
 Tereon. Tight macro of a single glowing amber ember partly visible between pale grey-white ash flakes in the existing bronze signal brazier. Its soft warm color is the one small accent and there is no visible flame or smoke. The materials are in daylight. One cool patinated lip of the basin, partly cropped and pale in the broad upper-left illumination, gives scale and anchors the composition. Pale soft mineral tones and sharp details of ash granules around the ember. No distant scene, props or black hollow.
@@ -579,7 +598,7 @@ Tereon. Tight macro of a single glowing amber ember partly visible between pale 
 
 ### Stentaro
 
-[Visual reference](../../marks/stentaro/photos/lead.webp)
+[Visual reference](../../marks/stentaro/photos/lead.jpg)
 
 ```text
 Stentaro. Macro of the gently flared mouth of the Greek bronze salpinx. Focus on the thin rounded hammered rim and fine subtle tool marks in its bronze flare. Crop most of the straight tube out of frame. An oblique angle lets us see a little of the interior softly lit in slate rather than a black hole. Let the curved lightly patinated bronze rim cross the frame against a softly out-of-focus ivory limestone background. Small warm highlights, muted cool patina, one continuous thin metal curve. No other metal objects, mechanics or hands.
@@ -587,7 +606,7 @@ Stentaro. Macro of the gently flared mouth of the Greek bronze salpinx. Focus on
 
 ### Terminaro
 
-[Visual reference](../../marks/terminaro/photos/lead.webp)
+[Visual reference](../../marks/terminaro/photos/lead.jpg)
 
 ```text
 Terminaro. Near-overhead, close detail of the flat warm ivory wax calendar from the reference, with a tightly circled date 12 and a few orderly nearby days. Show only a section of the grid, exactly four visible neighboring Greek weekday column headings ‘ΤΕ ΠΕ ΠΑ ΣΑ’ in blue-gray, with the first date row ‘3 4 5 6’ and second row ‘10 11 12 13’ aligned neatly beneath each heading. The circle surrounds only 12 in the third column of that second row. Marks sit incised in the wax. The pale wax, fine scratches and a thin hint of the wooden calendar frame give tactile context. Show enough grid to read as a calendar at small size. No hands, stylus, another panel, interface, arbitrary or extra lettering.
@@ -595,7 +614,7 @@ Terminaro. Near-overhead, close detail of the flat warm ivory wax calendar from 
 
 ### Gramano
 
-[Visual reference](../../marks/gramano/photos/lead.webp)
+[Visual reference](../../marks/gramano/photos/lead.jpg)
 
 ```text
 Gramano. Macro of the curled end of one antique papyrus roll. The end face of its gently opening rounded edge shows thin concentric layers of pale gold papyrus and individual crossing plant fibers in the first few centimeters of the exposed sheet. Use diffuse daylight, intimate and sharply legible, background pale limestone or softly blurred blue-grey. Put the curved lip in the center and let the view crop the rest of the roll. No stack, spine, book, decorative type, synthetic paper or hands. One tactile fibrous material and a softly lit curve.
@@ -603,7 +622,7 @@ Gramano. Macro of the curled end of one antique papyrus roll. The end face of it
 
 ### Curano
 
-[Visual reference](../../marks/curano/photos/lead.webp)
+[Visual reference](../../marks/curano/photos/lead.jpg)
 
 ```text
 Curano. Bright detail of the join where one lighter replacement wooden spoke fits into the hub of an old wooden wheel. Crop the image tightly around that one joint without displaying the whole wheel. The tapered end of the honey-colored new wood seats in a clearly cut rectangular mortise in the weathered grey-brown hub. The two grain patterns and hairline around the fit are clearly legible. A soft pale swath of limestone behind gives the lightness of the rest of the series. No hands, extra components, screws, nails, workshop background or ambiguous cracks.
@@ -611,7 +630,7 @@ Curano. Bright detail of the join where one lighter replacement wooden spoke fit
 
 ### Agoros
 
-[Visual reference](../../marks/agoros/photos/lead.webp)
+[Visual reference](../../marks/agoros/photos/lead.jpg)
 
 ```text
 Agoros. Macro close-up of one bronze suspending ring looped through the lug at the upper corner of the rectangular trade sign in the reference. The simple curved ring and worn upper edge of the sign are in the same sharp plane. The bright metal has a small slate-verdigris recess and warm worn spots where the ring has rubbed. A soft pale stone or linen background. The attachment hangs with believable weight and the two pieces make obvious physical contact. Crop the whole sign and bracket, no stamps, symbols, lettering or other objects.
@@ -619,7 +638,7 @@ Agoros. Macro close-up of one bronze suspending ring looped through the lug at t
 
 ### Naos
 
-[Visual reference](../../marks/naos/photos/lead.webp)
+[Visual reference](../../marks/naos/photos/lead.jpg)
 
 ```text
 Naos. Macro at the clean, staggered joint between two courses of carefully squared pale limestone ashlar. Show the top, front and one right angled corner just enough to see the module, tight mortarless seam and fine chisel grain in bright raking daylight. The focal detail is the T-shaped junction of one vertical seam and one horizontal seam, which stops at the next course. Only a small cropped portion of neighboring flat blocks, no larger wall, wide architecture, broken rubble or deep black crevice.
@@ -627,7 +646,7 @@ Naos. Macro at the clean, staggered joint between two courses of carefully squar
 
 ### Hermogen
 
-[Visual reference](../../marks/hermogen/photos/lead.webp)
+[Visual reference](../../marks/hermogen/photos/lead.jpg)
 
 ```text
 Hermogen. Bright macro close-up of just the fine bronze tip of one leg of a drafting divider at the end of one narrow scored circular arc on creamy rough limestone. The sharp bronze point rests on the same stone at the end of the gently curving groove. Side lighting picks up a little pale limestone dust and the physical edge of the incision. Most of the instrument is cropped out. The material and the contact point remain sharply readable, natural clear ivory stone, stone blue-grey shadow, restrained aged bronze. No larger plan, columns, hands or intersecting diagram.
@@ -635,7 +654,7 @@ Hermogen. Bright macro close-up of just the fine bronze tip of one leg of a draf
 
 ### Talros
 
-[Visual reference](../../marks/talros/photos/action.webp)
+[Visual reference](../../marks/talros/photos/action.jpg)
 
 ```text
 Talros. Close-up of one small plain round cast bronze cloak clasp as worn by the human harbor keeper in the reference. Its weathered edge and salt-aged grey-green patina are visible where it touches a fold in washed-out slate-blue coarse linen. The linen extends into pale soft side light, filling the background. The clasp has no portrait, insignia, gemstone or elaborate engraving, just its own metal surface and functional closure. Macro photographic scale, one slight warm bronze reflection and bright soft blue-grey shadow. No visible body, statue, coastline, other jewelry or props.
@@ -643,7 +662,7 @@ Talros. Close-up of one small plain round cast bronze cloak clasp as worn by the
 
 ### Cassia
 
-[Visual reference](../../marks/cassia/photos/lead.webp)
+[Visual reference](../../marks/cassia/photos/lead.jpg)
 
 ```text
 Cassia. Bright macro of the thin painted bronze-colored band curving across the rounded shoulder of one ancient Greek terracotta amphora. A small warm patch of porous unglazed clay above meets dusty blue-grey black slip below. The narrow, clean warm painted line is the one focus, with fine fired clay grains and the slightly uneven finish visible in diffused daylight. Show enough curve to tell it belongs to a pot. High-key soft daylight on the clay and softly lifted shadows, an unobtrusive glimpse of pale wall outside the shoulder at most. No brush, figure, dark workshop background, extra ornament, lettering or metallic glitter.
@@ -651,11 +670,11 @@ Cassia. Bright macro of the thin painted bronze-colored band curving across the 
 
 ## Figure and pose refinements
 
-Each edit uses the previous version of its WebP as a reference. The Agoros hero also uses the merchant in the [action photograph](../../marks/agoros/photos/action.webp).
+Each edit uses the previous version of its WebP as a reference. The Agoros hero also uses the merchant in the [action photograph](../../marks/agoros/photos/action.jpg).
 
 ### Palamedes · Stylus grip
 
-[WebP](../../marks/palamedes/photos/action.webp)
+[Source JPEG](../../marks/palamedes/photos/action.jpg)
 
 ```text
 Make a surgical anatomy and perspective correction to this exact 3:2 Palamedes action photograph. Preserve the young writer's head, face, connected posture and clothing, the pale limestone desk, two wooden wax leaves, existing two Greek letters, direction of light, angle, scale of the scene and tactile photographic finish. Only restructure and reduce the visible right writing hand and adjoining wrist, making the hand around 20–25 percent smaller than in the input and giving it natural anatomical proportions consistent with the adult head in the same picture. It is farther from the lens than the head, so it must read visibly smaller, not as an enlarged foreground object. Use slender natural fingers, a moderate width palm, a modest wrist, five correctly configured digits overall. Keep a casual three-point pinch with the small period bronze stylus resting between thumb, index finger and middle finger. Keep the bronze point contacting the end of the letter stroke on the wax and keep one smooth physical line from wrist to forearm. The pose, figure and tabletop stay in the same space. Do not enlarge or alter the head, recrop, add a hand, blur contact, invent lettering, change shadows or introduce a new visual treatment.
@@ -663,7 +682,7 @@ Make a surgical anatomy and perspective correction to this exact 3:2 Palamedes a
 
 ### Terminaro · Calendar angle
 
-[WebP](../../marks/terminaro/hero.webp)
+[Source JPEG](../../marks/terminaro/hero.jpg)
 
 ```text
 Edit only the tabletop calendar and the minimal adjustment of the writer's lower forearm and stylus in this exact ultra-wide 2:1 Terminaro engraving. Preserve the seated woman's face, hair, shoulder and body, the style and paper grain, pastels, entire courtyard and arch at right and luminous quiet center. Rotate the whole open wax diptych in the plane of the table by about 30 degrees clockwise as viewed in the image. Its NEAR LOWER rim and reader-facing edge should now tilt toward the woman seated on its lower left, and the headed far edge should point diagonally up and right away from her. Turn the solid wooden frames, hinge, identical-size leaves, wax insets, grid and incised typography all as one rigid flat object, with both leaves still lying flush open 180 degrees on the stone desk. True equal leaf sizes, perspective naturally following the tabletop, clear contact shadow, no standing panel. Retain the organized Greek weekday abbreviations ‘ΔΕ ΤΡ ΤΕ ΠΕ ΠΑ ΣΑ ΚΥ’, the Arabic date rows 1–7 and 8–14 and the one neat circle around 12; the marks rotate with the wax, facing toward their reader, no new writing. Her relaxed connected writing wrist gently follows the new position and the stylus remains physically touching the calendar. Do not change the woman, proportions, setting, title safe area, table lighting, framing or anything on the opposite side of the image.
@@ -671,7 +690,7 @@ Edit only the tabletop calendar and the minimal adjustment of the writer's lower
 
 ### Gramano · Right-hand grip
 
-[WebP](../../marks/gramano/photos/action.webp)
+[Source JPEG](../../marks/gramano/photos/action.jpg)
 
 ```text
 Make a precise anatomy correction in this exact 3:2 Gramano photograph. Keep the same poised woman in profile, archival niche, background scrolls, dusty-blue linen, angle, limestone, lighting and framing. Refine the reaching forearm and hand to have smaller, more delicate natural proportions appropriate to her slender build; soften unneeded arm and knuckle bulk. The visible shoulder and forearm clearly form her RIGHT arm. Attach a correctly oriented RIGHT hand, with an anatomically sound thumb and four slim gently curled fingertips, at the same end of the papyrus roll. From this camera on her right side her hand reaches to the right in frame; the back of her right hand faces the camera in three-quarter view and the thumb cushions the visible upper edge of the cylinder, fingers curling underneath to support it. Use a graceful practical light grip and believable wrist, no mirrored or upside-down left hand on the right arm, no extra digits, no detached body parts. The roll stays halfway into the niche, supported on its lower ledge; she is sliding it the rest of the way. Make the woman look refined, with a lightly modeled face and fine naturally graceful build, while keeping her identity and antique wardrobe. No dramatic cosmetic or scenery changes.
@@ -679,7 +698,7 @@ Make a precise anatomy correction in this exact 3:2 Gramano photograph. Keep the
 
 ### Agoros · Market merchant
 
-[WebP](../../marks/agoros/hero.webp)
+[Source JPEG](../../marks/agoros/hero.jpg)
 
 ```text
 Make a local character refinement to the first image, the 2:1 Agoros hero background. The second reference is only for the appearance of the woman, not for the photographic style or pose. Replace the market woman at the far left of the first image with the same elegant young adult merchant seen in the second reference: fine facial contours and profile, softly arched brows, dark hair neatly gathered with a thin bronze ribbon, slender graceful build and authentic modest dusty slate-blue draped Greek linen. She should feel poised, attractive and dignified, with a gentle welcoming expression and natural proportions. Keep her in the first image's present position behind the table, with a small naturally connected welcoming gesture and a relaxed elbow close to the body; her free hand rests lightly near the wares. Keep all existing stall elements including the small rectangular bronze sign, the cloth and three or four varied objects. Preserve the entire 2:1 frame, airy luminous center, quiet market walkway on the right, exact dusty pastel blue and sand-colored engraving, rough paper and historical depth of the first image. No extra people, no text, no zoom, no change to position or size of the storefront or the text-safe area. Match the first image’s relief-like soft photographic print on paper, not the second image’s literal photographic contrast.
@@ -695,7 +714,7 @@ Precisely edit this existing Kerameikos Agoros hero background, landscape exactl
 
 ### Naos · Stone placement
 
-[WebP](../../marks/naos/photos/action.webp)
+[Source JPEG](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 Rework this exact 3:2 Naos photograph to catch the placement a moment earlier, before the new block is too close to the wall for a hand. Preserve the angle, warm limestone and cool slate daylight, ancient stonework, craftsman's identity and clothing and period editorial realism. The same strong muscular mason, with practical muscular forearms and stable body posture, is using BOTH visible anatomically correct hands to LOWER a rectilinear dressed limestone module, with a CLEAR and generous hand-height air gap of roughly 12–15 cm still between its underside and the existing top course. His right palm visibly grips the exterior right vertical end face in its upper third, his left palm the matching exterior left end face, the fingers and thumbs naturally anchored to the exposed faces. Neither hand reaches into a narrow gap, pinches underneath the descending block or gets trapped against neighboring stones. The weight is clearly in his connected hands and arms. The block stays parallel and aligned above its open destination. Keep the piece a plausible one-man lift, with the same course dimensions, staggered joints, right angles and physical shade under the block; normal arms and a slight forward bend. No extra limbs, no tools, floating stone without support, smudged pale strip that hides the gap, or monument in the background.
@@ -736,7 +755,7 @@ Input image 1 is the product reference for subject, materials and era. Input ima
 
 ### Palamedes
 
-[WebP](../../marks/palamedes/photos/chapter.webp) · [Reference 1](../../marks/palamedes/photos/lead.webp) · [Reference 2](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/palamedes/photos/chapter.jpg) · [Reference 1](../../marks/palamedes/photos/lead.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 A coastal writing terrace looking inland across a shallow Greek wetland. Foreground: the edge of a plain worn limestone desk with two small open wax tablets and one stylus, small enough to leave the view a landscape. Midground: a covered colonnade bay open to reeds and the still freshwater lagoon, with one seated scribe seen small from behind. Background: soft hills and a small clearly identifiable formation of distant cranes crossing the open sky above the wetland, not dominating the picture. The terrace and its view link patient observation to writing.
@@ -744,7 +763,7 @@ A coastal writing terrace looking inland across a shallow Greek wetland. Foregro
 
 ### Tereon
 
-[WebP](../../marks/tereon/photos/chapter.webp) · [Reference 1](../../marks/tereon/photos/lead.webp) · [Reference 2](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/tereon/photos/chapter.jpg) · [Reference 1](../../marks/tereon/photos/lead.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 Seen from an ancient coastal palace's upper watch terrace over the Aegean. Foreground: low masonry parapet and an unlit bronze signal basin at its turn. Middle ground: the small watchman stands with a quiet posture at the edge, looking outward, with the coast tracing across the picture. Background: separated headlands and one tiny amber beacon burning on a distant rocky summit, with a thin wisp at its point. Clear early morning daylight, blue-grey separation between the landforms, coast and architecture take dimensional precedence. No dramatic night sky.
@@ -752,7 +771,7 @@ Seen from an ancient coastal palace's upper watch terrace over the Aegean. Foreg
 
 ### Stentaro
 
-[WebP](../../marks/stentaro/photos/chapter.webp) · [Reference 1](../../marks/stentaro/photos/lead.webp) · [Reference 2](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/stentaro/photos/chapter.jpg) · [Reference 1](../../marks/stentaro/photos/lead.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 An ancient Greek town square viewed from the foot of a low broad public speaking platform. Foreground: the pale worn steps of the bema and a modest stone side pillar. Midground: one small herald with a long thin bronze salpinx lowered at his side on the platform and small groups of townspeople who have begun to turn toward it, with realistic varied poses. Behind them the inhabited square leads to a restrained roofed stoa and plaster buildings. The shape of the square and the clear line from platform to listeners communicates a public message. Open, informal everyday audience, no stadium or spectacle.
@@ -760,7 +779,7 @@ An ancient Greek town square viewed from the foot of a low broad public speaking
 
 ### Terminaro
 
-[WebP](../../marks/terminaro/photos/chapter.webp) · [Reference 1](../../marks/terminaro/photos/action.webp) · [Reference 2](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/terminaro/photos/chapter.jpg) · [Reference 1](../../marks/terminaro/photos/action.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 A shaded, intimate ancient Greek service courtyard, looking diagonally through the entrance and across the room to an open garden beyond. Foreground: a low bench and patterned marks from olive shade on a stone path. Midground: a small flat stone table on which a hinged wax calendar with a subtle ruled date grid lies open horizontally at natural scale. A seated woman in pale Greek linen consulting with a visitor at the table, both small in the setting. The visitor is a few steps inside the welcome threshold, turned plausibly toward her. Background: an arcade, open garden and one quiet bench where someone waits. The image is about a place set up for visitors to arrange a time, no prominently legible text or numbers required at this wide scale.
@@ -768,7 +787,7 @@ A shaded, intimate ancient Greek service courtyard, looking diagonally through t
 
 ### Gramano
 
-[WebP](../../marks/gramano/photos/chapter.webp) · [Reference 1](../../marks/gramano/photos/lead.webp) · [Reference 2](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/gramano/photos/chapter.jpg) · [Reference 1](../../marks/gramano/photos/lead.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 Interior of an ancient Greek civic archive seen at its open doorway, illuminated by daylight from an adjacent court and high openings. Foreground: threshold and the corner of a broad plain reading table with one partially unrolled papyrus and wood weights. Midground: rows of built-in niches at readable scale holding modest groups of bound papyrus rolls, an archivist walking along a clear aisle and a reader at a distant table. Background: a small stone doorway with a second orderly row beyond. Use wood and dressed plaster or limestone, not library shelves of modern books; calm rather than dark, with daylight revealing the separation and depth of the shelves.
@@ -776,7 +795,7 @@ Interior of an ancient Greek civic archive seen at its open doorway, illuminated
 
 ### Curano
 
-[WebP](../../marks/curano/photos/chapter.webp) · [Reference 1](../../marks/curano/photos/lead.webp) · [Reference 2](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/curano/photos/chapter.jpg) · [Reference 1](../../marks/curano/photos/lead.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 A Greek wheelwright's working yard, seen from the open gate along a sunlit stone-and-earth lane. Foreground: a few straight-grained cut spokes and one plain repair bench at the edge, part of the place. Midground: a mostly intact worn wooden wheel on a waist-low sturdy trestle, one pale replacement spoke, and a nearby small wooden cart supported securely on blocks, a wheelwright checking the fit at middle distance. Background: hand-built timber shade, sorted wood, plaster wall, olive tree and hints of street. Practical ongoing repair in a real inhabited workshop. No wagon piled up or ornamental props.
@@ -784,7 +803,7 @@ A Greek wheelwright's working yard, seen from the open gate along a sunlit stone
 
 ### Agoros
 
-[WebP](../../marks/agoros/photos/chapter.webp) · [Reference 1](../../marks/agoros/photos/lead.webp) · [Reference 2](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/agoros/photos/chapter.jpg) · [Reference 1](../../marks/agoros/photos/lead.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 An everyday ancient Greek shopping lane, standing within the market among the stalls, looking from low shade diagonally along both sides of a moderate-width colonnaded passage. Foreground: the edge of a goods table with dark olives and part of the timber post with the small plain bronze hanging sign from the reference. Middle distance: the merchant with her blue linen at a natural distance, other neighboring stalls with buyers and vendors exchanging goods, and a few walkers between them. Background: a terracotta awning, pale stone columns and the lane turning past a tree. Use an entirely new closer street-level viewpoint, photoreal documentary composition, no conspicuously empty middle, no crowd packed tight.
@@ -792,7 +811,7 @@ An everyday ancient Greek shopping lane, standing within the market among the st
 
 ### Naos
 
-[WebP](../../marks/naos/photos/chapter.webp) · [Reference 1](../../marks/naos/photos/lead.webp) · [Reference 2](../../marks/naos/photos/action.webp)
+[Source JPEG](../../marks/naos/photos/construction-sequence.jpg) · [Reference 1](../../marks/naos/photos/lead.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 Naos. An ancient Greek limestone building site in soft morning light, seen at human standing height on a slight rise from just outside the corner. A low course of finely dressed pale limestone blocks enters from the lower left. Follow its clean right-angle turns and perpendicular runs into the middle distance, where the outline of a modest temple's inner chamber is visibly taking shape. Show credible staggered masonry and blocks raised only knee to waist high; ordinary olive trees and modest slopes behind. A few sorted cut blocks on stable ground nearby and two small working masons in ecru linen between the rows, measuring or brushing stone. Architecture under construction with a coherent plan, no completed facade, no ruin or modern equipment. Use first reference for pale limestone texture and environment, second for clothing and the same masonry. Both are visual references only: choose a new wide camera position that explains the ground plan.
@@ -800,7 +819,7 @@ Naos. An ancient Greek limestone building site in soft morning light, seen at hu
 
 ### Hermogen
 
-[WebP](../../marks/hermogen/photos/chapter.webp) · [Reference 1](../../marks/hermogen/photos/lead.webp) · [Reference 2](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/hermogen/photos/chapter.jpg) · [Reference 1](../../marks/hermogen/photos/lead.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 A Hellenistic architect's workshop adjoining a modest colonnaded building in western Anatolia. Foreground: the corner of an inclined drafting lectern holding a pale plan board with simple visible large construction arcs and a bronze divider. Midground: an uninterrupted clear space with a small worker looking from a second measuring bench toward the open bays. Background through the open workshop: closely ordered perspective of columns on a stylobate, with a halfway-complete second row and scaffolding only where a piece is actually being fitted. The foreground geometry leads the eye through to full-size construction. Design workspace first, luminous and scale coherent, with no massive temple fantasy or unrelated antique tools tossed around.
@@ -808,7 +827,7 @@ A Hellenistic architect's workshop adjoining a modest colonnaded building in wes
 
 ### Talros
 
-[WebP](../../marks/talros/photos/chapter.webp) · [Reference 1](../../marks/talros/photos/action.webp) · [Reference 2](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/talros/photos/chapter.jpg) · [Reference 1](../../marks/talros/photos/action.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 A Cretan harbor checkpoint from within its stone passage, where the sea route meets the landing. Foreground: short weathered masonry breakwater and the corner of a shaded watch recess, looking down along the approach. Midground: a small ordinary human harbor keeper in muted slate-blue with a bronze cloak pin watches from dry stone, with two people waiting at the modest quay. A distant antique Greek sailboat on the approach clearly stays outside the narrow channel. Background: low Cretan shoreline, a blue headland and morning sea. The visible threshold and route give this an architectural harbor point of view, no giant or statue, no one on water, no attack or vivid sunset.
@@ -816,7 +835,7 @@ A Cretan harbor checkpoint from within its stone passage, where the sea route me
 
 ### Cassia
 
-[WebP](../../marks/cassia/photos/chapter.webp) · [Reference 1](../../marks/cassia/photos/lead.webp) · [Reference 2](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/cassia/photos/chapter.jpg) · [Reference 1](../../marks/cassia/photos/lead.jpg) · [Reference 2](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 A vase-painter's bright working courtyard in the Kerameikos potters' quarter. Foreground: the side of a clean wooden shelf with one rough unfinished terracotta amphora and one finished deep blue-black vessel with a thin warm bronze-colored line. Middle distance: a small vase painter seated at a shaded workbench and an orderly line of drying vessels along the adjacent wall, a clear work path through the scene. Background: a low period earthen kiln with a closed firing mouth, daylight across clay-plastered walls and an architectural opening. Show the whole workspace naturally lit with one or two people at most, varied tactile finish but no orange fiery glow.
@@ -842,7 +861,7 @@ Input image 1 is the product reference for subject, materials or period only. In
 
 ### Palamedes
 
-[WebP](../../marks/palamedes/photos/tools.webp) · [Reference 1](../../marks/palamedes/photos/lead.webp) · [Reference 2](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/palamedes/photos/tools.jpg) · [Reference 1](../../marks/palamedes/photos/lead.jpg) · [Reference 2](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 A scribe's kit for Palamedes. The dominant object is a small book-sized hinged wooden wax diptych opened flat with equal leaves. The wax shows only two or three shallow isolated Greek letter forms such as Α and Β, where someone was practising. Below it a single bronze stylus with one tapered point and a small flattened erasing end, with healthy margins. Off to the other side is one smaller spare flat wax tablet with a plain empty inset, slightly angled. Separate the three forms clearly. Warm brown wood, slate-grey wax and muted bronze. Keep the two wax leaves planar and sitting on the same stone surface. No calendar grid and no papyrus.
@@ -850,7 +869,7 @@ A scribe's kit for Palamedes. The dominant object is a small book-sized hinged w
 
 ### Tereon
 
-[WebP](../../marks/tereon/photos/tools.webp) · [Reference 1](../../marks/tereon/photos/lead.webp) · [Reference 2](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/tereon/photos/tools.jpg) · [Reference 1](../../marks/tereon/photos/lead.jpg) · [Reference 2](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 A watchman's beacon kit for Tereon. Main object near the left center is one practical wide low circular bronze signal basin, seen as a circle straight from above, with two clearly attached small side handles and a low bed of ash inside. At the other side place one slender pair of forged metal ember tongs of credible construction, with curved gripping ends, and a small group of three dull charcoal pieces as one element. Deep bronze and cool ash against the same pale limestone. Use no visible flame, smoke or floating ember, nothing glowing bright enough to cast a halo. The basin's used ash and the small group of charcoal connect the tools to a rooftop beacon.
@@ -858,7 +877,7 @@ A watchman's beacon kit for Tereon. Main object near the left center is one prac
 
 ### Stentaro
 
-[WebP](../../marks/stentaro/photos/tools.webp) · [Reference 1](../../marks/stentaro/photos/lead.webp) · [Reference 2](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/stentaro/photos/tools.jpg) · [Reference 1](../../marks/stentaro/photos/lead.jpg) · [Reference 2](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 A Greek herald's kit for Stentaro. One long, simple, straight ancient bronze salpinx is the main diagonal object. Show the complete elegant narrow tube, small mouthpiece and widened plain bell, all aligned on the same straight axis, with no valves, bends, branches, gem or complicated modern trumpet fittings. Close by lay a separate reclaimed linen carrying strap loosely coiled and a small neatly rolled papyrus dispatch held shut by a cord in a simple clay seal. The accessories are visually small in real proportion to the long herald's trumpet. Make the salpinx unmistakable even at small size; do not extend it to the crop edges.
@@ -866,7 +885,7 @@ A Greek herald's kit for Stentaro. One long, simple, straight ancient bronze sal
 
 ### Terminaro
 
-[WebP](../../marks/terminaro/photos/tools.webp) · [Reference 1](../../marks/terminaro/photos/detail.webp) · [Reference 2](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/terminaro/photos/tools.jpg) · [Reference 1](../../marks/terminaro/photos/detail.jpg) · [Reference 2](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 An appointment keeper's kit for Terminaro, not a writing alphabet. Anchor object is one wooden diptych with two equal rectangular leaves, opened completely flat on the stone. The left wax leaf has clearly shallow hand-incised vertical and horizontal rulings for a calendar in seven columns, with a run of abbreviated Greek-looking weekday headings and a handful of modest numerals, one single date shallowly circled on the surface. The other leaf has an empty wax surface for notes. Apart from the calendar place one slender bone or bronze stylus and one small round terracotta date counter. Calendar grid should read immediately without a modern print layout, and should cover most of a leaf. Any marking is physically incised into the wax and secondary to the objects. No digital calendar, paper sheets or other text.
@@ -874,7 +893,7 @@ An appointment keeper's kit for Terminaro, not a writing alphabet. Anchor object
 
 ### Gramano
 
-[WebP](../../marks/gramano/photos/tools.webp) · [Reference 1](../../marks/gramano/photos/action.webp) · [Reference 2](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/gramano/photos/tools.jpg) · [Reference 1](../../marks/gramano/photos/action.jpg) · [Reference 2](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 An archive worker's collection for Gramano. Main specimen is a single half-open yellow-ivory papyrus roll seen from above, with fine fibres, weighted gently along its own curled edge. Beside it lies one small tightly rolled document tied with dark linen thread, one thumb-sized plain clay docket with a clean hole for a string, and a small neatly coiled length of linen cord. Keep the physical forms clearly separated. Any faint horizontal remnants of writing on papyrus are a supporting texture. No wax tablet, bronze stylus, books, large stacks or letters superimposed.
@@ -882,7 +901,7 @@ An archive worker's collection for Gramano. Main specimen is a single half-open 
 
 ### Curano
 
-[WebP](../../marks/curano/photos/tools.webp) · [Reference 1](../../marks/curano/photos/lead.webp) · [Reference 2](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/curano/photos/tools.jpg) · [Reference 1](../../marks/curano/photos/lead.jpg) · [Reference 2](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 A wheelwright's replacement kit for Curano. An older short worn oak cart-wheel spoke with darkened end tenons lies beside a matching newly cut pale wooden replacement with visibly fresh but compatible end tenons. Both whole parts, similar length and angled slightly in parallel so the contrast is clear. Below them put one simple period wooden mallet with a cylindrical worn head and a small single tapered fitting wedge. Practical hand-sized pieces, authentic wood grain and damage, no modern power tools, measuring tape or whole wheel, no scattered wood shavings beyond ordinary contact dust. The two matching spokes are the story.
@@ -890,7 +909,7 @@ A wheelwright's replacement kit for Curano. An older short worn oak cart-wheel s
 
 ### Agoros
 
-[WebP](../../marks/agoros/photos/tools.webp) · [Reference 1](../../marks/agoros/photos/action.webp) · [Reference 2](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/agoros/photos/tools.jpg) · [Reference 1](../../marks/agoros/photos/action.jpg) · [Reference 2](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 A merchant's kit for Agoros. Main object is a small weathered rectangular bronze shop sign, lying flat, with two reinforced hanging holes and a pair of short links resting at its upper edge. Its shallow motif is simply three small carved vertical columns as in the visual reference; no lettering. To one side lay an authentic compact bronze beam balance with two small shallow pans, the fine suspension cords naturally resting slack beside them so the scale lies plausibly on the stone. Nearby a group of two small bronze market weights. Scale, sign and weights separated in a calm arrangement. Avoid fruits, vases or modern jewelry.
@@ -898,7 +917,7 @@ A merchant's kit for Agoros. Main object is a small weathered rectangular bronze
 
 ### Naos
 
-[WebP](../../marks/naos/photos/tools.webp) · [Reference 1](../../marks/naos/photos/detail.webp) · [Reference 2](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/naos/photos/tools.jpg) · [Reference 1](../../marks/naos/photos/construction-sequence.jpg) · [Reference 2](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 A Greek stonemason's kit for Naos. One hand-sized straight rectangular sample of dressed pale limestone with fine chisel marks and one crisp right-angle corner forms the anchor. Place one simple iron stone chisel of credible build, a compact plain wooden striking mallet, and one unmarked wooden L-shaped mason's square alongside it. Each object sits visibly flat on the pale limestone surface; distinguish the stone sample with a fine contact shadow, slightly rougher lighter grain and all four clear corners. Minimal wear and a trace of stone dust next to the sample. No wall, hands, double or missing edges, modern graduated scale, power tools or polished steel.
@@ -906,7 +925,7 @@ A Greek stonemason's kit for Naos. One hand-sized straight rectangular sample of
 
 ### Hermogen
 
-[WebP](../../marks/hermogen/photos/tools.webp) · [Reference 1](../../marks/hermogen/photos/lead.webp)
+[Source JPEG](../../marks/hermogen/photos/tools.jpg) · [Reference 1](../../marks/hermogen/photos/lead.jpg)
 
 ```text
 Hermogen, the ancient architect's drafting kit. Lay down a modest flat pale limestone drafting plate, rectangular, showing a single deep-blue-grey incised compass arc and several fine straight construction lines that visibly make one coherent colonnade bay. Nearby place one real bronze architect's divider, with two fine pointed rigid legs hinged together at a single pivot, laid open like a narrow A, and one plain unmarked wooden straightedge. Keep both tools visibly separate from each other and the arranged drawing plate so all silhouettes read distinctly from above. Do not add a modern ruler scale, metal pencil, a second divider, a full building or perspective on the plate. The supplied Hermogen lead photograph is a product reference for the type of divider, stone, and geometry. Recompose as an entirely new clean 90-degree overhead flat lay.
@@ -914,7 +933,7 @@ Hermogen, the ancient architect's drafting kit. Lay down a modest flat pale lime
 
 ### Talros
 
-[WebP](../../marks/talros/photos/tools.webp) · [Reference 1](../../marks/talros/photos/action.webp) · [Reference 2](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/talros/photos/tools.jpg) · [Reference 1](../../marks/talros/photos/action.jpg) · [Reference 2](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 A Cretan harbor keeper's equipment for Talros. Main object is one neatly folded, vividly recognizably muted slate-blue linen signal cloth, with one corner slightly unfolded to show how it would be raised by hand. Beside it a short narrow hand-coiled hemp mooring line, compact rather than an outsized cable, and one small round sea-weathered bronze cloak pin like the simple disc on the harbor keeper's garment in the reference. Keep all three shapes separate and give the cloth clear soft pleats true to gravity on a flat surface. A quiet copper patina and blue, cream hemp, no weapons, model boat or anchors, no coast depicted.
@@ -922,7 +941,7 @@ A Cretan harbor keeper's equipment for Talros. Main object is one neatly folded,
 
 ### Cassia
 
-[WebP](../../marks/cassia/photos/tools.webp) · [Reference 1](../../marks/cassia/photos/detail.webp) · [Reference 2](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/cassia/photos/tools.jpg) · [Reference 1](../../marks/cassia/photos/detail.jpg) · [Reference 2](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 A Greek vase painter's technique kit for Cassia. Two small comparable flat fired terracotta test tiles form the anchor pair. One entirely plain and warm burnt clay, the second with a carefully finished dark ink-blue slip and a fine warm bronze-colored line sample running along one side. The tiles are real, thin clay pieces with tactility and natural uneven edges, arranged a few centimetres apart. Also place one small shallow ceramic mixing cup containing a restrained bronze-brown painting pigment and one thin pointed period brush with a natural binding at its bristles. Everything sits naturally with separate silhouettes, no amphora wall or modern paint tubes, no brushes with chrome ferrules, no colorful garnish.
@@ -948,7 +967,7 @@ Input image 1 is the current action photograph and governs the object, people an
 
 ### Palamedes
 
-[WebP](../../marks/palamedes/photos/finished.webp) · [Reference 1](../../marks/palamedes/photos/action.webp) · [Reference 2](../../marks/curano/photos/finished.webp)
+[Source JPEG](../../marks/palamedes/photos/finished.jpg) · [Reference 1](../../marks/palamedes/photos/action.jpg) · [Reference 2](../../marks/curano/photos/finished.jpg)
 
 ```text
 Palamedes. The same open hazel-wood diptych with two equal flat inset wax leaves from the action photograph lies on the same rough warm writing stone. The Greek letters are finished and the scribe is done. Both leaves and all hinges are fully visible from a gently angled three-quarter view. The left wax panel bears one legible simple line of five spaced hand-incised Greek capitals exactly ‘Α Β Γ Δ Ε’, with no other writing anywhere. Make the finished alpha continuous from two diagonals and one small crossbar, formed from grooves in the wax. The second leaf is blank, and the same bronze stylus rests on the adjacent stone, parallel to the lower edge. Keep letters human and scratch-incised, not printed, glowing, ornamental or written in relief. One grounded photograph from a small new camera distance, no hand or calendar ruling.
@@ -956,7 +975,7 @@ Palamedes. The same open hazel-wood diptych with two equal flat inset wax leaves
 
 ### Tereon
 
-[WebP](../../marks/tereon/photos/finished.webp) · [Reference 1](../../marks/tereon/photos/action.webp) · [Reference 2](../../marks/curano/photos/finished.webp) · [Reference 3](../../marks/tereon/photos/lead.webp)
+[Source JPEG](../../marks/tereon/photos/finished.jpg) · [Reference 1](../../marks/tereon/photos/action.jpg) · [Reference 2](../../marks/curano/photos/finished.jpg) · [Reference 3](../../marks/tereon/photos/lead.jpg)
 
 ```text
 Tereon. The rooftop watch station has noticed the beacon and relayed the signal. Compose a medium environmental photograph from the same watch terrace at dawn. In the clear foreground a familiar low plain round bronze signal basin with two handles stands securely on a pale stone pedestal on the terrace, containing one modest contained amber beacon flame with just a light wisp of smoke. Over the parapet the familiar cool mountains and inlet lead to one tiny but distinct amber pinprick on the far ridge, the beacon it is answering. The background horizon is natural and lower than the top of the composition. The beacon basin itself is fully in frame. A restrained quiet image, no watchers, torches, extensive smoke or fire outside the basin. Use the same materials, landscape and viewing direction as the action photo and match the basin to the lead photo.
@@ -964,7 +983,7 @@ Tereon. The rooftop watch station has noticed the beacon and relayed the signal.
 
 ### Stentaro
 
-[WebP](../../marks/stentaro/photos/finished.webp) · [Reference 1](../../marks/stentaro/photos/action.webp) · [Reference 2](../../marks/curano/photos/finished.webp) · [Reference 3](../../marks/stentaro/photos/chapter.webp)
+[Source JPEG](../../marks/stentaro/photos/finished.jpg) · [Reference 1](../../marks/stentaro/photos/action.jpg) · [Reference 2](../../marks/curano/photos/finished.jpg) · [Reference 3](../../marks/stentaro/photos/chapter.jpg)
 
 ```text
 Stentaro. Show the instant just after the salpinx call reached people in the public square. From near eye level among the audience, make the main visible result a small group of four nearby townspeople paused and turned toward the low pale stone platform, restrained curious expressions in natural 3/4 profiles. A few others remain softly in the distance. The familiar dusty-blue-cloaked herald stands on the platform to one side holding his familiar straight bronze salpinx lowered near his hip, one understated clear object, the call finished. Small civic setting, gentle social attention, distinct believable period clothing, no military action, theatrical declamation, shouting or packed crowd. Match the same herald and long straight instrument as in the action photo and use the square in the product reference to ground the background. The visual priority is the listeners’ response, not the horn in the foreground.
@@ -981,7 +1000,7 @@ Adjust the camera slightly farther behind and to the right of the foreground aud
 
 ### Terminaro
 
-[WebP](../../marks/terminaro/photos/finished.webp) · [Reference 1](../../marks/terminaro/photos/action.webp) · [Reference 2](../../marks/curano/photos/finished.webp) · [Reference 3](../../marks/terminaro/photos/detail.webp)
+[Source JPEG](../../marks/terminaro/photos/finished.jpg) · [Reference 1](../../marks/terminaro/photos/action.jpg) · [Reference 2](../../marks/curano/photos/finished.jpg) · [Reference 3](../../marks/terminaro/photos/detail.jpg)
 
 ```text
 Terminaro. The two people have agreed on the date. Continue the scene from the reference with the same bearded man in dusty blue and light Greek linen and the same flat open two-leaf wax calendar on the sun-warmed stone table. An adult woman visitor in ivory linen is now with him. Show a natural classical dexiosis from the side in a medium shot: their two anatomically correct right hands joined at comfortable waist height across the narrow end of the stone table, each wrist visibly traceable into one continuous forearm to its own shoulder, each thumb on top, fingers wrapped naturally beneath the other's palm. The clasp is simple and modest, with no different extra gesturing hands nearby. The date 12 is visibly circled in the old grid on the equal leaves of the calendar at the lower center, bronze stylus resting next to it. Keep the calendar fully flat on its support. Both people look gently at each other, historically understated daylight, one clear composition rather than two panels. The already marked date and the agreed meeting are the result.
@@ -989,7 +1008,7 @@ Terminaro. The two people have agreed on the date. Continue the scene from the r
 
 ### Gramano
 
-[WebP](../../marks/gramano/photos/finished.webp) · [Reference 1](../../marks/gramano/photos/action.webp) · [Reference 2](../../marks/curano/photos/finished.webp) · [Reference 3](../../marks/gramano/photos/lead.webp)
+[Source JPEG](../../marks/gramano/photos/finished.jpg) · [Reference 1](../../marks/gramano/photos/action.jpg) · [Reference 2](../../marks/curano/photos/finished.jpg) · [Reference 3](../../marks/gramano/photos/lead.jpg)
 
 ```text
 Gramano. Show the completed filing from the action photo. A single fully visible squared pale limestone archive niche from a slightly oblique front view. The familiar neatly tied papyrus roll with a fine flax line around it rests securely on the flat shelf with its round rolled end facing the viewer and wholly inside the opening, seated like its three neighbors. Keep a little horizontal space between rolls; the newly filed slightly more golden roll is closest to the window light and recognizable by its tie and clean papyrus fibers. Nothing protrudes, no hand or person. Frame the whole niche with its straight sill and dressed stone edges, with subtle borrowed daylight and a hint of neighboring stone only. Maintain simple plausible shelf geometry, no modern labels, typographic text, stacks of books or extra objects.
@@ -997,7 +1016,7 @@ Gramano. Show the completed filing from the action photo. A single fully visible
 
 ### Curano
 
-[WebP](../../marks/curano/photos/finished.webp) · [Reference 1](../../marks/curano/photos/action.webp) · [Reference 2](../../marks/curano/photos/chapter.webp)
+[Source JPEG](../../marks/curano/photos/finished.jpg) · [Reference 1](../../marks/curano/photos/action.jpg) · [Reference 2](../../marks/curano/photos/chapter.jpg)
 
 ```text
 Curano. Show the exact old wooden cart wheel from the first reference after the wheelwright has repaired it. One fully assembled complete round wheel, all of its rim visible, mounted upright on the visible end of a wooden cart axle in the same daylight wheelwright's yard. Keep the hub at the wheel's true center and a moderate number of physically coherent evenly spaced full spokes. One single pale fresh-cut replacement spoke at roughly two o'clock runs continuously and radially from the central hub to the inside rim. It matches the size and geometry of the neighboring older dark spokes. Both end joints of that one pale spoke are seated flush, with no gaps, no visible extending tenon, no crossing lines and no peg or long unfinished piece extending beyond the rim. The rolled edge rests on the dry yard floor and the cart visibly supports the axle. Use a near side angle with just enough obliqueness to reveal hub depth and the wood texture. The repaired wheel dominates the frame but has room around all edges. No wheelwright, hands, separate spokes or other wheel in focus. Use reference 1 for the specific wooden wheel and single pale spoke, reference 2 for the yard and cart construction.
@@ -1005,7 +1024,7 @@ Curano. Show the exact old wooden cart wheel from the first reference after the 
 
 ### Agoros
 
-[WebP](../../marks/agoros/photos/finished.webp) · [Reference 1](../../marks/agoros/photos/action.webp) · [Reference 2](../../marks/curano/photos/finished.webp) · [Reference 3](../../marks/agoros/photos/lead.webp)
+[Source JPEG](../../marks/agoros/photos/finished.jpg) · [Reference 1](../../marks/agoros/photos/action.jpg) · [Reference 2](../../marks/curano/photos/finished.jpg) · [Reference 3](../../marks/agoros/photos/lead.jpg)
 
 ```text
 Agoros. The bronze shop sign with its three slender incised columns from the action image is now properly mounted above the open stall on the same wood bracket, centered above the shop opening. Use a medium environmental photograph from the front sidewalk. The entire sign and bracket must be visible, level and free of any hand. Exactly two short metal suspensions with direct physical attachment at the top and through the two matching reinforced holes in the sign, believable gravity and no detached links. Below the hanging sign, the same merchant in dusty blue looks up from her wares to greet an adult customer who has stopped at the counter. Market background gently occupied and softly out of focus, same canvas, limestone and bronze as before. No lettering, no printed signage, no reaching up, no new logo or competing foreground wares.
@@ -1013,7 +1032,7 @@ Agoros. The bronze shop sign with its three slender incised columns from the act
 
 ### Naos
 
-[WebP](../../marks/naos/photos/finished.webp) · [Reference 1](../../marks/naos/photos/action.webp) · [Reference 2](../../marks/curano/photos/finished.webp) · [Reference 3](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/naos/photos/finished.jpg) · [Reference 1](../../marks/naos/photos/construction-sequence.jpg) · [Reference 2](../../marks/curano/photos/finished.jpg) · [Reference 3](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 Naos. Show the exact low pale limestone wall from the action photograph after its last long block has been slid sideways and seated. The viewer should immediately read the outcome in one complete finished wall segment with its square outer corner and modest return clearly visible in one 3/4 view. The long cap-course ashlar from the action photo sits on the bearing course with its two visible front edges flush, all front faces one plane with straight unbroken edges, its corner exactly above the lower corner. The former vertical slot is now an ordinary narrow dry masonry seam. Three courses in total, alternating staggered vertical joints and believable contact, no mortar. Nearby ground and olive shadows from the chapter setting with soft daylight, human scale. Empty of people and tools, nothing in the frame that distracts from the closed joint. It is the completed masonry detail on a usable structure, no giant finished temple or ruin.
@@ -1021,7 +1040,7 @@ Naos. Show the exact low pale limestone wall from the action photograph after it
 
 #### Wall continuity
 
-The [Naos action photograph](../../marks/naos/photos/action.webp) is the edit reference. The frame and fixed joints match across the two images. The upper block slides into place and the mason steps out of the frame.
+The [Naos action photograph](../../marks/naos/photos/construction-sequence.jpg) is the edit reference. The frame and fixed joints match across the two images. The upper block slides into place and the mason steps out of the frame.
 
 ```text
 Make a precise same-camera continuity edit of the supplied 3:2 photograph. It shows a man guiding the LAST long stone leftward along an existing lower course. We now see the identical wall from the identical fixed tripod camera, only a moment after that one movement completed. Camera projection, framing, magnification, sunlight, all background where visible, number and dimensions of stones, textures, and ALL FIXED MASONRY JOINTS ARE LOCKED. Use the actual pixels in the reference as the working scene rather than designing or recomposing a wall. Most critically, preserve the lower bearing course and its entire unoccluded front face exactly: the small vertical joint at about 2.7% image width, the conspicuous vertical joint at 40.2% width, the front-right arris at 81.7% width, and the long existing diagonal horizontal seam from y=63.3% on the left through y=68.2% at the central joint to y=72.6% at the front-right arris. Preserve the very same bottom edges and grain and every other fixed visible block. Keep two visible foreground courses, the same count as the original. Do not divide any of the long blocks, move any joint on the lower course, add masonry, rebuild the corner, add visible wall height, zoom or shift the crop. Only slide the one long upper block the short remaining distance to the viewer's left parallel to the lower front course. Its left end now meets the fixed short neighboring top stone at that stone's unchanged position, leaving one thin ordinary vertical dry joint where the wide gap was, near x=9% on their front face. The right end of the long block aligns with the fixed outside arris of its bearing stone. It remains ONE exceptionally long block, with NO new seams between the left join and the right corner. Its face rests on the same horizontal seam, with the same rough pale hand-dressed stone. Preserve the slope and perspective. Natural period photograph, no guide lines, color shifts, captions or other additions.
@@ -1030,7 +1049,7 @@ The mason has just stepped completely outside the right edge. Carefully reconstr
 
 ### Hermogen
 
-[WebP](../../marks/hermogen/photos/finished.webp) · [Reference 1](../../marks/hermogen/photos/action.webp) · [Reference 2](../../marks/curano/photos/finished.webp) · [Reference 3](../../marks/hermogen/photos/tools.webp)
+[Source JPEG](../../marks/hermogen/photos/finished.jpg) · [Reference 1](../../marks/hermogen/photos/action.jpg) · [Reference 2](../../marks/curano/photos/finished.jpg) · [Reference 3](../../marks/hermogen/photos/tools.jpg)
 
 ```text
 Hermogen. The architect finished the drawing begun with the dividers. Show one entire pale planar rectangular or subtly rough-edged limestone drafting plate on its simple plain sloping timber lectern, seen at a shallow elevated three-quarter angle. The complete fine true compass circle has a small physical center point and clean intersections with a restrained set of construction lines. Within it is a clearly coherent orthographic elevation for one small colonnade bay, like the existing image, identical bases level, two straight columns exactly parallel and carrying a measured lintel. Preserve the thin slate-grey cut marks and slightly dusty stone. The uppermost arc is continuous and the geometry unmistakably whole. No hand, dividers or other utensils on the plate and no lettering or measurement numbers. A clear finished drawing in the actual work space, muted real surfaces and only a soft hint of the architect’s courtyard beyond.
@@ -1038,7 +1057,7 @@ Hermogen. The architect finished the drawing begun with the dividers. Show one e
 
 ### Talros
 
-[WebP](../../marks/talros/photos/finished.webp) · [Reference 1](../../marks/talros/photos/action.webp) · [Reference 2](../../marks/curano/photos/finished.webp) · [Reference 3](../../marks/talros/photos/chapter.webp)
+[Source JPEG](../../marks/talros/photos/finished.jpg) · [Reference 1](../../marks/talros/photos/action.jpg) · [Reference 2](../../marks/curano/photos/finished.jpg) · [Reference 3](../../marks/talros/photos/chapter.jpg)
 
 ```text
 Talros. The archaic small wooden galley that the human harbor keeper stopped has been cleared and is now quietly lying alongside the low Cretan landing, in the same naturally lit harbor. Use a moderate elevated viewpoint from the stone lookout so nearly the entire small boat is visible with its short bow and low deck close to the actual edge; one plainly visible slack-taut hemp mooring line leads straight from a real bow fastening to one cast stone mooring bollard on land. Sail furled neatly along its believable yard, boat floating with correct waterline and all activity safely on the quay. The same small human harbor keeper in slate-blue standing naturally on the dry landing, arms lowered, is secondary to the tied boat. Cool slate-blue sea, pale stone, benign quiet arrival. No statue, raised stop hand, swimming legs, vessel above water, giant boat fleet, dramatic rough sea, weapons or damage.
@@ -1046,7 +1065,7 @@ Talros. The archaic small wooden galley that the human harbor keeper stopped has
 
 ### Cassia
 
-[WebP](../../marks/cassia/photos/finished.webp) · [Reference 1](../../marks/cassia/photos/action.webp) · [Reference 2](../../marks/curano/photos/finished.webp) · [Reference 3](../../marks/cassia/photos/lead.webp)
+[Source JPEG](../../marks/cassia/photos/finished.jpg) · [Reference 1](../../marks/cassia/photos/action.jpg) · [Reference 2](../../marks/curano/photos/finished.jpg) · [Reference 3](../../marks/cassia/photos/lead.jpg)
 
 ```text
 Cassia. Show the whole finished exact amphora formerly being painted. It is securely upright on the same limestone workshop ledge with both symmetrical open curved handles, continuous vase silhouette, foot and mouth fully visible and comfortable margins. The body is dark matte slate-blue Greek black slip on terracotta, with small authentic warm unglazed accents on the lip and foot. The one narrow matte muted bronze-colored stripe is now complete and continuous around the body at the same height as in the action photo, visibly traced across the whole front following the cylinder's curvature. The texture and a brief raking soft daylight accent distinguish the painted band without glossy metal, gilding or other decoration. Modest work space, soft-focus blue-grey shadows. No painter, hands, brush, half-painted section, neighboring vessel or overt set dressing.
@@ -1225,11 +1244,11 @@ Make one small continuity edit in the current 2:1 Naos hero background. In the F
 
 This ImageGen round followed the building of one limestone chamber. Its Blender study established camera angles, the corner bond and the opening. The complete photographs were generated with ImageGen. Rough-picked faces, pale mineral veins, small chips and changes in block length distinguish the stones. The curved pale vein identifies the same working block in the handwork and joint-detail photographs. The result photograph shows the later stage of the masonry, with the doorway open to the ground.
 
-The [tool study](../../marks/naos/photos/tools.webp) and [historical relief](../../marks/naos/photos/history.webp) complete the eight-image portrait. The blocks below record the final ImageGen prompts returned for the six new photographs.
+The [tool study](../../marks/naos/photos/tools.jpg) and [historical relief](../../marks/naos/photos/history.jpg) complete the eight-image portrait. The blocks below record the final ImageGen prompts returned for the six new photographs.
 
 #### Chapter
 
-[WebP](../../marks/naos/photos/chapter.webp)
+[Source JPEG](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 Precisely revise the tools and gesture of the RIGHT stonemason in photo 1. Reproduce the same whole 2:1 photograph with rectilinear stones of varied lengths, both people, identical wall outline and grove. Use reference 2 ONLY for the geometry and orientation of the tools. Show the instant of tapping a high spot: the metal FACE of a small stone hammer meets the flat butt of a simple slim, shank-shaped 20 cm iron chisel. The mason's LEFT hand holds the middle of this slim chisel which is angled onto a single limestone high spot on the top edge; the cutting edge clearly touches the limestone. The chisel has a simple flat butt, no T head. His RIGHT hand grips a wooden hammer handle AWAY FROM its head. The wooden handle runs diagonally rightward from the impact to his hand just like image 2, the dark iron hammerhead is on the left of the knuckles, aimed down at the chisel. The wood must NOT point down toward the chisel. Two recognizably separate tools, convincing wrists, a few fresh chips on the near side of the wall. Stay modest and workmanlike, avoid oversized tools. Keep documentary photographic lighting and architecture. No diagram marks.
@@ -1237,7 +1256,7 @@ Precisely revise the tools and gesture of the RIGHT stonemason in photo 1. Repro
 
 #### Handwork
 
-[WebP](../../marks/naos/photos/action.webp)
+[Source JPEG](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 One photograph 3:2 of an ancient Greek mason with BOTH HANDS IN FIRM PHYSICAL CONTACT with a heavy stone he is sliding along a fully supporting horizontal bed. Preserve the exact pose, all fingers and downward pressure of image ONE: his hand at image LEFT is planted on the top surface (slightly farther right from the gap if needed), his hand at image RIGHT wraps around the free right END face, pushing to the left. Never lift either hand into the air. Patch the MISSING JOINT ON THE TOP beside the mason's left hand (anatomical left = picture right). Image 2 is a precise annotated map: the cyan bent line on the exposed horizontal shelf in the lower right marks a real dry joint between two of the supporting stones. Cut an actual narrow, slightly irregular dark line on the top bed running across its entire depth, from the rear edge diagonally down-left to the front edge under the cyan corner. From that exact intersection continue the same actual joint vertically down the front face. Make it legible in the bright sunlight over the shelf. Remove the old joint at red. At the opposite end of the moving stone, preserve the clear left-side open 4.8cm sliding gap across its whole crown, as traced by the left cyan line. Show a slim shaded rock face inside this opening, continuing down the front, back corner clearly delineated, no fingers blocking the opening. The target block itself is one continuous stone. Include the staggered vertical butt joint UNDER the middle of the target block as faintly indicated in image 2 and as in authoritative Blender geometry image 3. Preserve the two small spalls and pale vein. All annotations disappear. Same dimensional, natural olive-grove photo, slightly broken stone arrises, securely grounded, rough quarry limestone, people and stone photographed as one. No floating hands, dead-end painted grooves or guide marks. Output a single complete photograph. Concentrate especially on the fingers pressing skin flat on the solid stone and the clearly connected top and front seam on the ledge to the RIGHT at x83% of the frame.
@@ -1245,7 +1264,7 @@ One photograph 3:2 of an ancient Greek mason with BOTH HANDS IN FIRM PHYSICAL CO
 
 #### Joint detail
 
-[WebP](../../marks/naos/photos/detail.webp)
+[Source JPEG](../../marks/naos/photos/construction-sequence.jpg)
 
 ```text
 4:3 CLOSE DETAIL of installed stone, human-free, camera and dry joint map of reference ONE. Recreate the same new working stone from image TWO now slid left 4.8cm into contact. Its shallow rough-picked island on the long face, two subtle edge spalls on its lower left quarter, pale broken vein rising from lower front toward free right end are recognizable, as are the left neighbour and the supports. The newly closed left joint still has local shallow notches at the uneven visible arris. Lower course is continuous to right; put a real vertical joint in the second course at x51% of the frame directly below the MIDPOINT of the target as required by the 3D reference, and retain the extra joint at x9% near left. Bed lines remain properly seated, middle of bedding surfaces is close fitting. Rebuild the entire scene in one photograph using the olive light and depth of previous detail, but match the newly tooled faces and the variable-length revised build. Critical change to the previous campaign: the individual stones visibly range in length from HALF A METRE to ONE AND ONE THIRD METRES at fixed course height about 27cm. Set a very long stretcher next to a much shorter one: unequal rhythm easily seen at a glance. Use the actual joints and block lengths visible in image 1, same camera orientation, opening, thickness and corner bond. Working faces are freshly split and individually hand-dressed Greek pale limestone, like ashlar with rough-picked faces: patches projecting and recessed by several millimetres, shallow broad adze scallops, areas of shell inclusions, quiet honey bedding, local trim along an edge; the face between margins retains visible quarry relief. The next ashlar is much closer-grained, another visibly tooth-chiseled only in patches. Subtle locally meandering dry joints, small jagged breaks, an occasional thumbnail-size flake lost makes a short section of a joint wider. Thin parts close almost to a hairline. No uniform machine chamfer, router bevel, concrete pores, brick pattern, mortar, deliberately distressed ruins, rubble, crumbling corners or tilted bearing beds. Truly horizontal, broad, close fitting supporting beds. Photographed all at once, under a single Mediterranean sun from upper left dappled by the real olive branches, with the same warm limestone bounce and cool skylight. Fine atmospheric perspective, natural negative space. No text. Reference photos are for subject, colour, place and figures, not their old uniform joint pattern.
@@ -1253,7 +1272,7 @@ One photograph 3:2 of an ancient Greek mason with BOTH HANDS IN FIRM PHYSICAL CO
 
 #### Later construction stage
 
-[WebP](../../marks/naos/photos/finished.webp)
+[Source JPEG](../../marks/naos/photos/finished.jpg)
 
 ```text
 Generate the entire frame as one new natural documentary photograph. 3:2 whole-site photograph from original approved viewpoint. No workers or stock in this later view; an empty rectangular stepped enclosure. Reference ONE gives updated stone lengths, block-by-block. Keep the low three courses at the near right corner, the jambs up to seven just like approved photograph TWO. The front top course has a conspicuously long 1.34 m stretcher offset by shorter roughly half-metre blocks; variable length is IMPORTANT across all the wall. Quarried, newly hand-squared stone faces, still slightly proud and locally rough, with a much more irregular cadence than the old photo. At closest corner a single through-stone in each course alternates: top and bottom have short end visible to right; second course shows uninterrupted longer face to right. No added seams or extra square corner inserts. Recreate olive grove depth, shafts of sun, fine grain and naturally grown olives from photo two. Keep all joints and steps readable. Critical change to the previous campaign: the individual stones visibly range in length from HALF A METRE to ONE AND ONE THIRD METRES at fixed course height about 27cm. Set a very long stretcher next to a much shorter one: unequal rhythm easily seen at a glance. Use the actual joints and block lengths visible in image 1, same camera orientation, opening, thickness and corner bond. Working faces are freshly split and individually hand-dressed Greek pale limestone, like ashlar with rough-picked faces: patches projecting and recessed by several millimetres, shallow broad adze scallops, areas of shell inclusions, quiet honey bedding, local trim along an edge; the face between margins retains visible quarry relief. The next ashlar is much closer-grained, another visibly tooth-chiseled only in patches. Subtle locally meandering dry joints, small jagged breaks, an occasional thumbnail-size flake lost makes a short section of a joint wider. Thin parts close almost to a hairline. No uniform machine chamfer, router bevel, concrete pores, brick pattern, mortar, deliberately distressed ruins, rubble, crumbling corners or tilted bearing beds. Truly horizontal, broad, close fitting supporting beds. Photographed all at once, under a single Mediterranean sun from upper left dappled by the real olive branches, with the same warm limestone bounce and cool skylight. Fine atmospheric perspective, natural negative space. No text. Reference photos are for subject, colour, place and figures, not their old uniform joint pattern.
@@ -1261,7 +1280,7 @@ Generate the entire frame as one new natural documentary photograph. 3:2 whole-s
 
 #### Hero
 
-[WebP](../../marks/naos/hero.webp)
+[Source JPEG](../../marks/naos/hero.jpg)
 
 ```text
 Wide 2.2:1 hero photograph. Same revised hand-hewn enclosure as third image, now photographed from the lower camera angle of ref 1. Three front courses, stepped up to seven at the back, central unbuilt doorway. Retain the excellent clean and quiet light-blue sky covering the upper centre of ref 2 for a future centered wordmark, olive branches at the outermost edges, no letters. Give the long wall a convincing uneven rhythm of large stretches of single rough-faced stone interleaved with shorter blocks. No humans. Critical change to the previous campaign: the individual stones visibly range in length from HALF A METRE to ONE AND ONE THIRD METRES at fixed course height about 27cm. Set a very long stretcher next to a much shorter one: unequal rhythm easily seen at a glance. Use the actual joints and block lengths visible in image 1, same camera orientation, opening, thickness and corner bond. Working faces are freshly split and individually hand-dressed Greek pale limestone, like ashlar with rough-picked faces: patches projecting and recessed by several millimetres, shallow broad adze scallops, areas of shell inclusions, quiet honey bedding, local trim along an edge; the face between margins retains visible quarry relief. The next ashlar is much closer-grained, another visibly tooth-chiseled only in patches. Subtle locally meandering dry joints, small jagged breaks, an occasional thumbnail-size flake lost makes a short section of a joint wider. Thin parts close almost to a hairline. No uniform machine chamfer, router bevel, concrete pores, brick pattern, mortar, deliberately distressed ruins, rubble, crumbling corners or tilted bearing beds. Truly horizontal, broad, close fitting supporting beds. Photographed all at once, under a single Mediterranean sun from upper left dappled by the real olive branches, with the same warm limestone bounce and cool skylight. Fine atmospheric perspective, natural negative space. No text. Reference photos are for subject, colour, place and figures, not their old uniform joint pattern.
@@ -1282,7 +1301,7 @@ Precisely retouch this photograph and return a completely wordless photograph. E
 
 ##### Final hero composition
 
-The final hero uses the [later construction photograph](../../marks/naos/photos/finished.webp) for the place and the [Palamedes](../../marks/palamedes/hero.webp) and [Hermogen](../../marks/hermogen/hero.webp) heroes for composition and paper treatment. The masonry enters from the lower left. Olive trees frame the open center, so the shared portrait layout places the wordmark directly over the artwork.
+The final hero uses the [later construction photograph](../../marks/naos/photos/finished.jpg) for the place and the [Palamedes](../../marks/palamedes/hero.jpg) and [Hermogen](../../marks/hermogen/hero.jpg) heroes for composition and paper treatment. The masonry enters from the lower left. Olive trees frame the open center, so the shared portrait layout places the wordmark directly over the artwork.
 
 ```text
 Create a wordless, ultra-wide 2:1 landscape background artwork. The deliverable is the artwork alone, without any text, lettering, crest, logo, border or graphic overlay.
@@ -1294,7 +1313,7 @@ Match the visual language of references 2 and 3. Treat the scene like an atmosph
 
 #### Lead photograph
 
-[WebP](../../marks/naos/photos/lead.webp)
+[Source JPEG](../../marks/naos/photos/lead.jpg)
 
 ```text
 8:5 eye-level photography of fitted wall courses receding from the lower LEFT to right, the back doorway appears at upper left. Use image ONE's changed joint positions, five then four then three horizontal courses. Heroically detailed, asymmetric hand-worked limestone in strong shallow raking daylight. Focus is the true joining of broad blocks of VISIBLY different lengths; aim for striking alternation of a 1.3-metre stretcher, then a short stone about 0.53m, then a medium one, rather than a whole row of .84m ashlar. Capture how thin smooth bed contact gives way to short rough, flaked pockets at the very surface; natural irregular highlights where protruding faces catch sunshine. Adjacent blocks of the same pale geological unit but one partly split-faced, one flatter with a sparse series of broad diagonal chisel cuts and one close-grained cream fossil limestone. No people, no text. Critical change to the previous campaign: the individual stones visibly range in length from HALF A METRE to ONE AND ONE THIRD METRES at fixed course height about 27cm. Set a very long stretcher next to a much shorter one: unequal rhythm easily seen at a glance. Use the actual joints and block lengths visible in image 1, same camera orientation, opening, thickness and corner bond. Working faces are freshly split and individually hand-dressed Greek pale limestone, like ashlar with rough-picked faces: patches projecting and recessed by several millimetres, shallow broad adze scallops, areas of shell inclusions, quiet honey bedding, local trim along an edge; the face between margins retains visible quarry relief. The next ashlar is much closer-grained, another visibly tooth-chiseled only in patches. Subtle locally meandering dry joints, small jagged breaks, an occasional thumbnail-size flake lost makes a short section of a joint wider. Thin parts close almost to a hairline. No uniform machine chamfer, router bevel, concrete pores, brick pattern, mortar, deliberately distressed ruins, rubble, crumbling corners or tilted bearing beds. Truly horizontal, broad, close fitting supporting beds. Photographed all at once, under a single Mediterranean sun from upper left dappled by the real olive branches, with the same warm limestone bounce and cool skylight. Fine atmospheric perspective, natural negative space. No text. Reference photos are for subject, colour, place and figures, not their old uniform joint pattern.
@@ -1323,7 +1342,7 @@ Input image 1 is the existing Kerameikos product mark and gives the story, emble
 
 An imagined relief of Palamedes looking from his wax tablet to a formation of cranes. [Martial, Epigrams 13.75 and the editor’s note](https://www.tertullian.org/fathers/martial_epigrams_book13.htm)
 
-[WebP](../../marks/palamedes/photos/history.webp) · [Reference 1](../../marks/palamedes/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.webp)
+[Source JPEG](../../marks/palamedes/photos/history.jpg) · [Reference 1](../../marks/palamedes/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.jpg)
 
 ```text
 Palamedes, the story that the shapes of cranes in flight inspired letter forms. A pale limestone relief cast with a seated young writer viewed in profile, in the lower left. He looks up from an open two-leaf wax tablet on his knee toward three distinct carved cranes flying above the upper right, wing tips forming an angular chevron without literal construction arrows. Show the real features of cranes in flight, extended necks and long legs trailing behind, very clean shapes incised with slightly deeper cuts and lightly restrained iron-oxide bronze tint. One or two isolated early Greek capitals incised on the small tablet, a stylus held at rest in one anatomically clean hand. A sparse reed and shoreline line unify the ground, with one quiet stone plane between writer and birds. All objects belong to the same physically carved scene. Keep a little laurel in his hair as the brand cue, without decorative framing or adding text.
@@ -1333,7 +1352,7 @@ Palamedes, the story that the shapes of cranes in flight inspired letter forms. 
 
 An imagined relief of Aeschylus’s watchman sighting the beacon that carries news from Troy. [Aeschylus, Agamemnon, opening scene](https://beta.perseus.tufts.edu/urn%3Acts%3AGreekLit%3Atlg0085.tlg005.mazon1920-grc2/)
 
-[WebP](../../marks/tereon/photos/history.webp) · [Reference 1](../../marks/tereon/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.webp)
+[Source JPEG](../../marks/tereon/photos/history.jpg) · [Reference 1](../../marks/tereon/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.jpg)
 
 ```text
 Tereon. A bright pale limestone narrative relief about the opening of Aeschylus's Agamemnon. On the left a solitary helmeted watchman on a plain palace roof edge stands in profile, one hand shading his eyes as in the visual mark. Across the middle, spare horizontal gouges show sea, then thin carved receding hill contours. On the far right, a single clearly taller small low-relief flame on the distant hill is picked out with a touch of mineral bronze ochre. It is the distant message he is waiting for. Keep both the watchman’s pose and the route of his gaze to the single beacon legible. No flame in the foreground, no violence, soldiers, fighting or exact historical reconstruction of the palace. Render all flames and wave lines as physically carved material.
@@ -1343,7 +1362,7 @@ Tereon. A bright pale limestone narrative relief about the opening of Aeschylus'
 
 An imagined relief of Stentor’s far-carrying call, represented by the salpinx of the mark. [Homer, Iliad 5, Stentor’s voice](https://beta.perseus.tufts.edu/urn%3Acts%3AGreekLit%3Atlg0012.tlg001.bryant1870-eng2%3A5.835/)
 
-[WebP](../../marks/stentaro/photos/history.webp) · [Reference 1](../../marks/stentaro/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.webp)
+[Source JPEG](../../marks/stentaro/photos/history.jpg) · [Reference 1](../../marks/stentaro/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.jpg)
 
 ```text
 Stentaro. Original pale limestone frieze interpreting Homer's loud herald Stentor as symbolized by the long straight salpinx in the mark. On an unobtrusive low stone stage at left, one broad-chested Greek herald in profile raises the delicate straight trumpet to his mouth, the mouthpiece touches lips, one hand supports the shaft, the widened bell is entirely in frame. A restrained bronze pigment touch follows its one straight taper. Across the far right a small group of three subtly lower relief listeners turn toward that sound, at a credible distance. Strong continuous silhouette of the long instrument in clean space between the figures. Give Stentor simple draped clothing and wavy hair, no helmet or weapons. This is a sculptural interpretation of the brand’s trumpet symbol, separate from a depiction of battle. No sound waves or graphic labels.
@@ -1353,7 +1372,7 @@ Stentaro. Original pale limestone frieze interpreting Homer's loud herald Stento
 
 An imagined Attic-style relief of two people joining right hands. [Museum of Cycladic Art, Attic dexiosis relief](https://collections.cycladic.gr/en/objects/1339/--)
 
-[WebP](../../marks/terminaro/photos/history.webp) · [Reference 1](../../marks/terminaro/png/mark.png)
+[Source JPEG](../../marks/terminaro/photos/history.jpg) · [Reference 1](../../marks/terminaro/png/mark.png)
 
 ```text
 Terminaro. Design a new pale Attic-style carved relief interpreting dexiosis, a compact between two independent people, referencing the logo's right-hand clasp. Photograph a single warm limestone panel in low relief. Two adult standing figures in gently folded Greek clothes face one another in calm profile, the woman on the left with neatly arranged hair and the man on the right, with a clear area of bare stone between their lower bodies so the two silhouettes remain distinct. The only physical meeting point is one straightforward right-hand to right-hand clasp in the middle, each forearm attached visibly to its own shoulder, thumbs at the top and four plausible fingers wrapping underneath. Make the hands a little larger in the framing because they carry the meaning but keep their scale anatomically natural. Both figures level on the same shallow ground line, modest hair and clothing detail, unlettered. No grave architecture, existing stele's scene layout, calendar or modern context. The supplied Terminaro mark illustrates the meaning and pair of figures only. Make a newly imagined antique-form stone relief with its physical depth and its own proportions, not a tracing of the circular mark.
@@ -1363,7 +1382,7 @@ Terminaro. Design a new pale Attic-style carved relief interpreting dexiosis, a 
 
 An imagined relief of Clio reading from an open scroll. [Clio, ancient representations and attributes](https://www.theoi.com/Ouranios/MousaKleio.html?newwindow=true)
 
-[WebP](../../marks/gramano/photos/history.webp) · [Reference 1](../../marks/gramano/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.webp)
+[Source JPEG](../../marks/gramano/photos/history.jpg) · [Reference 1](../../marks/gramano/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.jpg)
 
 ```text
 Gramano. A shallow pale marble or limestone relief of Clio, the Greek muse of history, seated alone in calm profile with her head slightly bowed. She holds one open papyrus scroll in both hands, the wide barely curved central sheet suspended between its two visible curled ends, raised enough to read. A few faint ruled marks on the scroll suggest writing without forming copy, and a modest ridged stone scroll casket near her feet contains two spare closed rolls. Dignified Greek drapery, simple bronze-warm trace at the circular clasp and scroll ends if needed, carefully separated arms and natural hand anatomy. The figure reads with quiet concentration and becomes the visual source for Gramano’s archivist. No laurel, writing desk, racks of modern books, theatrical costume or lettering.
@@ -1373,7 +1392,7 @@ Gramano. A shallow pale marble or limestone relief of Clio, the Greek muse of hi
 
 An imagined relief of a shipwright replacing a plank on the ship of Theseus. [Plutarch, Life of Theseus 23](https://lexundria.com/plut_thes/23/prr)
 
-[WebP](../../marks/curano/photos/history.webp) · [Reference 1](../../marks/curano/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.webp)
+[Source JPEG](../../marks/curano/photos/history.jpg) · [Reference 1](../../marks/curano/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.jpg)
 
 ```text
 Curano. Original pale limestone narrative frieze of the idea behind the wheel: the ship of Theseus kept in use through replacement of individual planks. The whole antique wooden hull of a graceful Greek galley, viewed broadside in simple clear raised shape, securely propped on two low blocks ashore. Horizontal continuous incised lines mark the long hull strakes. Slightly in front of one worn plank line amidships stands one small shipwright with hands holding a single newly cut, slightly lighter long replacement plank parallel to that row. The new plank is narrower than the entire hull and visually distinct, with straight edges and faint wood grain represented by carving. One other seated artisan optional, safely at the side. Strong clear ship silhouette and one replacement, look like a museum photograph of a coherent stone sculpture. No wheel, journey episode, ropes cutting across faces, fighting, mast touching the crop or any mythic monster.
@@ -1383,7 +1402,7 @@ Curano. Original pale limestone narrative frieze of the idea behind the wheel: t
 
 An imagined limestone relief of a merchant welcoming a customer beneath a carved shop sign. [Athenian Agora excavations and the ancient marketplace](https://www.ascsa.edu.gr/excavations/athenian-agora/about-the-excavations)
 
-[WebP](../../marks/agoros/photos/history.webp) · [Reference 1](../../marks/agoros/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.webp)
+[Source JPEG](../../marks/agoros/photos/history.jpg) · [Reference 1](../../marks/agoros/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.jpg)
 
 ```text
 Agoros. A pale limestone market relief interpreted from the Athenian agora and the brand mark. Foreground: two well-separated profile figures, a dignified woman merchant behind her waist-high carved stall and a shopper at the opening. The merchant’s open welcoming hand is visible, her shoulder and forearm naturally connected. One plain rectangular bronze plaque on two very short carved suspension loops hangs from a functional timber bracket. The sign is the highest contrast and has only three simple cut strokes, no lettering. Under the sign and atop one cloth-draped table are very few clearly carved mixed wares, two sandals as a pair, a round bread and a short handled jug. A shallow suggestion of two adjacent portico bays, and no crowd or deep scenic perspective. Warm limestone with a subtle ochre bronze sign accent.
@@ -1393,7 +1412,7 @@ Agoros. A pale limestone market relief interpreted from the Athenian agora and t
 
 An imagined frontal limestone relief showing the entrance to a temple’s inner chamber. [Getty Art & Architecture Thesaurus, cella](https://www.getty.edu/vow/AATFullDisplay?find=&logic=AND&note=clay&subjectid=300185263)
 
-[WebP](../../marks/naos/photos/history.webp) · [Reference 1](../../marks/naos/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.webp)
+[Source JPEG](../../marks/naos/photos/history.jpg) · [Reference 1](../../marks/naos/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.jpg)
 
 ```text
 Naos. An original shallow architectural carving in warm pale limestone explaining the inner chamber of a Greek temple. A three-quarter sectional relief with only two outer columns and a deliberately open visible approach behind them, directed toward the clear rectangular doorway of the inner chamber. Give the cella wall generous thickness and visibly regular horizontal courses of close-fitting ashlar with staggered short vertical joints. A modest shallow carved roof line or part of the actual lintel can frame the threshold. Inset doorway in deep slate-blue-grey natural shadow, rest of relief clearly sculptural and pale. The doorway at the core is the subject; the cutaway is one coherent geometric structure carved as a tangible stone object, no hovering blocks, no contradictory perspective, no freestanding columns inside the wall, no people, no fantasy temple or decorative inscription.
@@ -1403,7 +1422,7 @@ Naos. An original shallow architectural carving in warm pale limestone explainin
 
 An imagined incised plan with a single outer colonnade around the inner structure. [Vitruvius, On Architecture 3.2.6, the pseudodipteral plan](https://lexundria.com/vitr/3.2.6/cf)
 
-[WebP](../../marks/hermogen/photos/history.webp) · [Reference 1](../../marks/hermogen/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.webp)
+[Source JPEG](../../marks/hermogen/photos/history.jpg) · [Reference 1](../../marks/hermogen/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.jpg)
 
 ```text
 Hermogen. Photograph a pale limestone tablet incised with an original geometric interpretation of Hermogenes' pseudodipteral temple plan. It is shown close to directly from above in soft raking natural daylight as a physical hand-cut plan. One clean consistent elongated rectangle of small circular column footprints around all four sides, equal bilateral symmetry and evenly spaced marks, with the corner footprint shared by the two rows that meet it. At its center one narrow elongated clean rectilinear structure with separate short porch and one clear chamber along the axis. The wide uninterrupted clear path around each long side of that structure and between it and the one outer colonnade is most important. No inner row of circles, background pattern or diagrams, labels or grids. Thin compass arc and two subtle layout axes minimally present around the plan, plus a small physical bronze divider lying next to the stone on the support, with each leg separated clearly. The plan itself is the main image and is fully visible. Interpret the design principle without claiming this to be an exact survey of an ancient footprint.
@@ -1413,7 +1432,7 @@ Hermogen. Photograph a pale limestone tablet incised with an original geometric 
 
 An imagined limestone relief of Talos watching the Argo off Crete. [Apollonius of Rhodes, Argonautica 4.1638–1651](https://dcc.dickinson.edu/apollonius-argonautica/argonautica-iv-1595-1651)
 
-[WebP](../../marks/talros/photos/history.webp) · [Reference 1](../../marks/talros/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.webp)
+[Source JPEG](../../marks/talros/photos/history.jpg) · [Reference 1](../../marks/talros/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.jpg)
 
 ```text
 Talros. Photograph one newly imagined Greek-style bronze relief plaque on a warm pale limestone support, low relief and warmly patinated matte surfaces with quiet traces of slate-blue oxidation. Depict the mythic bronze giant Talos, both feet planted securely on the rocky coast of Crete, upright body turned toward the sea. One rough boulder held calmly close against his higher shoulder, steady stance, the other arm relaxed. The Argo sails as a tiny complete ancient galley in shallow engraved waves, well separated at lower right to convey the difference in scale. Keep giant and stone fully inside the picture, with a large visual gap between him and the boat and no impact or throwing underway. Single coherent metal plaque rather than a live statue or a contemporary film scene. Refer to the logo only for the rocky stance, boulder and small ship, with no brand ring and no exact coin replica.
@@ -1423,7 +1442,7 @@ Talros. Photograph one newly imagined Greek-style bronze relief plaque on a warm
 
 An imagined limestone relief of a vase painter at work in the Kerameikos tradition. [Acropolis Museum, kylix fragments with a workshop scene](https://www.theacropolismuseum.gr/en/kylix-fragments) · [The Met, Athenian black- and red-figure vase painting](https://www.metmuseum.org/it/essays/athenian-vase-painting-black-and-red-figure-techniques)
 
-[WebP](../../marks/cassia/photos/history.webp) · [Reference 1](../../marks/cassia/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.webp)
+[Source JPEG](../../marks/cassia/photos/history.jpg) · [Reference 1](../../marks/cassia/png/mark.png) · [Reference 2](../../marks/terminaro/photos/history.jpg)
 
 ```text
 Cassia. Photograph one original classical Attic-style red-figure clay amphora on pale warm limestone in bright diffused side daylight. The complete symmetrical dark slate-black slip vessel with two handles and warm terracotta lip is centered with room all around, using roughly 80 percent of the photograph height. Across the broadest part of the dark body a large, clean rust-terracotta red-figure scene shows one Greek woman in modest drapery in clear profile applying a thin decorative band to a little pot on her lap, one simple brush and one plausible continuous arm, an image depicting the Kerameikos vase-painting trade. Use broad legible ancient silhouette and very fine black incisions for folds and fingers, no excess ornament. One physical ceramic surface gently follows the vessel's curvature, no modern printed decal, no letters, no bright gold and no modern studio environment. The painted scene is the point and should read at small size.
@@ -1431,7 +1450,7 @@ Cassia. Photograph one original classical Attic-style red-figure clay amphora on
 
 ### Single-stone refinements
 
-The revised plates use one pale limestone surface for all carved details. In each edit the first reference is the historical image generated with the product’s initial scene above. The second is the current [Terminaro relief](../../marks/terminaro/photos/history.webp), used for the material, light and relief depth.
+The revised plates use one pale limestone surface for all carved details. In each edit the first reference is the historical image generated with the product’s initial scene above. The second is the current [Terminaro relief](../../marks/terminaro/photos/history.jpg), used for the material, light and relief depth.
 
 Shared prompt
 

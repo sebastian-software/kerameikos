@@ -13,7 +13,8 @@
   },
   "dependencies": {
     "ardo": "6.9.1",
-    "kerameikos": "file:.."
+    "kerameikos": "file:..",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "typescript": "^6.0.0"
