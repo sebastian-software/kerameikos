@@ -52,7 +52,14 @@
   align-items: center;
 }
 .ks-hero-text .kr-display {
+  max-inline-size: 48rem;
   margin-top: 1.25rem;
+  font-size: var(--kr-text-headline);
+}
+@media (min-width: 75rem) {
+  .ks-hero-text .kr-display {
+    font-size: 3.375rem;
+  }
 }
 .ks-hero-text .kr-lede {
   margin-top: 1.5rem;
@@ -60,8 +67,13 @@
 .ks-hero-figure {
   justify-self: center;
   width: 100%;
-  max-width: 26rem;
+  max-width: 21rem;
   margin: 0;
+}
+.ks-hero-figure a {
+  display: block;
+  width: min(100%, 16rem);
+  margin-inline: auto;
 }
 .ks-hero-figure img {
   width: 100%;
@@ -86,7 +98,7 @@
   .ks-hero-grid {
     position: relative;
     isolation: isolate;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
     gap: 4rem;
   }
   .ks-hero-grid::before {
@@ -99,9 +111,6 @@
     mask-image: radial-gradient(ellipse 66% 51% at 86% 50%, #000 32%, transparent 98%);
     opacity: 0.64;
     pointer-events: none;
-  }
-  .ks-hero-figure a {
-    display: block;
   }
   .ks-hero-figure .kr-only-light {
     background: radial-gradient(circle closest-side, var(--kr-mark-paper) 96%, transparent 97%);
