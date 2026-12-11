@@ -25,32 +25,57 @@ question (numeral beads = stops, question beads = questions).
   command left, one line right, no invented output.
 - Places, foundations, machine behaviour: label-and-text rows with a different
   kind of label each (place, number, state). Other libraries: a two-column list.
-- Example apps: the 6×4 matrix of real folder names.
+- Example apps: a matrix of live-demo links, six frameworks plus four in Preview.
 
-**Interaction and motion** (all content is in the HTML; `draft.js` is 148 lines)
-- The thread draws itself as you scroll (tip at 72 % of the viewport); beads fill
-  and sentence tags arrive when it reaches them. What is drawn stays drawn.
+**Interaction and motion** (all content is in the HTML; `draft.js` has no scroll handler)
+- One-shot reveals: an IntersectionObserver adds `.is-reached` once per element.
+  The curve between two stops fades in, beads fill, sentence tags arrive
+  (opacity and transform only). The tall rails of the thread are simply drawn.
 - Race at stop II runs once in real time when in view (72.55 ms is over at once,
   fbtee takes 7.26 s), with "Run it again". Ruler bars and squares grow in at V.
-- Stop VI: language switch (de, en, es, fr, ja, ar) and seats 1 / 3 on the
-  visitor's screen; the card is an `aria-live` region.
+  All of them animate `transform`, not `clip-path`.
+- Opening slip: four languages (en, de, es, fr) stacked in one grid cell, so the
+  slip keeps the height of the tallest; only opacity changes.
+- Stop VI: language switch (de, en, es, fr) and seats 1 / 3. All eight variants
+  are in the card, one shows; a visually hidden live region announces the change.
 - Seven term bubbles (macro, extraction, .po, ICU MessageFormat, compiled,
-  hydration, locale): `<button popovertarget>` plus `popover`, shown as a paper
-  slip at the bottom of the screen; no JS needed. Without popover support they
-  render as a plain list of terms before the close.
-- Short questions are native `<details>`. URL rows and matrix rows/columns
-  highlight on hover (CSS only).
-- `prefers-reduced-motion`: no scroll-linked motion, no cycling, final state.
+  hydration, locale): `<button popovertarget>` plus `popover`. The marker is a
+  filled disc with "?" beside a dotted underline (clay on stone, light clay on
+  green). Without popover support they render as a plain list before the close.
+- Short questions are native `<details>`. URL rows highlight on hover (CSS only).
+- Example matrix: every cell links to its live demo (↗, German variant where the
+  address carries the language): 24 for the six first-party frameworks, 16 for
+  the four Preview integrations, plus the Vite MDX demo and the Node backend
+  source. URL shapes come from `docs/demo-deployments.md`; all 42 links
+  answered 200 on 2026-12-11.
+- `prefers-reduced-motion`: no reveals, no cycling, final state.
   Automated browsers get the still state too; add `?motion` to see motion there.
 
-**Type and colour.** Fraunces, Source Sans 3, JetBrains Mono (Google Fonts; self-host
-later); Cinzel Hellenic only in lockup and numerals. New: fired clay `#86361d`
-with SVG relief (`assets/clay.svg`), cream `#f8f2e4`, clay wash `#f0d9c8`.
+**Scroll performance (version 3).** Version 2 set a custom property on every
+journey section in a scroll handler each frame; the property is inherited, so
+every frame restyled and repainted whole sections behind a clip-path. Measured
+in headless Chromium at 1400×900 with 4× CPU throttling over a 12 s scroll
+(relative numbers): main-thread task time 3.2–3.4 s → 1.9–2.1 s, style recalc
+850–1070 ms → about 190 ms, raster 10.0–10.2 s → 3.2–3.4 s. The still state
+needs 0.5 s of tasks and 2.3 s of raster. Not measured on a real GPU.
+
+**Type and colour.** Two faces, no network fonts: Cinzel Hellenic (local woff2, one
+weight) for the h1, the stop and question headlines, the closing headline and the
+big measurement numerals; `system-ui` for everything else, including the italic
+voice (hand-overs, the travelling sentence, the quotation) at weight 500;
+`ui-monospace` for code. Cinzel Hellenic has no lowercase: lowercase letters
+render as small capitals, so sentence-case wording appears as capitals with
+small capitals, left-aligned, tracking +0.01em, line-height 1.04–1.16. It has no
+italic either, so the coloured second line of the h1 is upright terracotta.
+Sizes: h1 step 6 (67 px at 1400), headlines up to step 5, at most three lines
+at 1400 px. Colours unchanged: fired clay `#86361d` with SVG relief
+(`assets/clay.svg`), cream `#f8f2e4`, clay wash `#f0d9c8`.
 
 **Checked** (screenshots and scripts in `pal/shots/weg/v2/`)
 - Looked at: 1400 (all slices, twice, plus a last pass), 390 (all slices), 1024
   and 768 (crops), thread mid-scroll, race at 0.6 s and 3.2 s, sizes growing,
-  an open bubble at 1400 and 390, the Arabic card, an open question.
+  an open bubble at 1400 and 390, an open question. Version 3 checks are in
+  `pal/shots/weg/perf/` (perf.mjs, check.mjs, lines.mjs).
 - No horizontal overflow at nine widths from 360 to 1760; no console errors.
 - Keyboard with Playwright: term opens with Enter and Space, focus moves into
   the bubble, Escape closes and returns focus, Close button works; language and
@@ -65,10 +90,11 @@ with SVG relief (`assets/clay.svg`), cream `#f8f2e4`, clay wash `#f0d9c8`.
 
 **Open questions / weak spots**
 - The page is long (about 18,600 px at 1400, 28,600 px at 390).
-- The seat lines for es, fr, ja and ar in the switch are my illustration, not
+- The seat lines for es and fr in the switch are my illustration, not
   product facts; they need a native check. "Hydration" is a general definition.
 - `/docs/backend-servers` serves as the target for Node command-line tools too.
-- Matrix cells are plain text; per-app demo URLs were not verified.
+- Matrix links point at the German variants; the route, subdomain and domain
+  demos also exist in en, es and fr.
 - The real-time race takes 7 s to finish; values are readable from the start.
 - Textures are generated (clay) or cut from a photograph (limestone).
 - Link targets come from the repository's route files, not from the live site.

@@ -7,9 +7,6 @@
 <meta name="description" content="Open-source i18n tooling for TypeScript applications. Follow one sentence from your editor to a visitor who reads it in German.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="draft.css">
 </head>
 <body>
@@ -29,7 +26,7 @@
 
 <header class="top">
   <a class="top__brand" href="#main" aria-label="Palamedes, start of page">
-    <img src="assets/lockup.svg" alt="Palamedes" width="188" height="32">
+    <img decoding="async" src="assets/lockup.svg" alt="Palamedes" width="188" height="32">
   </a>
   <nav class="top__nav" aria-label="Main">
     <a href="#written">The journey</a>
@@ -56,20 +53,18 @@
     </div>
 
     <figure class="opening__photo">
-      <img src="assets/action-2000.jpg" srcset="assets/action-1100.jpg 1100w, assets/action-2000.jpg 2000w" sizes="(min-width: 960px) 56vw, 100vw" width="2000" height="1333" alt="An older scribe in a linen tunic and a faded blue mantle sits on a stone bench and writes into a wax tablet with a bronze stylus. Behind him an olive tree, a wetland, and cranes in the sky.">
+      <img decoding="async" src="assets/action-2000.jpg" srcset="assets/action-1100.jpg 1100w, assets/action-2000.jpg 2000w" sizes="(min-width: 960px) 56vw, 100vw" width="2000" height="1333" alt="An older scribe in a linen tunic and a faded blue mantle sits on a stone bench and writes into a wax tablet with a bronze stylus. Behind him an olive tree, a wetland, and cranes in the sky.">
       <figcaption>Every text starts as a line somebody writes.</figcaption>
     </figure>
 
     <div class="slip" id="slip">
-      <p class="slip__label"><span>One sentence</span><span id="slip-lang">English</span></p>
-      <p class="slip__sentence" id="slip-sentence" lang="en">Your trip starts tomorrow.</p>
+      <p class="slip__label"><span>One sentence</span><span class="slip__lang" id="slip-lang" aria-hidden="true"><span class="is-on">English</span><span>German</span><span>Spanish</span><span>French</span></span></p>
+      <p class="slip__sentence" id="slip-sentence"><span class="is-on" lang="en">Your trip starts tomorrow.</span><span lang="de" aria-hidden="true">Deine Reise beginnt morgen.</span><span lang="es" aria-hidden="true">Tu viaje empieza mañana.</span><span lang="fr" aria-hidden="true">Votre voyage commence demain.</span></p>
       <svg class="slip__stroke" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8C60 3 120 11 190 6s140 1 207 2" vector-effect="non-scaling-stroke"/></svg>
-      <ul class="slip__all" aria-label="The same sentence in five more languages">
+      <ul class="slip__all" aria-label="The same sentence in three more languages">
         <li><span>de</span> <bdi lang="de">Deine Reise beginnt morgen.</bdi></li>
         <li><span>es</span> <bdi lang="es">Tu viaje empieza mañana.</bdi></li>
         <li><span>fr</span> <bdi lang="fr">Votre voyage commence demain.</bdi></li>
-        <li><span>ja</span> <bdi lang="ja">旅は明日から始まります。</bdi></li>
-        <li><span>ar</span> <bdi lang="ar" dir="rtl">رحلتك تبدأ غدًا.</bdi></li>
       </ul>
       <button class="slip__pause" id="slip-pause" type="button" hidden>Pause</button>
     </div>
@@ -150,7 +145,7 @@
       </div>
 
       <figure class="station__show photo photo--tools">
-        <img src="assets/tools-1100.jpg" width="1100" height="733" loading="lazy" alt="Seen from above on pale limestone: a hinged wax tablet, a single tablet, a bronze stylus, two smoothing tools of bone and bronze, and a coil of cord.">
+        <img decoding="async" src="assets/tools-1100.jpg" width="1100" height="733" loading="lazy" alt="Seen from above on pale limestone: a hinged wax tablet, a single tablet, a bronze stylus, two smoothing tools of bone and bronze, and a coil of cord.">
         <figcaption>The whole kit fits on one stone.</figcaption>
       </figure>
 
@@ -226,7 +221,7 @@ msgstr ""</code></pre>
       </div>
       <div class="station__show station__show--translated">
         <figure class="photo photo--austausch">
-          <img src="assets/austausch-1100.jpg" width="1100" height="733" loading="lazy" alt="The scribe and a young man sit at a wooden table and lean over the same wax tablet; the older man writes, the younger one follows the line.">
+          <img decoding="async" src="assets/austausch-1100.jpg" width="1100" height="733" loading="lazy" alt="The scribe and a young man sit at a wooden table and lean over the same wax tablet; the older man writes, the younger one follows the line.">
           <figcaption>Two people, one tablet. The wording is checked where it is written.</figcaption>
         </figure>
         <figure class="sheet sheet--diff">
@@ -331,7 +326,7 @@ msgstr ""</code></pre>
       </div>
 
       <figure class="station__show photo photo--einsatz">
-        <img src="assets/einsatz-2000.jpg" srcset="assets/einsatz-1100.jpg 1100w, assets/einsatz-2000.jpg 2000w" sizes="(min-width: 960px) 48vw, 100vw" width="2000" height="1333" loading="lazy" alt="At a small river dock a man checks a wax tablet on a wooden table while a second man loads bales into a rowing boat.">
+        <img decoding="async" src="assets/einsatz-2000.jpg" srcset="assets/einsatz-1100.jpg 1100w, assets/einsatz-2000.jpg 2000w" sizes="(min-width: 960px) 48vw, 100vw" width="2000" height="1333" loading="lazy" alt="At a small river dock a man checks a wax tablet on a wooden table while a second man loads bales into a rowing boat.">
         <figcaption>Only what this trip needs goes on board.</figcaption>
       </figure>
 
@@ -387,11 +382,12 @@ msgstr ""</code></pre>
           <h2 id="read-title">Someone opens the page, and simply reads.</h2>
           <p>The right words are already in the HTML your server sends. They stay the same when the page becomes interactive, and a form that answers a moment later still answers in German.</p>
           <div class="tagline tagline--end">
-            <article class="screen" id="visitor" lang="de" aria-label="The component as a visitor sees it" aria-live="polite">
-              <p class="screen__bar" lang="en"><span id="visitor-code">de</span> on the visitor’s screen</p>
-              <h3 id="visitor-heading">Deine Reise beginnt morgen.</h3>
-              <p id="visitor-seats">3 Plätze frei</p>
+            <article class="screen" id="visitor" aria-label="The component as a visitor sees it">
+              <p class="screen__bar"><span id="visitor-code">de</span> on the visitor’s screen</p>
+              <h3 class="stack" id="visitor-heading"><span lang="de" data-lang="de" class="is-on">Deine Reise beginnt morgen.</span><span lang="en" data-lang="en" aria-hidden="true">Your trip starts tomorrow.</span><span lang="es" data-lang="es" aria-hidden="true">Tu viaje empieza mañana.</span><span lang="fr" data-lang="fr" aria-hidden="true">Votre voyage commence demain.</span></h3>
+              <p class="stack" id="visitor-seats"><span lang="de" data-lang="de" data-seats="1" aria-hidden="true">1 Platz frei</span><span lang="de" data-lang="de" data-seats="3" class="is-on">3 Plätze frei</span><span lang="en" data-lang="en" data-seats="1" aria-hidden="true">1 seat left</span><span lang="en" data-lang="en" data-seats="3" aria-hidden="true">3 seats left</span><span lang="es" data-lang="es" data-seats="1" aria-hidden="true">1 plaza libre</span><span lang="es" data-lang="es" data-seats="3" aria-hidden="true">3 plazas libres</span><span lang="fr" data-lang="fr" data-seats="1" aria-hidden="true">1 place libre</span><span lang="fr" data-lang="fr" data-seats="3" aria-hidden="true">3 places libres</span></p>
             </article>
+            <p class="sr" id="visitor-live" aria-live="polite"></p>
             <div class="switch" id="switch" hidden>
               <div class="switch__row" role="group" aria-label="The visitor’s language">
                 <span class="switch__label" aria-hidden="true">Visitor from</span>
@@ -399,8 +395,6 @@ msgstr ""</code></pre>
                 <button type="button" data-lang="en" aria-pressed="false" aria-label="English">en</button>
                 <button type="button" data-lang="es" aria-pressed="false" aria-label="Spanish">es</button>
                 <button type="button" data-lang="fr" aria-pressed="false" aria-label="French">fr</button>
-                <button type="button" data-lang="ja" aria-pressed="false" aria-label="Japanese">ja</button>
-                <button type="button" data-lang="ar" aria-pressed="false" aria-label="Arabic">ar</button>
               </div>
               <div class="switch__row" role="group" aria-label="Seats left">
                 <span class="switch__label" aria-hidden="true">Seats left</span>
@@ -414,16 +408,16 @@ msgstr ""</code></pre>
 
         <div class="station__show station__show--read">
           <figure class="photo photo--reader">
-            <img src="assets/schulterblick-2000.jpg" srcset="assets/schulterblick-1100.jpg 1100w, assets/schulterblick-2000.jpg 2000w" sizes="(min-width: 960px) 50vw, 100vw" width="2000" height="1333" loading="lazy" alt="Seen over his shoulder, a grey-haired man holds an open wax tablet covered in written lines and reads it; a river and reeds lie beyond the wall.">
+            <img decoding="async" src="assets/schulterblick-2000.jpg" srcset="assets/schulterblick-1100.jpg 1100w, assets/schulterblick-2000.jpg 2000w" sizes="(min-width: 960px) 50vw, 100vw" width="2000" height="1333" loading="lazy" alt="Seen over his shoulder, a grey-haired man holds an open wax tablet covered in written lines and reads it; a river and reeds lie beyond the wall.">
             <figcaption>Read as written.</figcaption>
           </figure>
-          <article class="screen screen--ja" lang="ja" aria-label="The same heading for a Japanese visitor">
-            <p class="screen__bar" lang="en"><span>ja</span></p>
-            <h3>旅は明日から始まります。</h3>
+          <article class="screen screen--es" lang="es" aria-label="The same heading for a Spanish visitor">
+            <p class="screen__bar" lang="en"><span>es</span></p>
+            <h3>Tu viaje empieza mañana.</h3>
           </article>
-          <article class="screen screen--ar" lang="ar" dir="rtl" aria-label="The same heading for an Arabic visitor, right to left">
-            <p class="screen__bar" lang="en" dir="ltr"><span>ar</span> right to left</p>
-            <h3>رحلتك تبدأ غدًا.</h3>
+          <article class="screen screen--fr" lang="fr" aria-label="The same heading for a French visitor">
+            <p class="screen__bar" lang="en"><span>fr</span></p>
+            <h3>Votre voyage commence demain.</h3>
           </article>
         </div>
       </div>
@@ -464,21 +458,29 @@ msgstr ""</code></pre>
 
         <div class="matrix">
           <div class="matrix__head">
-            <p class="matrix__num"><b class="num">24</b> example apps</p>
-            <p>Six frameworks, the first four address strategies, one working app for each pairing. Every cell is a folder in the repository’s <code>examples/</code> directory. The fifth strategy, own names per language, is covered by focused core tests.</p>
+            <p class="matrix__num"><b class="num">24</b> example apps, all online</p>
+            <p>Six frameworks, the first four address strategies, one working app for each pairing. Every cell opens its live demo, in German where the address carries the language. The four Preview integrations run the same booking demo, 16 more. The fifth strategy, own names per language, is covered by focused core tests.</p>
+            <p class="signs"><a class="sign sign--out" href="https://vite-mdx.examples.palamedes.dev" rel="noopener">The Vite MDX demo</a><a class="sign sign--out" href="https://github.com/sebastian-software/palamedes/tree/main/examples/node-backend" rel="noopener">The Node backend example, as source</a></p>
           </div>
           <table>
-            <caption class="sr">Example apps by framework and address strategy</caption>
+            <caption class="sr">Live demos by framework and address strategy. Every link leaves this page.</caption>
             <thead>
               <tr><th scope="col"><span class="sr">Framework</span></th><th scope="col">Cookie</th><th scope="col">Route</th><th scope="col">Subdomain</th><th scope="col">Domain</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Next.js</th><td><i></i><span>nextjs-cookie</span></td><td><i></i><span>nextjs-route</span></td><td><i></i><span>nextjs-subdomain</span></td><td><i></i><span>nextjs-tld</span></td></tr>
-              <tr><th scope="row">React Router</th><td><i></i><span>react-router-cookie</span></td><td><i></i><span>react-router-route</span></td><td><i></i><span>react-router-subdomain</span></td><td><i></i><span>react-router-tld</span></td></tr>
-              <tr><th scope="row">Remix</th><td><i></i><span>remix-cookie</span></td><td><i></i><span>remix-route</span></td><td><i></i><span>remix-subdomain</span></td><td><i></i><span>remix-tld</span></td></tr>
-              <tr><th scope="row">Solid</th><td><i></i><span>solid-cookie</span></td><td><i></i><span>solid-route</span></td><td><i></i><span>solid-subdomain</span></td><td><i></i><span>solid-tld</span></td></tr>
-              <tr><th scope="row">TanStack Start</th><td><i></i><span>tanstack-cookie</span></td><td><i></i><span>tanstack-route</span></td><td><i></i><span>tanstack-subdomain</span></td><td><i></i><span>tanstack-tld</span></td></tr>
-              <tr><th scope="row">Waku</th><td><i></i><span>waku-cookie</span></td><td><i></i><span>waku-route</span></td><td><i></i><span>waku-subdomain</span></td><td><i></i><span>waku-tld</span></td></tr>
+              <tr><th scope="row">Next.js</th><td><a href="https://nextjs-cookie.examples.palamedes.dev" rel="noopener" aria-label="Next.js with cookie strategy, live demo"><span>nextjs-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://nextjs-route.examples.palamedes.dev/de" rel="noopener" aria-label="Next.js with route strategy, live demo"><span>nextjs-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.nextjs-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Next.js with subdomain strategy, live demo"><span>nextjs-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://nextjs.examples.palamedes-i18n.de" rel="noopener" aria-label="Next.js with domain strategy, live demo"><span>nextjs-tld</span><b aria-hidden="true">↗</b></a></td></tr>
+              <tr><th scope="row">React Router</th><td><a href="https://react-router-cookie.examples.palamedes.dev" rel="noopener" aria-label="React Router with cookie strategy, live demo"><span>react-router-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://react-router-route.examples.palamedes.dev/de" rel="noopener" aria-label="React Router with route strategy, live demo"><span>react-router-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.react-router-subdomain.examples.palamedes.dev" rel="noopener" aria-label="React Router with subdomain strategy, live demo"><span>react-router-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://react-router.examples.palamedes-i18n.de" rel="noopener" aria-label="React Router with domain strategy, live demo"><span>react-router-tld</span><b aria-hidden="true">↗</b></a></td></tr>
+              <tr><th scope="row">Remix</th><td><a href="https://remix-cookie.examples.palamedes.dev" rel="noopener" aria-label="Remix with cookie strategy, live demo"><span>remix-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://remix-route.examples.palamedes.dev/de" rel="noopener" aria-label="Remix with route strategy, live demo"><span>remix-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.remix-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Remix with subdomain strategy, live demo"><span>remix-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://remix.examples.palamedes-i18n.de" rel="noopener" aria-label="Remix with domain strategy, live demo"><span>remix-tld</span><b aria-hidden="true">↗</b></a></td></tr>
+              <tr><th scope="row">Solid</th><td><a href="https://solid-cookie.examples.palamedes.dev" rel="noopener" aria-label="Solid with cookie strategy, live demo"><span>solid-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://solid-route.examples.palamedes.dev/de" rel="noopener" aria-label="Solid with route strategy, live demo"><span>solid-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.solid-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Solid with subdomain strategy, live demo"><span>solid-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://solid.examples.palamedes-i18n.de" rel="noopener" aria-label="Solid with domain strategy, live demo"><span>solid-tld</span><b aria-hidden="true">↗</b></a></td></tr>
+              <tr><th scope="row">TanStack Start</th><td><a href="https://tanstack-cookie.examples.palamedes.dev" rel="noopener" aria-label="TanStack Start with cookie strategy, live demo"><span>tanstack-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://tanstack-route.examples.palamedes.dev/de" rel="noopener" aria-label="TanStack Start with route strategy, live demo"><span>tanstack-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.tanstack-subdomain.examples.palamedes.dev" rel="noopener" aria-label="TanStack Start with subdomain strategy, live demo"><span>tanstack-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://tanstack.examples.palamedes-i18n.de" rel="noopener" aria-label="TanStack Start with domain strategy, live demo"><span>tanstack-tld</span><b aria-hidden="true">↗</b></a></td></tr>
+              <tr><th scope="row">Waku</th><td><a href="https://waku-cookie.examples.palamedes.dev" rel="noopener" aria-label="Waku with cookie strategy, live demo"><span>waku-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://waku-route.examples.palamedes.dev/de" rel="noopener" aria-label="Waku with route strategy, live demo"><span>waku-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.waku-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Waku with subdomain strategy, live demo"><span>waku-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://waku.examples.palamedes-i18n.de" rel="noopener" aria-label="Waku with domain strategy, live demo"><span>waku-tld</span><b aria-hidden="true">↗</b></a></td></tr>
+            </tbody>
+            <tbody class="matrix__preview">
+              <tr><th scope="rowgroup" colspan="5"><span class="preview">In Preview</span></th></tr>
+              <tr><th scope="row">Vue</th><td><a href="https://vue-cookie.examples.palamedes.dev" rel="noopener" aria-label="Vue with cookie strategy, live demo"><span>vue-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://vue-route.examples.palamedes.dev/de" rel="noopener" aria-label="Vue with route strategy, live demo"><span>vue-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.vue-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Vue with subdomain strategy, live demo"><span>vue-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://vue.examples.palamedes-i18n.de" rel="noopener" aria-label="Vue with domain strategy, live demo"><span>vue-tld</span><b aria-hidden="true">↗</b></a></td></tr>
+              <tr><th scope="row">Nuxt</th><td><a href="https://nuxt-cookie.examples.palamedes.dev" rel="noopener" aria-label="Nuxt with cookie strategy, live demo"><span>nuxt-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://nuxt-route.examples.palamedes.dev/de" rel="noopener" aria-label="Nuxt with route strategy, live demo"><span>nuxt-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.nuxt-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Nuxt with subdomain strategy, live demo"><span>nuxt-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://nuxt.examples.palamedes-i18n.de" rel="noopener" aria-label="Nuxt with domain strategy, live demo"><span>nuxt-tld</span><b aria-hidden="true">↗</b></a></td></tr>
+              <tr><th scope="row">Svelte</th><td><a href="https://svelte-cookie.examples.palamedes.dev" rel="noopener" aria-label="Svelte with cookie strategy, live demo"><span>svelte-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://svelte-route.examples.palamedes.dev/de" rel="noopener" aria-label="Svelte with route strategy, live demo"><span>svelte-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.svelte-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Svelte with subdomain strategy, live demo"><span>svelte-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://svelte.examples.palamedes-i18n.de" rel="noopener" aria-label="Svelte with domain strategy, live demo"><span>svelte-tld</span><b aria-hidden="true">↗</b></a></td></tr>
+              <tr><th scope="row">SvelteKit</th><td><a href="https://sveltekit-cookie.examples.palamedes.dev" rel="noopener" aria-label="SvelteKit with cookie strategy, live demo"><span>sveltekit-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://sveltekit-route.examples.palamedes.dev/de" rel="noopener" aria-label="SvelteKit with route strategy, live demo"><span>sveltekit-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.sveltekit-subdomain.examples.palamedes.dev" rel="noopener" aria-label="SvelteKit with subdomain strategy, live demo"><span>sveltekit-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://sveltekit.examples.palamedes-i18n.de" rel="noopener" aria-label="SvelteKit with domain strategy, live demo"><span>sveltekit-tld</span><b aria-hidden="true">↗</b></a></td></tr>
             </tbody>
           </table>
         </div>
@@ -503,7 +505,7 @@ msgstr ""</code></pre>
     <!-- 1 — Elsewhere -->
     <section class="ask ask--elsewhere" id="elsewhere" aria-labelledby="elsewhere-title">
       <figure class="ask__band">
-        <img src="assets/standort-2000.jpg" srcset="assets/standort-1100.jpg 1100w, assets/standort-2000.jpg 2000w" sizes="100vw" width="2000" height="1125" loading="lazy" alt="A wide view of a rocky slope with dry-stone terraces and olive trees. A small figure sits on a wall, cranes cross the sky, reeds stand in the foreground.">
+        <img decoding="async" src="assets/standort-2000.jpg" srcset="assets/standort-1100.jpg 1100w, assets/standort-2000.jpg 2000w" sizes="100vw" width="2000" height="1125" loading="lazy" alt="A wide view of a rocky slope with dry-stone terraces and olive trees. A small figure sits on a wall, cranes cross the sky, reeds stand in the foreground.">
         <figcaption>The terrace is one place to write. There are others.</figcaption>
       </figure>
       <div class="ask__inner"><div class="ask__body">
@@ -542,7 +544,7 @@ msgstr ""</code></pre>
         <h2 class="ask__q ask__q--big" id="later-title"><span class="qbead" aria-hidden="true">?</span>And in two years?</h2>
         <div class="later__grid">
           <figure class="photo photo--relief">
-            <img src="assets/history-1100.jpg" width="1100" height="733" loading="lazy" alt="A weathered limestone relief: a seated scribe writes on a tablet, three cranes are carved in flight above him, reeds below.">
+            <img decoding="async" src="assets/history-1100.jpg" width="1100" height="733" loading="lazy" alt="A weathered limestone relief: a seated scribe writes on a tablet, three cranes are carved in flight above him, reeds below.">
             <figcaption>The name: Greek legend credits Palamedes with inventing letters of the alphabet. In one telling he read them from cranes in flight.</figcaption>
           </figure>
           <div class="later__text">
@@ -553,7 +555,7 @@ msgstr ""</code></pre>
                 <span class="signs"><a class="sign" href="https://palamedes.dev/docs/stability">Stability and versioning</a><a class="sign" href="https://palamedes.dev/docs/release-notes-v2">The 2.0 release notes</a></span></dd></div>
               <div><dt><span class="num">31</span> decisions</dt><dd>Every architectural decision is written down, with the alternatives that were rejected.
                 <span class="signs"><a class="sign" href="https://palamedes.dev/decisions">Read the decisions</a></span></dd></div>
-              <div><dt><span class="num">24</span> example apps</dt><dd>The matrix above, in the repository, next to a Node backend and an MDX example.</dd></div>
+              <div><dt><span class="num">24</span> example apps</dt><dd>The matrix above: in the repository and online, next to a Node backend and an MDX example.</dd></div>
               <div><dt>A name</dt><dd>Built and maintained in the open by Sebastian Software GmbH, under MIT or Apache-2.0.</dd></div>
             </dl>
           </div>
@@ -665,7 +667,7 @@ msgstr ""</code></pre>
 <pre tabindex="0"><code><i>$</i> pmds lint &lt;files&gt; --json --fail-on warning</code></pre>
             </figure>
             <figure class="photo photo--apprentice">
-              <img src="assets/chapter-1100.jpg" width="1100" height="619" loading="lazy" alt="A younger scribe sits on the terrace wall with a tablet on his knees; behind him the wetland stretches to the horizon, cranes fly above.">
+              <img decoding="async" src="assets/chapter-1100.jpg" width="1100" height="619" loading="lazy" alt="A younger scribe sits on the terrace wall with a tablet on his knees; behind him the wetland stretches to the horizon, cranes fly above.">
               <figcaption>Someone else can do the writing. You still read it.</figcaption>
             </figure>
           </div>
@@ -759,7 +761,7 @@ msgstr ""</code></pre>
 </main>
 
 <footer class="foot">
-  <img src="assets/lockup-on-dark.svg" alt="Palamedes" width="164" height="28" loading="lazy">
+  <img decoding="async" src="assets/lockup-on-dark.svg" alt="Palamedes" width="164" height="28" loading="lazy">
   <p>Open source under MIT or Apache-2.0. Maintained by Sebastian Software GmbH.</p>
   <p>Part of the <a href="../index.html">Kerameikos product family</a>. The photographs are generated brand images, not documentation.</p>
 </footer>

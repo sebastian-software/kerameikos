@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermogen — get the drawing back</title>
+<meta name="description" content="Hermogen rebuilds flat-colour logos and icons from pixels as clean SVG: real circles, rectangles and strokes instead of traced outlines. Free preview, pay per anchor point.">
+<link rel="icon" href="assets/marks/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/CinzelHellenic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="draft.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__logo" href="#top" aria-label="Hermogen, start of page"><img src="assets/marks/lockup.svg" width="245" height="42" alt="Hermogen"></a>
+    <nav class="top__nav" aria-label="On this page">
+      <a href="#file">Open a result</a>
+      <a href="#measured">Measurements</a>
+      <a href="#price">Price</a>
+      <a href="#limits">Limits</a>
+      <a class="btn ext" href="https://app.hermogen.design">Open the web app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ── Opening ─────────────────────────────────────────── -->
+<section class="opening" id="top" aria-labelledby="h-top">
+  <div class="wrap opening__in">
+    <div class="opening__text">
+      <p class="eyebrow">Pixels to vectors, for logos and icons</p>
+      <h1 id="h-top">Get the drawing back.</h1>
+      <p class="lede">Someone sent you the logo as a PNG. Hermogen works out the shapes it was drawn with and hands you an SVG made of real circles, rectangles and strokes. You edit it. You don’t clean it up.</p>
+      <div class="actions">
+        <a class="btn ext" href="https://app.hermogen.design">Try it on your own file</a>
+        <a class="btn btn--quiet" href="#file">Open a result ↓</a>
+      </div>
+      <p class="fineprint">Converting and previewing are free. You pay when you export, and you see the price first.</p>
+    </div>
+    <figure class="opening__photo">
+      <img src="assets/photos/action-2000.jpg" width="2000" height="1333" alt="A young architect in a blue-grey tunic leans over a limestone slab and strikes an arc with bronze dividers, a straightedge under his other hand; a colonnade stands behind him.">
+      <figcaption class="slip">One arc, struck once from its centre. Not a hundred small steps along it.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stone" id="work">
+    <div class="stone__slab">
+      <div class="stone__head">
+        <p class="eyebrow">Real input, real output</p>
+        <p>Five files from Hermogen’s own demo set. Each SVG is the engine’s output, unedited.</p>
+      </div>
+      <figure class="compare">
+        <div class="compare__stage" id="compare">
+          <div class="compare__side compare__side--in"><span class="compare__tag">What you were sent</span><div class="stack">
+<img data-sp="camera-blur" src="assets/specimens/camera-blur.png" width="512" height="512" alt="The input: camera, a blurred 512 px PNG.">
+<img data-sp="amodal-bars-jpeg" src="assets/specimens/amodal-bars-jpeg.png" width="512" height="512" alt="The input: crossing bars, a 512 px image saved as JPEG at quality 80.">
+<img data-sp="fluent-rocket" src="assets/specimens/fluent-rocket.png" width="512" height="512" alt="The input: rocket, a clean 512 px PNG.">
+<img data-sp="fluent-cityscape" src="assets/specimens/fluent-cityscape.png" width="512" height="512" alt="The input: cityscape, a clean 512 px PNG.">
+<img data-sp="streamline-astronaut" src="assets/specimens/streamline-astronaut.png" width="512" height="512" alt="The input: astronaut, a clean 512 px PNG.">
+          </div></div>
+          <div class="compare__side compare__side--out"><span class="compare__tag">What you get back</span><div class="stack">
+<img data-sp="camera-blur" src="assets/specimens/camera-blur.hermogen.svg" width="512" height="512" alt="Hermogen&#39;s SVG of the same picture.">
+<img data-sp="amodal-bars-jpeg" src="assets/specimens/amodal-bars-jpeg.hermogen.svg" width="512" height="512" alt="Hermogen&#39;s SVG of the same picture.">
+<img data-sp="fluent-rocket" src="assets/specimens/fluent-rocket.hermogen.svg" width="512" height="512" alt="Hermogen&#39;s SVG of the same picture.">
+<img data-sp="fluent-cityscape" src="assets/specimens/fluent-cityscape.hermogen.svg" width="512" height="512" alt="Hermogen&#39;s SVG of the same picture.">
+<img data-sp="streamline-astronaut" src="assets/specimens/streamline-astronaut.hermogen.svg" width="512" height="512" alt="Hermogen&#39;s SVG of the same picture.">
+          </div></div>
+          <span class="compare__cut" aria-hidden="true"></span>
+          <input class="compare__range" id="cut" type="range" min="0" max="100" value="50" step="1" aria-label="Move the cut between the picture you sent and the SVG you get back">
+        </div>
+        <figcaption>Pixels on one side, the SVG on the other.<span class="compare__hint"> Drag the handle, or use the arrow keys.</span></figcaption>
+      </figure>
+      <div>
+        <fieldset class="picks">
+          <legend>Pick an example</legend>
+<label class="pick"><input type="radio" name="sp" id="sp-camera-blur" value="camera-blur" checked><span><img src="assets/specimens/camera-blur.png" alt="" width="64" height="64">Camera</span></label>
+<label class="pick"><input type="radio" name="sp" id="sp-amodal-bars-jpeg" value="amodal-bars-jpeg"><span><img src="assets/specimens/amodal-bars-jpeg.png" alt="" width="64" height="64">Crossing bars</span></label>
+<label class="pick"><input type="radio" name="sp" id="sp-fluent-rocket" value="fluent-rocket"><span><img src="assets/specimens/fluent-rocket.png" alt="" width="64" height="64">Rocket</span></label>
+<label class="pick"><input type="radio" name="sp" id="sp-fluent-cityscape" value="fluent-cityscape"><span><img src="assets/specimens/fluent-cityscape.png" alt="" width="64" height="64">Cityscape</span></label>
+<label class="pick"><input type="radio" name="sp" id="sp-streamline-astronaut" value="streamline-astronaut"><span><img src="assets/specimens/streamline-astronaut.png" alt="" width="64" height="64">Astronaut</span></label>
+        </fieldset>
+        <div class="stack told" style="margin-top:1.6rem">
+<div data-sp="camera-blur"><h3>A soft, blurred icon comes back as six shapes.</h3><p>Two rounded rectangles with an outline, three circles and one short arc for the glint on the lens. The outline is a stroke on the rectangle, not a second shape around it.</p>
+<ul class="dims" aria-label="This result in numbers">
+<li class="dim"><span class="dim__k">Elements</span><span class="dim__v" style="--w:1.93rem">6</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:0.86rem">29</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:0.91rem">689 B</span></li>
+</ul>
+<p class="small">Input: a blurred 512 px PNG. Hermogen test specimen.</p></div>
+<div data-sp="amodal-bars-jpeg"><h3>Two bars, saved as a JPEG, come back as two rectangles.</h3><p>In the picture the dark bar is cut in two by the amber one, and the JPEG has roughened every edge. Hermogen returns one whole dark rectangle with the amber one on top.</p>
+<ul class="dims" aria-label="This result in numbers">
+<li class="dim"><span class="dim__k">Elements</span><span class="dim__v" style="--w:0.64rem">2</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:0.50rem">8</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:0.50rem">375 B</span></li>
+</ul>
+<p class="small">Input: a 512 px image saved as JPEG at quality 80. Hermogen test specimen.</p></div>
+<div data-sp="fluent-rocket"><h3>A flat icon comes back as six elements.</h3><p>The body is one rotated ellipse, the porthole a circle with a stroke. Fins and flames, which are no simple shape, become four short paths.</p>
+<ul class="dims" aria-label="This result in numbers">
+<li class="dim"><span class="dim__k">Elements</span><span class="dim__v" style="--w:1.93rem">6</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:1.56rem">53</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:2.54rem">1,927 B</span></li>
+</ul>
+<p class="small">Input: a clean 512 px PNG. Icon: Microsoft Fluent UI Emoji (Flat), MIT License.</p></div>
+<div data-sp="fluent-cityscape"><h3>A small illustration comes back as 28 layers.</h3><p>Nine of them are plain rectangles again, some with rounded corners for the windows. The towers that are no rectangle become short paths, stacked back to front without gaps.</p>
+<ul class="dims" aria-label="This result in numbers">
+<li class="dim"><span class="dim__k">Elements</span><span class="dim__v" style="--w:9.00rem">28</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:9.00rem">305</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:9.00rem">6,823 B</span></li>
+</ul>
+<p class="small">Input: a clean 512 px PNG. Icon: Microsoft Fluent UI Emoji (Flat), MIT License.</p></div>
+<div data-sp="streamline-astronaut"><h3>A detailed illustration comes back as 24 elements.</h3><p>Two circles, three rectangles and six straight lines carry the helmet and suit; eleven paths and two polygons do the rest. The lines are real strokes with a width.</p>
+<ul class="dims" aria-label="This result in numbers">
+<li class="dim"><span class="dim__k">Elements</span><span class="dim__v" style="--w:7.71rem">24</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:4.57rem">155</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:5.35rem">4,056 B</span></li>
+</ul>
+<p class="small">Input: a clean 512 px PNG. Illustration by Streamline (streamlinehq.com), CC BY 4.0.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap handover"><p class="say">At this size every vectorizer looks fine. The difference shows when you open the file.</p></div>
+</section>
+
+<!-- ── Open the file ───────────────────────────────────── -->
+<section class="file on-dark" id="file" aria-labelledby="h-file">
+  <div class="wrap">
+    <div class="file__head">
+      <div>
+        <p class="eyebrow">One picture, vectorized twice</p>
+        <h2 id="h-file">Now open the file.</h2>
+      </div>
+      <p class="lede">On the left, what a <button class="term" type="button" popovertarget="b-tracer">contour tracer</button> makes of the picture. On the right, Hermogen. Switch from the picture to the <button class="term" type="button" popovertarget="b-anchor">anchor points</button> you would have to work with.</p>
+    </div>
+
+    <fieldset class="views">
+      <legend>Show me</legend>
+      <label class="view"><input type="radio" name="view" id="view-picture"><span>The picture</span></label>
+      <label class="view"><input type="radio" name="view" id="view-points" checked><span>The points</span></label>
+      <label class="view"><input type="radio" name="view" id="view-source"><span>The source</span></label>
+    </fieldset>
+
+    <div class="twins">
+      <figure class="twin twin--tracer">
+        <figcaption class="twin__name"><b>A contour tracer</b><span>VTracer 1.0.0, poster preset</span></figcaption>
+        <div class="twin__stage"><div class="stack">
+<div class="pic" data-spv="camera-blur picture"><img loading="lazy" src="assets/specimens/camera-blur.vtracer.svg" width="512" height="512" alt="The tracer&#39;s SVG, rendered."></div>
+<div data-spv="camera-blur points"><img loading="lazy" src="assets/specimens/camera-blur.vtracer.wire.svg" width="512" height="512" alt="The tracer&#39;s SVG as outlines with every anchor point marked: 327 points."></div>
+<pre data-spv="camera-blur source" tabindex="0" aria-label="Beginning of the tracer&#39;s SVG source"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!-- Generator: visioncortex VTracer 1.0.0 --&gt;
+&lt;svg version=&quot;1.1&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;512&quot; height=&quot;512&quot;&gt;
+&lt;path d=&quot;M210,95.71c1.1-.01,2.2-.01,3.33-.02c3.63-.02,7.25-.02,10.88-.03c2.52,0,5.05-.01,7.57-.02c5.3-.01,10.59-.01,15.88-.01c6.11,0,12.21-.02,18.31-.05c5.88-.03,11.77-.04,17.66-.04c2.5,0,4.99-.01,7.49-.02c3.5-.02,6.99-.02,10.49-.01c.51,0,.51,0,3.1-.03c9.49,.08,16.54,3.09,23.5,9.52c4.46,4.99,7.94,11.22,7.89,18.01c-.01,.76-.01,1.52-.01,2.3c-.01,.78-.02,1.57-.03,2.38c0,.79-.01,1.59-.01,2.41c-.01,1.97-.03,3.93-.05,5.9c.93-.01,1.86-.02,2.81-.03c8.78-.08,17.57-.14,26.35-.18c4.51-.02,9.03-.05,13.54-.09c4.36-.05,8.73-.07,13.09-.08c1.66-.01,3.31-.02,4.97-.04c15.84-.2,27.41,3.18,39.37,13.92c8.03,8.31,12.02,19.11,12.02,30.5c0,.81,0,1.62,.01,2.46c.01,2.73,.01,5.45,.02,8.18c0,1.95,.01,3.91,.02,5.86c.02,6.42,.03,12.84,.04,19.25c0,2.22,.01,4.43,.01,6.64c.02,10.39,.03,20.78,.04,31.17c.01,11.99,.04,23.97,.08,35.95c.03,9.27,.04,18.54,.05,27.81c0,5.53,.01,11.07,.03,16.6c.03,5.21,.03,10.42,.02,15.63c0,1.9,.01,3.81,.02,5.72c.11,16.44-2.72,2<span class="twin__more">… and 8,343 more bytes like this.</span></code></pre>
+<div class="pic" data-spv="amodal-bars-jpeg picture"><img loading="lazy" src="assets/specimens/amodal-bars-jpeg.vtracer.svg" width="512" height="512" alt="The tracer&#39;s SVG, rendered."></div>
+<div data-spv="amodal-bars-jpeg points"><img loading="lazy" src="assets/specimens/amodal-bars-jpeg.vtracer.wire.svg" width="512" height="512" alt="The tracer&#39;s SVG as outlines with every anchor point marked: 981 points."></div>
+<pre data-spv="amodal-bars-jpeg source" tabindex="0" aria-label="Beginning of the tracer&#39;s SVG source"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!-- Generator: visioncortex VTracer 1.0.0 --&gt;
+&lt;svg version=&quot;1.1&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;512&quot; height=&quot;512&quot;&gt;
+&lt;path d=&quot;M0,0C170.67,0,341.33,0,512,0c0,170.67,0,341.33,0,512c-170.67,0-341.33,0-512,0C0,341.33,0,170.67,0,0Z&quot; fill=&quot;#FEFEFE&quot;/&gt;
+&lt;path d=&quot;M266,116c8.08,1.34,15.96,3.16,23.88,5.25c1.17,.31,2.34,.61,3.55,.93c9.8,2.58,19.55,5.32,29.28,8.15c3.53,1.03,7.07,2.04,10.6,3.05c1.9,.54,3.79,1.08,5.69,1.62c-.58,7.91-2.56,15.14-4.75,22.75c-2.46,8.69-4.85,17.38-6.87,26.19c-2.5,10.77-5.42,21.41-8.38,32.06c-1.71,6.16-3.41,12.32-5.11,18.48c-.76,2.75-1.52,5.49-2.28,8.24c-.47,1.7-.94,3.4-1.41,5.11c-.12,.4-.12,.4-.68,2.41C308,255.77,308,255.77,308,258c38.23,18.26,38.23,18.26,57.38,26.67c6.79,3,13.43,6.21,20.05,9.55c5.95,2.97,11.98,5.75,18.01,8.53c1.22,.57,2.45,1.14,3.68,1.71c5.59,2.59,11.19,5.16,16.88,7.54c-.61,3.66-1.63,6.69-3.2,10.05c-.23,.5-.23,.5-1.39,3.01c-.51,1.08-1.01,2.15-1.53,3.25c-.53,1.12-1.05,2.23-1.58,3.38c-1.45,3.1-2.9,6.19-4.35,9.28c-1.34,2.87-2.69,5.74-4.03,8.62c-3.97,8.47-7.94,16.94-11.92,25.41c-4.01-1.26-7.74-2.73-11.51-4.58<span class="twin__more">… and 26,200 more bytes like this.</span></code></pre>
+<div class="pic" data-spv="fluent-rocket picture"><img loading="lazy" src="assets/specimens/fluent-rocket.vtracer.svg" width="512" height="512" alt="The tracer&#39;s SVG, rendered."></div>
+<div data-spv="fluent-rocket points"><img loading="lazy" src="assets/specimens/fluent-rocket.vtracer.wire.svg" width="512" height="512" alt="The tracer&#39;s SVG as outlines with every anchor point marked: 251 points."></div>
+<pre data-spv="fluent-rocket source" tabindex="0" aria-label="Beginning of the tracer&#39;s SVG source"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!-- Generator: visioncortex VTracer 1.0.0 --&gt;
+&lt;svg version=&quot;1.1&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;512&quot; height=&quot;512&quot;&gt;
+&lt;path d=&quot;M443,67c8.26,7.69,13.37,16.56,14.34,27.95c.02,1.39,.03,2.78,.04,4.18c.02,.67,.04,1.34,.07,2.03c.07,12.45-6.21,24.99-10.51,36.53c-.29,.76-.57,1.52-.86,2.31c-8.64,23.14-18.47,45.7-29.08,68c-.45,.95-.91,1.91-1.37,2.89C400.85,241.73,383.02,272.38,359,297c-.68,.7-1.36,1.4-2.06,2.12c-8.6,8.83-17.18,17.34-26.94,24.88c-1.18,.96-2.36,1.92-3.54,2.88c-9.02,7.36-18.18,14.46-28.24,20.36c-.63,.38-1.26,.76-1.91,1.15c-1.76,1.04-3.54,2.06-5.31,3.08c-6.67,5.63-8.79,16.14-11.7,24.14c-.68,1.84-1.35,3.68-2.03,5.52c-.94,2.56-1.88,5.12-2.81,7.69c-3.39,9.27-6.8,18.53-10.21,27.79c-1.19,3.22-2.36,6.46-3.53,9.69c-.69,1.88-1.39,3.77-2.08,5.65c-.3,.84-.6,1.68-.9,2.54c-2.11,5.67-4.59,10.42-9.78,13.86c-2.19,.73-4.02,.98-6.33,1.03c-.73,.02-1.46,.05-2.22,.08c-6.81-1.3-11.7-7.56-16.29-12.32c-1.51-1.54-3.03-3.09-4.54-4.63c-2.36-2.42-4.73-4.84-7.08-7.28c-2.28-2.35-4.58-4.69-6.88-7.03c-.71-.74-1.41-1.47-2.14-2.23c-.33-.34-.33-.34-2-2.03c-.58-.59-1.<span class="twin__more">… and 6,561 more bytes like this.</span></code></pre>
+<div class="pic" data-spv="fluent-cityscape picture"><img loading="lazy" src="assets/specimens/fluent-cityscape.vtracer.svg" width="512" height="512" alt="The tracer&#39;s SVG, rendered."></div>
+<div data-spv="fluent-cityscape points"><img loading="lazy" src="assets/specimens/fluent-cityscape.vtracer.wire.svg" width="512" height="512" alt="The tracer&#39;s SVG as outlines with every anchor point marked: 690 points."></div>
+<pre data-spv="fluent-cityscape source" tabindex="0" aria-label="Beginning of the tracer&#39;s SVG source"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!-- Generator: visioncortex VTracer 1.0.0 --&gt;
+&lt;svg version=&quot;1.1&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;512&quot; height=&quot;512&quot;&gt;
+&lt;path d=&quot;M108.36,55.87c1.07-.01,2.13-.01,3.23-.02c1.17,0,2.34,0,3.54,0c1.25,0,2.49,0,3.77-.01c3.45-.01,6.91-.01,10.36-.01c3.72-.01,7.45-.02,11.17-.03c9-.02,17.99-.03,26.99-.04c4.24,0,8.48-.01,12.72-.01c14.09-.02,28.19-.03,42.29-.04c3.66,0,7.31,0,10.97-.01c.45,0,.45,0,2.75,0c14.72,0,29.43-.03,44.15-.06c15.12-.04,30.24-.05,45.36-.06c8.48,0,16.96-.01,25.45-.03c7.23-.03,14.45-.03,21.68-.02c3.68,0,7.37,0,11.05-.02c4.01-.02,8.01-.01,12.01,0c1.15-.01,2.3-.02,3.49-.03c15.29,.12,29.44,5.83,40.6,16.33c11.89,12.64,16.38,26.96,16.3,43.96c0,.64,0,.64,.01,3.87c0,3.53-.01,7.05-.02,10.58c-.01,3.81,0,7.62,0,11.43c0,6.6-.01,13.2-.02,19.79c-.01,9.54-.02,19.08-.02,28.61c-.01,15.48-.02,30.95-.04,46.43c-.02,15.03-.03,30.06-.04,45.09c0,.92,0,1.85,0,2.8c0,4.65-.01,9.3-.01,13.95c-.02,38.56-.06,77.12-.1,115.68c-.66,0-1.32,0-2,0c-.1,.86-.2,1.72-.31,2.61c-2.63,12.92-12.33,23.73-23.05,30.82c-11.23,6.66-21.22,8.87-34.13,8.84c-1.25,0-2.5,.01-3.78,.01c<span class="twin__more">… and 18,468 more bytes like this.</span></code></pre>
+<div class="pic" data-spv="streamline-astronaut picture"><img loading="lazy" src="assets/specimens/streamline-astronaut.vtracer.svg" width="512" height="512" alt="The tracer&#39;s SVG, rendered."></div>
+<div data-spv="streamline-astronaut points"><img loading="lazy" src="assets/specimens/streamline-astronaut.vtracer.wire.svg" width="512" height="512" alt="The tracer&#39;s SVG as outlines with every anchor point marked: 349 points."></div>
+<pre data-spv="streamline-astronaut source" tabindex="0" aria-label="Beginning of the tracer&#39;s SVG source"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!-- Generator: visioncortex VTracer 1.0.0 --&gt;
+&lt;svg version=&quot;1.1&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;512&quot; height=&quot;512&quot;&gt;
+&lt;path d=&quot;M321,36c.89,.25,1.78,.49,2.7,.75C357.91,46.52,388.47,65.51,414,90c.62,.58,1.23,1.17,1.87,1.77c10.16,9.67,18.99,19.81,27.13,31.23c.43,.6,.87,1.19,1.32,1.8c34.72,47.76,47.14,110.12,38.23,167.99C474.56,339.18,453.6,381.13,421,415c-.55,.58-1.1,1.16-1.67,1.76c-8.21,8.58-16.79,16.17-26.33,23.24c-1.12,.85-2.24,1.7-3.36,2.55c-47.27,35.34-109.32,48.44-167.25,40.49C174.83,475.72,131.62,454.26,97,421c-.6-.57-1.2-1.14-1.82-1.72C85.33,409.94,76.89,400.03,69,389c-.44-.6-.87-1.19-1.32-1.81c-34.72-47.76-47.14-110.13-38.23-168c1.64-9.53,3.94-18.88,6.55-28.19c.25-.89,.49-1.78,.75-2.7C46.52,154.09,65.51,123.53,90,98c.58-.62,1.17-1.23,1.77-1.87C101.44,85.97,111.58,77.14,123,69c.3-.22,.3-.22,1.8-1.32C180.95,26.86,255.06,17.54,321,36Z&quot; fill=&quot;#25B7D3&quot;/&gt;
+&lt;path d=&quot;M308.48,140.89C324.65,154.45,335.1,172.16,339,193c.28,4.36,.26,8.64,0,13c.74-.05,1.47-.09,2.23-.14c8.04-.3,8.04-.3,11.9,2.02c3.44,3.9,3.06,7.46,3.11,12.45c.01,.83,.01,1.66,.02<span class="twin__more">… and 8,952 more bytes like this.</span></code></pre>
+        </div></div>
+        <div class="stack">
+<ul class="dims" data-sp="camera-blur"><li class="dim"><span class="dim__k">Paths</span><span class="dim__v" style="--w:1.15rem">13</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:3.67rem">327</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:3.80rem">9,443 B</span></li></ul>
+<ul class="dims" data-sp="amodal-bars-jpeg"><li class="dim"><span class="dim__k">Paths</span><span class="dim__v" style="--w:11.00rem">124</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:11.00rem">981</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:11.00rem">27,300 B</span></li></ul>
+<ul class="dims" data-sp="fluent-rocket"><li class="dim"><span class="dim__k">Paths</span><span class="dim__v" style="--w:0.62rem">7</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:2.81rem">251</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:3.09rem">7,661 B</span></li></ul>
+<ul class="dims" data-sp="fluent-cityscape"><li class="dim"><span class="dim__k">Paths</span><span class="dim__v" style="--w:2.57rem">29</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:7.74rem">690</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:7.88rem">19,568 B</span></li></ul>
+<ul class="dims" data-sp="streamline-astronaut"><li class="dim"><span class="dim__k">Paths</span><span class="dim__v" style="--w:2.04rem">23</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:3.91rem">349</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:4.05rem">10,052 B</span></li></ul>
+        </div>
+      </figure>
+      <figure class="twin twin--ours">
+        <figcaption class="twin__name"><b>Hermogen</b><span>the same input</span></figcaption>
+        <div class="twin__stage"><div class="stack">
+<div class="pic" data-spv="camera-blur picture"><img loading="lazy" src="assets/specimens/camera-blur.hermogen.svg" width="512" height="512" alt="Hermogen&#39;s SVG, rendered."></div>
+<div data-spv="camera-blur points"><img loading="lazy" src="assets/specimens/camera-blur.hermogen.wire.svg" width="512" height="512" alt="Hermogen&#39;s SVG as outlines with every anchor point marked: 29 points."></div>
+<pre data-spv="camera-blur source" tabindex="0" aria-label="Hermogen&#39;s complete SVG source"><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;512&quot; height=&quot;512&quot; viewBox=&quot;0 0 512 512&quot;&gt;
+  &lt;<b>rect</b> x=&quot;184.03&quot; y=&quot;104.12&quot; width=&quot;143.95&quot; height=&quot;66.18&quot; rx=&quot;22.81&quot; fill=&quot;#6d28d9&quot; stroke=&quot;#c2410c&quot; <b>stroke-width=&quot;14&quot;</b> stroke-linejoin=&quot;round&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;72.13&quot; y=&quot;143.92&quot; width=&quot;367.75&quot; height=&quot;256.15&quot; rx=&quot;38.38&quot; fill=&quot;#6d28d9&quot; stroke=&quot;#c2410c&quot; <b>stroke-width=&quot;14&quot;</b> stroke-linejoin=&quot;round&quot;/&gt;
+  &lt;<b>circle</b> cx=&quot;256&quot; cy=&quot;272&quot; r=&quot;83.99&quot; fill=&quot;#15803d&quot;/&gt;
+  &lt;path d=&quot;M 199.79 245.9 A 61.98 61.98 0 0 1 266.63 210.94&quot; fill=&quot;none&quot; stroke=&quot;#111827&quot; <b>stroke-width=&quot;10.47&quot;</b> stroke-linecap=&quot;round&quot;/&gt;
+  &lt;<b>circle</b> cx=&quot;376&quot; cy=&quot;200&quot; r=&quot;17.96&quot; fill=&quot;#111827&quot;/&gt;
+  &lt;<b>circle</b> cx=&quot;256&quot; cy=&quot;272&quot; r=&quot;43.97&quot; fill=&quot;#c2410c&quot;/&gt;
+&lt;/svg&gt;</code></pre>
+<div class="pic" data-spv="amodal-bars-jpeg picture"><img loading="lazy" src="assets/specimens/amodal-bars-jpeg.hermogen.svg" width="512" height="512" alt="Hermogen&#39;s SVG, rendered."></div>
+<div data-spv="amodal-bars-jpeg points"><img loading="lazy" src="assets/specimens/amodal-bars-jpeg.hermogen.wire.svg" width="512" height="512" alt="Hermogen&#39;s SVG as outlines with every anchor point marked: 8 points."></div>
+<pre data-spv="amodal-bars-jpeg source" tabindex="0" aria-label="Hermogen&#39;s complete SVG source"><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;512&quot; height=&quot;512&quot; viewBox=&quot;0 0 512 512&quot;&gt;
+  &lt;<b>rect</b> width=&quot;512&quot; height=&quot;512&quot; fill=&quot;#ffffff&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;100.27&quot; y=&quot;241&quot; width=&quot;325.14&quot; height=&quot;68.39&quot; transform=&quot;rotate(24.99 262.84 275.19)&quot; fill=&quot;#1e293b&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;224.53&quot; y=&quot;120.11&quot; width=&quot;76.62&quot; height=&quot;310.17&quot; transform=&quot;rotate(15.02 262.84 275.19)&quot; fill=&quot;#d87706&quot;/&gt;
+&lt;/svg&gt;</code></pre>
+<div class="pic" data-spv="fluent-rocket picture"><img loading="lazy" src="assets/specimens/fluent-rocket.hermogen.svg" width="512" height="512" alt="Hermogen&#39;s SVG, rendered."></div>
+<div data-spv="fluent-rocket points"><img loading="lazy" src="assets/specimens/fluent-rocket.hermogen.wire.svg" width="512" height="512" alt="Hermogen&#39;s SVG as outlines with every anchor point marked: 53 points."></div>
+<pre data-spv="fluent-rocket source" tabindex="0" aria-label="Hermogen&#39;s complete SVG source"><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;512&quot; height=&quot;512&quot; viewBox=&quot;0 0 512 512&quot;&gt;
+  &lt;<b>ellipse</b> cx=&quot;283.73&quot; cy=&quot;229.68&quot; rx=&quot;91.92&quot; ry=&quot;182.67&quot; transform=&quot;rotate(45 283.73 229.68)&quot; fill=&quot;#f4f4f4&quot;/&gt;
+  &lt;path d=&quot;M 104.94 439.6 C 99.83 439.2 95.72 442.98 89.75 445.72 C 83.18 448.49 76.89 450.65 72.11 451.28 A 12.89 12.89 0 0 1 62.71 450.64 C 57.03 445.38 57.53 427.23 57.91 421.63 C 59.89 394.88 70.12 353.88 109.56 352.05 C 117.12 356.91 120.27 353.17 129.87 368.27 C 145.72 379 164.03 402.44 164.8 409.47 C 157.11 440.17 115.11 455.61 105.05 450.43 C 103.58 447.14 105.76 444.9 106.04 441.58 Z&quot; fill=&quot;#ff8257&quot;/&gt;
+  &lt;path d=&quot;M 194.93 408.07 C 196.41 403.02 195.42 402.26 198.93 403.9 A 24.2 24.2 0 0 0 211.89 389.24 L 221.67 370.34 C 287.93 341.85 348.62 301.99 385.01 235.79 C 398.3 213.57 413.22 181.65 424.24 154.13 L 360.39 89.96 C 284.31 120.47 213.41 169.08 167.99 236.77 C 156.41 256.17 151 269.69 141.69 296.55 C 123.78 307.05 108.42 304.57 111.61 324.73 L 74.16 287.35 A 15.71 15.71 0 0 1 68.17 272.57 C 71.34 262.35 75.41 262.86 91.27 256.83 L 152.43 234.28 L 168.24 211.53 C 222.85 142.42 295.66 97.21 380.56 66.88 C 390.09 63.65 418.39 48.07 443.34 68.49 C 470.38 94.93 449.68 122.99 445.16 139.37 C 426.21 191.05 391.72 267.4 349.58 305.53 C 333.91 320.09 326.63 326.13 310.17 338.3 L 286.19 354.2 L 261.17 421.97 C 254.09 440.77 254.67 443.99 246.46 447.83 C 234.66 451.41 231.13 443.62 222.56 435.74 Z&quot; fill=&quot;#ca0b4a&quot;/&gt;
+  &lt;path d=&quot;M 222.06 267.31 A 21.33 21.33 0 0 1 249.43 294.69 L 211.91 396.67 A 14.15 14.15 0 0 1 188.62 401.8 C 179.04 396.64 120.08 337.68 114.92 328.1 A 14.16 14.16 0 0 1 120.05 304.81 Z&quot; fill=&quot;#f92f60&quot;/&gt;
+  &lt;path d=&quot;M 197.66 406.33 A 21.75 21.75 0 0 1 166.67 410.84 L 113.97 358.19 C 106.2 350.42 106.03 335.76 114.82 327.99 L 190.71 403.84 Z&quot; fill=&quot;#533566&quot;/&gt;
+  &lt;<b>circle</b> cx=&quot;331.39&quot; cy=&quot;188.14&quot; r=&quot;39.26&quot; fill=&quot;#83cbff&quot; stroke=&quot;#9b9b9b&quot; <b>stroke-width=&quot;14.28&quot;</b> stroke-linejoin=&quot;round&quot;/&gt;
+&lt;/svg&gt;</code></pre>
+<div class="pic" data-spv="fluent-cityscape picture"><img loading="lazy" src="assets/specimens/fluent-cityscape.hermogen.svg" width="512" height="512" alt="Hermogen&#39;s SVG, rendered."></div>
+<div data-spv="fluent-cityscape points"><img loading="lazy" src="assets/specimens/fluent-cityscape.hermogen.wire.svg" width="512" height="512" alt="Hermogen&#39;s SVG as outlines with every anchor point marked: 305 points."></div>
+<pre data-spv="fluent-cityscape source" tabindex="0" aria-label="Hermogen&#39;s complete SVG source"><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;512&quot; height=&quot;512&quot; viewBox=&quot;0 0 512 512&quot;&gt;
+  &lt;<b>rect</b> x=&quot;226.78&quot; y=&quot;83.14&quot; width=&quot;201.62&quot; height=&quot;131.4&quot; fill=&quot;#f3eef8&quot;/&gt;
+  &lt;path d=&quot;M 456.01 298.73 L 427.48 298.76 L 427.49 273.97 A 18.1 18.1 0 0 0 409.53 256 L 299 256.03 L 299 213.31 L 377.57 213.15 A 49.82 49.82 0 0 0 427.13 167.38 L 427.47 163.5 L 427.13 158.76 A 49.72 49.72 0 0 0 376.68 113.21 L 373.51 113.2 L 369.28 113.85 A 49.21 49.21 0 0 0 338.89 131.35 C 334.49 135.74 333.26 143.42 326.24 144.92 L 322 145.03 L 312.6 142.23 C 291.28 138.31 270.67 154.83 270.27 176.25 L 270.71 184.17 L 213.3 184.56 L 213.19 131.15 A 17.99 17.99 0 0 0 193.89 113.23 L 174.95 113.22 A 17.77 17.77 0 0 0 156.05 130.82 L 155.98 141.7 L 102.13 141.8 A 17.91 17.91 0 0 0 84.5 159.75 L 84.5 227.5 L 55.99 227.5 L 56.01 113.55 A 57 57 0 0 1 83.26 64.49 A 56.76 56.76 0 0 1 113.12 56.01 L 398.33 56.01 A 57.19 57.19 0 0 1 455.99 114.29 Z M 244.8 127.51 A 17.86 17.86 0 0 1 229.38 101.5 C 234.3 90.99 248.84 88.4 257.85 96.7 C 265.1 82.94 284.76 79.92 294.88 93.5 A 21.56 21.56 0 0 1 277.5 127.51 Z&quot; fill=&quot;#50e2ff&quot; fill-rule=&quot;evenodd&quot;/&gt;
+  &lt;<b>polygon</b> points=&quot;456.13,392.25 451.09,393.08 377.27,393.56 372.23,392.79 372.27,390.25 377.08,386.14 387.1,383.42 451.72,384.12 456.13,384.97&quot; fill=&quot;#fcd53f&quot;/&gt;
+  &lt;<b>polygon</b> points=&quot;456.15,334.48 451.12,335.32 377.29,335.79 372.26,335.02 372.29,332.48 377.1,328.37 387.12,325.66 451.74,326.35 456.15,327.2&quot; fill=&quot;#fcd53f&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;369.88&quot; y=&quot;334.49&quot; width=&quot;86.13&quot; height=&quot;21.52&quot; fill=&quot;#fff478&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;369.94&quot; y=&quot;391.74&quot; width=&quot;86.13&quot; height=&quot;21.52&quot; fill=&quot;#fff478&quot;/&gt;
+  &lt;path d=&quot;M 297.01 256.01 L 409.55 256.01 A 17.95 17.95 0 0 1 427.51 273.97 L 427.49 300.75 L 425.51 302.46 L 378.03 304.9 C 366.19 297.49 356.61 313.95 362.03 324.23 L 357.78 450.56 L 356 456 L 327.77 456 L 325.98 452.88 L 321.38 378.74 L 322.78 367.01 L 325.87 372.1 A 14.66 14.66 0 0 0 310.71 361.38 L 295.92 361.07 L 293.88 355.26 L 295.34 260.12 Z&quot; fill=&quot;#1c5cd7&quot;/&gt;
+  &lt;path d=&quot;M 70.25 320.25 L 84.34 320.25 A 7.41 7.41 0 0 1 91.75 327.66 L 91.75 341.75 L 77.67 341.75 A 7.43 7.43 0 0 1 70.25 334.33 L 70.25 320.25 Z&quot; fill=&quot;#fff478&quot;/&gt;
+  &lt;path d=&quot;M 127.5 456 L 108.2 456 L 102.68 455 A 56.76 56.76 0 0 1 56 399.58 L 56 227.49 L 110.18 227.5 A 17.86 17.86 0 0 1 127.5 245.53 Z M 77.57 313 L 91.61 313 A 7.39 7.39 0 0 1 99 320.39 L 99 334.43 A 7.39 7.39 0 0 1 91.61 341.82 L 77.57 341.82 A 7.39 7.39 0 0 1 70.18 334.43 L 70.18 320.39 A 7.39 7.39 0 0 1 77.57 313 Z&quot; fill=&quot;#46a4fb&quot; fill-rule=&quot;evenodd&quot;/&gt;
+  &lt;path d=&quot;M 213.27 185.5 L 174.88 186.81 A 15.42 15.42 0 0 0 158.31 203.38 L 156 456 L 127.5 456 L 127.5 245.29 A 17.82 17.82 0 0 0 109.67 227.47 L 84.52 227.47 L 84.52 159.51 A 17.74 17.74 0 0 1 102.24 141.78 L 155.9 141.72 L 156.07 130.41 A 17.46 17.46 0 0 1 173.54 113.21 L 195.49 113.22 A 17.73 17.73 0 0 1 213.21 130.93 Z&quot; fill=&quot;#1c5cd7&quot;/&gt;
+  &lt;path d=&quot;M 184.5 220.24 L 198.59 220.24 A 7.41 7.41 0 0 1 206 227.65 L 206 241.74 L 191.93 241.74 A 7.43 7.43 0 0 1 184.5 234.31 L 184.5 220.24 Z&quot; fill=&quot;#fff478&quot;/&gt;
+  &lt;path d=&quot;M 298.99 356 L 313.03 356.01 A 14.12 14.12 0 0 1 327.1 367.65 L 327.71 373.29 L 327.77 456 L 156 456 L 156 202.47 A 17.84 17.84 0 0 1 173.73 184.61 L 283.94 184.22 A 15.33 15.33 0 0 1 298.99 199.77 Z M 191.99 270.09 L 205.85 270.09 A 7.48 7.48 0 0 1 213.33 277.56 L 213.33 291.44 A 7.48 7.48 0 0 1 205.85 298.92 L 191.99 298.92 A 7.48 7.48 0 0 1 184.52 291.44 L 184.52 277.56 A 7.48 7.48 0 0 1 191.99 270.09 Z M 191.96 212.99 L 205.81 212.99 A 7.5 7.5 0 0 1 213.31 220.49 L 213.31 234.3 A 7.5 7.5 0 0 1 205.81 241.8 L 191.96 241.8 A 7.5 7.5 0 0 1 184.46 234.3 L 184.46 220.49 A 7.5 7.5 0 0 1 191.96 212.99 Z M 248.89 327.23 L 263.23 327.23 A 7.11 7.11 0 0 1 270.34 334.34 L 270.34 348.92 A 7.11 7.11 0 0 1 263.23 356.03 L 248.89 356.03 A 7.11 7.11 0 0 1 241.78 348.92 L 241.78 334.34 A 7.11 7.11 0 0 1 248.89 327.23 Z M 248.95 270.06 L 263.17 270.06 A 7.17 7.17 0 0 1 270.34 277.23 L 270.34 291.69 A 7.17 7.17 0 0 1 263.17 298.86 L 248.95 298.86 A 7.17 7.17 0 0 1 241.78 291.69 L 241.78 277.23 A 7.17 7.17 0 0 1 248.95 270.06 Z&quot; fill=&quot;#46a4fb&quot; fill-rule=&quot;evenodd&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;184.57&quot; y=&quot;384.32&quot; width=&quot;28.83&quot; height=&quot;28.74&quot; rx=&quot;7.52&quot; fill=&quot;#fcd53f&quot;/&gt;
+  &lt;path d=&quot;M 241.76 277.42 L 255.75 277.42 A 7.5 7.5 0 0 1 263.24 284.92 L 263.24 298.77 L 248.78 298.77 A 7.02 7.02 0 0 1 241.76 291.75 L 241.76 277.42 Z&quot; fill=&quot;#fff478&quot;/&gt;
+  &lt;path d=&quot;M 184.51 391.71 L 198.6 391.71 A 7.41 7.41 0 0 1 206.01 399.13 L 206.01 413.22 L 191.93 413.22 A 7.43 7.43 0 0 1 184.51 405.79 L 184.51 391.71 Z&quot; fill=&quot;#fff478&quot;/&gt;
+  &lt;path d=&quot;M 241.72 334.49 L 255.8 334.49 A 7.41 7.41 0 0 1 263.22 341.91 L 263.22 356 L 249.14 356 A 7.43 7.43 0 0 1 241.72 348.57 L 241.72 334.49 Z&quot; fill=&quot;#fff478&quot;/&gt;
+  &lt;path d=&quot;M 456 298.73 L 456 327.29 L 382.12 327.3 A 14.67 14.67 0 0 0 381.57 355.97 L 456 356.01 L 456 384.29 L 384.2 384.29 A 14.55 14.55 0 0 0 382.5 413.21 L 454.38 413.24 L 452.79 417.79 A 57.01 57.01 0 0 1 398.97 456 L 355.99 456 L 356.01 316.72 A 17.96 17.96 0 0 1 373.97 298.76 Z&quot; fill=&quot;#46a4fb&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;184.51&quot; y=&quot;327.47&quot; width=&quot;28.72&quot; height=&quot;28.52&quot; rx=&quot;7.11&quot; fill=&quot;#321b41&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;241.74&quot; y=&quot;213.2&quot; width=&quot;28.52&quot; height=&quot;28.52&quot; rx=&quot;7.11&quot; fill=&quot;#321b41&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;70.24&quot; y=&quot;370.26&quot; width=&quot;28.52&quot; height=&quot;28.52&quot; rx=&quot;7.11&quot; fill=&quot;#321b41&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;70.27&quot; y=&quot;256&quot; width=&quot;28.52&quot; height=&quot;28.52&quot; rx=&quot;7.11&quot; fill=&quot;#321b41&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;241.74&quot; y=&quot;384.53&quot; width=&quot;28.51&quot; height=&quot;28.69&quot; rx=&quot;7.11&quot; fill=&quot;#321b41&quot;/&gt;
+  &lt;path d=&quot;M 206.15 270.15 A 7.09 7.09 0 0 1 213.25 277.24 L 213.25 292.22 A 7.02 7.02 0 0 1 208.2 298.68 L 206.12 298.59 L 206.04 284.51 A 7.2 7.2 0 0 0 198.84 277.35 L 185.34 277.35 L 184.84 275.37 A 7.39 7.39 0 0 1 190.34 270.17 Z&quot; fill=&quot;#fcd53f&quot;/&gt;
+  &lt;path d=&quot;M 184.49 277.49 L 199 277.49 A 7.04 7.04 0 0 1 206.04 284.53 L 206.04 298.7 L 191.52 298.7 A 7.03 7.03 0 0 1 184.49 291.68 L 184.49 277.49 Z&quot; fill=&quot;#fff478&quot;/&gt;
+  &lt;path d=&quot;M 263.21 270.08 A 7.27 7.27 0 0 1 270.46 277.38 L 270.38 292.3 A 7.54 7.54 0 0 1 264.46 298.93 L 263.31 298.1 L 263.16 284.34 A 6.93 6.93 0 0 0 256.23 277.48 L 242.5 277.48 L 242.1 274.5 A 8.36 8.36 0 0 1 248.5 270.03 Z&quot; fill=&quot;#fcd53f&quot;/&gt;
+  &lt;path d=&quot;M 213.15 237.15 A 8.81 8.81 0 0 1 206.15 241.93 L 206 231.15 A 8.69 8.69 0 0 0 195.85 220.16 C 193.34 220.38 185.2 220.37 184.5 219.85 A 7.21 7.21 0 0 1 190.15 213.05 L 202.85 213.05 A 8.65 8.65 0 0 1 213.35 223.5 Z&quot; fill=&quot;#fcd53f&quot;/&gt;
+  &lt;path d=&quot;M 263.32 327.28 A 7.09 7.09 0 0 1 270.42 334.37 L 270.42 349.35 A 7.02 7.02 0 0 1 265.37 355.81 L 263.28 355.72 L 263.21 341.65 A 7.2 7.2 0 0 0 256 334.48 L 242.5 334.48 L 242 332.5 A 7.55 7.55 0 0 1 247.5 327.31 Z&quot; fill=&quot;#fcd53f&quot;/&gt;
+  &lt;path d=&quot;M 91.83 313.03 A 7.09 7.09 0 0 1 98.93 320.12 L 98.93 335.1 A 7.02 7.02 0 0 1 93.88 341.56 L 91.79 341.47 L 91.72 327.4 A 7.2 7.2 0 0 0 84.51 320.23 L 71.01 320.23 L 70.51 318.25 A 7.39 7.39 0 0 1 76.01 313.06 Z&quot; fill=&quot;#fcd53f&quot;/&gt;
+&lt;/svg&gt;</code></pre>
+<div class="pic" data-spv="streamline-astronaut picture"><img loading="lazy" src="assets/specimens/streamline-astronaut.hermogen.svg" width="512" height="512" alt="Hermogen&#39;s SVG, rendered."></div>
+<div data-spv="streamline-astronaut points"><img loading="lazy" src="assets/specimens/streamline-astronaut.hermogen.wire.svg" width="512" height="512" alt="Hermogen&#39;s SVG as outlines with every anchor point marked: 155 points."></div>
+<pre data-spv="streamline-astronaut source" tabindex="0" aria-label="Hermogen&#39;s complete SVG source"><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;512&quot; height=&quot;512&quot; viewBox=&quot;0 0 512 512&quot;&gt;
+  &lt;<b>circle</b> cx=&quot;255.99&quot; cy=&quot;255.99&quot; r=&quot;228.54&quot; fill=&quot;#25b7d3&quot;/&gt;
+  &lt;<b>line</b> x1=&quot;384.69&quot; y1=&quot;341.45&quot; x2=&quot;384.56&quot; y2=&quot;343.68&quot; fill=&quot;none&quot; stroke=&quot;#cfd3d4&quot; <b>stroke-width=&quot;0.85&quot;</b> stroke-linecap=&quot;round&quot;/&gt;
+  &lt;path d=&quot;M 156.01 230.74 L 156.15 212.63 C 157.1 210.01 158.58 208.19 160.58 206.93 A 26.93 26.93 0 0 1 172.61 206.29 A 83.83 83.83 0 0 1 256.8 122.88 L 256.8 147.56 L 252.11 148.31 L 252.61 156.17 A 1.5 1.5 0 0 0 254.56 156.99 A 1.52 1.52 0 0 1 256.43 158.88 L 256.81 172.04 L 256.01 172.6 C 250.12 174.18 196.77 174.3 189.7 187.59 L 190.49 188.03 L 190.31 197.79 L 189.5 198.2 L 190.3 200.26 L 190.3 247.68 L 189.5 249.74 L 190.13 258.5 C 196.34 270.51 243.49 272.82 257.05 272.52 L 256.67 296.71 L 254.87 298.47 L 232.81 297.77 L 231.88 296.94 C 215.28 296.81 183.65 293.84 173.02 281.45 L 172.99 231.13 Z&quot; fill=&quot;#ffffff&quot;/&gt;
+  &lt;path d=&quot;M 173.15 281.86 C 187.17 293.66 214.38 295.72 231.2 296.84 L 257.2 297.9 L 257.48 316.42 C 234.52 316.85 187.34 316.53 172.62 298.5 Z&quot; fill=&quot;#fa5655&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;256.02&quot; y=&quot;281.97&quot; width=&quot;83&quot; height=&quot;32.65&quot; fill=&quot;#df2c2c&quot;/&gt;
+  &lt;<b>polygon</b> points=&quot;363.07,321.35 381.15,322.51 382.98,332.47 363.3,332.71&quot; fill=&quot;#fa5655&quot;/&gt;
+  &lt;path d=&quot;M 339 281.2 C 324.94 296.34 273.46 297.81 256 297.2 L 256.15 122.65 A 83.4 83.4 0 0 1 339.24 208.53 Z&quot; fill=&quot;#f1f2f2&quot;/&gt;
+  &lt;path d=&quot;M 126.5 348.86 L 130.04 327 C 133.55 305.25 136.41 301.13 154.28 295.49 L 167.92 301.99 C 178.36 304.89 194.63 320.87 191.8 332.63 L 193.31 334.95 L 191.17 386.81 L 189.48 389 L 123.16 389 L 123.16 383.2 L 126.5 348.86 Z&quot; fill=&quot;#ffffff&quot;/&gt;
+  &lt;<b>line</b> x1=&quot;364.01&quot; y1=&quot;339.14&quot; x2=&quot;384.14&quot; y2=&quot;339.14&quot; fill=&quot;none&quot; stroke=&quot;#fa5655&quot; <b>stroke-width=&quot;8.25&quot;</b>/&gt;
+  &lt;path d=&quot;M 357.47 295.63 C 370.68 300.41 376.94 299.14 380.66 322.55 L 363.96 322.48 L 364.02 330.74 L 382.57 330.74 A 4.23 4.23 0 0 1 382.7 335 L 364 335 L 364 343.29 L 384.01 343.23 L 385.27 345.6 L 384.01 349.81 L 342.35 351.23 L 384.57 354.09 L 386.33 355.77 L 389.14 389 L 322.5 389 L 320.81 386.81 L 318.68 334.96 L 320.18 332.64 C 318.77 318.81 332.13 306.92 343.74 302.26 Z&quot; fill=&quot;#ffffff&quot;/&gt;
+  &lt;<b>polygon</b> points=&quot;315.19,388.8 201.58,389.1 222.3,346.92 290.1,347.3&quot; fill=&quot;#ffffff&quot;/&gt;
+  &lt;path d=&quot;M 172.98 291.08 L 172.92 297.48 C 181.78 309.89 221.49 313.41 240.54 313.92 L 261.05 314.43 L 261.25 314.05 L 280.95 313.78 L 295.62 312.25 C 302.55 311.77 333.25 307.27 339.08 297.53 L 338.96 291.07 L 357.52 295.36 L 340.51 308.01 L 331.66 316.62 A 28.88 28.88 0 0 0 322.5 339.26 L 322.52 389 L 314.2 389 L 289.29 347.51 L 222.76 347.52 L 202.02 389 L 189.5 389 L 189.47 338.81 A 28.46 28.46 0 0 0 180.55 316.84 L 171.52 307.97 L 154.47 295.37 Z&quot; fill=&quot;#e2e4e5&quot;/&gt;
+  &lt;path d=&quot;M 339.7 206.05 L 347.54 206.05 A 8.31 8.31 0 0 1 355.84 214.36 L 355.84 231 L 338.98 231 L 338.98 206.77 A 0.71 0.71 0 0 1 339.7 206.05 Z&quot; fill=&quot;#ffffff&quot;/&gt;
+  &lt;path d=&quot;M 256 172.93 L 256 272.63 C 243.91 272.77 189.32 270.64 189.5 255.5 L 189.5 189.5 C 189.5 177.35 229.78 173.31 247.25 173.06 Z&quot; fill=&quot;#5b5c5f&quot;/&gt;
+  &lt;path d=&quot;M 339.04 231 L 355.79 231 L 355.79 247.75 A 8.25 8.25 0 0 1 347.54 256 L 339.04 256 L 339.04 231 Z&quot; fill=&quot;#e2e4e5&quot;/&gt;
+  &lt;path d=&quot;M 156.27 231 L 173.02 231 L 173.02 256 L 164.52 256 A 8.25 8.25 0 0 1 156.27 247.75 L 156.27 231 Z&quot; fill=&quot;#e2e4e5&quot;/&gt;
+  &lt;path d=&quot;M 256 172.99 L 267.3 173.16 C 280.76 173.36 322.5 177.19 322.5 189.35 L 322.5 255.8 C 322.33 270.4 268.96 272.8 256 272.63 Z&quot; fill=&quot;#3e3e3f&quot;/&gt;
+  &lt;<b>line</b> x1=&quot;339&quot; y1=&quot;351.64&quot; x2=&quot;385.76&quot; y2=&quot;351.64&quot; fill=&quot;none&quot; stroke=&quot;#fa5655&quot; <b>stroke-width=&quot;8.25&quot;</b>/&gt;
+  &lt;<b>line</b> x1=&quot;251.77&quot; y1=&quot;152.11&quot; x2=&quot;285&quot; y2=&quot;152.11&quot; fill=&quot;none&quot; stroke=&quot;#cfd3d4&quot; <b>stroke-width=&quot;8.25&quot;</b>/&gt;
+  &lt;<b>circle</b> cx=&quot;243.53&quot; cy=&quot;372.35&quot; r=&quot;12.43&quot; fill=&quot;#47c4b7&quot;/&gt;
+  &lt;<b>line</b> x1=&quot;278.85&quot; y1=&quot;359.97&quot; x2=&quot;278.85&quot; y2=&quot;384.74&quot; fill=&quot;none&quot; stroke=&quot;#cfd3d4&quot; <b>stroke-width=&quot;4.27&quot;</b>/&gt;
+  &lt;<b>line</b> x1=&quot;266.37&quot; y1=&quot;359.97&quot; x2=&quot;266.37&quot; y2=&quot;384.74&quot; fill=&quot;none&quot; stroke=&quot;#cfd3d4&quot; <b>stroke-width=&quot;4.27&quot;</b>/&gt;
+  &lt;<b>rect</b> x=&quot;235.24&quot; y=&quot;148.01&quot; width=&quot;8.26&quot; height=&quot;8.22&quot; fill=&quot;#fa5655&quot;/&gt;
+  &lt;<b>rect</b> x=&quot;339&quot; y=&quot;322.5&quot; width=&quot;21&quot; height=&quot;20.74&quot; fill=&quot;#0484ab&quot;/&gt;
+&lt;/svg&gt;</code></pre>
+        </div></div>
+        <div class="stack">
+<ul class="dims" data-sp="camera-blur"><li class="dim"><span class="dim__k">Elements</span><span class="dim__v" style="--w:0.53rem">6</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:0.50rem">29</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:0.50rem">689 B</span></li></ul>
+<ul class="dims" data-sp="amodal-bars-jpeg"><li class="dim"><span class="dim__k">Elements</span><span class="dim__v" style="--w:0.50rem">2</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:0.50rem">8</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:0.50rem">375 B</span></li></ul>
+<ul class="dims" data-sp="fluent-rocket"><li class="dim"><span class="dim__k">Elements</span><span class="dim__v" style="--w:0.53rem">6</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:0.59rem">53</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:0.78rem">1,927 B</span></li></ul>
+<ul class="dims" data-sp="fluent-cityscape"><li class="dim"><span class="dim__k">Elements</span><span class="dim__v" style="--w:2.48rem">28</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:3.42rem">305</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:2.75rem">6,823 B</span></li></ul>
+<ul class="dims" data-sp="streamline-astronaut"><li class="dim"><span class="dim__k">Elements</span><span class="dim__v" style="--w:2.13rem">24</span></li>
+<li class="dim"><span class="dim__k">Anchor points</span><span class="dim__v" style="--w:1.74rem">155</span></li>
+<li class="dim"><span class="dim__k">File size</span><span class="dim__v" style="--w:1.63rem">4,056 B</span></li></ul>
+        </div>
+      </figure>
+    </div>
+
+    <div class="look stack">
+<p data-sp="camera-blur">Look at the outline of the camera body. The tracer draws it twice, as an inner and an outer edge of a filled band. Hermogen returns one rounded rectangle and gives it a stroke.</p>
+<p data-sp="amodal-bars-jpeg">Look at the edges. The tracer follows the JPEG noise with 124 paths. Hermogen returns the two rectangles that were meant.</p>
+<p data-sp="fluent-rocket">Look at the porthole. For the tracer it is two blobs inside each other. For Hermogen it is one circle with a stroke width.</p>
+<p data-sp="fluent-cityscape">Look at the windows. The tracer outlines each one with a handful of curve points. Hermogen returns rectangles with a corner radius.</p>
+<p data-sp="streamline-astronaut">Look at the round backdrop and the helmet. The tracer needs 349 points for this picture. Hermogen needs 155, and its circles are circles.</p>
+    </div>
+
+    <div class="file__picks"><span>Another example</span>
+<label class="chip" for="sp-camera-blur">Camera</label>
+<label class="chip" for="sp-amodal-bars-jpeg">Crossing bars</label>
+<label class="chip" for="sp-fluent-rocket">Rocket</label>
+<label class="chip" for="sp-fluent-cityscape">Cityscape</label>
+<label class="chip" for="sp-streamline-astronaut">Astronaut</label>
+    </div>
+
+    <p class="scope">The bars under each picture are drawn to one scale. Tracer output: VTracer 1.0.0, <code>vtracer --preset poster</code>, run on the same input for this page on 11 December 2026 and left as it came out. Hermogen output: the unedited SVG from the product’s demo set. Anchor points are counted the same way for both, as a vector editor shows them: a circle, ellipse or rectangle has 4, a rounded rectangle 8, a line 2, a path one per segment. A tracer is the right tool for other jobs; <a href="#limits">see the limits</a>.</p>
+  </div>
+  <div class="wrap handover"><p class="say">Fewer points are not the goal. Being able to change things is.</p></div>
+</section>
+
+<!-- ── Change something ────────────────────────────────── -->
+<section class="edit" id="edit" aria-labelledby="h-edit">
+  <div class="wrap">
+    <p class="eyebrow">What a real shape is good for</p>
+    <h2 id="h-edit">It is a stroke, so change the stroke.</h2>
+    <div class="edit__grid">
+      <div class="bench">
+        <div class="bench__art">
+<svg id="cam" role="img" aria-label="The camera icon as Hermogen returned it. The controls below change its outline width and corner radius." xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect data-outline x="184.03" y="104.12" width="143.95" height="66.18" rx="22.81" fill="#6d28d9" stroke="#c2410c" stroke-width="14" stroke-linejoin="round"/>
+  <rect data-outline data-body x="72.13" y="143.92" width="367.75" height="256.15" rx="38.38" fill="#6d28d9" stroke="#c2410c" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="256" cy="272" r="83.99" fill="#15803d"/>
+  <path d="M 199.79 245.9 A 61.98 61.98 0 0 1 266.63 210.94" fill="none" stroke="#111827" stroke-width="10.47" stroke-linecap="round"/>
+  <circle cx="376" cy="200" r="17.96" fill="#111827"/>
+  <circle cx="256" cy="272" r="43.97" fill="#c2410c"/>
+</svg>
+        </div>
+        <div class="knobs">
+          <div class="knob"><label for="k-sw">Outline width</label><input id="k-sw" type="range" min="2" max="34" step="0.5" value="14"><output for="k-sw" id="o-sw">14</output></div>
+          <div class="knob"><label for="k-rx">Corner radius</label><input id="k-rx" type="range" min="0" max="110" step="0.5" value="38.38"><output for="k-rx" id="o-rx">38.38</output></div>
+          <button class="bench__reset" type="button" id="k-reset">Back to Hermogen’s values</button>
+        </div>
+        <pre aria-label="The camera body in the SVG source"><code>&lt;rect x="72.13" y="143.92" width="367.75" height="256.15"
+      rx="<b id="v-rx">38.38</b>" fill="#6d28d9"
+      stroke="#c2410c" stroke-width="<b id="v-sw">14</b>"/&gt;</code></pre>
+        <p class="small bench__note">This is the SVG from above, live in the page. The sliders write two attributes of one element; nothing is redrawn.<span class="nojs-note"> The sliders need JavaScript. Without it you see the file as Hermogen returned it.</span></p>
+      </div>
+      <div class="edit__text">
+        <p class="lede">In a traced file an outline is a filled band with an inner and an outer edge. To make it heavier you redraw both. In Hermogen’s file the outline is a <button class="term" type="button" popovertarget="b-stroke">stroke</button> on the shape, so its weight is one number.</p>
+        <p>The same holds for the rest of the drawing. A corner has a radius. A circle has a centre. A line has two ends and a width. Those are the handles your editor gives you, in Figma, in Illustrator or in the code.</p>
+        <figure class="edit__photo reveal">
+          <img loading="lazy" src="assets/photos/tools-1100.jpg" width="1100" height="733" alt="Seen from above: two hands hold a wooden straightedge and bronze dividers on a small stone plate with the incised front view of a colonnade.">
+          <figcaption>Dividers and a straightedge leave circles and lines. A vectorizer should, too.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="proofs">
+      <div class="proof">
+        <h3>Layers come back whole.</h3>
+        <p>In the picture the dark bar is cut in two by the amber one. Hermogen works out that it carries on underneath and returns it as one rectangle. Move either bar and nothing is missing behind it.</p>
+        <div class="layers">
+          <div class="layers__art">
+<svg role="img" aria-label="Two crossing bars as Hermogen returned them: two whole rectangles." xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#ffffff"/>
+  <rect x="100.27" y="241" width="325.14" height="68.39" transform="rotate(24.99 262.84 275.19)" fill="#1e293b"/>
+  <g class="lift"><rect x="224.53" y="120.11" width="76.62" height="310.17" transform="rotate(15.02 262.84 275.19)" fill="#d87706"/></g>
+</svg>
+          </div>
+          <div>
+            <label class="toggle"><input type="checkbox" id="lift"> Lift the amber bar</label>
+            <p class="small" style="margin-top:0.8rem">The input was a JPEG at quality 80. The SVG has two rectangles and 375 bytes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="proof proof--photo reveal">
+        <figure>
+          <img loading="lazy" src="assets/photos/detail-1100.jpg" width="1100" height="825" alt="Close up: a bronze point held in a hand rests at the end of a fresh incision in pale limestone, a little stone dust beside it.">
+          <figcaption>The edge is where the point ends, not where the nearest pixel is.</figcaption>
+        </figure>
+        <h3>Soft pixels are information.</h3>
+        <p>Logos arrive out of slide decks, screenshots and compressed JPEGs. Their edges are grey steps, the result of <button class="term" type="button" popovertarget="b-aa">anti-aliasing</button>. Hermogen reads each grey pixel as “this much of me is covered” and places the edge between the pixels, so a soft input still gives a crisp shape.</p>
+      </div>
+    </div>
+
+    <div class="sure">
+      <h3>No model guesses your logo.</h3>
+      <div>
+        <p>Hermogen is not a generative model. It finds the flat colours, fits shapes and strokes to them, and checks every candidate against the pixels you uploaded. The same file gives the same SVG every time.</p>
+        <p>Lettering stays the lettering you had: custom letterforms come back as geometry, and no font is swapped in for them.</p>
+        <ul class="signs"><li><a class="sign" href="https://hermogen.com/how-hermogen-works">How Hermogen works, next to tracers and AI tools</a></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap handover"><p class="say">One good example proves little. So it was measured, on 61 logos, against the tools you already have.</p></div>
+</section>
+
+<!-- ── Measured ────────────────────────────────────────── -->
+<section class="measured" id="measured" aria-labelledby="h-measured">
+  <div class="wrap">
+    <div class="measured__head">
+      <div>
+        <p class="eyebrow">Measured, December 2026</p>
+        <h2 id="h-measured">Sixty-one logos, six ways to vectorize them.</h2>
+      </div>
+      <p class="lede">Three things decide whether a vectorized logo is usable: does it look like the original, how heavy is the file, and is it made of shapes you can edit. Each is a different kind of quantity, so each gets its own picture.</p>
+    </div>
+
+    <div class="m">
+      <div class="m__claim">
+        <p class="kind">How close it looks</p>
+        <p class="pull"><b>87.91</b></p>
+        <p>is Hermogen’s mean <button class="term" type="button" popovertarget="b-ssim">SSIMULACRA2</button> score. 96.7 % of its results score 80 or more.</p>
+      </div>
+      <div>
+        <div class="ruler__axis" aria-hidden="true"><span style="left:0%">50</span><span style="left:20%">60</span><span style="left:40%">70</span><span style="left:60%">80</span><span style="left:80%">90</span><span style="left:100%">100</span></div>
+        <ul class="ruler" aria-label="Mean SSIMULACRA2 score per tool, higher is closer to the original">
+          <li class="us"><b>Hermogen</b><span class="ruler__track" style="--at:75.82%"><i></i></span><span class="ruler__val">87.91</span></li>
+          <li><b>Vectorizer.AI<small>EasyEditingMode</small></b><span class="ruler__track" style="--at:73.92%"><i></i></span><span class="ruler__val">86.96</span></li>
+          <li><b>Adobe Illustrator 2027<small>Image Trace, exact colour count</small></b><span class="ruler__track" style="--at:63%"><i></i></span><span class="ruler__val">81.50</span></li>
+          <li><b>Affinity Studio 3.3.3<small>Image Trace, high detail</small></b><span class="ruler__track" style="--at:42.42%"><i></i></span><span class="ruler__val">71.21</span></li>
+          <li><b>Inkscape 1.4.4<small>Trace Bitmap</small></b><span class="ruler__track" style="--at:38.8%"><i></i></span><span class="ruler__val">69.40</span></li>
+          <li><b>VTracer 1.0.0<small>poster preset, simplify 1.5</small></b><span class="ruler__track" style="--at:20.54%"><i></i></span><span class="ruler__val">60.27</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="m">
+      <div class="m__claim">
+        <p class="kind">How heavy the file is</p>
+        <p class="pull"><b>2,152</b><span>bytes</span></p>
+        <p>is the average size of Hermogen’s SVGs. Small enough to put straight into your markup.</p>
+      </div>
+      <ul class="bars reveal-bars" aria-label="Average SVG size per tool in bytes, bars drawn to scale">
+        <li class="us"><b>Hermogen</b><span>2,152 B</span><i style="--w:16.93%"></i></li>
+        <li><b>VTracer 1.0.0</b><span>2,232 B</span><i style="--w:17.56%"></i></li>
+        <li><b>Vectorizer.AI</b><span>3,550 B</span><i style="--w:27.92%"></i></li>
+        <li><b>Adobe Illustrator 2027</b><span>3,591 B</span><i style="--w:28.24%"></i></li>
+        <li><b>Affinity Studio 3.3.3</b><span>6,319 B</span><i style="--w:49.7%"></i></li>
+        <li><b>Inkscape 1.4.4</b><span>12,714 B</span><i style="--w:100%"></i></li>
+      </ul>
+    </div>
+
+    <div class="m">
+      <div class="m__claim">
+        <p class="kind">What it is made of</p>
+        <p class="pull"><b>112</b><span>+ 62</span></p>
+        <p>real shapes and editable strokes across the 61 results. A <button class="term" type="button" popovertarget="b-primitive">real shape</button> is a circle, rectangle, ellipse or line in the file.</p>
+      </div>
+      <table class="pairs">
+        <caption class="sr">Native shapes and editable strokes across all 61 results, per tool</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col" class="num">Real shapes</th><th scope="col" class="num">Strokes</th></tr></thead>
+        <tbody>
+          <tr class="us"><th scope="row">Hermogen</th><td class="num">112</td><td class="num">62</td></tr>
+          <tr><th scope="row">Vectorizer.AI</th><td class="num">36</td><td class="num">0</td></tr>
+          <tr><th scope="row">Adobe Illustrator 2027</th><td class="num">17</td><td class="num">0</td></tr>
+          <tr><th scope="row">Affinity Studio 3.3.3</th><td class="num">0</td><td class="num">0</td></tr>
+          <tr><th scope="row">Inkscape 1.4.4</th><td class="num">0</td><td class="num">0</td></tr>
+          <tr><th scope="row">VTracer 1.0.0</th><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="scope">All three: 61 flat-colour brand logos from Wikimedia Commons, given to each tool as a 512 px PNG, results compared at 1024 px. Each tool ran in the mode named on its comparison page. Measured in December 2026 by the makers of Hermogen; the outputs and the method are on the comparison pages.</p>
+
+    <div class="ahead">
+      <h3>Where the others are ahead</h3>
+      <p>From 256 px inputs Vectorizer.AI scores slightly higher than Hermogen (77.52 against 76.93). And tracers are far quicker: Hermogen takes about a second per logo on an ordinary CPU (1.07 s at 512 px), VTracer 8 to 13 milliseconds, Potrace 25 to 47.</p>
+    </div>
+
+    <div class="others">
+      <figure class="reveal">
+        <img loading="lazy" src="assets/photos/austausch-1100.jpg" width="1100" height="733" alt="The architect and an older mason bend over the same stone slab; one holds the dividers, the other a wooden rule, with a bronze straightedge between them.">
+        <figcaption>Checked by someone else, with his own rule.</figcaption>
+      </figure>
+      <div>
+        <h3>Using one of these today?</h3>
+        <p>Each comparison shows the files side by side, says where the other tool is stronger and names its price.</p>
+        <ul class="vs">
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-vectorizer-ai">Vectorizer.AI</a><small>cloud app and API</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-adobe-illustrator">Adobe Illustrator</a><small>Image Trace</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-affinity-studio">Affinity Studio</a><small>Image Trace</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-inkscape">Inkscape</a><small>Trace Bitmap</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-vtracer">VTracer</a><small>open-source tracer</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-potrace">Potrace</a><small>one-colour tracer</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-recraft">Recraft.ai</a><small>AI vectorizer</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-quiver-ai">QuiverAI</a><small>AI vectorizer</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-vector-magic">Vector Magic</a><small>web and desktop tracer</small></li>
+        </ul>
+        <ul class="signs"><li><a class="sign" href="https://hermogen.com/comparisons">All comparisons and the full table</a></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap handover"><p class="say">Good output has to be worth its price. Here is the price, and you see it before you pay.</p></div>
+</section>
+
+<!-- ── Price ───────────────────────────────────────────── -->
+<section class="price" id="price" aria-labelledby="h-price">
+  <div class="wrap">
+    <div class="price__head">
+      <div>
+        <p class="eyebrow">What it costs</p>
+        <h2 id="h-price">You pay for anchor points, not for pictures.</h2>
+        <p class="lede" style="margin-top:1.4rem">An export costs as many <button class="term" type="button" popovertarget="b-anchor">nodes</button> as the result has anchor points, counted the way your vector editor shows them. The cleaner the result, the smaller the bill. Our interest and yours point the same way.</p>
+        <ul class="rule" aria-label="How nodes are counted">
+          <li><b>4</b> circle, ellipse, rectangle</li>
+          <li><b>8</b> rounded rectangle</li>
+          <li><b>2</b> line</li>
+          <li><b>1</b> per segment of a path</li>
+        </ul>
+      </div>
+      <figure class="legend reveal">
+        <img loading="lazy" src="assets/photos/history-1100.jpg" width="1100" height="733" alt="A pale limestone slab with an incised temple plan: one rectangular inner chamber and a single ring of round column footprints around it, with a wide open passage in between.">
+        <figcaption>Hermogenes of Priene, the architect Hermogen is named after, is remembered for the columns he left out: his temple plan dropped a whole inner row and kept the building.</figcaption>
+      </figure>
+    </div>
+
+    <div class="calc">
+      <div class="calc__art"><div class="stack">
+<img data-sp="camera-blur" loading="lazy" src="assets/specimens/camera-blur.hermogen.svg" width="512" height="512" alt="">
+<img data-sp="amodal-bars-jpeg" loading="lazy" src="assets/specimens/amodal-bars-jpeg.hermogen.svg" width="512" height="512" alt="">
+<img data-sp="fluent-rocket" loading="lazy" src="assets/specimens/fluent-rocket.hermogen.svg" width="512" height="512" alt="">
+<img data-sp="fluent-cityscape" loading="lazy" src="assets/specimens/fluent-cityscape.hermogen.svg" width="512" height="512" alt="">
+<img data-sp="streamline-astronaut" loading="lazy" src="assets/specimens/streamline-astronaut.hermogen.svg" width="512" height="512" alt="">
+      </div></div>
+      <div>
+        <h3>What would this one cost?</h3>
+        <div class="stack">
+<p class="calc__line" data-sp="camera-blur">The camera has <b>29</b> anchor points (2 rectangles, 3 circles, 1 path). Exported from a Starter pack that is <b>€0.26</b>, from a Studio pack <b>€0.17</b>, on the Pro plan <b>€0.07</b>.</p>
+<p class="calc__line" data-sp="amodal-bars-jpeg">The crossing bars has <b>8</b> anchor points (2 rectangles). That is under the minimum, so the export counts as <b>25</b>. Exported from a Starter pack that is <b>€0.23</b>, from a Studio pack <b>€0.14</b>, on the Pro plan <b>€0.06</b>.</p>
+<p class="calc__line" data-sp="fluent-rocket">The rocket has <b>53</b> anchor points (1 ellipse, 4 paths, 1 circle). Exported from a Starter pack that is <b>€0.48</b>, from a Studio pack <b>€0.31</b>, on the Pro plan <b>€0.13</b>.</p>
+<p class="calc__line" data-sp="fluent-cityscape">The cityscape has <b>305</b> anchor points (9 rectangles, 17 paths, 2 polygons). Exported from a Starter pack that is <b>€2.75</b>, from a Studio pack <b>€1.77</b>, on the Pro plan <b>€0.77</b>.</p>
+<p class="calc__line" data-sp="streamline-astronaut">The astronaut has <b>155</b> anchor points (2 circles, 6 lines, 11 paths, 3 rectangles, 2 polygons). Exported from a Starter pack that is <b>€1.40</b>, from a Studio pack <b>€0.90</b>, on the Pro plan <b>€0.39</b>.</p>
+        </div>
+        <div class="calc__picks" aria-label="Pick an example">
+<label class="chip" for="sp-camera-blur">Camera</label>
+<label class="chip" for="sp-amodal-bars-jpeg">Crossing bars</label>
+<label class="chip" for="sp-fluent-rocket">Rocket</label>
+<label class="chip" for="sp-fluent-cityscape">Cityscape</label>
+<label class="chip" for="sp-streamline-astronaut">Astronaut</label>
+        </div>
+        <p class="small" style="margin-top:1rem">Counted by this page with the rule above; the number the app shows in its free preview is the one that counts. For scale: across the 61-logo corpus the median logo has 63 nodes, nine in ten have 130 or fewer, the largest 186.</p>
+      </div>
+    </div>
+
+    <div class="tables">
+      <div>
+        <h3>Packs</h3>
+        <p>Buy once. Nodes stay valid for 12 months.</p>
+        <table class="tariff">
+          <caption class="sr">Node packs</caption>
+          <thead><tr><th scope="col">Pack</th><th scope="col" class="num">Nodes</th><th scope="col" class="num wide">Typical logos</th><th scope="col" class="num">Price</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Starter</th><td class="num">1,000</td><td class="num wide">about 15</td><td class="eur">€9</td></tr>
+            <tr class="best"><th scope="row">Studio<small>most for the money</small></th><td class="num">5,000</td><td class="num wide">about 80</td><td class="eur">€29</td></tr>
+            <tr><th scope="row">Agency</th><td class="num">25,000</td><td class="num wide">about 400</td><td class="eur">€119</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Plans</h3>
+        <p>Nodes arrive monthly and expire at the end of the month. Paying for a year gives two months free.</p>
+        <table class="tariff">
+          <caption class="sr">Monthly plans</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Nodes a month</th><th scope="col" class="num wide">Typical logos</th><th scope="col" class="num">A month</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Basic</th><td class="num">2,500</td><td class="num wide">about 40</td><td class="eur">€9</td></tr>
+            <tr class="best"><th scope="row">Pro<small>most for the money</small></th><td class="num">7,500</td><td class="num wide">about 120</td><td class="eur">€19</td></tr>
+            <tr><th scope="row">Studio</th><td class="num">25,000</td><td class="num wide">about 400</td><td class="eur">€49</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul class="rule launch" aria-label="The rules, one line each">
+      <li>Converting and previewing are free.</li>
+      <li>The preview shows the node price before you export.</li>
+      <li>Every export counts at least <b>25</b> nodes.</li>
+      <li>Downloading an export again is free.</li>
+      <li>Plans run at least 3 months, then month by month.</li>
+      <li>When a month’s nodes run out, exports pause or you add a pack.</li>
+    </ul>
+    <p class="small" style="margin-top:1.2rem">Launch prices in euros, December 2026. “Typical logos” assumes the median of 63 nodes.</p>
+
+    <div class="walls">
+      <div>
+        <h3>Need it inside your own walls?</h3>
+        <p>Unreleased marks and regulated assets should not leave the building. For that there is the same engine as a command-line tool and a library.</p>
+        <ul>
+          <li>Runs on your machines, offline, on ordinary CPUs. No GPU.</li>
+          <li>An annual licence with updates and support, for internal use.</li>
+          <li>No charge per image. The price is agreed with us directly.</li>
+        </ul>
+        <a class="btn ext" href="mailto:info@sebastian-software.de?subject=Hermogen%20Enterprise%20License%20Inquiry">Ask about an enterprise licence</a>
+      </div>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/photos/einsatz-1100.jpg" width="1100" height="733" alt="On the building site, the architect and a mason kneel on the stone floor of a colonnade and mark out a line with dividers and a cord.">
+        <figcaption>The plan, used where the work happens.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ── Limits ──────────────────────────────────────────── -->
+<section class="limits" id="limits" aria-labelledby="h-limits">
+  <div class="wrap handover"><p class="say">Hermogen is a specialist. Better to say here what it is not for.</p></div>
+  <div class="wrap limits__grid">
+    <div>
+      <p class="eyebrow">Honest scope</p>
+      <h2 id="h-limits">When Hermogen is the wrong tool.</h2>
+      <p style="margin-top:1.3rem">It is built for flat-colour logos, brand marks, icons, badges and diagrams. Outside of that, something else will serve you better, and it is quicker to hear it from us.</p>
+    </div>
+    <ul class="nots">
+      <li><b>Photos, gradients, drop shadows, textures.</b><span>Hermogen works with flat, solid colours only. Illustrator’s Image Trace or Vectorizer.AI handle these.</span></li>
+      <li><b>You want new artwork from a prompt.</b><span>Hermogen reconstructs what is there and invents nothing. Recraft.ai and QuiverAI are made for generating.</span></li>
+      <li><b>You need a trace in milliseconds.</b><span>If dense outlines are acceptable, VTracer and Potrace are about a hundred times quicker.</span></li>
+      <li><b>Ornate brushwork, or marks only a few pixels wide.</b><span>Dense tracers currently follow very irregular shapes more closely.</span></li>
+      <li><b>You need live, editable text.</b><span>Letterforms come back as geometry. Hermogen does not recognise fonts and writes no <code>&lt;text&gt;</code>.</span></li>
+      <li><b>Dashed lines and see-through overlaps.</b><span>Dashes come back as separate pieces, and half-transparent shapes on top of each other are not separated.</span></li>
+    </ul>
+  </div>
+  <div class="wrap handover"><p class="say">If your file is a flat-colour logo or icon, what is left are the practical questions.</p></div>
+</section>
+
+<!-- ── Questions ───────────────────────────────────────── -->
+<section class="asks" id="asks" aria-labelledby="h-asks">
+  <div class="wrap">
+    <p class="eyebrow">Before you upload</p>
+    <h2 id="h-asks">The practical questions.</h2>
+    <div class="asks__grid">
+      <div>
+        <details class="q" open><summary>Where does my file go?</summary><div>
+          <p>The web app runs on servers in the EU. Uploads are not used to train anything and are not passed on. With the enterprise licence nothing is uploaded at all: the engine runs on your machines.</p>
+          <ul class="signs"><li><a class="sign" href="#price">The enterprise licence</a></li></ul>
+        </div></details>
+        <details class="q"><summary>What can I give it?</summary><div>
+          <p>A PNG or JPEG of a flat-colour graphic, from 16 × 16 pixels upward. Soft edges, scaling blur and light JPEG compression are expected, not a problem. Large images are reduced to a fixed working size, and the result is mapped back to the coordinates of your image.</p>
+        </div></details>
+        <details class="q"><summary>What exactly do I get?</summary><div>
+          <p>One SVG in the pixel coordinates of your image, with native elements where the picture has them, explicit stroke caps and joins, and two decimals of precision. It opens in Figma and Illustrator and reads well in a code editor.</p>
+        </div></details>
+        <details class="q"><summary>How does it get there without AI?</summary><div>
+          <ol class="steps">
+            <li>It finds the true colours from the calm inside of each area.</li>
+            <li>It reads the soft edge pixels as partial coverage and locates each edge between the pixels.</li>
+            <li>It fits circles, rectangles, lines and strokes, and keeps a candidate only if it matches the pixels.</li>
+            <li>It puts the layers back in order and completes shapes that are partly hidden.</li>
+            <li>It aligns what belongs together: equal stroke widths, equal radii, common centres.</li>
+          </ol>
+          <ul class="signs"><li><a class="sign" href="https://hermogen.com/how-hermogen-works">How Hermogen works</a></li></ul>
+        </div></details>
+        <details class="q"><summary>Can I automate it?</summary><div>
+          <p>The web app is made for working by hand. Pipelines use the command-line tool and library of the enterprise licence. A public developer API does not exist yet.</p>
+        </div></details>
+        <details class="q"><summary>Who is behind it?</summary><div>
+          <p>Hermogen is a commercial product of Sebastian Software GmbH. The engine is written in Rust and its source is closed. It shares its mark, type and palette with the <a href="../index.html">Kerameikos product family</a>.</p>
+        </div></details>
+      </div>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/photos/schulterblick-1100.jpg" width="1100" height="733" alt="Over the architect’s shoulder: he holds bronze dividers above a stone slab with a faintly incised plan, a wooden straightedge lying across it.">
+        <figcaption>Look over his shoulder before you decide.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<figure class="site">
+  <img loading="lazy" src="assets/photos/standort-2000.jpg" width="2000" height="1125" alt="Wide view of a building site on an olive-covered slope: a long colonnade under construction, masons at work, and the architect at his drafting table in the foreground.">
+  <figcaption class="slip">A plan is worth what someone can build from it.</figcaption>
+</figure>
+
+<!-- ── Close ───────────────────────────────────────────── -->
+<section class="close on-dark" aria-labelledby="h-close">
+  <svg class="arc" viewBox="0 0 400 300" aria-hidden="true"><path class="arc__a" pathLength="1" d="M 20 290 A 330 330 0 0 1 390 30"/><path class="arc__c" d="M 300 250 v 20 M 290 260 h 20"/></svg>
+  <div class="wrap close__in">
+    <div>
+      <h2 id="h-close">Bring a logo. See its points before you pay.</h2>
+      <p>Upload a file, look at the shapes Hermogen found and at the node price. If the drawing is right, export it.</p>
+      <div class="actions">
+        <a class="btn btn--light ext" href="https://app.hermogen.design">Open the web app</a>
+        <a class="btn btn--ghost ext" href="mailto:info@sebastian-software.de?subject=Hermogen%20Enterprise%20License%20Inquiry">Ask about a licence</a>
+      </div>
+    </div>
+    <ul class="signs" style="flex-direction:column">
+      <li><a class="sign" href="https://hermogen.com/demo">More examples in the specimen studio</a></li>
+      <li><a class="sign" href="https://hermogen.com/comparisons">All tool comparisons</a></li>
+      <li><a class="sign" href="https://hermogen.com/how-hermogen-works">How Hermogen works</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/marks/lockup-on-dark.svg" width="233" height="40" alt="Hermogen">
+    <p>A product of Sebastian Software GmbH. Part of the <a href="../index.html">Kerameikos product family</a>.</p>
+    <p>Example icons: Microsoft Fluent UI Emoji (MIT License); astronaut illustration by Streamline (CC BY 4.0). The photographs are generated brand images, not documentation.</p>
+  </div>
+</footer>
+
+<!-- term bubbles -->
+<div class="bubble" id="b-anchor" popover><b>Anchor point (node)</b><p>A point your vector editor lets you grab and move. A circle has four, a traced circle can have a dozen. Hermogen’s price is counted in them.</p><button type="button" popovertarget="b-anchor" popovertargetaction="hide">Close</button></div>
+<div class="bubble" id="b-tracer" popover><b>Contour tracer</b><p>A tool that follows the outline of each coloured area and writes that outline down as a path. Quick and general, but it knows nothing about circles or strokes.</p><button type="button" popovertarget="b-tracer" popovertargetaction="hide">Close</button></div>
+<div class="bubble" id="b-stroke" popover><b>Stroke</b><p>A line with a width, stored as its centre line plus one number. Change the number and the line gets heavier. A traced line is stored as the outline around it instead.</p><button type="button" popovertarget="b-stroke" popovertargetaction="hide">Close</button></div>
+<div class="bubble" id="b-primitive" popover><b>Real shape</b><p>An element the SVG format has a word for: <code>&lt;circle&gt;</code>, <code>&lt;rect&gt;</code>, <code>&lt;ellipse&gt;</code>, <code>&lt;line&gt;</code>. Editors show it with its own handles, such as a radius.</p><button type="button" popovertarget="b-primitive" popovertargetaction="hide">Close</button></div>
+<div class="bubble" id="b-aa" popover><b>Anti-aliasing</b><p>The grey pixels along an edge. Each one is a mix of the two colours it lies between, in proportion to how much of the pixel the shape covers.</p><button type="button" popovertarget="b-aa" popovertargetaction="hide">Close</button></div>
+<div class="bubble" id="b-ssim" popover><b>SSIMULACRA2</b><p>A measure of how alike two images look to a person, from 100 (identical) downward. Here it compares each tool’s SVG, rendered at 1024 px, with the original.</p><button type="button" popovertarget="b-ssim" popovertargetaction="hide">Close</button></div>
+
+<script src="draft.js" defer></script>
+</body>
+</html>
