@@ -240,3 +240,28 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(hang);
   if ("ResizeObserver" in window) new ResizeObserver(hang).observe(text);
 })();
+
+// The sign-up form in the footer is a placeholder: there is no list yet.
+// It sends nothing and stores nothing; submitting only says so, in place.
+(function () {
+  var form = document.getElementById("news"), closed = document.getElementById("news-closed");
+  if (!form) return;
+  var field = form.querySelector("input"), msg = document.getElementById("news-msg");
+  function say(text, error) {
+    msg.classList.toggle("is-error", error);
+    if (error) field.setAttribute("aria-invalid", "true"); else field.removeAttribute("aria-invalid");
+    msg.textContent = "";
+    setTimeout(function () { msg.textContent = text; }, 30);   // a repeated message is announced again
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var value = field.value.trim();
+    if (!value) { say("Enter an email address first.", true); field.focus(); return; }
+    if (!field.checkValidity()) { say("That does not look like an email address.", true); field.focus(); return; }
+    field.value = "";
+    say("Thanks for your interest. The list is not open yet, so nothing was saved.", false);
+  });
+  field.addEventListener("input", function () { if (field.hasAttribute("aria-invalid")) { field.removeAttribute("aria-invalid"); msg.classList.remove("is-error"); msg.textContent = ""; } });
+  form.hidden = false;
+  if (closed) closed.hidden = true;
+})();

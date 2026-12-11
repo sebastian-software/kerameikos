@@ -55,8 +55,8 @@ question (docked labels = stops, question beads = questions).
 - The thread draws with the scroll (round 5, CSS only, see below). One-shot
   reveals remain for stop labels and sentence tags: an IntersectionObserver
   adds `.is-reached` once per element when the drawing front reaches it.
-- Race at stop II runs once in real time when in view (72.55 ms is over at once,
-  fbtee takes 7.26 s), with "Run it again". Ruler bars and squares grow in at V.
+- Race at stop II runs once in real time when in view (69.69 ms is over at once,
+  i18next takes 5.55 s; values of round 12), with "Run it again". Ruler bars and squares grow in at V.
   All of them animate `transform`, not `clip-path`.
 - Opening slip: four languages (en, de, es, fr) stacked in one grid cell, so the
   slip keeps the height of the tallest; only opacity changes.
@@ -449,7 +449,7 @@ report of 14 August 2026 (`results/latest.json`), which records what was
 actually measured: pmds 1.17.3, `@lingui/cli` 6.6.0, `@formatjs/cli` 6.16.16,
 fbtee 3.0.1, `i18next-cli` 1.69.0, `gtx-cli` 2.16.4. The dialog now shows
 these. The benchmark needs a fresh run with current versions (Palamedes 2,
-fbtee 6) before the page ships.
+fbtee 6) before the page ships. That run exists since round 12, see below.
 
 **Round 9, 11 December 2026** (scripts and screenshots in `pal/shots/r9/`)
 - *End of the page:* close (green) → "Why Palamedes?" on stone with the relief
@@ -527,3 +527,35 @@ length.
   1024 px there is no room beside the list, so they open under or above the
   question and cover neighbouring questions, as the first eight do.
   With text 30 % longer the four new questions stay on one line from 1024 px.
+
+### New measurements in the race, and a sign-up form that says it is a placeholder (round 12)
+
+- *Race at stop II:* the values come from the benchmark report of 11 December
+  2026 in Palamedes PR 1588 (`benchmarks/e2e-workflow/results/latest.md`).
+  **The PR is open and not merged.** Lingui and i18next may still shift a
+  little, because a minimum-age rule for packages can change which release
+  gets installed. Realistic profile, cold run, median of 7 runs after 3
+  warm-up runs, darwin/arm64, Node v24.24.0:
+  Palamedes 69.69 ms (`pmds` 2.4.0), React Intl 192.73 ms (`@formatjs/cli`
+  6.23.3), fbtee 287.29 ms (`fbtee` 6.0.1, CLI from `@nkzw/fbtee-compiler`
+  6.0.1), Lingui 2,116.63 ms (`@lingui/cli` 6.13.0), General Translation
+  3,485.59 ms (`gtx-cli` 2.29.0), i18next 5,553.26 ms (`i18next-cli` 1.98.0).
+- Rows are in ascending order; the longest bar is i18next, and the axis now
+  shows whole seconds up to 5 s. Bar widths and durations are derived from the
+  medians (width = median / 5,553.26 ms, duration = median).
+- The sentence beside the number reads: "The four other tools that do the same
+  job on the same project took 0.29 to 5.55 seconds." The four are fbtee,
+  Lingui, General Translation and i18next; React Intl only extracts. No
+  factor is stated.
+- The dialog lists the new versions, says that Palamedes was measured in a
+  fresh state without usage telemetry, and no longer mentions newer releases.
+- The 3.97 kB and 4.62 kB at stop V stay: the size report was regenerated and
+  is identical.
+- *Sign-up form in the footer:* a placeholder. There is no provider yet. The
+  form sends nothing and stores nothing (no request, no `localStorage`, no
+  cookie); submitting a valid address empties the field and shows "Thanks for
+  your interest. The list is not open yet, so nothing was saved." in a
+  `role="status"` line. Without JavaScript the form stays hidden and the line
+  "The list is not open yet." stands in its place. **Before it goes live it
+  needs: a provider, the consent text, a link to the privacy policy at the
+  form, and double opt-in.**

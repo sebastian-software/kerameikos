@@ -191,19 +191,19 @@ msgstr ""</code></pre>
         <div class="fired__grid">
           <div class="measure-claim">
             <p class="measure-kind">How long that takes</p>
-            <p class="pull hang"><b class="num">72.55</b> <span>ms</span></p>
-            <p>to extract 6,000 messages from 1,500 files and update the catalogs. Four tools doing the same job on the same project took 2.2 to 7.3 seconds.</p>
-            <p class="small">Cold run, extract plus catalog update. Median of 7 runs on one Mac (darwin/arm64, Node v24.19.0). Report of 14 August 2026.</p>
+            <p class="pull hang"><b class="num">69.69</b> <span>ms</span></p>
+            <p>to extract 6,000 messages from 1,500 files and update the catalogs. The four other tools that do the same job on the same project took 0.29 to 5.55 seconds.</p>
+            <p class="small">Cold run, extract plus catalog update. Median of 7 runs on one Mac (darwin/arm64, Node v24.24.0). Report of 11 December 2026.</p>
           </div>
           <div class="race" role="group" aria-label="Extraction time per tool, bars drawn to scale">
-            <p class="race-scale" aria-hidden="true"><span>0</span><span>2 s</span><span>4 s</span><span>6 s</span></p>
+            <p class="race-scale" aria-hidden="true"><span>0</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span><span>5 s</span></p>
             <ol>
-              <li class="race-us"><span class="race-tool">Palamedes</span><span class="race-bar" style="--w:1%;--t:0.07s"></span><span class="race-val">72.55 ms</span></li>
-              <li><span class="race-tool">React Intl</span><span class="race-bar" style="--w:5.84%;--t:0.42s"></span><span class="race-val">424.33 ms</span></li>
-              <li><span class="race-tool">Lingui</span><span class="race-bar" style="--w:30.29%;--t:2.2s"></span><span class="race-val">2,199.62 ms</span></li>
-              <li><span class="race-tool">General Translation</span><span class="race-bar" style="--w:70.33%;--t:5.11s"></span><span class="race-val">5,107.94 ms</span></li>
-              <li><span class="race-tool">i18next</span><span class="race-bar" style="--w:80.1%;--t:5.82s"></span><span class="race-val">5,817.65 ms</span></li>
-              <li><span class="race-tool">fbtee</span><span class="race-bar" style="--w:100%;--t:7.26s"></span><span class="race-val">7,262.88 ms</span></li>
+              <li class="race-us"><span class="race-tool">Palamedes</span><span class="race-bar" style="--w:1.25%;--t:0.07s"></span><span class="race-val">69.69 ms</span></li>
+              <li><span class="race-tool">React Intl</span><span class="race-bar" style="--w:3.47%;--t:0.19s"></span><span class="race-val">192.73 ms</span></li>
+              <li><span class="race-tool">fbtee</span><span class="race-bar" style="--w:5.17%;--t:0.29s"></span><span class="race-val">287.29 ms</span></li>
+              <li><span class="race-tool">Lingui</span><span class="race-bar" style="--w:38.12%;--t:2.12s"></span><span class="race-val">2,116.63 ms</span></li>
+              <li><span class="race-tool">General Translation</span><span class="race-bar" style="--w:62.77%;--t:3.49s"></span><span class="race-val">3,485.59 ms</span></li>
+              <li><span class="race-tool">i18next</span><span class="race-bar" style="--w:100%;--t:5.55s"></span><span class="race-val">5,553.26 ms</span></li>
             </ol>
             <p class="race-more"><button type="button" class="term race-how" popovertarget="note-race">How this was measured</button></p>
             <p class="race-live" id="race-live" hidden>The bars run in real time: each one takes as long as its tool did. <button type="button" id="race-again">Run it again</button></p>
@@ -813,17 +813,17 @@ msgstr ""</code></pre>
       <p class="bubble__term" id="note-race-t">How this was measured</p>
       <button type="button" class="bubble__close" popovertarget="note-race" popovertargetaction="hide" autofocus>Close</button>
       <dl class="measured">
-        <div><dt>Palamedes</dt><dd><code>pmds extract</code><span><code>pmds</code> 1.17.3</span></dd></div>
-        <div><dt>React Intl</dt><dd><code>formatjs extract</code><span><code>@formatjs/cli</code> 6.16.16</span></dd></div>
-        <div><dt>Lingui</dt><dd><code>lingui extract</code><span><code>@lingui/cli</code> 6.6.0</span></dd></div>
-        <div><dt>General Translation</dt><dd><code>gtx-cli generate</code><span><code>gtx-cli</code> 2.16.4</span></dd></div>
-        <div><dt>i18next</dt><dd><code>i18next-cli extract</code><span><code>i18next-cli</code> 1.69.0</span></dd></div>
-        <div><dt>fbtee</dt><dd><code>fbtee collect</code> and <code>fbtee prepare-translations</code><span><code>fbtee</code> 3.0.1, <code>@nkzw/fbtee-cli</code> 3.0.1</span></dd></div>
+        <div><dt>Palamedes</dt><dd><code>pmds extract</code><span><code>pmds</code> 2.4.0</span></dd></div>
+        <div><dt>React Intl</dt><dd><code>formatjs extract</code><span><code>@formatjs/cli</code> 6.23.3</span></dd></div>
+        <div><dt>fbtee</dt><dd><code>fbtee collect</code> and <code>fbtee prepare-translations</code><span><code>fbtee</code> 6.0.1, CLI from <code>@nkzw/fbtee-compiler</code> 6.0.1</span></dd></div>
+        <div><dt>Lingui</dt><dd><code>lingui extract</code><span><code>@lingui/cli</code> 6.13.0</span></dd></div>
+        <div><dt>General Translation</dt><dd><code>gtx-cli generate</code><span><code>gtx-cli</code> 2.29.0</span></dd></div>
+        <div><dt>i18next</dt><dd><code>i18next-cli extract</code><span><code>i18next-cli</code> 1.98.0</span></dd></div>
       </dl>
-      <p>The command measured for React Intl only extracts messages. Every other row also updates the catalogs in the same run. So its 424.33 ms cover less work than the rows around it.</p>
+      <p>The command measured for React Intl only extracts messages. Every other row also updates the catalogs in the same run. So its 192.73 ms cover less work than the rows around it.</p>
       <p>fbtee’s workflow consists of two commands; they are timed together.</p>
-      <p>The numbers belong to exactly these versions. Newer ones have been released since, among them Palamedes 2 and fbtee 6.</p>
-      <p>Cold run, extract plus catalog update. Median of 7 runs on one Mac (darwin/arm64, Node v24.19.0). Report of 14 August 2026. <a class="sign" href="https://palamedes.dev/proof">Results and methodology</a></p>
+      <p>Palamedes was measured in a fresh state, as on a new installation, without usage telemetry.</p>
+      <p>Cold run, extract plus catalog update. Median of 7 runs after 3 warm-up runs on one Mac (darwin/arm64, Node v24.24.0). Report of 11 December 2026. <a class="sign" href="https://palamedes.dev/proof">Results and methodology</a></p>
     </div>
     <div class="bubble bubble--faq" id="faq-1" popover role="note" aria-labelledby="faq-1-t">
       <p class="bubble__term" id="faq-1-t">Is it ready for production use?</p>
@@ -976,6 +976,18 @@ msgstr ""</code></pre>
       </a>
       <p>Open-source i18n tooling for TypeScript and Rust applications.</p>
       <p class="foot__fam">Part of the <a href="../index.html">Kerameikos product family</a>. The photographs are generated brand images, not documentation.</p>
+      <div class="foot__news">
+        <p class="foot__head" id="news-head">Palamedes news by email</p>
+        <p class="news__closed" id="news-closed">The list is not open yet.</p>
+        <form class="news" id="news" aria-labelledby="news-head" novalidate hidden>
+          <label for="news-email">Email address</label>
+          <div class="news__row">
+            <input type="email" id="news-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="news-msg">
+            <button type="submit">Sign up</button>
+          </div>
+          <p class="news__msg" id="news-msg" role="status"></p>
+        </form>
+      </div>
     </div>
     <nav class="foot__col" aria-label="Product">
       <p class="foot__head">Product</p>
