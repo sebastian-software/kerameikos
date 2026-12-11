@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palamedes — just write the sentence</title>
+<meta name="description" content="Open-source i18n tooling for TypeScript applications. Write messages next to your code, keep translations in your repository, and use one local toolchain from extraction to compiled catalogs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="draft.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+  <a class="top-lockup" href="#main" aria-label="Palamedes, start of page">
+    <img src="assets/marks/lockup.svg" alt="Palamedes" width="211" height="36">
+  </a>
+  <nav class="top-nav" aria-label="Page">
+    <a class="top-opt" href="#problem">The argument</a>
+    <a class="top-opt" href="#clear">Clear</a>
+    <a class="top-opt" href="#complete">Complete</a>
+    <a class="top-opt" href="#fast">Fast</a>
+    <a href="https://palamedes.dev/docs">Docs</a>
+    <a href="https://github.com/sebastian-software/palamedes">GitHub</a>
+  </nav>
+</header>
+
+<nav class="index" aria-label="Chapters">
+  <a href="#clear" data-ch="clear"><span>I</span><b>Clear</b></a>
+  <a href="#complete" data-ch="complete"><span>II</span><b>Complete</b></a>
+  <a href="#fast" data-ch="fast"><span>III</span><b>Fast</b></a>
+</nav>
+
+<main id="main">
+
+<!-- 1 · Opening ------------------------------------------------------- -->
+<section class="open" aria-labelledby="open-title">
+  <div class="open-text">
+    <p class="kicker">Open-source i18n for TypeScript &amp; Rust</p>
+    <h1 id="open-title">Just write <em>the sentence.</em></h1>
+    <p class="open-lede">Palamedes is i18n tooling for TypeScript applications. You write messages next to your code, translations stay in your repository, and one local toolchain carries them from extraction to compiled catalogs.</p>
+    <p class="actions">
+      <a class="btn" href="https://palamedes.dev/frameworks">Find your starting point</a>
+      <a class="btn btn--quiet" href="#problem">Read the argument</a>
+    </p>
+    <p class="open-note">Palamedes 2.0 is out. <a href="https://palamedes.dev/docs/release-notes-v2">Read the release notes</a>.</p>
+  </div>
+
+  <figure class="open-photo">
+    <img src="assets/photos/lead-2000.jpg" width="2000" height="1333"
+         alt="An older scribe in a linen tunic sits at a wooden table on a stone terrace, stylus raised, and looks up at a flight of cranes over a wetland.">
+  </figure>
+
+  <div class="open-under">
+    <div class="slips-old">
+      <p class="slips-label">What a key-based setup asks you to keep</p>
+      <ul>
+        <li><code>checkout.cta_v2</code></li>
+        <li><code>en.json</code></li>
+        <li><code>de.json</code></li>
+        <li><code>loadMessages.ts</code></li>
+        <li><code>&lt;I18nProvider&gt;</code></li>
+      </ul>
+    </div>
+    <div class="open-under-right">
+      <div class="slips-new">
+        <p class="slips-label">What you keep here</p>
+        <p class="slips-sentence"><code>&lt;Trans&gt;</code>Your trip starts tomorrow.<code>&lt;/Trans&gt;</code></p>
+      </div>
+      <p class="open-caption">Greek legend credits Palamedes with inventing letters. One telling has him read them from cranes in flight.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · The problem, named ------------------------------------------- -->
+<section class="problem" id="problem" aria-labelledby="problem-title">
+  <div class="problem-head">
+    <p class="kicker">The argument</p>
+    <h2 id="problem-title">Most i18n setups hand you a second codebase.</h2>
+    <p class="lede">It sits next to your app and grows with it: a name for every text, a file per language, glue for every framework. None of it is your product, and all of it has to stay in step with your product.</p>
+    <p>Here is that bookkeeping, chore by chore, and what takes its place.</p>
+  </div>
+
+  <ol class="chores">
+    <li>
+      <h3>Writing UI text</h3>
+      <p class="chore-old"><span class="sr">Typical key-based setup: </span><span class="strike">Invent a key like <code>checkout.cta_v2</code>, then type the text into a JSON file.</span></p>
+      <p class="chore-new"><span class="sr">With Palamedes: </span>Write the sentence in the component. That’s it.</p>
+    </li>
+    <li>
+      <h3>Keeping languages in sync</h3>
+      <p class="chore-old"><span class="sr">Typical key-based setup: </span><span class="strike">Copy new keys into every language file by hand. Old ones linger forever.</span></p>
+      <p class="chore-new"><span class="sr">With Palamedes: </span>One command adds new sentences to every catalog and flags the deleted ones.</p>
+    </li>
+    <li>
+      <h3>What translators receive</h3>
+      <p class="chore-old"><span class="sr">Typical key-based setup: </span><span class="strike">Keys and JSON, often without a hint where the text appears.</span></p>
+      <p class="chore-new"><span class="sr">With Palamedes: </span>The full sentence and the component it lives in, in a standard <code>.po</code> file.</p>
+    </li>
+    <li>
+      <h3>What the browser downloads</h3>
+      <p class="chore-old"><span class="sr">Typical key-based setup: </span><span class="strike">Often every message of a language, with message syntax interpreted at runtime.</span></p>
+      <p class="chore-new"><span class="sr">With Palamedes: </span>Compiled messages for the screens that are actually open. Nothing to parse.</p>
+    </li>
+    <li>
+      <h3>Framework wiring</h3>
+      <p class="chore-old"><span class="sr">Typical key-based setup: </span><span class="strike">Your own loaders, providers, and middleware for server and client.</span></p>
+      <p class="chore-new"><span class="sr">With Palamedes: </span>A first-party adapter for your framework, tested as a real app.</p>
+    </li>
+  </ol>
+
+  <div class="handover handover--right">
+    <p>A promise like that usually comes with a trade: readable but slow, fast but narrow, broad but fiddly.</p>
+    <p class="handover-line">We set three goals. You usually get to pick two.</p>
+  </div>
+</section>
+
+<!-- 3 · The hinge ----------------------------------------------------- -->
+<section class="hinge" aria-labelledby="hinge-title">
+  <h2 id="hinge-title">
+    <a class="hinge-word hinge-word--clear" href="#clear"><i aria-hidden="true">I</i>Clear.</a>
+    <a class="hinge-word hinge-word--complete" href="#complete"><i aria-hidden="true">II</i>Complete.</a>
+    <a class="hinge-word hinge-word--fast" href="#fast"><i aria-hidden="true">III</i>Fast.</a>
+    <span class="hinge-pick">Pick three.</span>
+  </h2>
+  <p class="hinge-note">Three chapters follow. Each one ends in something you can open and check.</p>
+</section>
+
+<!-- 4 · Chapter I · Clear -------------------------------------------- -->
+<section class="chapter chapter--clear" id="clear" aria-labelledby="clear-title">
+  <div class="chapter-open">
+    <p class="chapter-no" aria-hidden="true">I</p>
+    <h2 id="clear-title"><span class="chapter-word">Clear</span> <span class="chapter-claim">The text in your code is the text on the screen.</span></h2>
+    <figure class="clear-photo">
+      <img src="assets/photos/detail-1100.jpg" width="1100" height="825" loading="lazy"
+           alt="Close view of a hand cutting a single letter into the dark wax of a wooden tablet with a bronze stylus, on a limestone wall above a wetland.">
+    </figure>
+  </div>
+
+  <div class="clear-body">
+    <p class="lede">Wrap visible text in <code>&lt;Trans&gt;</code> and counts in <code>&lt;Plural&gt;</code>. There is no key to invent and no second file to open. The component reads like the interface you are building, and three people can read it as it is.</p>
+
+    <dl class="readers">
+      <div>
+        <dt>You</dt>
+        <dd>write the sentence where the interface uses it. The sentence itself, with an optional context, is the identity of the message.</dd>
+      </div>
+      <div>
+        <dt>Your reviewer</dt>
+        <dd>reads the copy in the pull request, right there in the component. Nobody has to look up what <code>checkout.cta_v2</code> says today.</dd>
+      </div>
+      <div>
+        <dt>Your translator</dt>
+        <dd>opens a plain <code>.po</code> file, the gettext format in use since the 1990s, and finds the whole sentence, its translation, and the component it came from.</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="sheets">
+    <figure class="sheet sheet--source">
+      <figcaption><b>What you write</b> <span>src/TripCard.tsx</span></figcaption>
+<pre><code><span class="k">import</span> { Plural, Trans } <span class="k">from</span> <span class="s">"@palamedes/react/macro"</span>
+
+<span class="k">export function</span> TripCard({ seats }: { seats: <span class="k">number</span> }) {
+  <span class="k">return</span> (
+    &lt;article&gt;
+      &lt;h3&gt;&lt;Trans&gt;<mark>Your trip starts tomorrow.</mark>&lt;/Trans&gt;&lt;/h3&gt;
+      &lt;p&gt;&lt;Plural value={seats} one=<span class="s">"# seat left"</span> other=<span class="s">"# seats left"</span> /&gt;&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}</code></pre>
+    </figure>
+
+    <p class="sheets-step"><code>pmds extract</code><span>one command, every sentence</span></p>
+
+    <figure class="sheet sheet--po">
+      <figcaption><b>What the translator opens</b> <span>src/locales/de.po</span></figcaption>
+<pre><code><span class="c">#: src/TripCard.tsx</span>
+<span class="k">msgid</span> <span class="s">"<mark>Your trip starts tomorrow.</mark>"</span>
+<span class="k">msgstr</span> <span class="s">"<mark class="de">Deine Reise beginnt morgen.</mark>"</span>
+
+<span class="c">#: src/TripCard.tsx</span>
+<span class="k">msgid</span> <span class="s">"{seats, plural, one {# seat left} other {# seats left}}"</span>
+<span class="k">msgstr</span> <span class="s">"{seats, plural, one {# Platz frei} other {# Plätze frei}}"</span></code></pre>
+    </figure>
+  </div>
+
+  <p class="clear-after">New sentences appear in every catalog, deleted ones are marked obsolete, and nobody copies text by hand. Translation tools open the file, Git diffs it, and it depends on no vendor.</p>
+
+  <div class="handover">
+    <p class="handover-line">Clear on your screen is not yet correct on your visitor’s.</p>
+  </div>
+</section>
+
+<!-- 5 · Chapter II · Complete ---------------------------------------- -->
+<section class="chapter chapter--complete" id="complete" aria-labelledby="complete-title">
+  <figure class="terrain">
+    <img src="assets/photos/standort-2000.jpg" width="2000" height="1125" loading="lazy"
+         alt="Wide view of dry-stone terraces on a rocky slope with olive trees; a small figure sits on a wall, cranes fly over reeds and open water.">
+  </figure>
+
+  <div class="chapter-open">
+    <p class="chapter-no" aria-hidden="true">II</p>
+    <h2 id="complete-title"><span class="chapter-word">Complete</span> <span class="chapter-claim">The hard part isn’t translating. It’s the wiring.</span></h2>
+  </div>
+
+  <div class="complete-intro">
+    <p class="lede">Modern frameworks run your components in several places: on the server, in the browser, inside server actions. The right words have to be ready in each place, for each visitor, at the right moment.</p>
+    <p>Palamedes ships that wiring as a first-party adapter for your framework, and tests it as a real app.</p>
+    <aside class="margin-note">
+      <p><b>What “complete” means here.</b> The complete local workflow, from the sentence in your source to the compiled catalog your app loads. Palamedes is not a hosted translation management system, and it does not machine-translate your text.</p>
+    </aside>
+  </div>
+
+  <div class="moments">
+    <h3>One request, four moments</h3>
+    <ol>
+      <li>
+        <h4>The page is rendered</h4>
+        <p>The adapter knows the visitor’s language and loads that catalog once. Every request that needs it shares the same copy.</p>
+      </li>
+      <li>
+        <h4>HTML arrives translated</h4>
+        <p>Visitors and search engines get finished text in the first response. No flash of English while scripts load.</p>
+      </li>
+      <li>
+        <h4>The page comes alive</h4>
+        <p>The same words survive hydration, and screens loaded later bring their own messages.</p>
+      </li>
+      <li>
+        <h4>A server action replies</h4>
+        <p>Code that runs later, a form submission or a server function, still answers in the visitor’s language.</p>
+      </li>
+    </ol>
+    <p class="moments-after">Without an adapter, every one of these moments is glue code you write and maintain.</p>
+  </div>
+
+  <div class="ground">
+    <div class="ground-runs">
+      <h3>Where it runs</h3>
+      <p class="runs-list">Next.js, TanStack Start, React&nbsp;Router, Waku, Remix&nbsp;3, Solid and SolidStart, and Vite, MDX included.</p>
+      <p><b>In Preview:</b> Vue 3, Svelte 5, Nuxt, SvelteKit, and Rust applications (text, display arguments, string selects, cardinal and ordinal plurals).</p>
+      <p><b>Beyond the browser:</b> Hono, Express, custom Node servers, and Node command-line tools.</p>
+    </div>
+
+    <div class="ground-urls">
+      <h3>Your router keeps the URL</h3>
+      <p>How a language shows up in the address is your decision, not the library’s.</p>
+      <dl class="urls">
+        <div><dt>Cookie</dt><dd><code>example.com/booking</code><span>One address for every language; the choice is remembered.</span></dd></div>
+        <div><dt>Route</dt><dd><code>example.com/<mark>de</mark>/booking</code><span>A path per language. Easy to index and share.</span></dd></div>
+        <div><dt>Subdomain</dt><dd><code><mark>de</mark>.example.com/booking</code><span>A host per language or market.</span></dd></div>
+        <div><dt>Domain</dt><dd><code>example.<mark>de</mark>/booking</code><span>A country domain per market.</span></dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="matrix">
+    <div class="matrix-head">
+      <p class="pull"><b>24</b> example apps</p>
+      <p>Six frameworks, four URL strategies, one working app for each pairing. Every cell below is a folder in the repository’s <code>examples/</code> directory. A Node backend example and a Vite MDX example sit beside them.</p>
+    </div>
+    <div class="matrix-scroll">
+      <table>
+        <caption class="sr">Example apps by framework and URL strategy</caption>
+        <thead>
+          <tr><th scope="col"><span class="sr">Framework</span></th><th scope="col">Cookie</th><th scope="col">Route</th><th scope="col">Subdomain</th><th scope="col">Domain</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Next.js</th><td><i></i><span>nextjs-cookie</span></td><td><i></i><span>nextjs-route</span></td><td><i></i><span>nextjs-subdomain</span></td><td><i></i><span>nextjs-tld</span></td></tr>
+          <tr><th scope="row">React Router</th><td><i></i><span>react-router-cookie</span></td><td><i></i><span>react-router-route</span></td><td><i></i><span>react-router-subdomain</span></td><td><i></i><span>react-router-tld</span></td></tr>
+          <tr><th scope="row">Remix</th><td><i></i><span>remix-cookie</span></td><td><i></i><span>remix-route</span></td><td><i></i><span>remix-subdomain</span></td><td><i></i><span>remix-tld</span></td></tr>
+          <tr><th scope="row">Solid</th><td><i></i><span>solid-cookie</span></td><td><i></i><span>solid-route</span></td><td><i></i><span>solid-subdomain</span></td><td><i></i><span>solid-tld</span></td></tr>
+          <tr><th scope="row">TanStack Start</th><td><i></i><span>tanstack-cookie</span></td><td><i></i><span>tanstack-route</span></td><td><i></i><span>tanstack-subdomain</span></td><td><i></i><span>tanstack-tld</span></td></tr>
+          <tr><th scope="row">Waku</th><td><i></i><span>waku-cookie</span></td><td><i></i><span>waku-route</span></td><td><i></i><span>waku-subdomain</span></td><td><i></i><span>waku-tld</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="handover">
+    <p class="handover-line">All of that would be worth little if you had to wait for it.</p>
+  </div>
+</section>
+
+<!-- 6 · Chapter III · Fast ------------------------------------------- -->
+<section class="chapter chapter--fast" id="fast" aria-labelledby="fast-title">
+  <div class="chapter-open">
+    <p class="chapter-no" aria-hidden="true">III</p>
+    <h2 id="fast-title"><span class="chapter-word">Fast</span> <span class="chapter-claim">Fast enough to stop thinking about it.</span></h2>
+    <figure class="fast-photo">
+      <img src="assets/photos/einsatz-1100.jpg" width="1100" height="733" loading="lazy"
+           alt="At a small river dock a man checks a wax tablet on a plank table while a second man loads bales into a wooden boat.">
+    </figure>
+  </div>
+
+  <p class="lede fast-lede">Your i18n tooling runs every time you save, commit, or open a pull request. We measured the three things that decide whether you notice it. Each is a different kind of quantity, so each gets its own picture.</p>
+
+  <!-- a duration -->
+  <div class="measure measure--time">
+    <div class="measure-claim">
+      <p class="measure-kind">A duration</p>
+      <p class="pull"><b>72.55</b> ms</p>
+      <p>to extract 6,000 messages from 1,500 files and update the catalogs. Four tools doing the same job on the same project took 2.2 to 7.3 seconds.</p>
+      <p class="small">Cold run, extract + catalog update. Median of 7 runs. Local Mac recording, darwin/arm64, Node v24.19.0. Report of 14 August 2026.</p>
+    </div>
+    <div class="race" role="group" aria-label="Extraction time per tool, bars drawn to scale">
+      <p class="race-scale" aria-hidden="true"><span>0</span><span>2 s</span><span>4 s</span><span>6 s</span></p>
+      <ol>
+        <li class="race-us"><span class="race-tool">Palamedes</span><span class="race-bar" style="--w:1%"></span><span class="race-val">72.55 ms</span></li>
+        <li><span class="race-tool">Lingui</span><span class="race-bar" style="--w:30.29%"></span><span class="race-val">2,199.62 ms</span></li>
+        <li><span class="race-tool">General Translation</span><span class="race-bar" style="--w:70.33%"></span><span class="race-val">5,107.94 ms</span></li>
+        <li><span class="race-tool">i18next-cli</span><span class="race-bar" style="--w:80.1%"></span><span class="race-val">5,817.65 ms</span></li>
+        <li><span class="race-tool">fbtee <small>two CLI commands</small></span><span class="race-bar" style="--w:100%"></span><span class="race-val">7,262.88 ms</span></li>
+      </ol>
+      <p class="race-apart"><span class="race-tool">React Intl</span><span class="race-bar race-bar--hollow" style="--w:5.84%"></span><span class="race-val">424.33 ms</span><span class="race-why">Extraction only. A narrower job, so it stands apart from the comparison.</span></p>
+    </div>
+    <p class="measure-so">When extraction takes milliseconds, it can run on every save and in every CI job. Nobody skips it, so the catalogs don’t drift away from the code.</p>
+  </div>
+
+  <!-- a size -->
+  <div class="measure measure--size">
+    <div class="measure-claim">
+      <p class="measure-kind">A size</p>
+      <p class="pull"><b>5.07</b> kB</p>
+      <p>of gzipped core runtime reaches the browser. Messages are compiled while you build, so there is no message parser to ship.</p>
+      <p class="small">Client imports after tree-shaking, production minified. Measured 8 December 2026. Excludes your framework, host bootstrap, catalogs, and Intl polyfills.</p>
+    </div>
+    <table class="ruler">
+      <caption class="sr">Browser runtime size per profile</caption>
+      <thead><tr><th scope="col">Profile</th><th scope="col">Gzip</th><th scope="col">Brotli</th><th scope="col" class="ruler-scale" aria-hidden="true"><span>0</span><span>2 kB</span><span>4 kB</span><span>6 kB</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Core <small>Vue, Nuxt, Svelte, SvelteKit, TypeScript</small></th><td>5.07 kB</td><td>4.48 kB</td><td class="ruler-bar" aria-hidden="true"><i style="--w:84.5%"></i></td></tr>
+        <tr><th scope="row">React</th><td>5.84 kB</td><td>5.17 kB</td><td class="ruler-bar" aria-hidden="true"><i style="--w:97.3%"></i></td></tr>
+        <tr><th scope="row">Solid</th><td>5.57 kB</td><td>4.94 kB</td><td class="ruler-bar" aria-hidden="true"><i style="--w:92.8%"></i></td></tr>
+        <tr><th scope="row">Remix</th><td>5.68 kB</td><td>5.05 kB</td><td class="ruler-bar" aria-hidden="true"><i style="--w:94.7%"></i></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- a footprint -->
+  <div class="measure measure--memory">
+    <div class="measure-claim">
+      <p class="measure-kind">A footprint</p>
+      <p class="pull"><b>2.75</b> MiB</p>
+      <p>of retained heap when every request shares one compiled catalog per language. Copy a message map for each request instead, and the same test retains 190.6 MiB.</p>
+      <p class="small">8 locales × 2,000 messages, 2,000 retained requests. Measured 11 September 2026.</p>
+    </div>
+    <div class="areas" role="img" aria-label="Two squares drawn to scale by area: 190.6 MiB for a copied map per request, 2.75 MiB for a shared catalog.">
+      <div class="area area--copied"><p><b>190.6 MiB</b> copied map per request</p></div>
+      <div class="area area--shared"><span></span><p><b>2.75 MiB</b> shared catalog</p></div>
+    </div>
+  </div>
+
+  <div class="handover">
+    <p class="handover-line">Those are our numbers. You shouldn’t have to trust them.</p>
+  </div>
+</section>
+
+<!-- 7 · Receipts ------------------------------------------------------ -->
+<section class="receipts" aria-labelledby="receipts-title">
+  <div class="receipts-head">
+    <h2 id="receipts-title">Don’t take our word for it.</h2>
+    <p class="lede">Every claim on this page points to something you can run, read, or check again.</p>
+  </div>
+  <ul class="files">
+    <li>
+      <a href="https://palamedes.dev/proof"><code>benchmarks/e2e-workflow/results/latest.md</code><b>The benchmark report</b></a>
+      <p>Corpus, method, tool versions, and every sample of every run. Run it yourself.</p>
+    </li>
+    <li>
+      <a href="https://palamedes.dev/frameworks"><code>examples/</code><b>The example apps</b></a>
+      <p>24 of them, one per framework and URL strategy, plus a Node backend and a Vite MDX example.</p>
+    </li>
+    <li>
+      <a href="https://palamedes.dev/decisions"><code>adr/</code><b>The decisions</b></a>
+      <p>31 written architecture decisions, including the alternatives that were rejected.</p>
+    </li>
+  </ul>
+  <p class="receipts-after">Evidence should also include the cases where the answer is no.</p>
+</section>
+
+<!-- 8 · Not the right choice ----------------------------------------- -->
+<section class="notfor" aria-labelledby="notfor-title">
+  <h2 id="notfor-title">When Palamedes is not the right choice.</h2>
+  <dl>
+    <div>
+      <dt>You build with Angular.</dt>
+      <dd>There is no Angular adapter.</dd>
+    </div>
+    <div>
+      <dt>You ship React Native.</dt>
+      <dd>There is no React Native adapter. fbtee, Lingui, and i18next support it today.</dd>
+    </div>
+    <div>
+      <dt>You need zero i18n JavaScript in the browser.</dt>
+      <dd>Palamedes uses a small runtime when translated components run in the browser. Keep translation on the server, or choose a model that removes the runtime entirely.</dd>
+    </div>
+    <div>
+      <dt>You want the i18n library to own routing.</dt>
+      <dd>next-intl treats routing as part of the product. Palamedes leaves URLs to your router on purpose.</dd>
+    </div>
+  </dl>
+</section>
+
+<!-- 9 · Who is behind it --------------------------------------------- -->
+<section class="origin" aria-labelledby="origin-title">
+  <figure class="origin-photo">
+    <img src="assets/photos/history-1100.jpg" width="1100" height="733" loading="lazy"
+         alt="A weathered limestone relief: a seated scribe writes on a tablet while three cranes are carved in flight above reeds.">
+    <figcaption>Palamedes, the patron of the name: software that teaches applications new languages.</figcaption>
+  </figure>
+  <div class="origin-text">
+    <p class="kicker">Why it exists</p>
+    <h2 id="origin-title">Built by someone who has done this three times.</h2>
+    <p>Palamedes is the third generation of i18n tooling from Sebastian Werner, after qooxdoo’s gettext-style tooling and an enterprise migration of thousands of hardcoded strings to Lingui. Each round taught the same lesson: a shortcut that feels good on the first screen becomes a migration two years later.</p>
+    <p>So the design goal is a foundation, not a recurring migration. A goal, not a guarantee. What supports it is plain: real sentences in the code, gettext catalogs in your repository that are yours to take anywhere, and every tradeoff written down before you depend on it.</p>
+    <blockquote>
+      <p>“If the model feels boring in the right way, Palamedes is doing its job.”</p>
+      <footer>Sebastian Werner, maintainer, in <a href="https://palamedes.dev/blog/the-third-time-i-built-javascript-i18n-tooling">The third time I built JavaScript i18n tooling</a></footer>
+    </blockquote>
+    <p class="small">Maintained in the open by Sebastian Software GmbH. MIT OR Apache-2.0. No account, no hosted service.</p>
+  </div>
+</section>
+
+<!-- 10 · Close -------------------------------------------------------- -->
+<section class="close" aria-labelledby="close-title">
+  <h2 id="close-title">Where are you starting from?</h2>
+  <ul class="starts">
+    <li><a href="https://palamedes.dev/frameworks">A frontend or full-stack app</a></li>
+    <li><a href="https://palamedes.dev/docs/backend-servers">A backend service</a></li>
+    <li><a href="https://palamedes.dev/docs/backend-servers">A command-line tool</a></li>
+    <li><a href="https://palamedes.dev/frameworks">MDX documentation</a></li>
+    <li><a href="https://palamedes.dev/docs/rust-applications">A Rust application <small>Preview</small></a></li>
+    <li><a href="https://palamedes.dev/compare">Another i18n library</a></li>
+  </ul>
+  <div class="close-cta">
+    <p class="close-line">Write one sentence. <em>Watch it speak German.</em></p>
+    <p class="actions">
+      <a class="btn" href="https://palamedes.dev/frameworks">Find your starting point</a>
+      <a class="btn btn--quiet" href="https://github.com/sebastian-software/palamedes">Browse the source</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <img src="assets/marks/mark.svg" alt="" width="44" height="44">
+  <p>Palamedes is part of the <a href="../index.html">Kerameikos product family</a>.</p>
+  <p class="foot-links"><a href="https://palamedes.dev/docs">Docs</a><a href="https://palamedes.dev/proof">Proof</a><a href="https://palamedes.dev/architecture">Architecture</a><a href="https://palamedes.dev/compare">Compare</a><a href="https://github.com/sebastian-software/palamedes">GitHub</a></p>
+</footer>
+
+<script src="draft.js" defer></script>
+</body>
+</html>

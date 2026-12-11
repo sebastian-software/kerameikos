@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palamedes — just write the sentence (draft 3: through whose hands?)</title>
+<meta name="description" content="Open-source i18n for TypeScript and Rust. You write the sentence; your reviewer, your translator, your build, your visitor and your successor each get what they need.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="draft.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="cord" viewBox="0 0 46 18">
+    <path d="M2 6.5c7-3.4 14-3.6 21-.4s14 3.2 21-.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M2 12.5c7-3.2 14-2.8 21 .2s14 3 21-.8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity=".72"/>
+    <path d="M21 3.5c2.6 3.2 2.6 8.200 0 11.5M25 3.2c2.4 3.400 2.4 8.400 0 11.8" fill="none" stroke="#3a2a1c" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+  </symbol>
+  <symbol id="arrow-turn" viewBox="0 0 120 96">
+    <path d="M6 8c38-6 78 6 88 34 5 14 1 28-6 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M76 70c5 6 9 11 12 15 2-6 6-13 13-20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="arrow-point" viewBox="0 0 150 60">
+    <path d="M4 44C36 10 86 2 140 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M124 12c6 5 11 10 17 14-7 2-14 6-20 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="tablet" viewBox="0 0 40 30">
+    <rect x="2" y="3" width="16.5" height="24" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <rect x="21.5" y="3" width="16.5" height="24" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M18.5 10h3M18.5 20h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M6 10.5h8.500M6 15h6M25.5 10.5h8.500M25.5 15h8.500M25.5 19.5h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="tick" viewBox="0 0 28 24">
+    <path d="M3 13.5c3 2.5 5.5 5 7.5 8C14 13 19 7 25.5 2.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="underline" viewBox="0 0 300 12" preserveAspectRatio="none">
+    <path d="M2 7c48-4 96-4.5 148-2.5S250 8 298 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the story</a>
+
+<header class="top">
+  <a class="lockup" href="#main" aria-label="Palamedes, start of page">
+    <img src="assets/marks/mark.svg" alt="" width="44" height="44">
+    <span class="lockup__name">Palamedes</span>
+  </a>
+  <nav class="top__nav" aria-label="Page">
+    <a href="#hands">The hands</a>
+    <a href="https://palamedes.dev/proof">Proof</a>
+    <a href="https://palamedes.dev/docs">Docs</a>
+    <a href="https://github.com/sebastian-software/palamedes">GitHub</a>
+  </nav>
+  <a class="btn btn--small" href="https://palamedes.dev/frameworks">Find your starting point</a>
+</header>
+
+<main id="main">
+
+<!-- ───────────── Opening ───────────── -->
+<section class="opening" aria-labelledby="title">
+  <div class="opening__text">
+    <p class="kicker">Open-source i18n for TypeScript and Rust</p>
+    <h1 id="title">Just write <em>the sentence.</em></h1>
+    <p class="opening__turn">Everyone after you gets what they need.</p>
+    <p class="opening__lede">A sentence in your app passes through many hands before anyone reads it: a reviewer’s, a translator’s, a build’s, a visitor’s. Palamedes looks after every hand-over. You write messages next to your code, translations stay in your repository, and one local toolchain carries them from extraction to compiled catalogs.</p>
+    <div class="actions">
+      <a class="btn" href="https://palamedes.dev/frameworks">Find your starting point</a>
+      <a class="link-drawn" href="#hands">Meet the hands
+        <svg aria-hidden="true"><use href="#underline"/></svg>
+      </a>
+    </div>
+    <p class="opening__small">Palamedes 2.0 is out · MIT OR Apache-2.0 · no account, no hosted service</p>
+  </div>
+
+  <div class="opening__diptych">
+    <figure class="leaf leaf--photo opening__photo">
+      <img src="assets/photos/hochformat-1100.jpg" srcset="assets/photos/hochformat-1100.jpg 1100w, assets/photos/hochformat-2000.jpg 1752w" sizes="(min-width: 60rem) 46vw, 100vw" width="1100" height="1467" alt="An older scribe in a linen tunic and a faded blue mantle sits on a stone wall above a wetland, a closed wax tablet tied with cord beside him, cranes in the pale sky.">
+      <figcaption>The tablet is written and tied shut. What happens to it next is up to other people.</figcaption>
+    </figure>
+    <div class="leaf leaf--wax opening__wax">
+      <svg class="cord cord--a" aria-hidden="true"><use href="#cord"/></svg>
+      <svg class="cord cord--b" aria-hidden="true"><use href="#cord"/></svg>
+      <p class="wax__file">what you write</p>
+      <pre><code>&lt;Trans&gt;<mark>Your trip starts tomorrow.</mark>&lt;/Trans&gt;</code></pre>
+      <p class="wax__note">One sentence. Follow it through six pairs of hands.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── The chain ───────────── -->
+<nav class="chain" id="hands" aria-label="The hands a sentence passes through">
+  <p class="chain__intro">Most i18n trouble is a bad hand-over between two of these people.</p>
+  <ol>
+    <li><a href="#you"><span class="num">I</span>You, writing</a></li>
+    <li><a href="#reviewer"><span class="num">II</span>Your reviewer</a></li>
+    <li><a href="#translator"><span class="num">III</span>Your translator</a></li>
+    <li><a href="#build"><span class="num">IV</span>Your build</a></li>
+    <li><a href="#visitor"><span class="num">V</span>Your visitor</a></li>
+    <li><a href="#successor"><span class="num">VI</span>Whoever comes after you</a></li>
+  </ol>
+</nav>
+
+<!-- ───────────── I · You ───────────── -->
+<section class="hand hand--you" id="you" aria-labelledby="you-h">
+  <div class="diptych diptych--photo-left">
+    <header class="hand__head">
+      <h2 class="who" id="you-h"><span class="num">I</span> You, writing</h2>
+      <p class="worry">“Do I really have to invent a key for every piece of text?”</p>
+    </header>
+    <figure class="leaf leaf--photo">
+      <img src="assets/photos/action-1100.jpg" srcset="assets/photos/action-1100.jpg 1100w, assets/photos/action-2000.jpg 2000w" sizes="(min-width: 60rem) 58vw, 100vw" width="1100" height="733" loading="lazy" alt="The scribe bends over a hinged wax tablet on a stone bench and draws a letter with a bronze stylus; an olive tree and a wetland behind him.">
+      <figcaption>A scribe writes where the work is: on the tablet in front of him, not in a ledger somewhere else.</figcaption>
+    </figure>
+    <div class="leaf leaf--wax">
+      <svg class="cord cord--a" aria-hidden="true"><use href="#cord"/></svg>
+      <svg class="cord cord--b" aria-hidden="true"><use href="#cord"/></svg>
+      <p class="wax__file">src/TripCard.tsx</p>
+<pre><code>import { Plural, Trans } from "@palamedes/react/macro"
+
+export function TripCard({ seats }: { seats: number }) {
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;&lt;Trans&gt;<mark>Your trip starts tomorrow.</mark>&lt;/Trans&gt;&lt;/h3&gt;
+      &lt;p&gt;&lt;Plural value={seats} one="<mark># seat left</mark>" other="<mark># seats left</mark>" /&gt;&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}</code></pre>
+      <p class="scribble" aria-hidden="true"><svg><use href="#arrow-point"/></svg>the only text you type</p>
+    </div>
+  </div>
+
+  <div class="given">
+    <h3 class="given__label"><svg aria-hidden="true"><use href="#tick"/></svg> In your hands</h3>
+    <p class="given__line">No. You write the sentence, in the component, where the interface uses it.</p>
+    <div class="given__body">
+      <p>Wrap visible text in <code>&lt;Trans&gt;</code> and counts in <code>&lt;Plural&gt;</code>. There is no <code>checkout.cta_v2</code> to name and no JSON file to keep open in a second tab. The component reads like the screen you are building.</p>
+      <p>In a typical key-based setup you maintain a second codebase beside your app: a name for every text, a file per language, glue for every framework. Here the sentence is the source, and the bookkeeping belongs to the toolchain.</p>
+    </div>
+  </div>
+
+  <a class="handoff" href="#reviewer">
+    <svg class="handoff__icon" aria-hidden="true"><use href="#tablet"/></svg>
+    <span>You open a pull request, and the sentence passes to <strong>your reviewer</strong></span>
+    <svg class="handoff__arrow" aria-hidden="true"><use href="#arrow-turn"/></svg>
+  </a>
+</section>
+
+<!-- ───────────── II · Reviewer ───────────── -->
+<section class="hand hand--reviewer" id="reviewer" aria-labelledby="reviewer-h">
+  <div class="diptych diptych--photo-right">
+    <header class="hand__head">
+      <h2 class="who" id="reviewer-h"><span class="num">II</span> Your reviewer</h2>
+      <p class="worry">“I can’t judge copy I can’t see.”</p>
+    </header>
+    <figure class="leaf leaf--photo">
+      <img src="assets/photos/schulterblick-1100.jpg" width="1100" height="733" loading="lazy" sizes="(min-width: 60rem) 52vw, 100vw" alt="Seen over a reader’s shoulder: two hands hold an open wax diptych covered in lines of writing, a stylus ready, the wetland beyond.">
+      <figcaption>Reading over the shoulder. The second pair of eyes sees the words themselves.</figcaption>
+    </figure>
+    <div class="leaf leaf--slip diff" role="group" aria-label="Pull request diff">
+      <svg class="cord cord--a" aria-hidden="true"><use href="#cord"/></svg>
+      <svg class="cord cord--b" aria-hidden="true"><use href="#cord"/></svg>
+      <p class="diff__title">Add the trip card <span>2 files changed</span></p>
+      <p class="diff__file">src/TripCard.tsx</p>
+<pre><code><span class="add">+ &lt;h3&gt;&lt;Trans&gt;<b>Your trip starts tomorrow.</b>&lt;/Trans&gt;&lt;/h3&gt;</span>
+<span class="add">+ &lt;p&gt;&lt;Plural value={seats} one="<b># seat left</b>" other="<b># seats left</b>" /&gt;&lt;/p&gt;</span></code></pre>
+      <p class="diff__file">src/locales/de.po</p>
+<pre><code><span class="add">+ #: src/TripCard.tsx</span>
+<span class="add">+ msgid "<b>Your trip starts tomorrow.</b>"</span>
+<span class="add">+ msgstr ""</span></code></pre>
+      <p class="diff__note">The wording and its new catalog entry arrive in the same diff. The German line is still empty: that is the next person’s job.</p>
+    </div>
+  </div>
+
+  <div class="given given--narrow">
+    <h3 class="given__label"><svg aria-hidden="true"><use href="#tick"/></svg> In their hands</h3>
+    <p class="given__line">The wording itself, right in the pull-request diff.</p>
+    <div class="given__body">
+      <p>Because the text lives in the component, a review shows the sentence beside the markup it belongs to. Nobody has to look up what <code>cta_v2</code> says today.</p>
+      <p>The dull part is left to the <code>pmds</code> CLI. It checks whether the catalogs have drifted from the source, and it lints how messages are written. The lint runs on just the changed files, so a coding agent can call it too:</p>
+    </div>
+    <pre class="cmd"><code><span class="cmd__p">$</span> pmds lint src/TripCard.tsx --json --fail-on warning</code></pre>
+  </div>
+
+  <a class="handoff handoff--left" href="#translator">
+    <svg class="handoff__icon" aria-hidden="true"><use href="#tablet"/></svg>
+    <span>Approved. The catalog goes to the person who gives the sentence a second language: <strong>your translator</strong></span>
+    <svg class="handoff__arrow" aria-hidden="true"><use href="#arrow-turn"/></svg>
+  </a>
+</section>
+
+<!-- ───────────── III · Translator ───────────── -->
+<section class="hand hand--translator" id="translator" aria-labelledby="translator-h">
+  <div class="diptych diptych--photo-left diptych--annotated">
+    <header class="hand__head">
+      <h2 class="who" id="translator-h"><span class="num">III</span> Your translator</h2>
+      <p class="worry">“All I get is keys. Where does this text even appear?”</p>
+    </header>
+    <figure class="leaf leaf--photo">
+      <img src="assets/photos/austausch-1100.jpg" width="1100" height="733" loading="lazy" sizes="(min-width: 60rem) 54vw, 100vw" alt="The scribe and a young man lean over the same wax tablet at a wooden table; the older man points at a line with his stylus.">
+      <figcaption>Two people, one tablet. A translation is easier when both can see the whole line.</figcaption>
+    </figure>
+    <div class="leaf leaf--wax po">
+      <svg class="cord cord--a" aria-hidden="true"><use href="#cord"/></svg>
+      <svg class="cord cord--b" aria-hidden="true"><use href="#cord"/></svg>
+      <p class="wax__file">src/locales/de.po</p>
+<pre><code><span class="c">#: src/TripCard.tsx</span>
+msgid "Your trip starts tomorrow."
+msgstr "<mark>Deine Reise beginnt morgen.</mark>"
+
+<span class="c">#: src/TripCard.tsx</span>
+msgid "{seats, plural, one {# seat left} other {# seats left}}"
+msgstr "{seats, plural, one {<mark># Platz frei</mark>} other {<mark># Plätze frei</mark>}}"</code></pre>
+    </div>
+    <ol class="notes">
+      <li style="--line:0"><code>#:</code> where the text lives</li>
+      <li style="--line:1"><code>msgid</code> the whole sentence, not a key</li>
+      <li style="--line:2"><code>msgstr</code> the translator’s own line</li>
+      <li style="--line:6"><code>plural</code> real plural forms</li>
+    </ol>
+  </div>
+
+  <div class="given">
+    <h3 class="given__label"><svg aria-hidden="true"><use href="#tick"/></svg> In their hands</h3>
+    <p class="given__line">The whole sentence, the place it lives, and a file their tools already open.</p>
+    <div class="given__body">
+      <p>Each language is a plain <code>.po</code> file in your repository. The gettext format has been in use since the 1990s: every entry holds the original sentence, its translation, and where it came from. Translators can edit it directly or work through the import and export of the translation tool they already use.</p>
+      <p class="aside">Palamedes is not a hosted translation management system, and it does not machine-translate your text. It covers the local workflow and hands your translators a file they can rely on.</p>
+    </div>
+  </div>
+
+  <a class="handoff" href="#build">
+    <svg class="handoff__icon" aria-hidden="true"><use href="#tablet"/></svg>
+    <span>The translation comes back as a diff you can read. From here on no person touches the sentence. The next pair of hands is a machine: <strong>your build</strong></span>
+    <svg class="handoff__arrow" aria-hidden="true"><use href="#arrow-turn"/></svg>
+  </a>
+</section>
+
+<!-- ───────────── IV · Build ───────────── -->
+<section class="hand hand--build" id="build" aria-labelledby="build-h">
+  <figure class="spread">
+    <img src="assets/photos/tools-2000.jpg" srcset="assets/photos/tools-1100.jpg 1100w, assets/photos/tools-2000.jpg 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" alt="Laid out on pale limestone: a hinged wax diptych, a single tablet, a bronze stylus, two bone tools and a coil of cord.">
+    <figcaption>A small kit, laid out in order. Nothing here needs an account.</figcaption>
+  </figure>
+
+  <header class="hand__head">
+    <h2 class="who" id="build-h"><span class="num">IV</span> Your build <small>the one pair of hands made of Rust</small></h2>
+    <p class="worry">“If the tooling is slow, somebody will skip it.”</p>
+  </header>
+
+  <div class="timing">
+    <div class="timing__claim">
+      <h3 class="given__label"><svg aria-hidden="true"><use href="#tick"/></svg> What it does with them</h3>
+      <p class="figure"><span class="figure__n">72.55</span><span class="figure__u">ms</span></p>
+      <p class="given__line">to find every sentence in a 1,500-file project and update the catalogs.</p>
+      <p><code>pmds extract</code> reads all source files in parallel. New sentences appear in every language’s catalog, deleted ones are marked obsolete, and nobody copies text by hand. When that takes milliseconds it can run on every save and in every CI job, so the catalogs never drift away from the code.</p>
+    </div>
+
+    <div class="timing__receipt">
+      <table class="strokes">
+        <caption>One extraction run, same project <span>shorter is better</span></caption>
+        <thead>
+          <tr><th scope="col">Tool</th><th scope="col"><span class="vh">Relative duration</span></th><th scope="col">Median</th></tr>
+        </thead>
+        <tbody>
+          <tr class="is-us"><th scope="row">Palamedes</th><td><i style="--w:1"></i><span class="ticknote" aria-hidden="true">yes, that tick is the whole bar</span></td><td>72.55 ms</td></tr>
+          <tr><th scope="row">Lingui</th><td><i style="--w:30.3"></i></td><td>2,199.62 ms</td></tr>
+          <tr><th scope="row">General Translation</th><td><i style="--w:70.3"></i></td><td>5,107.94 ms</td></tr>
+          <tr><th scope="row">i18next-cli</th><td><i style="--w:80.1"></i></td><td>5,817.65 ms</td></tr>
+          <tr><th scope="row">fbtee <small>two CLI commands</small></th><td><i style="--w:100"></i></td><td>7,262.88 ms</td></tr>
+        </tbody>
+        <tfoot>
+          <tr class="is-apart"><th scope="row">React Intl <small>extraction only, a narrower job</small></th><td><i style="--w:5.8"></i></td><td>424.33 ms</td></tr>
+        </tfoot>
+      </table>
+      <p class="scope">Extract plus catalog update, cold. 1,500 files, 6,000 messages. Median of 7 runs, recorded on one Mac (darwin/arm64, Node v24.19.0), report of 2026-08-14. React Intl is listed apart because its run covers extraction only. <a href="https://palamedes.dev/proof">Results and methodology</a></p>
+    </div>
+  </div>
+
+  <div class="compile">
+    <div class="compile__text">
+      <p class="given__line">Then it turns each sentence into a tiny function.</p>
+      <p>During the build every <code>&lt;Trans&gt;</code> becomes a short ID, and every translation becomes ready-to-run JavaScript. Plural rules are prepared once, on your machine. A broken message fails the build instead of a visitor’s page, and the browser never ships a message parser.</p>
+    </div>
+    <div class="twin">
+      <div class="leaf leaf--wax">
+        <p class="wax__file">your component, after the build</p>
+<pre><code>import { getI18n } from "@palamedes/runtime"
+
+export function TripCard({ seats }: { seats: number }) {
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;&lt;Trans id="<mark>rPAYxZI1G3I</mark>" /&gt;&lt;/h3&gt;
+      &lt;p&gt;{getI18n()._("<mark>vqH_FEPt0Hs</mark>", { seats })}&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}</code></pre>
+      </div>
+      <div class="leaf leaf--wax">
+        <svg class="cord cord--a" aria-hidden="true"><use href="#cord"/></svg>
+        <svg class="cord cord--b" aria-hidden="true"><use href="#cord"/></svg>
+        <p class="wax__file">the German catalog, after the build</p>
+<pre><code><span class="c">// locales/de — compiled while you build</span>
+const one = (v, r, p) =&gt; r.join(r.pound(p), " Platz frei")
+const other = (v, r, p) =&gt; r.join(r.pound(p), " Plätze frei")
+const seats = (v, r) =&gt; r.plural(v, "seats", 0, "plural", { one, other })
+
+export const messages = defineCompiledCatalog({
+  <mark>rPAYxZI1G3I</mark>: "Deine Reise beginnt morgen.",
+  <mark>vqH_FEPt0Hs</mark>: seats,
+})</code></pre>
+      </div>
+    </div>
+    <p class="twin__caption">Real compiler output for this example, formatted for reading. Two leaves, one hinge: the same two IDs on both sides.</p>
+  </div>
+
+  <a class="handoff handoff--left" href="#visitor">
+    <svg class="handoff__icon" aria-hidden="true"><use href="#tablet"/></svg>
+    <span>What leaves the build is small and already speaks the right language. It goes to the one person who was never meant to notice any of this: <strong>your visitor</strong></span>
+    <svg class="handoff__arrow" aria-hidden="true"><use href="#arrow-turn"/></svg>
+  </a>
+</section>
+
+<!-- ───────────── V · Visitor ───────────── -->
+<section class="hand hand--visitor" id="visitor" aria-labelledby="visitor-h">
+  <header class="hand__head">
+    <h2 class="who" id="visitor-h"><span class="num">V</span> Your visitor</h2>
+    <p class="worry">No worry at all. <span>That is the point.</span></p>
+  </header>
+
+  <div class="arrival">
+    <ul class="cards" aria-label="The same sentence as six visitors read it">
+      <li lang="de" class="card card--lead"><span class="card__loc">de · German</span><strong>Deine Reise beginnt morgen.</strong><em>3 Plätze frei</em></li>
+      <li lang="en" class="card"><span class="card__loc">en · English</span><strong>Your trip starts tomorrow.</strong></li>
+      <li lang="ja" class="card"><span class="card__loc" lang="en">ja · Japanese</span><strong>旅は明日から始まります。</strong></li>
+      <li lang="ar" dir="rtl" class="card"><span class="card__loc" lang="en" dir="ltr">ar · Arabic, right to left</span><strong>رحلتك تبدأ غدًا.</strong></li>
+      <li lang="fr" class="card"><span class="card__loc" lang="en">fr · French</span><strong>Votre voyage commence demain.</strong></li>
+      <li lang="es" class="card"><span class="card__loc" lang="en">es · Spanish</span><strong>Tu viaje empieza mañana.</strong></li>
+    </ul>
+    <div class="arrival__text">
+      <h3 class="given__label"><svg aria-hidden="true"><use href="#tick"/></svg> In their hands</h3>
+      <p class="given__line">Their own language, in the very first response.</p>
+      <p>The right words are already in the server-rendered HTML, so there is no flash of English while scripts load. Switch the language and copy and plural rules change together. The component never did.</p>
+    </div>
+  </div>
+
+  <div class="wiring">
+    <p class="wiring__lede">Getting there is the hard part of i18n. It isn’t the translating, it’s the wiring: frameworks run your components on the server, in the browser, and inside server actions. Palamedes ships that wiring as a first-party adapter and tests it as a real app.</p>
+    <ol class="moments">
+      <li><strong>The page is rendered</strong><span>The adapter knows the visitor’s language and loads that catalog once, shared by every request.</span></li>
+      <li><strong>HTML arrives translated</strong><span>Visitors and search engines get finished text in the first response.</span></li>
+      <li><strong>The page comes alive</strong><span>The same words survive hydration. Screens opened later bring their own messages.</span></li>
+      <li><strong>A server action replies</strong><span>A form submitted later still answers in the visitor’s language.</span></li>
+    </ol>
+    <ul class="hosts">
+      <li><span class="hosts__label">Adapters</span> Next.js · TanStack Start · React Router · Waku · Remix 3 · Solid · Vite with MDX</li>
+      <li><span class="hosts__label">Backends</span> Hono · Express · custom Node servers</li>
+      <li><span class="hosts__label">In Preview</span> Vue 3 · Svelte 5 · Nuxt · SvelteKit · Rust applications</li>
+    </ul>
+  </div>
+
+  <div class="diptych diptych--photo-right diptych--dock">
+    <figure class="leaf leaf--photo">
+      <img src="assets/photos/einsatz-1100.jpg" srcset="assets/photos/einsatz-1100.jpg 1100w, assets/photos/einsatz-2000.jpg 2000w" sizes="(min-width: 60rem) 56vw, 100vw" width="1100" height="733" loading="lazy" alt="At a small river dock a man checks a wax tablet lying on a plank table while another loads tied bales into a wooden boat.">
+      <figcaption>At the dock, the tablet is checked against the cargo. Each boat carries what it needs, not the whole storehouse.</figcaption>
+    </figure>
+    <div class="leaf leaf--slip load">
+      <svg class="cord cord--a" aria-hidden="true"><use href="#cord"/></svg>
+      <svg class="cord cord--b" aria-hidden="true"><use href="#cord"/></svg>
+      <p class="given__line">Only this screen’s words travel.</p>
+      <p>A real app holds thousands of messages in many languages. A visitor needs one language and the screens they open, so each screen’s translations ship together with its code.</p>
+      <ul class="weights" aria-label="Browser runtime size, gzip">
+        <li><b>5.07 kB</b><span>Core<small>Vue, Nuxt, Svelte, SvelteKit, TypeScript</small></span></li>
+        <li><b>5.84 kB</b><span>React</span></li>
+        <li><b>5.57 kB</b><span>Solid</span></li>
+        <li><b>5.68 kB</b><span>Remix</span></li>
+      </ul>
+      <p class="scope">Runtime the browser downloads, gzip. Client imports after tree-shaking, production minified, measured 2026-12-08. Your framework, host bootstrap, catalogs and Intl polyfills are not included.</p>
+    </div>
+  </div>
+
+  <div class="where">
+    <p class="where__lede">And where does the language live in the address? That stays your router’s decision.</p>
+    <ul class="urls">
+      <li><span>Cookie</span><code>example.com/booking</code></li>
+      <li><span>Route</span><code>example.com/<mark>de</mark>/booking</code></li>
+      <li><span>Subdomain</span><code><mark>de</mark>.example.com/booking</code></li>
+      <li><span>Domain</span><code>example.<mark>de</mark>/booking</code></li>
+    </ul>
+    <p class="ops"><strong>For whoever runs the servers:</strong> all requests share one copy of each language’s catalog. With 8 locales of 2,000 messages and 2,000 retained requests, the shared catalog retained 2.75 MiB. A copied map per request retained 190.6 MiB. <span>Measured 2026-09-11.</span></p>
+  </div>
+
+  <a class="handoff" href="#successor">
+    <svg class="handoff__icon" aria-hidden="true"><use href="#tablet"/></svg>
+    <span>The visitor reads, and moves on. The sentence stays, with <strong>whoever comes after you</strong></span>
+    <svg class="handoff__arrow" aria-hidden="true"><use href="#arrow-turn"/></svg>
+  </a>
+</section>
+
+<!-- ───────────── VI · Successor ───────────── -->
+<section class="hand hand--successor" id="successor" aria-labelledby="successor-h">
+  <div class="diptych diptych--photo-left diptych--relief">
+    <header class="hand__head">
+      <h2 class="who" id="successor-h"><span class="num">VI</span> Whoever comes after you</h2>
+      <p class="worry">“Will we be migrating again in two years?”</p>
+    </header>
+    <figure class="leaf leaf--photo">
+      <img src="assets/photos/history-1100.jpg" srcset="assets/photos/history-1100.jpg 1100w, assets/photos/history-2000.jpg 2000w" sizes="(min-width: 60rem) 60vw, 100vw" width="1100" height="733" loading="lazy" alt="A weathered limestone relief of a seated scribe writing on a tablet, three cranes carved in flight above him and reeds below.">
+      <figcaption>Greek legend credits Palamedes with inventing letters of the alphabet. In one telling he read them from cranes in flight. A fitting patron for software that teaches applications new languages.</figcaption>
+    </figure>
+    <div class="leaf leaf--slip inventory">
+      <svg class="cord cord--a" aria-hidden="true"><use href="#cord"/></svg>
+      <svg class="cord cord--b" aria-hidden="true"><use href="#cord"/></svg>
+      <h3 class="given__label"><svg aria-hidden="true"><use href="#tick"/></svg> In their hands</h3>
+      <p class="given__line">Nothing they will have to dig out.</p>
+      <dl>
+        <div><dt>.po</dt><dd>Plain gettext files in Git. Your translations stay yours: reviewable in pull requests, readable by translation tools, free to take anywhere.</dd></div>
+        <div><dt>31</dt><dd>written architecture decisions, including the alternatives that were rejected.</dd></div>
+        <div><dt>24</dt><dd>example apps in the repository: six frameworks times four URL strategies. A Node backend and a Vite MDX example sit beside them.</dd></div>
+        <div><dt>1</dt><dd>maintainer you can name. Built in the open by Sebastian Software GmbH.</dd></div>
+        <div><dt>MIT</dt><dd>or Apache-2.0, your choice. No account, no hosted service.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="origin">
+    <div class="origin__text">
+      <p>Palamedes is the third generation of i18n tooling from Sebastian Werner, after qooxdoo’s gettext-style tooling and an enterprise migration of thousands of hardcoded strings to Lingui. Each round taught the same lesson: a shortcut that feels good on the first screen becomes a migration two years later.</p>
+      <p>So a durable foundation is the design goal here. It is a goal, not a guarantee. Nobody can promise that a team will never migrate again.</p>
+    </div>
+    <figure class="quote">
+      <blockquote><p>If the model feels boring in the right way, Palamedes is doing its job.</p></blockquote>
+      <figcaption>Sebastian Werner, maintainer, in <a href="https://palamedes.dev/blog/the-third-time-i-built-javascript-i18n-tooling">“The third time I built JavaScript i18n tooling”</a></figcaption>
+    </figure>
+  </div>
+
+  <aside class="caveats" aria-labelledby="caveats-h">
+    <h3 id="caveats-h">What a successor would want to have been told</h3>
+    <p class="caveats__lede">Four cases where Palamedes is not the right choice.</p>
+    <ul>
+      <li><strong>You build with Angular.</strong> There is no Angular adapter.</li>
+      <li><strong>You ship React Native.</strong> There is no adapter here. fbtee, Lingui and i18next support it.</li>
+      <li><strong>You need zero i18n JavaScript in the browser.</strong> Palamedes uses a small runtime when translated components run on the client.</li>
+      <li><strong>You want the i18n library to own routing.</strong> next-intl does. Palamedes leaves URLs to your router on purpose.</li>
+    </ul>
+    <a href="https://palamedes.dev/compare">Read the honest comparisons</a>
+  </aside>
+</section>
+
+<!-- ───────────── Close ───────────── -->
+<section class="close" aria-labelledby="close-h">
+  <figure class="close__photo">
+    <img src="assets/photos/detail-1100.jpg" width="1100" height="825" loading="lazy" sizes="(min-width: 60rem) 44vw, 100vw" alt="Close up: a hand holds a bronze stylus over dark wax in a wooden frame and cuts the first strokes of a letter.">
+  </figure>
+  <div class="close__text">
+    <p class="kicker">Back to the first pair of hands</p>
+    <h2 id="close-h">Where do your hands start?</h2>
+    <p class="close__lede">Write one sentence. Watch it speak German. Each path has a guide and a working example.</p>
+    <ul class="paths">
+      <li><a href="https://palamedes.dev/frameworks"><strong>A frontend or full-stack app</strong><span>Next.js, TanStack Start, React Router, Waku, Remix 3, Solid, Vite</span></a></li>
+      <li><a href="https://palamedes.dev/docs/backend-servers"><strong>A backend service</strong><span>Hono, Express, custom Node servers</span></a></li>
+      <li><a href="https://palamedes.dev/docs/backend-servers"><strong>A command-line tool</strong><span>Node.js programs, same setup</span></a></li>
+      <li><a href="https://palamedes.dev/docs/mdx"><strong>MDX documentation</strong><span>Translated MDX through Vite</span></a></li>
+      <li><a href="https://palamedes.dev/docs/rust-applications"><strong>A Rust application</strong><span>Preview: text, arguments, selects, plurals</span></a></li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn--paper" href="https://palamedes.dev/frameworks">Find your starting point</a>
+      <a class="link-drawn" href="https://github.com/sebastian-software/palamedes">Browse the source
+        <svg aria-hidden="true"><use href="#underline"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <a class="lockup" href="#main" aria-label="Palamedes, back to top">
+    <img src="assets/marks/mark.svg" alt="" width="36" height="36" loading="lazy">
+    <span class="lockup__name">Palamedes</span>
+  </a>
+  <p>Part of the <a href="../index.html">Kerameikos product family</a>. Maintained by Sebastian Software GmbH. MIT OR Apache-2.0.</p>
+  <p class="foot__small">The photographs are generated brand images of the family series. They illustrate the story and are not evidence of anything.</p>
+</footer>
+
+</body>
+</html>

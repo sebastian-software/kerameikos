@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palamedes — just write the sentence</title>
+<meta name="description" content="Open-source i18n tooling for TypeScript applications. Follow one sentence from your editor to a visitor who reads it in German.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="draft.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="crane-up" viewBox="0 0 60 36">
+      <path d="M3 23.2 21 19.800c1.500-1 3-1.600 4.500-1.800L18 2.500c6 4 11 9 13.500 14.300L38 1.500c1.500 6 1 11.500-1 15.500 5-1 11-2.700 16.500-4.400 1.700-.6 3.500-.3 4.500.7l2 1.700-3.200.4C52 16.600 46 18 40 19.600c-.6 1-1.200 1.900-2 2.600-5 1.200-10.500 1.200-15.500.2L3.400 25Z"/>
+    </symbol>
+    <symbol id="crane-down" viewBox="0 0 60 36">
+      <path d="M3 13.200 22 14.400c5-1.600 11-1.900 15-1.200 5.500-1 11.500-2.600 16-4 1.700-.6 3.500-.3 4.500.7l2 1.700-3.200.4C52 13.600 46 15.600 39.500 17L34 33c-1.500-5-2-10.500-1.800-15.200L24.500 31c0-5 .6-9.800 1.700-13.600-1.500-.2-3-.6-4.200-1.100L3.400 15Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to the story</a>
+
+<header class="top">
+  <a class="top__brand" href="#main" aria-label="Palamedes, start of page">
+    <img src="assets/lockup.svg" alt="Palamedes" width="188" height="32">
+  </a>
+  <nav class="top__nav" aria-label="Main">
+    <a href="#written">How it works</a>
+    <a href="#read">Where it runs</a>
+    <a href="https://palamedes.dev/proof">Proof</a>
+    <a href="https://palamedes.dev/docs">Docs</a>
+    <a href="https://github.com/sebastian-software/palamedes">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ───────────── Opening ───────────── -->
+  <section class="opening" aria-labelledby="opening-title">
+    <div class="opening__text">
+      <p class="eyebrow">Open-source i18n for TypeScript and Rust</p>
+      <h1 id="opening-title">Just write <em>the sentence.</em></h1>
+      <p class="lede">Palamedes is i18n tooling that starts where your interface text starts: as a plain sentence in your component. One local toolchain carries it from there into every language your app speaks, and the translations stay in your Git repository.</p>
+      <p class="actions">
+        <a class="btn" href="https://palamedes.dev/frameworks">Find your starting point</a>
+        <a class="btn btn--quiet" href="#written">Follow the sentence <span aria-hidden="true">↓</span></a>
+      </p>
+      <p class="fineprint">Palamedes 2.0 is out. MIT or Apache-2.0. No account, no hosted service.</p>
+    </div>
+
+    <figure class="opening__photo">
+      <img src="assets/action-2000.jpg" srcset="assets/action-1100.jpg 1100w, assets/action-2000.jpg 2000w" sizes="(min-width: 960px) 56vw, 100vw" width="2000" height="1333" alt="An older scribe in a linen tunic and a faded blue mantle sits on a stone bench and writes into a wax tablet with a bronze stylus. Behind him an olive tree, a wetland, and cranes in the sky.">
+      <figcaption>Every text starts as a line somebody writes.</figcaption>
+    </figure>
+
+    <div class="slip" id="slip">
+      <p class="slip__label"><span>One sentence</span><span id="slip-lang">English</span></p>
+      <p class="slip__sentence" id="slip-sentence" lang="en">Your trip starts tomorrow.</p>
+      <svg class="slip__stroke" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8C60 3 120 11 190 6s140 1 207 2" vector-effect="non-scaling-stroke"/></svg>
+      <ul class="slip__all" aria-label="The same sentence in five more languages">
+        <li><span>de</span> <bdi lang="de">Deine Reise beginnt morgen.</bdi></li>
+        <li><span>es</span> <bdi lang="es">Tu viaje empieza mañana.</bdi></li>
+        <li><span>fr</span> <bdi lang="fr">Votre voyage commence demain.</bdi></li>
+        <li><span>ja</span> <bdi lang="ja">旅は明日から始まります。</bdi></li>
+        <li><span>ar</span> <bdi lang="ar" dir="rtl">رحلتك تبدأ غدًا.</bdi></li>
+      </ul>
+      <button class="slip__pause" id="slip-pause" type="button" hidden>Pause</button>
+    </div>
+    <div class="opening__drop" aria-hidden="true"></div>
+  </section>
+
+  <!-- ───────────── The journey ───────────── -->
+  <div class="journey">
+
+    <div class="bridge" data-to="l">
+      <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60,0 C60,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="cranes" style="left:70%;top:10%" viewBox="0 0 150 80" aria-hidden="true"><use href="#crane-up" x="0" y="38" width="60" height="36"/><use href="#crane-down" x="52" y="14" width="50" height="30"/><use href="#crane-up" x="104" y="0" width="42" height="25"/></svg>
+      <p class="bridge__say">This page follows that one sentence, from your editor to a visitor who reads it in German. Six stops.</p>
+    </div>
+
+    <!-- I — Written -->
+    <section class="station" id="written" aria-labelledby="written-title">
+      <div class="station__text">
+        <p class="stop"><span class="bead" aria-hidden="true">I</span><span class="stop__name"><span class="sr">Stop 1: </span>Written</span></p>
+        <h2 id="written-title">It starts as a sentence, not&nbsp;a&nbsp;key.</h2>
+        <p>Wrap the text people will see in <code>&lt;Trans&gt;</code> and counts in <code>&lt;Plural&gt;</code>. The component reads like the interface you are building, so whoever reviews the pull request can check the wording right there.</p>
+        <p><code>&lt;Trans&gt;</code> is a macro. It looks like a component, but your build rewrites it. Into what, you will see at stop four.</p>
+        <div class="tagline">
+          <p class="tag"><span class="tag__where">In your component</span><code>&lt;Trans&gt;<b>Your trip starts tomorrow.</b>&lt;/Trans&gt;</code></p>
+        </div>
+      </div>
+      <div class="station__show station__show--written">
+        <figure class="wax">
+          <figcaption><code>src/TripCard.tsx</code> — what you write</figcaption>
+<pre tabindex="0"><code><i>import</i> { Plural, Trans } <i>from</i> <u>"@palamedes/react/macro"</u>
+
+<i>export function</i> TripCard({ seats }: { seats: <i>number</i> }) {
+  <i>return</i> (
+    &lt;article&gt;
+      &lt;h3&gt;&lt;Trans&gt;<mark>Your trip starts tomorrow.</mark>&lt;/Trans&gt;&lt;/h3&gt;
+      &lt;p&gt;&lt;Plural value={seats} one=<u>"# seat left"</u> other=<u>"# seats left"</u> /&gt;&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}</code></pre>
+        </figure>
+        <aside class="note note--margin" aria-label="For comparison">
+          <p class="note__head">What a key-based setup asks for here</p>
+          <p>Invent a name like <code><s>checkout.cta_v2</s></code>. Open a JSON file. Type the text there. Repeat for every language.</p>
+          <p class="note__foot">With Palamedes this step does not exist.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="bridge" data-to="r">
+      <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg>
+      <p class="bridge__say">So far the sentence lives in one file. Now it has to leave your editor.</p>
+    </div>
+
+    <!-- II — Collected -->
+    <section class="station rail-r" id="collected" aria-labelledby="collected-title">
+      <div class="station__text">
+        <p class="stop"><span class="bead" aria-hidden="true">II</span><span class="stop__name"><span class="sr">Stop 2: </span>Collected</span></p>
+        <h2 id="collected-title">One command finds every sentence.</h2>
+        <p><code>pmds extract</code> reads all your source files in parallel and writes every message into one catalog per language. New sentences appear, deleted ones are marked obsolete, and nobody copies text by hand.</p>
+        <p class="cmd"><code><span aria-hidden="true">$ </span>pmds extract</code></p>
+      </div>
+
+      <figure class="station__show photo photo--tools">
+        <img src="assets/tools-1100.jpg" width="1100" height="733" loading="lazy" alt="Seen from above on pale limestone: a hinged wax tablet, a single tablet, a bronze stylus, two smoothing tools of bone and bronze, and a coil of cord.">
+        <figcaption>The whole kit fits on one stone.</figcaption>
+      </figure>
+
+      <div class="timing">
+        <p class="timing__big"><span class="num">72.55</span><span class="unit"> ms</span></p>
+        <p class="timing__lead">is what extraction and catalog update take for a project of 1,500 files. Four tools doing the same job needed 2.2 to 7.3 seconds on that project.</p>
+        <table class="race">
+          <caption class="sr">Extraction and catalog update, median duration per tool</caption>
+          <colgroup><col class="race__c1"><col><col class="race__c3"></colgroup>
+          <thead class="sr"><tr><th scope="col">Tool</th><th scope="col">Duration as a line</th><th scope="col">Median</th></tr></thead>
+          <tbody>
+            <tr class="race__us"><th scope="row">Palamedes</th><td aria-hidden="true"><span style="--w:1%"></span></td><td>72.55 ms</td></tr>
+            <tr class="race__narrow"><th scope="row">React Intl<sup>1</sup></th><td aria-hidden="true"><span style="--w:5.84%"></span></td><td>424.33 ms</td></tr>
+            <tr><th scope="row">Lingui</th><td aria-hidden="true"><span style="--w:30.29%"></span></td><td>2,199.62 ms</td></tr>
+            <tr><th scope="row">General Translation</th><td aria-hidden="true"><span style="--w:70.33%"></span></td><td>5,107.94 ms</td></tr>
+            <tr><th scope="row">i18next-cli</th><td aria-hidden="true"><span style="--w:80.10%"></span></td><td>5,817.65 ms</td></tr>
+            <tr><th scope="row">fbtee<sup>2</sup></th><td aria-hidden="true"><span style="--w:100%"></span></td><td>7,262.88 ms</td></tr>
+          </tbody>
+        </table>
+        <p class="scope">Extract plus catalog update, cold. 1,500 files, 6,000 messages, median of 7 runs on one Mac (darwin/arm64, Node v24.19.0), report of 14 August 2026. <sup>1</sup> React Intl ran extraction only, a narrower job, so it is not a like-for-like row. <sup>2</sup> fbtee needs two CLI commands for the same result. <a href="https://palamedes.dev/proof">Method and raw results</a></p>
+        <p class="timing__so">At that speed it can run on every save and in every CI job. Nobody skips it, so the catalogs do not drift away from the code.</p>
+      </div>
+
+      <div class="station__more">
+        <figure class="sheet">
+          <figcaption><code>src/locales/de.po</code> — a new entry, waiting</figcaption>
+<pre tabindex="0"><code><i>#: src/TripCard.tsx</i>
+msgid "<mark>Your trip starts tomorrow.</mark>"
+msgstr ""</code></pre>
+        </figure>
+        <div class="tagline">
+          <p class="tag"><span class="tag__where">In the catalog</span><code>msgid "<b>Your trip starts tomorrow.</b>"</code></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="bridge" data-to="l">
+      <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M54,0 C54,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg>
+      <p class="bridge__say">The catalog now holds an English sentence with an empty line beneath it. Someone has to translate it.</p>
+    </div>
+
+    <!-- III — Translated -->
+    <section class="station" id="translated" aria-labelledby="translated-title">
+      <div class="station__text">
+        <p class="stop"><span class="bead" aria-hidden="true">III</span><span class="stop__name"><span class="sr">Stop 3: </span>Translated</span></p>
+        <h2 id="translated-title">The translator gets the whole sentence, and where it lives.</h2>
+        <p>Each language is a plain <code>.po</code> file in your repository. That is the gettext format, in use since the 1990s: the original sentence, its translation, and the file it came from.</p>
+        <p>Translators fill it in by hand, in a gettext editor, or through the import and export of the translation tool your team already uses. Either way the change comes back as a diff you can read.</p>
+        <p class="aside">The file is yours. There is no vendor format in between and nothing to export before you can leave.</p>
+        <div class="tagline">
+          <p class="tag"><span class="tag__where">Translated</span><code>msgstr "<b>Deine Reise beginnt morgen.</b>"</code></p>
+        </div>
+      </div>
+      <div class="station__show station__show--translated">
+        <figure class="photo photo--austausch">
+          <img src="assets/austausch-1100.jpg" width="1100" height="733" loading="lazy" alt="The scribe and a young man sit at a wooden table and lean over the same wax tablet; the older man writes, the younger one follows the line.">
+          <figcaption>Two people, one tablet. The wording is checked where it is written.</figcaption>
+        </figure>
+        <figure class="sheet sheet--diff">
+          <figcaption><code>src/locales/de.po</code> — what the reviewer sees</figcaption>
+<pre tabindex="0"><code><span class="ctx">  <i>#: src/TripCard.tsx</i></span><span class="ctx">  msgid "Your trip starts tomorrow."</span><span class="del"><span class="sr">removed: </span>− msgstr ""</span><span class="add"><span class="sr">added: </span>+ msgstr "<mark>Deine Reise beginnt morgen.</mark>"</span></code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <div class="bridge" data-to="r">
+      <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="cranes" style="left:24%;top:44%" viewBox="0 0 150 80" aria-hidden="true"><use href="#crane-up" x="0" y="38" width="60" height="36"/><use href="#crane-down" x="52" y="14" width="50" height="30"/><use href="#crane-up" x="104" y="0" width="42" height="25"/></svg>
+      <p class="bridge__say">A translated file is not yet something a browser should load. It still has to be read, understood and checked. Once, before anyone visits.</p>
+    </div>
+
+    <!-- IV — Compiled -->
+    <section class="station rail-r station--compiled" id="compiled" aria-labelledby="compiled-title">
+      <div class="station__text">
+        <p class="stop"><span class="bead" aria-hidden="true">IV</span><span class="stop__name"><span class="sr">Stop 4: </span>Compiled</span></p>
+        <h2 id="compiled-title">Your build turns it into a short ID and a tiny function.</h2>
+        <p>A message with a plural is a small language of its own (ICU MessageFormat). Something has to understand it before <span lang="de">“3 Plätze frei”</span> can appear on a screen.</p>
+        <p>Palamedes does that work while you build and ships the finished result: each <code>&lt;Trans&gt;</code> becomes a short ID, each translation becomes ready-to-run JavaScript. The browser gets no message parser.</p>
+        <div class="tagline">
+          <p class="tag"><span class="tag__where">After the build</span><code>rPAYxZI1G3I → "<b>Deine Reise beginnt morgen.</b>"</code></p>
+        </div>
+      </div>
+
+      <figure class="station__show wax wax--after">
+        <figcaption>Your component after the build</figcaption>
+<pre tabindex="0"><code><i>import</i> { getI18n } <i>from</i> <u>"@palamedes/runtime"</u>
+
+<i>export function</i> TripCard({ seats }: { seats: <i>number</i> }) {
+  <i>return</i> (
+    &lt;article&gt;
+      &lt;h3&gt;&lt;Trans id="<mark>rPAYxZI1G3I</mark>" /&gt;&lt;/h3&gt;
+      &lt;p&gt;{getI18n()._(<u>"vqH_FEPt0Hs"</u>, { seats })}&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}</code></pre>
+      </figure>
+
+      <div class="compiled__wide">
+        <figure class="wax wax--catalog">
+          <figcaption>The German catalog after the build — real compiler output, formatted for reading</figcaption>
+<pre tabindex="0"><code><i>// locales/de — compiled while you build</i>
+<i>const</i> one = (v, r, p) =&gt; r.join(r.pound(p), <u>" Platz frei"</u>)
+<i>const</i> other = (v, r, p) =&gt; r.join(r.pound(p), <u>" Plätze frei"</u>)
+<i>const</i> seats = (v, r) =&gt; r.plural(v, <u>"seats"</u>, 0, <u>"plural"</u>, { one, other })
+
+<i>export const</i> messages = defineCompiledCatalog({
+  <mark>rPAYxZI1G3I</mark>: "<mark>Deine Reise beginnt morgen.</mark>",
+  vqH_FEPt0Hs: seats,
+})</code></pre>
+        </figure>
+        <aside class="note note--fail">
+          <p class="note__head">If a message is broken</p>
+          <p>it fails here, in your build. Not on a visitor’s page.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="bridge" data-to="l">
+      <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M54,0 C54,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg>
+      <p class="bridge__say">The sentence is now an eleven-character ID and one German string. It can travel: with the screen that needs it, and with no other.</p>
+    </div>
+
+    <!-- V — Shipped -->
+    <section class="station station--shipped" id="shipped" aria-labelledby="shipped-title">
+      <div class="station__text">
+        <p class="stop"><span class="bead" aria-hidden="true">V</span><span class="stop__name"><span class="sr">Stop 5: </span>Shipped</span></p>
+        <h2 id="shipped-title">Each screen carries only its own words.</h2>
+        <p>A real app holds thousands of messages in many languages. A visitor needs one language, and only the screens they open. So Palamedes ships each screen’s translations together with the code of that screen.</p>
+        <ol class="trips" aria-label="An example visit">
+          <li><span class="trips__do">Open the trip overview</span><span class="trips__get">its code, its German words</span></li>
+          <li><span class="trips__do">Open the booking form</span><span class="trips__get">its code, its German words</span></li>
+          <li><span class="trips__do">Back to the overview</span><span class="trips__get trips__get--none">already there</span></li>
+        </ol>
+        <div class="tagline">
+          <p class="tag"><span class="tag__where">On the wire</span><code>rPAYxZI1G3I <span class="tag__soft">travels with its screen</span></code></p>
+        </div>
+      </div>
+
+      <figure class="station__show photo photo--einsatz">
+        <img src="assets/einsatz-2000.jpg" srcset="assets/einsatz-1100.jpg 1100w, assets/einsatz-2000.jpg 2000w" sizes="(min-width: 960px) 48vw, 100vw" width="2000" height="1333" loading="lazy" alt="At a small river dock a man checks a wax tablet on a wooden table while a second man loads bales into a rowing boat.">
+        <figcaption>Only what this trip needs goes on board.</figcaption>
+      </figure>
+
+      <div class="weights">
+        <div class="weight">
+          <p class="weight__num"><span class="num">5.07</span><span class="unit"> kB</span></p>
+          <p class="weight__what">is the Palamedes runtime a browser downloads, gzipped.</p>
+          <table class="mini">
+            <caption class="sr">Browser runtime size by profile, gzip</caption>
+            <thead class="sr"><tr><th scope="col">Profile</th><th scope="col">Gzip</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Core</th><td>5.07 kB</td></tr>
+              <tr><th scope="row">with Solid</th><td>5.57 kB</td></tr>
+              <tr><th scope="row">with Remix</th><td>5.68 kB</td></tr>
+              <tr><th scope="row">with React</th><td>5.84 kB</td></tr>
+            </tbody>
+          </table>
+          <p class="scope">Client imports after tree-shaking, minified, measured 8 December 2026. Your framework, the host’s start-up code, your catalogs and Intl polyfills are not in these numbers.</p>
+        </div>
+        <div class="weight weight--mem">
+          <div class="areas" role="img" aria-label="Two squares drawn to scale: a small one for 2.75 mebibytes and one sixty-nine times its area for 190.6 mebibytes.">
+            <span class="areas__big"></span><span class="areas__small"></span>
+          </div>
+          <p class="weight__what"><strong>2.75 MiB</strong> on the server when every request shares one copy of each language’s catalog. <strong class="was">190.6 MiB</strong> when each request keeps its own copied map.</p>
+          <p class="scope">Retained heap for 8 languages of 2,000 messages each and 2,000 retained requests, measured 11 September 2026. The squares are drawn to scale.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ───────────── Arrival ───────────── -->
+  <section class="arrival" id="read" aria-labelledby="read-title">
+    <div class="journey journey--green">
+
+      <div class="bridge" data-to="r">
+        <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6,-14 L6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg>
+        <svg class="cranes" style="left:74%;top:6%" viewBox="0 0 150 80" aria-hidden="true"><use href="#crane-up" x="0" y="38" width="60" height="36"/><use href="#crane-down" x="52" y="14" width="50" height="30"/><use href="#crane-up" x="104" y="0" width="42" height="25"/></svg>
+        <p class="bridge__say">Everything so far happened on your machine and your server. The last stop is somebody else’s screen.</p>
+      </div>
+
+      <div class="station rail-r station--read">
+        <div class="station__text">
+          <p class="stop"><span class="bead" aria-hidden="true">VI</span><span class="stop__name"><span class="sr">Stop 6: </span>Read</span></p>
+          <h2 id="read-title">Someone opens the page, and simply reads.</h2>
+          <p>The right words are already in the HTML your server sends. They stay the same when the page becomes interactive, and a form that answers a moment later still answers in German.</p>
+          <div class="tagline tagline--end">
+            <article class="screen" lang="de" aria-label="The component as a German visitor sees it">
+              <p class="screen__bar" lang="en"><span>de</span> on the visitor’s screen</p>
+              <h3>Deine Reise beginnt morgen.</h3>
+              <p>3 Plätze frei</p>
+            </article>
+          </div>
+          <p class="after-end">Switch the language, and wording and plural rules change together. The component never did.</p>
+        </div>
+
+        <div class="station__show station__show--read">
+          <figure class="photo photo--reader">
+            <img src="assets/schulterblick-2000.jpg" srcset="assets/schulterblick-1100.jpg 1100w, assets/schulterblick-2000.jpg 2000w" sizes="(min-width: 960px) 50vw, 100vw" width="2000" height="1333" loading="lazy" alt="Seen over his shoulder, a grey-haired man holds an open wax tablet covered in written lines and reads it; a river and reeds lie beyond the wall.">
+            <figcaption>Read as written.</figcaption>
+          </figure>
+          <article class="screen screen--ja" lang="ja" aria-label="The same heading for a Japanese visitor">
+            <p class="screen__bar" lang="en"><span>ja</span></p>
+            <h3>旅は明日から始まります。</h3>
+          </article>
+          <article class="screen screen--ar" lang="ar" dir="rtl" aria-label="The same heading for an Arabic visitor, right to left">
+            <p class="screen__bar" lang="en" dir="ltr"><span>ar</span> right to left</p>
+            <h3>رحلتك تبدأ غدًا.</h3>
+          </article>
+        </div>
+      </div>
+
+      <div class="behind">
+        <div class="behind__intro">
+          <h3 class="behind__title">What had to be true for that</h3>
+          <p class="behind__lead">The hard part isn’t translating. It’s the wiring.</p>
+          <p>Modern frameworks run your components in several places: on the server, in the browser, inside server actions. The right messages have to be ready in each of them, for each visitor. Palamedes ships that wiring as a first-party adapter for your framework and tests it as a real app.</p>
+        </div>
+        <ol class="moments">
+          <li><strong>The page is rendered.</strong> The adapter knows the visitor’s language and loads that catalog once, shared by every request that needs it.</li>
+          <li><strong>HTML arrives translated.</strong> Visitors and search engines get finished text in the first response. No flash of English.</li>
+          <li><strong>The page comes alive.</strong> The same words survive hydration, and screens loaded later bring their own messages.</li>
+          <li><strong>A server action replies.</strong> Code that runs later still answers in the visitor’s language.</li>
+        </ol>
+
+        <div class="places">
+          <h3 class="behind__title">Where it runs</h3>
+          <p class="places__list">Next.js, TanStack Start, React Router, Waku, Remix&nbsp;3, Solid and SolidStart, and Vite, MDX included.</p>
+          <p class="places__list places__list--b">On the server: Hono, Express, or your own Node server. Node command-line tools, too.</p>
+          <p class="places__list places__list--c"><span class="preview">In Preview</span> Vue&nbsp;3, Svelte&nbsp;5, Nuxt, SvelteKit, and Rust applications.</p>
+          <p class="places__more"><a href="https://palamedes.dev/frameworks">Guides and working examples for each one</a></p>
+        </div>
+
+        <div class="urls">
+          <h3 class="behind__title">How the address carries the language</h3>
+          <p>Your router decides. Palamedes receives the language and works with any of the four.</p>
+          <dl class="urllist">
+            <div><dt>Cookie</dt><dd><code>example.com/booking</code><span>One address for every language. The choice is remembered.</span></dd></div>
+            <div><dt>Route</dt><dd><code>example.com/<b>de</b>/booking</code><span>A path per language. Easy to index and to share.</span></dd></div>
+            <div><dt>Subdomain</dt><dd><code><b>de</b>.example.com/booking</code><span>A host per language or market.</span></dd></div>
+            <div><dt>Domain</dt><dd><code>example.<b>de</b>/booking</code><span>A country domain per market.</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Two years later ───────────── -->
+  <section class="later" aria-labelledby="later-title">
+    <div class="later__inner">
+      <figure class="photo photo--relief">
+        <img src="assets/history-1100.jpg" width="1100" height="733" loading="lazy" alt="A weathered limestone relief: a seated scribe writes on a tablet, three cranes are carved in flight above him, reeds below.">
+        <figcaption>The name: Greek legend credits Palamedes with inventing letters of the alphabet. In one telling he read them from cranes in flight.</figcaption>
+      </figure>
+      <div class="later__text">
+        <p class="eyebrow eyebrow--green">The journey is over. One question is left.</p>
+        <h2 id="later-title">And in two years?</h2>
+        <p class="later__lead">i18n should be a foundation, not a migration you repeat. That is the goal Palamedes is built toward. It is a goal, not a guarantee. What it rests on, you can check today.</p>
+        <dl class="rests">
+          <div><dt>Plain files</dt><dd>Your catalogs are gettext <code>.po</code> files in your Git repository: reviewable in pull requests, readable by translation tools, yours to take anywhere.</dd></div>
+          <div><dt><span class="num">31</span> decisions</dt><dd>Every architectural decision is written down, with the alternatives that were rejected.</dd></div>
+          <div><dt><span class="num">24</span> example apps</dt><dd>Six frameworks, each with four ways to carry the language in the address. They live in the repository, next to a Node backend and an MDX example.</dd></div>
+          <div><dt>A name</dt><dd>Built and maintained in the open by Sebastian Software GmbH, under MIT or Apache-2.0.</dd></div>
+        </dl>
+      </div>
+      <div class="origin">
+        <p>Palamedes is the third generation of i18n tooling from Sebastian Werner, after qooxdoo’s gettext-style tooling and an enterprise migration of thousands of hardcoded strings to Lingui. Each round taught the same lesson: a shortcut that feels good on the first screen becomes a migration two years later.</p>
+        <blockquote>
+          <p>“If the model feels boring in the right way, Palamedes is doing its job.”</p>
+          <footer>Sebastian Werner, maintainer, in <a href="https://palamedes.dev/blog/the-third-time-i-built-javascript-i18n-tooling">The third time I built JavaScript i18n tooling</a></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Honest fit ───────────── -->
+  <section class="fit" aria-labelledby="fit-title">
+    <div class="fit__inner">
+      <div class="fit__head">
+        <h2 id="fit-title">When Palamedes is the wrong choice</h2>
+        <p>Better to read it here than to find out three weeks in.</p>
+      </div>
+      <ul class="fit__list">
+        <li><strong>You build with Angular.</strong> There is no adapter.</li>
+        <li><strong>You ship React Native.</strong> There is no adapter. fbtee, Lingui and i18next support it today.</li>
+        <li><strong>You need zero i18n JavaScript in the browser.</strong> Palamedes uses a small runtime wherever translated components run on the client.</li>
+        <li><strong>You want the i18n library to own routing.</strong> next-intl does. Palamedes leaves addresses to your router on purpose.</li>
+        <li><strong>You are looking for a hosted translation service.</strong> Palamedes covers the local workflow. It is not a translation management system and does not machine-translate your text.</li>
+      </ul>
+      <p class="fit__more"><a href="https://palamedes.dev/compare">Honest comparisons with the tools you may be using now</a></p>
+    </div>
+  </section>
+
+  <!-- ───────────── Close ───────────── -->
+  <section class="close" aria-labelledby="close-title">
+    <div class="close__inner">
+      <h2 id="close-title">Write one sentence.<br><em>Watch it speak German.</em></h2>
+      <p class="close__pair" aria-hidden="true"><span>Your trip starts tomorrow.</span><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path d="M2 11C30 4 60 16 92 9l20 1m-9-7 9 7-10 6" vector-effect="non-scaling-stroke"/></svg><span lang="de">Deine Reise beginnt morgen.</span></p>
+      <p class="actions">
+        <a class="btn" href="https://palamedes.dev/frameworks">Find your starting point</a>
+        <a class="btn btn--quiet btn--on-green" href="https://github.com/sebastian-software/palamedes">Browse the source</a>
+      </p>
+      <nav class="starts" aria-label="Starting points">
+        <p class="starts__head">Or begin where your code already is</p>
+        <ul>
+          <li><a href="https://palamedes.dev/frameworks">A frontend or full-stack framework</a></li>
+          <li><a href="https://palamedes.dev/docs/backend-servers">A backend service</a></li>
+          <li><a href="https://palamedes.dev/docs/backend-servers">A Node command-line tool</a></li>
+          <li><a href="https://palamedes.dev/docs/mdx">MDX documentation</a></li>
+          <li><a href="https://palamedes.dev/docs/rust-applications">A Rust application <span class="preview">Preview</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="assets/lockup-on-dark.svg" alt="Palamedes" width="164" height="28" loading="lazy">
+  <p>Open source under MIT or Apache-2.0. Maintained by Sebastian Software GmbH.</p>
+  <p>Part of the <a href="../index.html">Kerameikos product family</a>. The photographs are generated brand images, not documentation.</p>
+</footer>
+
+<script src="draft.js" defer></script>
+</body>
+</html>
