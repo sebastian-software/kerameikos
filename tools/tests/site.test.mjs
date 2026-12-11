@@ -93,7 +93,7 @@ test("the mark pages embed their photographs and link to their full-size files",
   for (const [slug, photos] of Object.entries(captions)) {
     const page = readFileSync(join(OUT, "marks", slug, "index.html"), "utf8")
     assert.match(page, /<h2 id="photography">Photography<\/h2>/, slug)
-    assert.ok(page.includes('class="ks-mark-photos"'), slug)
+    assert.ok(page.includes('class="kr-gallery"'), slug)
     for (const role of Object.keys(photos)) {
       const path = `/marks/${slug}/photos/${role}.webp`
       assert.ok(page.includes(`href="${path}"`), path)

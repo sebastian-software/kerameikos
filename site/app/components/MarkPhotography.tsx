@@ -19,7 +19,7 @@ export function MarkPhotography({ slug, section }: {
   )
   if (!images.length) return null
 
-  const gallery = (
+  return (
     <Gallery className={alternate ? "ks-gallery-mosaic" : undefined}>
       {images.map(([role, caption]) => {
         const path = `/marks/${slug}/photos/${alternate ? "alternatives/" : ""}${role}.webp`
@@ -38,6 +38,4 @@ export function MarkPhotography({ slug, section }: {
       })}
     </Gallery>
   )
-  // tools/tests/site.test.mjs finds the main gallery by this class.
-  return section === "gallery" ? <div className="ks-mark-photos">{gallery}</div> : gallery
 }

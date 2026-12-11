@@ -15,7 +15,8 @@
   color: var(--kr-ink);
   font-size: 1.25rem;
 }
-.ks-home :where(p, figure) {
+/* Without specificity: a block's own margins, such as the hero lede's, win. */
+:where(.ks-home) :where(p, figure) {
   margin: 0;
 }
 .ks-actions {

@@ -507,20 +507,22 @@
 /*
  * Centered (.kr-hero-center): the product's mark on its paper disc, its name, and one line, over
  * the photogravure in --kr-hero-photo, with the mark in --kr-hero-mark. A quiet zone of the
- * photograph's own paper keeps the text readable. The ground and the text take the mark colors,
- * which are the same in both schemes, so the composition looks the same in both, as the
- * photograph does.
+ * photograph's own paper keeps the text readable. Its colors are fixed, the same in both schemes,
+ * as the photograph is: --kr-hero-ground is the ivory the photogravures are printed on
+ * (storybook/design/PHOTO_BRIEFS.md), so any other ground would show a seam at the image's edge.
  *   <header class="kr-hero-center kr-light" style="--kr-hero-photo: url('hero.webp'); --kr-hero-mark: url('mark.svg')">
  *     <span class="kr-hero-mark"></span>
  *     <h1 class="kr-hero-name">Hermogen</h1>
  *     <p class="kr-hero-line">…</p>
  *   </header>
- * Ardo renders a documentation page's title itself. There, kr-hero-doc on a wrapper of the page
- * gives Ardo's content header (title, description, page actions) the same composition.
+ * Ardo renders a documentation page's title itself and does not export its page actions, so a
+ * page cannot render this header in Ardo's place without losing them. Instead kr-hero-doc on a
+ * wrapper of the page gives Ardo's content header (title, description, page actions) the same
+ * composition; the Ardo selectors stand in the same rules so that the two cannot drift apart.
  */
 .kr-hero-center,
 .kr-hero-doc .ardo-content-header {
-  --kr-hero-ground: color-mix(in srgb, var(--kr-mark-paper) 92%, var(--kr-mark-bronze));
+  --kr-hero-ground: #f3f0e7;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -532,8 +534,8 @@
   background:
     radial-gradient(
       ellipse at center,
-      color-mix(in srgb, var(--kr-hero-ground) 95%, transparent) 10%,
-      color-mix(in srgb, var(--kr-hero-ground) 85%, transparent) 35%,
+      #f3f0e7f2 10%,
+      #f3f0e7d9 35%,
       transparent 76%
     ),
     var(--kr-hero-ground) var(--kr-hero-photo, none) center / cover no-repeat;
@@ -548,7 +550,7 @@
   aspect-ratio: 1;
   background:
     var(--kr-hero-mark, none) center / contain no-repeat,
-    radial-gradient(circle closest-side, var(--kr-hero-ground) 97%, transparent 98%);
+    radial-gradient(circle closest-side, #f3f1ea 97%, transparent 98%);
 }
 .kr-hero-name,
 .kr-hero-doc .ardo-content-title {
@@ -563,21 +565,23 @@
 .kr-hero-doc .ardo-content-description {
   max-width: 39ch;
   margin: 0;
-  color: color-mix(in srgb, var(--kr-mark-navy) 85%, var(--kr-mark-paper));
+  color: #364861;
 }
-.kr-hero-center > .kr-hero-actions,
-.kr-hero-doc .ardo-page-actions {
+.kr-hero-center > .kr-hero-actions {
   justify-content: center;
   margin-top: 0;
 }
+.kr-hero-doc .ardo-page-actions {
+  justify-content: center;
+}
 .kr-hero-doc .ardo-page-action {
-  border-color: color-mix(in srgb, color-mix(in srgb, var(--kr-mark-bronze) 70%, var(--kr-mark-navy)) 75%, var(--kr-mark-paper));
-  background: var(--kr-mark-paper);
-  color: var(--kr-mark-navy);
+  border-color: #9c8b73;
+  background: #faf6ed;
+  color: #132d41;
 }
 .kr-hero-doc .ardo-page-action:hover {
-  background: color-mix(in srgb, var(--kr-mark-paper) 85%, var(--kr-mark-bronze));
-  color: var(--kr-mark-navy);
+  background: #eee5d4;
+  color: #132d41;
 }
 @media (max-width: 37.5rem) {
   .kr-hero-center,
@@ -598,6 +602,9 @@
  */
 .kr-photo {
   min-width: 0;
+}
+/* Without specificity, so that the space after a band header (.kr-band-header + *) still holds. */
+:where(.kr-photo) {
   margin: 0;
 }
 .kr-photo-link {
