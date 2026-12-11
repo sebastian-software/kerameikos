@@ -5,6 +5,8 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var still = reduce || (navigator.webdriver && !/[?&]motion\b/.test(location.search)) || /[?&]still\b/.test(location.search);
+  // The thread itself draws with the scroll in CSS alone. In the still state it is drawn completely.
+  if (still) root.classList.add("is-still");
 
   function showOnly(list, match) {
     list.forEach(function (el) {
@@ -83,8 +85,8 @@
     box.hidden = false;
   })();
 
-  // 3 — The journey answers once as you walk down: each curve of the thread draws itself, beads fill
-  // and tags arrive. The observer adds a class a single time per element; what is drawn stays drawn.
+  // 3 — Labels and tags answer once as you walk down: stop labels fill and sentence tags arrive when the
+  // drawing front of the thread reaches them. The observer adds a class a single time per element.
   if (still || !("IntersectionObserver" in window)) return;
 
   root.classList.add("has-thread");
@@ -94,8 +96,8 @@
       entry.target.classList.add("is-reached");
       reach.unobserve(entry.target);
     });
-  }, { rootMargin: "0px 0px -26% 0px" });
-  [].forEach.call(document.querySelectorAll(".bridge, .station, .tagline"), function (el) { reach.observe(el); });
+  }, { rootMargin: "0px 0px -42% 0px" }); // the same line the drawing front of the thread follows
+  [].forEach.call(document.querySelectorAll(".station, .tagline"), function (el) { reach.observe(el); });
 
   // 4 — The measurements move once, when they come into view.
   var race = document.querySelector(".race");

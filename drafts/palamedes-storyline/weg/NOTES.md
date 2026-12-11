@@ -14,7 +14,7 @@ Every part opens with an italic hand-over sentence from the part before.
 **Continuity.** The terracotta thread and the sentence tag as in version 1; the
 thread now runs light over two clay panels and into the green shore. After the
 visitor's screen a thinner dotted path continues with a hollow "?" bead at each
-question (numeral beads = stops, question beads = questions).
+question (docked labels = stops, question beads = questions).
 
 **A form for each kind of information (new)**
 - Duration: large number, to-scale bar race. React Intl is a row like the
@@ -52,9 +52,9 @@ question (numeral beads = stops, question beads = questions).
   on code tablets and sheets stay.
 
 **Interaction and motion** (all content is in the HTML; `draft.js` has no scroll handler)
-- One-shot reveals: an IntersectionObserver adds `.is-reached` once per element.
-  The curve between two stops fades in, beads fill, sentence tags arrive
-  (opacity and transform only). The tall rails of the thread are simply drawn.
+- The thread draws with the scroll (round 5, CSS only, see below). One-shot
+  reveals remain for stop labels and sentence tags: an IntersectionObserver
+  adds `.is-reached` once per element when the drawing front reaches it.
 - Race at stop II runs once in real time when in view (72.55 ms is over at once,
   fbtee takes 7.26 s), with "Run it again". Ruler bars and squares grow in at V.
   All of them animate `transform`, not `clip-path`.
@@ -86,8 +86,8 @@ needs 0.5 s of tasks and 2.3 s of raster. Not measured on a real GPU.
 **Type (round 3, 11 December 2026).** Four roles and nothing else:
 - *Inscription*: Cinzel Hellenic (local woff2, one weight), always capitals
   (`text-transform: uppercase`, tracking 0.045em on headlines, 0.09em on stop
-  names). Only the h1, the closing headline, the six stop names, the numerals
-  on the beads, the large measurement numerals and the five shelf keys.
+  names). Only the h1, the closing headline, the six stop labels (numeral and
+  name), the large measurement numerals and the five shelf keys.
 - *Voice*: Elena regular and italic, loaded from
   `assets.sebastian-software.com/fonts/Elena/` (two files of 43 KB each for
   Latin text, `font-display: swap`, preconnect, metric-matched "Elena
@@ -218,3 +218,56 @@ labels inside the parts keep at least 11 px of slack at 390 px (numbers only
 there; percent appears from 960 px). Contrast of the new labels is in the
 report. Not verified: the five shares themselves (taken as given), other
 browsers.
+
+**Round 5 (header and first half), 11 December 2026**
+- *Header.* A stone lintel across the window with two incised rules along its
+  lower edge. The detailed emblem (`mark-on-dark.svg` with its paper disc,
+  copied as `assets/mark-disc.svg`) hangs over that edge as a seal: 137 px at
+  1400 (hanging 68 px into the opening), 112 px from 960 to 1180, 75–85 px on
+  phones. Beside it the wordmark alone (`assets/wordmark.svg`, cut from the
+  lockup), 23 px cap height. Navigation: three quiet anchors and GitHub with an
+  external arrow; the header button is gone (the opening has the primary
+  action). The opening text starts lower so the seal clears the eyebrow.
+  Footer: the emblem again at 130–207 px beside the wordmark on dark.
+- *First tablet.* Cause of the cut-off: the tablet was drawn without a right
+  frame so it could bleed off the window, but it ends at the 1400 px container.
+  Above 1400 px it stopped 20–130 px before the window edge with an open side.
+  Separately, from 960 to 1100 px its longest code line was cut by 35–103 px,
+  and the diff sheet at stop III by 10 px up to 1180 px. Now: whole frame,
+  2 cqw inside the container; the `<Plural>` props stand on their own lines
+  (longest line 56 characters); diff sheet 18.6rem wide in the tight range.
+  `pal/shots/r5/tablets.mjs` reports every tablet and sheet clean at twelve
+  widths from 960 to 1920.
+- *Thread.* Every run follows a view timeline of its own section
+  (`view-timeline: --thread`, inset 0% 42%, range `entry-crossing`), so the
+  drawing front stays at 58 % of the window height. Straight runs are real
+  elements now (`<span class="rail"><i></i></span>`, 15 of them): a clipping
+  box whose line is pulled down into it (`translateY(-100% → 0)`). Curves: a
+  clipping window slides down (`translateY(-100% → 0)`) while the SVG inside
+  moves up by the same amount, so the curve stands still. Only `transform`
+  animates. The first run below the slip is always drawn. Static thread: no
+  scroll-timeline support, `prefers-reduced-motion`, print, and the still
+  state (`html.is-still`, set by draft.js for automated browsers and `?still`).
+  Without JavaScript the thread still draws; labels and tags are then static.
+- *Stop labels.* Bead and loose word became one tag docked on the thread:
+  numeral cell centred on the line, hairline, name, both in Cinzel capitals.
+  Clay on stone, ivory with green type on the green ground; hollow until the
+  front reaches it. No stop label sits on a clay panel.
+- Also fixed: the hand-over sentence on phones was squeezed to 37 cqw since
+  round 3 (`max-width` now reset below 960 px).
+- Checked (`pal/shots/r5/`): no overflow 360–1920, no console errors, heading
+  table without violations, slip and card heights constant, keyboard,
+  reduced motion and no-JS as before; seal clear of eyebrow, h1, photo and
+  navigation at eight widths (`states.mjs`).
+- Measured: Chrome's trace reports all 21 thread animations with
+  `compositeFailed = 0`. Wheel scrolling, no throttle, 4.8 s: no script, no
+  layout and no extra paint from the thread (59 paints against 62 without
+  it), but 181 style updates against 40 (10 ms against 4 ms in total), because
+  Chrome re-evaluates scroll-linked animations whenever the main thread
+  produces a frame. Standard measurement (4× throttle, 12 s scripted scroll,
+  three runs each): tasks 2.18–2.42 s (before 1.95–2.17), style recalc
+  194–235 ms (before 176–189), raster 3.0–3.2 s (before 3.5–3.9), no frame
+  over 50 ms.
+- Not verified: Safari and Firefox (Firefox should get the static thread), a
+  real GPU, a classic 15 px scrollbar (headless Chromium did not render one;
+  the tablet no longer depends on the window width), screen readers.

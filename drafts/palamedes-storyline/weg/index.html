@@ -15,16 +15,18 @@
 <a class="skip" href="#main">Skip to the story</a>
 
 <header class="top">
-  <a class="top__brand" href="#main" aria-label="Palamedes, start of page">
-    <img decoding="async" src="assets/lockup.svg" alt="Palamedes" width="188" height="32">
-  </a>
-  <nav class="top__nav" aria-label="Main">
-    <a href="#written">The journey</a>
-    <a href="#read">Where it runs</a>
-    <a href="#elsewhere">Your questions</a>
-    <a href="https://github.com/sebastian-software/palamedes">GitHub</a>
-    <a class="top__cta" href="https://palamedes.dev/frameworks">Find your starting point</a>
-  </nav>
+  <div class="top__inner">
+    <a class="top__brand" href="#main" aria-label="Palamedes, start of page">
+      <img class="top__seal" src="assets/mark-disc.svg" alt="" width="240" height="240" decoding="async">
+      <img class="top__word" src="assets/wordmark.svg" alt="Palamedes" width="1065" height="111" decoding="async">
+    </a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#written">The journey</a>
+      <a href="#read">Where it runs</a>
+      <a href="#elsewhere">Your questions</a>
+      <a class="top__out" href="https://github.com/sebastian-software/palamedes" rel="noopener">GitHub<span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
@@ -64,15 +66,17 @@
   <div class="journey">
 
     <div class="bridge" data-to="l">
-      <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60,0 C60,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg>
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M60,0 C60,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg></span>
       <span class="cranes cranes--left" style="left:70%;top:10%" aria-hidden="true"><img src="assets/crane-1-blue.png" alt="" width="220" height="176" loading="lazy" decoding="async"><img src="assets/crane-2-blue.png" alt="" width="220" height="157" loading="lazy" decoding="async"><img src="assets/crane-3-blue.png" alt="" width="220" height="120" loading="lazy" decoding="async" class="flip"></span>
       <p class="bridge__say">This page follows that one sentence, from your editor to a visitor who reads it in German. Six stops.</p>
     </div>
 
     <!-- I — Written -->
     <section class="station" id="written" aria-labelledby="written-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
       <div class="station__text">
-        <p class="stop"><span class="bead" aria-hidden="true">I</span><span class="stop__name"><span class="sr">Stop 1: </span>Written</span></p>
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">I</span><span class="stop__name"><span class="sr">Stop 1: </span>Written</span></span></p>
         <h2 id="written-title">It starts as a sentence, not&nbsp;a&nbsp;key.</h2>
         <p>Wrap the text people will see in <code>&lt;Trans&gt;</code> and counts in <code>&lt;Plural&gt;</code>. The component reads like the interface you are building, so whoever reviews the pull request can check the wording right there.</p>
         <p><code>&lt;Trans&gt;</code> is a <button type="button" class="term" popovertarget="term-macro">macro</button>. It looks like a component, but your build rewrites it. Into what, you will see at stop four.</p>
@@ -89,7 +93,13 @@
   <i>return</i> (
     &lt;article&gt;
       &lt;h3&gt;&lt;Trans&gt;<mark>Your trip starts tomorrow.</mark>&lt;/Trans&gt;&lt;/h3&gt;
-      &lt;p&gt;&lt;Plural value={seats} one=<u>"# seat left"</u> other=<u>"# seats left"</u> /&gt;&lt;/p&gt;
+      &lt;p&gt;
+        &lt;Plural
+          value={seats}
+          one=<u>"# seat left"</u>
+          other=<u>"# seats left"</u>
+        /&gt;
+      &lt;/p&gt;
     &lt;/article&gt;
   )
 }</code></pre>
@@ -120,14 +130,16 @@
     </section>
 
     <div class="bridge" data-to="r">
-      <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg>
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg></span>
       <p class="bridge__say">So far the sentence lives in one file. Now it has to leave your editor.</p>
     </div>
 
     <!-- II — Collected -->
     <section class="station rail-r" id="collected" aria-labelledby="collected-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
       <div class="station__text">
-        <p class="stop"><span class="bead" aria-hidden="true">II</span><span class="stop__name"><span class="sr">Stop 2: </span>Collected</span></p>
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">II</span><span class="stop__name"><span class="sr">Stop 2: </span>Collected</span></span></p>
         <h2 id="collected-title">One command finds every sentence.</h2>
         <p>This step is called <button type="button" class="term" popovertarget="term-extraction">extraction</button>. <code>pmds extract</code> reads all your source files in parallel and writes every message into one catalog per language. New sentences appear, deleted ones are marked obsolete, and nobody copies text by hand.</p>
         <p class="cmd"><code><span aria-hidden="true">$ </span>pmds extract</code></p>
@@ -162,6 +174,7 @@ msgstr ""</code></pre>
       </div>
 
       <div class="fired fired--time">
+      <span class="rail" aria-hidden="true"><i></i></span>
         <div class="fired__grid">
           <div class="measure-claim">
             <p class="measure-kind">How long that takes</p>
@@ -191,14 +204,16 @@ msgstr ""</code></pre>
     </section>
 
     <div class="bridge" data-to="l">
-      <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M54,0 C54,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg>
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M54,0 C54,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg></span>
       <p class="bridge__say">The catalog now holds an English sentence with an empty line beneath it. Someone has to translate it.</p>
     </div>
 
     <!-- III — Translated -->
     <section class="station" id="translated" aria-labelledby="translated-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
       <div class="station__text">
-        <p class="stop"><span class="bead" aria-hidden="true">III</span><span class="stop__name"><span class="sr">Stop 3: </span>Translated</span></p>
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">III</span><span class="stop__name"><span class="sr">Stop 3: </span>Translated</span></span></p>
         <h2 id="translated-title">The translator gets the whole sentence, and where it lives.</h2>
         <p>Each language is a plain <button type="button" class="term" popovertarget="term-po"><code>.po</code> file</button> in your repository. That is the gettext format, in use since the 1990s: the original sentence, its translation, and the file it came from.</p>
         <p>Translators fill it in by hand, in a gettext editor, or through the import and export of the translation tool your team already uses. Either way the change comes back as a diff you can read.</p>
@@ -236,15 +251,17 @@ msgstr ""</code></pre>
     </section>
 
     <div class="bridge" data-to="r">
-      <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg>
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg></span>
       <span class="cranes" style="left:24%;top:44%" aria-hidden="true"><img src="assets/crane-1-blue.png" alt="" width="220" height="176" loading="lazy" decoding="async"><img src="assets/crane-2-blue.png" alt="" width="220" height="157" loading="lazy" decoding="async"><img src="assets/crane-3-blue.png" alt="" width="220" height="120" loading="lazy" decoding="async" class="flip"></span>
       <p class="bridge__say">A translated file is not yet something a browser should load. It still has to be read, understood and checked. Once, before anyone visits.</p>
     </div>
 
     <!-- IV — Compiled -->
     <section class="station rail-r station--compiled" id="compiled" aria-labelledby="compiled-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
       <div class="station__text">
-        <p class="stop"><span class="bead" aria-hidden="true">IV</span><span class="stop__name"><span class="sr">Stop 4: </span>Compiled</span></p>
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">IV</span><span class="stop__name"><span class="sr">Stop 4: </span>Compiled</span></span></p>
         <h2 id="compiled-title">Your build turns it into a short ID and a tiny function.</h2>
         <p>A message with a plural is a small language of its own, <button type="button" class="term" popovertarget="term-icu">ICU MessageFormat</button>. Something has to understand it before <span lang="de">“3 Plätze frei”</span> can appear on a screen.</p>
         <p>Palamedes does that work while you build and ships the finished result. That is what <button type="button" class="term" popovertarget="term-compiled">compiled</button> means here: each <code>&lt;Trans&gt;</code> becomes a short ID, each translation becomes ready-to-run JavaScript. The browser gets no message parser.</p>
@@ -293,7 +310,8 @@ msgstr ""</code></pre>
     </section>
 
     <div class="bridge bridge--handover" data-to="l">
-      <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M54,0 C54,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg>
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M54,0 C54,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg></span>
       <figure class="photo photo--handover">
         <img decoding="async" src="assets/uebergabe-1100.jpg" width="1100" height="733" loading="lazy" alt="On a stone stair above the reeds an older man in a linen tunic and blue mantle hands a tied writing tablet down to a boatman; a small boat is moored in the channel behind them.">
       </figure>
@@ -302,8 +320,9 @@ msgstr ""</code></pre>
 
     <!-- V — Shipped -->
     <section class="station station--shipped" id="shipped" aria-labelledby="shipped-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
       <div class="station__text">
-        <p class="stop"><span class="bead" aria-hidden="true">V</span><span class="stop__name"><span class="sr">Stop 5: </span>Shipped</span></p>
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">V</span><span class="stop__name"><span class="sr">Stop 5: </span>Shipped</span></span></p>
         <h2 id="shipped-title">Each screen carries only its own words.</h2>
         <p>A real app holds thousands of messages in many languages. A visitor needs one language, and only the screens they open. So Palamedes ships each screen’s translations together with the code of that screen.</p>
         <ol class="trips" aria-label="An example visit">
@@ -323,6 +342,7 @@ msgstr ""</code></pre>
       </figure>
 
       <div class="fired fired--weight">
+      <span class="rail" aria-hidden="true"><i></i></span>
         <div class="fired__grid">
           <div class="measure-claim measure-claim--size">
             <p class="measure-kind">What the browser has to carry</p>
@@ -378,6 +398,7 @@ msgstr ""</code></pre>
     </section>
 
     <figure class="crossing">
+      <span class="rail" aria-hidden="true"><i></i></span>
       <img decoding="async" src="assets/ueberfahrt-2000.jpg" srcset="assets/ueberfahrt-1100.jpg 1100w, assets/ueberfahrt-2000.jpg 2000w" sizes="100vw" width="2000" height="857" loading="lazy" alt="A boatman poles a small flat boat with a few bales across calm, pale water. Reeds stand on the near bank, and a line of cranes flies above the far shore.">
     </figure>
   </div>
@@ -387,16 +408,20 @@ msgstr ""</code></pre>
     <div class="journey journey--green">
 
       <div class="bridge" data-to="r">
-        <svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6,-22 L6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg>
+      <span class="rail" aria-hidden="true"><i></i></span>
+        <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 -22 100 122" preserveAspectRatio="none"><path d="M6,-22 L6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg></span>
         <span class="cranes" style="left:74%;top:6%" aria-hidden="true"><img src="assets/crane-1-light.png" alt="" width="220" height="176" loading="lazy" decoding="async"><img src="assets/crane-2-light.png" alt="" width="220" height="157" loading="lazy" decoding="async"><img src="assets/crane-4-light.png" alt="" width="220" height="150" loading="lazy" decoding="async"></span>
         <p class="bridge__say">Everything so far happened on your machine and your server. The last stop is somebody else’s screen.</p>
       </div>
 
       <div class="station rail-r station--read">
         <div class="station__text">
-          <p class="stop"><span class="bead" aria-hidden="true">VI</span><span class="stop__name"><span class="sr">Stop 6: </span>Read</span></p>
+          <div class="read__head">
+      <span class="rail" aria-hidden="true"><i></i></span>
+          <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">VI</span><span class="stop__name"><span class="sr">Stop 6: </span>Read</span></span></p>
           <h2 id="read-title">Someone opens the page, and simply reads.</h2>
           <p>The right words are already in the HTML your server sends. They stay the same when the page becomes interactive, and a form that answers a moment later still answers in German.</p>
+          </div>
           <div class="tagline tagline--end">
             <article class="screen" id="visitor" aria-label="The component as a visitor sees it">
               <p class="screen__bar"><span id="visitor-code">de</span> on the visitor’s screen</p>
@@ -848,9 +873,14 @@ msgstr ""</code></pre>
 </main>
 
 <footer class="foot">
-  <img decoding="async" src="assets/lockup-on-dark.svg" alt="Palamedes" width="164" height="28" loading="lazy">
-  <p>Open source under MIT or Apache-2.0. Maintained by Sebastian Software GmbH.</p>
-  <p>Part of the <a href="../index.html">Kerameikos product family</a>. The photographs are generated brand images, not documentation.</p>
+  <div class="foot__inner">
+    <img class="foot__seal" src="assets/mark-disc.svg" alt="The Palamedes emblem: a young man with a laurel wreath looks up at three cranes and writes the first letters on a wax tablet." width="240" height="240" loading="lazy" decoding="async">
+    <div class="foot__text">
+      <img class="foot__word" src="assets/wordmark-on-dark.svg" alt="Palamedes" width="1065" height="111" loading="lazy" decoding="async">
+      <p>Open source under MIT or Apache-2.0. Maintained by Sebastian Software GmbH.</p>
+      <p>Part of the <a href="../index.html">Kerameikos product family</a>. The photographs are generated brand images, not documentation.</p>
+    </div>
+  </div>
 </footer>
 
 <script src="draft.js" defer></script>

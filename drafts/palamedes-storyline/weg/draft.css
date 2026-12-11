@@ -145,17 +145,31 @@ p { text-wrap: pretty; margin: 0 0 1em; }
 .num { font-variant-numeric: tabular-nums lining-nums; }
 
 /* ── Header ───────────────────────────────────────────── */
+/* A stone lintel across the page: two incised rules along its lower edge, the emblem as a seal that
+   hangs over that edge into the opening, the wordmark beside it, a quiet row of links. */
 .top {
-  max-width: 77.7778rem; margin-inline: auto;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6667rem 1.7778rem;
-  padding: 1.2444rem 6% 0.9778rem;
+  position: relative; z-index: 6;
+  background: linear-gradient(rgba(229, 220, 201, 0.72), rgba(229, 220, 201, 0.72)), var(--stone-tex), #e9e1cf;
 }
-.top__brand img { height: 1.7778rem; width: auto; }
-.top__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2667rem 1.4222rem; font-size: var(--step--1); }
-.top__nav a { text-decoration: none; padding-block: 0.2222rem; }
-.top__nav a:hover { text-decoration: underline; }
-.top__nav .top__cta { padding: 0.4444rem 0.8889rem 0.4889rem; background: var(--clay-tex), var(--clay); color: #fff8ef; font-weight: 600; border-radius: 2px; }
-.top__nav .top__cta:hover { background: var(--clay-tex-deep), var(--clay-deep); color: #fff8ef; text-decoration: none; }
+.top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; pointer-events: none;
+  border-block: 1px solid rgba(22, 36, 47, 0.26);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.top__inner {
+  position: relative; max-width: 77.7778rem; min-height: 4.5rem; margin-inline: auto; padding: 0 6%;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.4rem 2rem;
+}
+.top__brand { --seal: 7.6rem; display: flex; align-items: center; min-height: 4.5rem; padding-left: calc(var(--seal) + 1.15rem); }
+.top__seal {
+  position: absolute; z-index: 2; left: 6%; top: 0.7rem; width: var(--seal); height: var(--seal);
+  filter: drop-shadow(0 7px 8px rgba(40, 26, 12, 0.32));
+}
+.top__word { display: block; height: 1.3rem; width: auto; }
+.top__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.9rem; font: 500 var(--step--1)/1.2 var(--sans); }
+.top__nav a { padding: 0.45rem 0 0.35rem; text-decoration: none; border-bottom: 1.5px solid transparent; }
+.top__nav a:hover { color: var(--clay-deep); border-bottom-color: var(--clay-line); }
+.top__out span { margin-left: 0.3em; color: var(--clay-deep); }
 
 /* ── Buttons ──────────────────────────────────────────── */
 .actions { display: flex; flex-wrap: wrap; gap: 0.5333rem 1.2444rem; align-items: center; margin: 1.7778rem 0 0; }
@@ -221,7 +235,14 @@ h1 em { display: block; color: var(--clay); }
 .journey { position: relative; z-index: 2; max-width: 77.7778rem; margin-inline: auto; container-type: inline-size; --gap: 4cqw; }
 
 .bridge { position: relative; height: clamp(10.2222rem, 17cqw, 12.8889rem); }
+/* A straight run of the thread: a clipping box with the line as its child, so the line can be pulled
+   down into it. Curves between two stops: .bridge__draw. */
+.rail { overflow: clip; pointer-events: none; }
+.rail > i { position: absolute; inset: 0; background: var(--rail-img) repeat-y center top; }
+.bridge > .rail { display: none; }
+.bridge__draw { position: absolute; inset: 0; overflow: clip; }
 .bridge__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.arrival .journey > .bridge:first-child .bridge__draw { top: -22%; }  /* this curve starts above its box, on the crossing */
 .bridge__line path { fill: none; stroke: var(--line); stroke-width: 2.2; stroke-linecap: round; }
 .bridge__say {
   position: absolute; bottom: 0.8rem; margin: 0; max-width: 25.7778rem;
@@ -243,25 +264,24 @@ h1 em { display: block; color: var(--clay); }
   row-gap: 2.6667rem; padding: 0.3556rem 0 1.9556rem; --rail: 6%; --rail-cq: 6cqw;
 }
 .station.rail-r { --rail: 54%; --rail-cq: 54cqw; }
-.station::before {
-  content: ""; position: absolute; z-index: 0; left: var(--rail); top: 0; bottom: 0;
-  width: 14px; margin-left: -7px; background: var(--rail-img) repeat-y center top;
-}
+.station > .rail { position: absolute; z-index: 0; left: var(--rail); top: 0; bottom: 0; width: 14px; margin-left: -7px; }
 .station__text { position: relative; z-index: 2; grid-column: 3 / 4; grid-row: 1; }
 .rail-r > .station__text { grid-column: 6 / 7; }
 .station__text > p { max-width: 29.3333rem; }
 .station__text h2 { margin-bottom: 1.1556rem; }
 .station__show { position: relative; z-index: 1; }
 
-.stop { position: relative; display: flex; align-items: center; min-height: 2.5778rem; margin: 0 0 0.8rem; }
-.stop__name { font: 400 var(--step-1)/1.1 var(--display); letter-spacing: 0.09em; text-transform: uppercase; color: var(--clay-deep); padding-top: 0.14em; }
-.bead {
-  position: absolute; left: calc(-1 * var(--gap)); top: 0; transform: translateX(-50%);
-  width: 2.5778rem; height: 2.5778rem; display: grid; place-items: center; border-radius: 50%;
-  background: var(--clay-tex), var(--clay); color: #fff5e8;
-  font: 400 var(--step-0)/1 var(--display); letter-spacing: 0.04em; padding-top: 0.12em;
-  box-shadow: 0 0 0 5px var(--stone);
+/* The stop label: one tag docked on the thread, numeral and name together. The thread runs into it
+   from above and leaves below; the numeral sits exactly on the line. */
+.stop { position: relative; display: flex; align-items: center; min-height: 2.6rem; margin: 0 0 0.95rem; }
+.stop__tag {
+  position: relative; left: calc(-1 * var(--gap) - 1.35rem); display: inline-flex; align-items: stretch;
+  border-radius: 0.55rem; background: var(--clay-tex), var(--clay); color: #fff5e8;
+  font: 400 var(--step-0)/1 var(--display); text-transform: uppercase; letter-spacing: 0.1em;
+  box-shadow: 0 9px 14px -10px rgba(40, 26, 12, 0.65);
 }
+.stop__no { display: grid; place-items: center; width: 2.7rem; padding: 0.66rem 0 0.52rem; letter-spacing: 0.05em; border-right: 1.5px solid rgba(255, 245, 232, 0.45); }
+.stop__name { padding: 0.66rem 1.05rem 0.52rem 0.9rem; }
 
 /* The sentence tag: the same object at every stop */
 .tagline { position: relative; margin-top: 1.6889rem; }
@@ -344,8 +364,8 @@ h1 em { display: block; color: var(--clay); }
 .scope sup { font-size: 0.72em; }
 
 /* ── I Written ── */
-.station__show--written { grid-column: 5 / 8; grid-row: 1; margin-left: -2.500cqw; padding: 1.0667rem 0 7.5556rem 0; }
-.station__show--written .wax pre { font-size: clamp(max(0.6222rem, 11px), 0.92cqw, var(--step--2)); border-right-width: 0; border-radius: 3px 0 0 3px; }
+.station__show--written { grid-column: 5 / 8; grid-row: 1; margin: 0 2cqw 0 -2.500cqw; padding: 1.0667rem 0 7.5556rem 0; }
+.station__show--written .wax pre { font-size: clamp(max(0.6222rem, 11px), 0.92cqw, var(--step--2)); }
 .note--margin { position: absolute; right: 6%; bottom: 0; width: 15.5556rem; transform: rotate(2deg); z-index: 3; }
 
 /* ── II Collected ── */
@@ -393,23 +413,21 @@ h1 em { display: block; color: var(--clay); }
 .arrival :focus-visible { outline-color: var(--clay-light); }
 .arrival .bridge__say { color: #f4efe1; }
 .arrival .cranes { opacity: 0.7; }
-.arrival .bead { box-shadow: 0 0 0 5px var(--green-deep); background: var(--green); color: #fbf7ea; }
-.arrival .stop__name { color: var(--green-light); }
+.arrival .stop__tag { background: #f4efe1; color: var(--green-deep); box-shadow: 0 9px 14px -10px rgba(0, 0, 0, 0.7); }
+.arrival .stop__no { border-right-color: rgba(44, 58, 37, 0.4); }
 
 .station--read { padding-bottom: 0; }
-.station--read::before { display: none; }
-.station--read .station__text { clip-path: inset(0 -100vw -200rem -100vw); }
 .station--read h2 { margin-bottom: 1.4222rem; }
-.station--read .station__text > p { font-size: var(--step-0); color: #ece7d6; }
+.station--read .station__text > p, .read__head > p { font-size: var(--step-0); color: #ece7d6; }
+.read__head { position: relative; }
+.read__head > p { max-width: 29.3333rem; }
+.read__head > p:last-child { margin-bottom: 0; }
+.read__head > .rail { position: absolute; left: calc(-1 * var(--gap) - 7px); top: 0; bottom: -3.9112rem; width: 14px; }
 .tagline--end { margin: 1.9556rem 0 1.7778rem; }
 .tagline--end::before { top: 1.9556rem; }
 .tagline--end::after {
   left: calc(-1 * var(--gap) - 8px); top: calc(1.9556rem - 8px); width: 16px; height: 16px;
   background: var(--green-deep); border: 2.4px solid var(--line);
-}
-.tagline--end .screen::before {
-  content: ""; position: absolute; left: calc(-1 * var(--gap) - 7px); bottom: calc(100% - 1.9556rem); width: 14px; height: 177.7778rem;
-  background: var(--rail-img) repeat-y center bottom;
 }
 .screen {
   position: relative; width: min(20.4444rem, 100%); padding: 0.7556rem 1.1111rem 1.0222rem;
@@ -472,8 +490,10 @@ h1 em { display: block; color: var(--clay); }
 .starts li { padding: 0.2489rem 0; font-size: var(--step-0); }
 
 /* ── Footer ─────────────────────────────────────────────── */
-.foot { background: var(--green-darker); color: #d9d6c6; padding: 2.2222rem 6% 2.6667rem; font-size: var(--step--1); }
-.foot img { height: 1.5556rem; width: auto; margin-bottom: 0.9778rem; }
+.foot { background: var(--green-darker); color: #d9d6c6; padding: 3rem 6% 3.2rem; font-size: var(--step--1); }
+.foot__inner { max-width: 68.4rem; margin-inline: auto; display: flex; align-items: center; gap: clamp(1.4rem, 4vw, 3rem); }
+.foot__seal { flex: none; width: clamp(7.6rem, 15vw, 11.5rem); height: auto; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.5)); }
+.foot__word { display: block; height: 1.45rem; width: auto; margin-bottom: 1.1rem; }
 .foot p { margin: 0 0 0.2667rem; max-width: 39.1111rem; }
 .foot a:hover { color: var(--clay-light); }
 .foot :focus-visible { outline-color: var(--clay-light); }
@@ -519,10 +539,8 @@ h1 em { display: block; color: var(--clay); }
   color: #f8f2e4; --line: #f3b793; --small: #fbece0;
   box-shadow: inset 0 14px 18px -16px rgba(40, 12, 4, 0.55), inset 0 -14px 18px -16px rgba(40, 12, 4, 0.45);
 }
-.fired::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: calc((100vw - 100cqw) / 2 + var(--rail-cq)); width: 14px; margin-left: -7px;
-  background: var(--rail-img-light) repeat-y center top;
-}
+.fired > .rail { position: absolute; top: 0; bottom: 0; left: calc((100vw - 100cqw) / 2 + var(--rail-cq)); width: 14px; margin-left: -7px; }
+.fired > .rail > i { background-image: var(--rail-img-light); }
 .fired--time { grid-row: 3; margin-top: 1.3333rem; }
 .fired--weight { grid-row: 2; margin-top: 1.3333rem; padding-bottom: calc(clamp(3.1111rem, 7cqw, 5.3333rem) + 3.5556rem); }
 .fired :focus-visible { outline-color: #f7f0e1; }
@@ -659,8 +677,6 @@ h1 em { display: block; color: var(--clay); }
 
 /* ═════════ Narrow screens: the thread becomes the left margin ═════════ */
 @media (max-width: 59.9375em) {
-  .top { padding-inline: var(--edge); }
-  .top__nav { gap: 0.1882rem 1.0353rem; font-size: 0.8753rem; }
 
   .opening { min-height: 0; padding-bottom: 3.2941rem; --photo-h: auto; }
   .opening__text { width: auto; margin: 0; padding: 1.4118rem var(--edge) 0; }
@@ -671,14 +687,16 @@ h1 em { display: block; color: var(--clay); }
 
   .journey { --gap: 2.3529rem; }
   .bridge { height: auto; padding: 2.4471rem var(--edge) 2.6353rem calc(var(--edge) + var(--gap) + 0.1882rem); }
-  .bridge::before, .station::before { left: calc(var(--edge) + 0.1882rem); margin-left: 0; }
-  .bridge::before { content: ""; position: absolute; top: 0; bottom: 0; width: 14px; background: var(--rail-img) repeat-y center top; }
-  .bridge__line { display: none; }
-  .bridge__say, .bridge[data-to] .bridge__say { position: static; left: auto; font-size: 1.1482rem; }
+  .bridge > .rail, .station > .rail { left: calc(var(--edge) + 0.1882rem); margin-left: 0; }
+  .bridge > .rail { display: block; position: absolute; top: 0; bottom: 0; width: 14px; }
+  .bridge__draw { display: none; }
+  .bridge__say, .bridge[data-to] .bridge__say { position: static; left: auto; max-width: none; font-size: 1.1482rem; }
   .cranes { left: auto !important; right: 0.9412rem; top: 0.3765rem !important; width: 6.4rem; }
 
   .station, .station.rail-r { display: block; padding: 0 var(--edge) 2.3529rem calc(var(--edge) + var(--gap) + 0.1882rem); }
-  .bead { width: 2.2588rem; height: 2.2588rem; font-size: 0.8282rem; margin-left: 7px; top: 0.2353rem; }
+  .stop__tag { left: calc(-1 * var(--gap) + 7px - 1.15rem); font-size: var(--step--1); }
+  .stop__no { width: 2.3rem; }
+  .stop__name { padding-inline: 0.75rem 0.9rem; }
   .tagline::before { margin-left: 7px; width: calc(var(--gap) - 7px); }
   .tagline::after { margin-left: 7px; }
   .station__show, .station__more, .checks, .also, .compiled__wide, .wax--after, .photo--tools, .photo--einsatz { margin: 2.2588rem 0 0; padding: 0; }
@@ -696,7 +714,8 @@ h1 em { display: block; color: var(--clay); }
   .trips__do { flex-basis: 100%; }
   .trips__get { text-align: left; }
 
-  .tagline--end::after, .tagline--end .screen::before { margin-left: 7px; }
+  .tagline--end::after { margin-left: 7px; }
+  .read__head > .rail { left: calc(-1 * var(--gap)); }
   .station__show--read { margin: 2.4471rem calc(-1 * var(--edge)) 0 calc(-1 * (var(--edge) + var(--gap) + 0.1882rem)); padding-bottom: 0; }
   .screen--es, .screen--fr { position: relative; right: auto; bottom: auto; width: min(12.7059rem, 58%); margin: -4.6rem var(--edge) 0 auto; }
   .screen--fr { margin: 0.8471rem auto 0 var(--edge); }
@@ -716,14 +735,13 @@ h1 em { display: block; color: var(--clay); }
   .slip__sentence { font-size: var(--step-2); }
   .station__show--written { padding-bottom: 10.2222rem; }
   .note--margin { width: 13.3333rem; }
-  .sheet--diff { width: 17.3333rem; margin-left: -16%; }
+  .sheet--diff { width: 18.6rem; margin-left: -16%; }
   .sheet--diff pre { font-size: var(--step--2); }
   .screen--es { width: 13.3333rem; }
   .screen--fr { width: 12rem; right: 4cqw; }
 }
 
 @media (max-width: 59.9375em) {
-  .top__nav .top__cta { display: none; }
   .also { grid-template-columns: minmax(0, 1fr); gap: 1.6941rem; }
   .checks dl > div { grid-template-columns: minmax(0, 1fr); }
   .station--shipped { padding-bottom: 0 !important; }
@@ -733,7 +751,7 @@ h1 em { display: block; color: var(--clay); }
     padding: 2.8235rem var(--edge) 3.0118rem calc(var(--edge) + var(--gap) + 0.1882rem);
   }
   .fired--weight { padding-bottom: 6.1176rem; }
-  .fired::before { left: calc(var(--edge) + 0.1882rem); margin-left: 0; }
+  .fired > .rail { left: calc(var(--edge) + 0.1882rem); margin-left: 0; }
   .fired__grid { display: block; }
   .fired__grid > * + * { margin-top: 2.4471rem; }
   .hang::before { margin-left: 7px; width: calc(var(--gap) - 7px - 0.5647rem); }
@@ -746,7 +764,7 @@ h1 em { display: block; color: var(--clay); }
   .race-val { font-size: 0.7529rem; }
   .wax--cmd pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
-  .arrival .journey > .bridge:first-child::before { top: -2.6rem; }
+  .arrival .journey > .bridge:first-child > .rail { top: -2.6rem; }
   .matrix { display: block; }
   .matrix table { margin-top: 1.5059rem; border-spacing: 4px; }
   .matrix thead th { font-size: 0.6776rem; padding-inline: 0; text-align: center; }
@@ -864,22 +882,19 @@ h1 em { display: block; color: var(--clay); }
 .race.is-running .race-bar { animation: race-run var(--t, 1s) linear both; }
 @keyframes race-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* The journey answers once: draft.js adds .is-reached a single time per element (no scroll handler).
-   The tall rails are simply there; each curve between two stops fades in once (opacity only, so the
-   compositor does it), beads fill and tags arrive. */
-.has-thread .bridge__line { opacity: 0; transition: opacity 0.7s ease; }
-.has-thread .bridge.is-reached .bridge__line { opacity: 1; }
-.has-thread .bead { transition: background-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease; }
-.has-thread .station:not(.is-reached) .bead { background: var(--stone); color: var(--clay-deep); box-shadow: 0 0 0 5px var(--stone), inset 0 0 0 2.2px var(--clay-line); }
-.has-thread .arrival .station:not(.is-reached) .bead { background: var(--green-deep); color: var(--green-light); box-shadow: 0 0 0 5px var(--green-deep), inset 0 0 0 2.2px var(--green); }
+/* Labels and tags answer once, when the drawing front of the thread reaches them: draft.js adds
+   .is-reached a single time per element (an IntersectionObserver, no scroll handler). */
+.has-thread .stop__tag { transition: background-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease; }
+.has-thread .station:not(.is-reached) .stop__tag { background: var(--stone); color: var(--clay-deep); box-shadow: inset 0 0 0 2.2px var(--clay-line); }
+.has-thread .station:not(.is-reached) .stop__no { border-right-color: var(--clay-line); }
+.has-thread .arrival .station:not(.is-reached) .stop__tag { background: var(--green-deep); color: var(--green-light); box-shadow: inset 0 0 0 2.2px var(--green-light); }
+.has-thread .arrival .station:not(.is-reached) .stop__no { border-right-color: var(--green-light); }
 .has-thread .tagline .tag, .has-thread .tagline--end .screen { transition: opacity 0.5s ease, translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .has-thread .tagline::before { transition: scale 0.4s ease; transform-origin: left center; }
 .has-thread .tagline::after { transition: opacity 0.3s ease; }
 .has-thread .tagline:not(.is-reached) .tag, .has-thread .tagline--end:not(.is-reached) .screen { opacity: 0; translate: -0.9rem 0; }
 .has-thread .tagline:not(.is-reached)::before { scale: 0 1; }
 .has-thread .tagline:not(.is-reached)::after { opacity: 0; }
-.has-thread .tagline--end .screen::before { transition: opacity 0.5s ease; }
-.has-thread .station--read:not(.is-reached) .tagline--end .screen::before { opacity: 0; }
 
 @media (max-width: 59.9375em) {
   .faq { grid-template-columns: minmax(0, 1fr); }
@@ -954,8 +969,6 @@ h1 em { display: block; color: var(--clay); }
   .matrix td a { justify-content: center; min-height: 2.75rem; padding: 0.4rem 0.2rem; }
   .slip__all { padding-right: 0; }
   .slip__pause { position: static; display: block; margin: 0.5rem 0 0 auto; padding: 0.3rem 0 0.3rem 0.6rem; }
-  .top__nav { gap: 0.15rem 0.95rem; font-size: var(--step--1); }
-  .top__nav a[href="#written"] { display: none; } /* the button below the lede does the same job */
   .matrix td a b { font-size: var(--step-0); }
 }
 
@@ -982,10 +995,7 @@ h1 em { display: block; color: var(--clay); }
 .fired--weight { padding-bottom: clamp(3.1111rem, 7cqw, 5.3333rem); }
 .crossing { position: relative; z-index: 1; margin: 0 calc((100cqw - 100vw) / 2); }
 .crossing img { width: 100%; height: clamp(13rem, 36vw, 30rem); object-fit: cover; object-position: 50% 60%; }
-.crossing::before {
-  content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: calc((100vw - 100cqw) / 2 + 6cqw); width: 14px; margin-left: -7px;
-  background: var(--rail-img) repeat-y center top;
-}
+.crossing > .rail { position: absolute; z-index: 1; top: 0; bottom: 0; left: calc((100vw - 100cqw) / 2 + 6cqw); width: 14px; margin-left: -7px; }
 
 /* the second half */
 .ask__band img { object-position: 50% 58%; }
@@ -1021,7 +1031,7 @@ h1 em { display: block; color: var(--clay); }
   .bridge--handover[data-to] .bridge__say { left: auto; bottom: auto; max-width: none; }
   .crossing { margin: 0; }
   .crossing img { height: 54vw; }
-  .crossing::before { left: calc(var(--edge) + 0.1882rem); margin-left: 0; }
+  .crossing > .rail { left: calc(var(--edge) + 0.1882rem); margin-left: 0; }
   .photo--carriers img { aspect-ratio: 16 / 10; object-position: 50% 100%; }
   .ask--machine .ask__body { display: block; }
   .ask--machine .photo--evening { margin: 0 calc(-1 * var(--edge)) 1.8rem 0; transform: none; }
@@ -1041,7 +1051,6 @@ h1, .close h2 { line-height: 1.12; letter-spacing: 0.045em; }
 h1 em, .close h2 em { font-style: normal; }
 .pull b, .matrix__num b, .shelf__key { letter-spacing: 0.01em; }
 .close h2 { font-size: min(var(--step-5), 3.6vw); }
-.arrival .stop__name { color: var(--green-light); }
 
 /* Voice: Elena, regular for headlines and questions, italic for hand-overs and the sentence itself. */
 h2, .q summary, .behind__lead, .ask__lead, .later__lead { font-family: var(--voice); font-weight: 400; font-synthesis: none; }
@@ -1234,7 +1243,6 @@ h3 { font-family: var(--sans); font-weight: 600; }
   .close h2 { font-size: min(var(--step-4), calc((100vw - 2.2222rem) / 14.3)); }  /* each sentence stays on one line */
   .screen--es h3, .screen--fr h3 { font-size: var(--step-0); }
   .bridge__say, .bridge[data-to] .bridge__say, .ask__on { font-size: var(--step-1); }
-  .stop__name { font-size: var(--step-0); }
   .size-why, .sizebar, .size-small { margin-top: 2.2rem !important; }
   .fired--weight .fired__signs { margin-top: 1.1rem; }
   .seg { padding: 0 0.5rem; }
@@ -1256,6 +1264,48 @@ h3 { font-family: var(--sans); font-weight: 600; }
   .shelf__row, .shelf__row--3 { grid-template-columns: minmax(0, 1fr); }
   .shelf__row::after { left: -0.5rem; right: -0.5rem; }
   .quote { margin-top: 2.2rem; }
+}
+
+/* ═════════ Version 5: the lintel and its seal, docked stop labels, a thread that draws with the scroll ═════════ */
+
+@media (min-width: 60em) {
+  .opening__text { padding-top: clamp(5rem, 7.4vw, 6.1rem); }  /* the seal hangs into the opening above the eyebrow */
+}
+@media (min-width: 60em) and (max-width: 73.75em) {
+  .top__brand { --seal: 6.2rem; }
+  .top__nav { gap: 0.2rem 1.4rem; }
+  .opening__text { padding-top: 4.2rem; }
+}
+@media (max-width: 59.9375em) {
+  .top__inner { display: block; min-height: 0; padding: 0.8rem var(--edge) 0.6rem; }
+  .top__brand { --seal: 4.7rem; min-height: 0; padding-left: calc(var(--seal) + 0.85rem); }
+  .top__seal { left: var(--edge); top: 0.55rem; }
+  .top__word { height: 1.05rem; }
+  .top__nav { margin-top: 0.5rem; padding-left: calc(4.7rem + 0.85rem); gap: 0.1rem 1.15rem; }
+  .top__nav a { padding: 0.3rem 0 0.25rem; }
+  .top__nav a[href="#written"] { display: none; }  /* the button below the lede does the same job */
+  .top__out { position: absolute; right: var(--edge); top: 0.42rem; }
+  .opening__text { padding-top: 2.1rem; }
+  .foot__inner { align-items: flex-start; }
+}
+
+/* The thread draws with the scroll. Each run of it follows a view timeline of its own section; the
+   drawing front sits a little below the middle of the window. Only transforms animate, so the
+   compositor does the work. A straight run is pulled down into its clipping box. A curve between two
+   stops stands still while its clipping window slides down over it (the window moves down, the curve
+   inside it moves up by the same amount). Without scroll timelines, with reduced motion, in print and
+   in the still state the whole thread is simply drawn. */
+@keyframes thread-pull { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes thread-hold { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@supports (animation-timeline: view()) and (animation-range: entry-crossing 0% entry-crossing 100%) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html:not(.is-still) :is(.bridge, .station, .fired, .crossing, .read__head) { view-timeline: --thread block; view-timeline-inset: 0% 42%; }
+    html:not(.is-still) .rail > i, html:not(.is-still) .bridge__draw, html:not(.is-still) .bridge__draw > .bridge__line {
+      will-change: transform;
+      animation: thread-pull linear both; animation-timeline: --thread; animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+    html:not(.is-still) .bridge__draw > .bridge__line { animation-name: thread-hold; }
+  }
 }
 
 @media print {
