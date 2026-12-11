@@ -379,3 +379,74 @@ position and writes the parameter with `history.replaceState`.
   thread (recalc 135 ms against 259 ms).
 - Not verified: any real GPU, Safari, Firefox, retina at desktop width, very
   fast flings (the canvas edge could show for a frame), battery cost of Strom.
+
+**Round 8, 11 December 2026** (scripts and screenshots in `pal/shots/r8/`)
+- *Yarn is the thread.* `faden-gl.js` now holds only the yarn shader and runs by
+  default where WebGL has a GPU; `?faden=svg` forces the SVG thread, which also
+  stays the fallback (reduced motion, print, no WebGL, software rendering,
+  still state, lost context). Tusche, Strom and the switcher are gone.
+  Continuity: ribbons are cut only by labels, tags, photographs, tablets,
+  sheets, notes, cards, the plaque, the clay panels and the two green sections;
+  threads inside the green end where the green ends. `__faden.audit()` lists
+  loose ends and what cut the thread. Occluder boxes are measured without the
+  arrival shift of cards.
+- *Header:* a plain stone bar, 100 px at 1400, soft warm shadow instead of a
+  rule, the photograph 16 px below it. Emblem and wordmark on one axis; links to
+  Frameworks, Architecture, Guides, Docs on palamedes.dev, GitHub with its mark,
+  a language menu (English current; Deutsch, Français, Español planned,
+  translations pending, marked not available). Below 1024 px the links move
+  into a menu. Both menus are native `<details>`.
+- *II:* the command tablet is gone; "The CLI in brief" lists four commands with
+  one line beneath each. The race has six rows built alike ("i18next"); "How
+  this was measured" opens one bubble with commands, measured versions, the
+  React Intl and fbtee notes and the remark that newer versions exist.
+- *V:* a ring for the core (3.97 kB in the middle) in five parts, rounded on
+  purpose (two of about a quarter, three of about a sixth), each tied to its
+  words by a line; on phones a list with a dash in the segment's tint. The
+  demo catalog, the hatched rest and the per-part kB are gone.
+- *Hinge:* four numbered moments, no thread of their own.
+- *VII:* the yarn opens into ten strands above a slim rod, each warp looped
+  round it, and closes into one below the cloth. Knots are two crossed
+  stitches with a tip on hover and focus ("Next.js · Cookie ↗"), no lighting
+  of warp or weft. The fifth strategy is a note beside the loose warp ends.
+  The four hem weights are gone: Server Components and "Before it goes live"
+  are two notes beside the gathering; the Vite guide and the Node backend
+  source link sit on the MDX and backend carriers in VIII.
+- *IX:* no boards; two columns (group, then its text or the quote); values and
+  labels are one statement ("31 written decisions"). Portrait larger, linked
+  with the name to the profile. The name note left; *Why Palamedes?* stands
+  above the footer with the relief, from `marks/palamedes/README.md` only; a
+  "?" at the engraved cranes leads there.
+- *XI:* eight paper slips in two rows; the wrong-choice part reads title first,
+  the tag is tied to the thread by a stub.
+- *Questions:* a list in Elena; answers open as bubbles.
+- *Sender band* before the name story and the footer.
+- *Arriving:* photographs (from their side), tablets, sheets, notes, the
+  plaque, the clay tag, cards, carrier tags, the quote and the sender blocks
+  shift in by 18 px with a fade (0.5 s), once, staggered by 50 ms in rows;
+  nothing in the first window moves; without JS, with reduced motion and in
+  print everything stands.
+- *Pseudo-localisation* (+30 %, vowels doubled, `pseudo.mjs`): no overflow and
+  nothing clipped at 1400, 1180, 1024, 390; the header links still fit at
+  1024. Not held, left as is: the h1 takes three lines from 1024 to 1180, the
+  closing headline four lines at 390, the TMS question two lines, "React
+  Router" and "TanStack Start" two lines (product names, not translated).
+- Checked: no overflow, console errors or failed requests at six widths
+  360–1920, CLS 0, heading table without violations, keyboard through bubbles
+  and weave, table semantics intact, reduced motion and no-JS complete.
+- Measured (same run, 4x throttle): SVG thread tasks 3.97 s against 3.92 s for
+  round 7; the yarn only in software (frame median 34 ms), which says nothing
+  about a GPU.
+- Not verified: the yarn on a real GPU, Safari, Firefox, screen readers,
+  contrast of the newest elements by measurement (ring labels, header menu,
+  sender band reuse measured pairs).
+
+### Versions in the measurement dialog (corrected after the build)
+
+The dialog first listed the versions pinned today in the Palamedes repo's
+`benchmarks/e2e-workflow/package.json`. The published timings come from the
+report of 14 August 2026 (`results/latest.json`), which records what was
+actually measured: pmds 1.17.3, `@lingui/cli` 6.6.0, `@formatjs/cli` 6.16.16,
+fbtee 3.0.1, `i18next-cli` 1.69.0, `gtx-cli` 2.16.4. The dialog now shows
+these. The benchmark needs a fresh run with current versions (Palamedes 2,
+fbtee 6) before the page ships.

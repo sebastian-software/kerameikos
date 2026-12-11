@@ -7,6 +7,15 @@
   var still = reduce || (navigator.webdriver && !/[?&]motion\b/.test(location.search)) || /[?&]still\b/.test(location.search);
   // The thread itself draws with the scroll in CSS alone. In the still state it is drawn completely.
   if (still) root.classList.add("is-still");
+  // The two small menus in the header are native <details>; Escape and a click outside close them.
+  (function () {
+    var drops = [].slice.call(document.querySelectorAll(".top__drop"));
+    document.addEventListener("click", function (e) { drops.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; drops.forEach(function (d) { if (d.open) { d.open = false; d.querySelector("summary").focus(); } }); });
+    drops.forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) drops.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+  })();
+  // A link inside a bubble closes the bubble before it jumps.
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest(".bubble a"); if (a) { var b = a.closest(".bubble"); if (b.hidePopover) try { b.hidePopover(); } catch (err) {} } });
 
   function showOnly(list, match) {
     list.forEach(function (el) {
@@ -89,6 +98,26 @@
   // drawing front of the thread reaches them. The observer adds a class a single time per element.
   if (still || !("IntersectionObserver" in window)) return;
 
+  // Things with the character of a card arrive with a small shift, once. Nothing that already stands in
+  // the first window moves. Photographs come from the side they stand on, cards and tablets from below.
+  (function () {
+    var sel = ".photo, .carriers__photo, .weighed__band, .why__relief, .sheet, .wax, .note, .plaque, .nofit__tag, .card, .carrier, .quote, .sender__who > div, .screen--es, .screen--fr";
+    var els = [].filter.call(document.querySelectorAll(sel), function (el) { return !el.closest(".crossing") && !(el.parentNode.closest && el.parentNode.closest(sel)); });
+    var vh = window.innerHeight, vw = root.clientWidth, groups = new Map();
+    var arrive = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (!en.isIntersecting) return; en.target.classList.add("is-in"); arrive.unobserve(en.target); });
+    }, { rootMargin: "0px 0px -7% 0px", threshold: 0.12 });
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.top < vh || r.width === 0) return;
+      var photo = el.matches(".photo, .carriers__photo, .weighed__band, .why__relief");
+      if (photo) { el.style.setProperty("--mx", (r.left + r.width / 2 < vw / 2 ? -18 : 18) + "px"); el.style.setProperty("--my", "0px"); }
+      var g = el.parentNode, n = groups.get(g) || 0; groups.set(g, n + 1);
+      if (el.matches(".card, .carrier, .sender__who > div")) el.style.setProperty("--md", Math.min(300, n * 50) + "ms");
+      el.classList.add("mv"); arrive.observe(el);
+    });
+    root.classList.add("has-motion");
+  })();
+
   root.classList.add("has-thread");
   var reach = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -112,7 +141,7 @@
     race.classList.add("is-armed");
     if (live && again) { live.hidden = false; again.addEventListener("click", run); }
   }
-  var grow = [].slice.call(document.querySelectorAll(".sizebar"));
+  var grow = [].slice.call(document.querySelectorAll(".pie"));
   grow.forEach(function (el) { el.classList.add("is-armed"); });
 
   var seen = new IntersectionObserver(function (entries) {
