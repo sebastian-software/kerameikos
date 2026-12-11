@@ -103,3 +103,71 @@ export interface WorkshopProps extends ComponentPropsWithoutRef<"ul"> {
   texts?: { software?: ReactNode; consulting?: ReactNode }
 }
 export declare function Workshop(props: WorkshopProps): ReactElement
+
+/** The opening band of a page: a Band with the hero's spacing, its first child a HeroHeader. */
+export declare function Hero<E extends ElementType = "section">(props: Polymorphic<E, BandProps>): ReactElement
+
+interface HeroHeaderBase {
+  /** The headline; in the centered composition, the product's name. */
+  title: ReactNode
+  /** The paragraph under the headline; in the centered composition, the one line under the name. */
+  lede?: ReactNode
+  /** Actions in a row under the text, such as two Action links. */
+  actions?: ReactNode
+  /** URL of the photogravure. Without it the hero is text on the page ground. */
+  photo?: string
+  /** The headline's level, 1 by default. */
+  level?: 1 | 2 | 3 | 4 | 5 | 6
+  style?: CSSProperties
+}
+export interface HeroHeaderSideProps extends HeroHeaderBase {
+  /** Text at the left, the photograph fading in at the right edge (wide screens, light scheme). */
+  composition?: "side"
+  kicker?: ReactNode
+  mark?: never
+}
+export interface HeroHeaderCenterProps extends HeroHeaderBase {
+  /** The mark on its paper disc, the name, and one line over the photograph, in both schemes. */
+  composition: "center"
+  /** URL of the product's mark.svg. */
+  mark?: string
+  kicker?: never
+}
+export declare function HeroHeader<E extends ElementType = "div">(
+  props: Polymorphic<E, HeroHeaderSideProps> | Polymorphic<E, HeroHeaderCenterProps>,
+): ReactElement
+
+export interface PhotoProps extends Omit<ComponentPropsWithoutRef<"figure">, "children"> {
+  /** Without it the photo renders nothing. */
+  src?: string
+  /** Empty by default: the caption, or the link's name, says what the photograph shows. */
+  alt?: string
+  /** The intrinsic size, so that the page does not shift while the photograph loads. */
+  width: number
+  height: number
+  caption?: ReactNode
+  /** URL of the full-size file; the image becomes a link to it. */
+  href?: string
+  /** Names the link; by default the caption followed by "View full image". */
+  label?: string
+  /** Spans the full width of a gallery. */
+  wide?: boolean
+  loading?: "lazy" | "eager"
+}
+/** Renders nothing without `src`. */
+export declare function Photo(props: PhotoProps): ReactElement | null
+
+export declare function Gallery<E extends ElementType = "div">(props: Polymorphic<E>): ReactElement
+
+export declare function Split<E extends ElementType = "div">(props: Polymorphic<E>): ReactElement
+
+export interface LedgerItem {
+  title: ReactNode
+  text: ReactNode
+  /** A stable key; the position by default. */
+  key?: string | number
+}
+export interface LedgerProps extends Omit<ComponentPropsWithoutRef<"ol">, "children"> {
+  items: readonly LedgerItem[]
+}
+export declare function Ledger(props: LedgerProps): ReactElement

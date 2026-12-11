@@ -42,23 +42,6 @@
   margin-bottom: 1.5rem;
 }
 
-/* Hero: the introduction against the potters’ quarter. */
-.ks-hero {
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3rem);
-}
-.ks-hero-intro .kr-display {
-  max-inline-size: 48rem;
-  margin-top: 1.25rem;
-  font-size: var(--kr-text-headline);
-}
-@media (min-width: 75rem) {
-  .ks-hero-intro .kr-display {
-    font-size: 3.375rem;
-  }
-}
-.ks-hero-intro .kr-lede {
-  margin-top: 1.5rem;
-}
 .ks-sizes figcaption {
   margin-top: 1rem;
   color: var(--kr-ink-2);
@@ -68,23 +51,6 @@
 .ks-motif .kr-label {
   margin-right: 0.35rem;
   color: var(--kr-accent);
-}
-@media (min-width: 60rem) {
-  .ks-hero-intro {
-    position: relative;
-    isolation: isolate;
-  }
-  .ks-hero-intro::before {
-    content: "";
-    display: var(--kr-if-light, block);
-    position: absolute;
-    z-index: -1;
-    inset: -2rem 0 -1.5rem;
-    background: url("/homepage/hero-toepferviertel.webp") right center / cover no-repeat;
-    mask-image: radial-gradient(ellipse 66% 51% at 86% 50%, #000 32%, transparent 98%);
-    opacity: 0.86;
-    pointer-events: none;
-  }
 }
 
 /* The frieze: every member at a glance, and the way to its plate. */
@@ -137,61 +103,9 @@
   }
 }
 
-/* The idea: the pottery scene beside the introduction, then the lessons. */
-.ks-idea-intro {
-  display: grid;
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-}
-.ks-idea-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.ks-idea-intro + .ks-ledger {
+/* The idea: the lessons under the introduction. */
+.ks-lessons {
   margin-top: 2.5rem;
-}
-@media (min-width: 54rem) {
-  .ks-idea-intro {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  }
-  .ks-idea-photo {
-    width: min(100%, 34rem);
-    justify-self: end;
-  }
-}
-.ks-ledger {
-  max-width: 64rem;
-  margin-bottom: 0;
-  border-top: var(--kr-rule);
-  padding: 0;
-  list-style: none;
-}
-.ks-ledger li {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 20rem) minmax(0, 1fr);
-  gap: 0.4rem 2rem;
-  align-items: baseline;
-  border-bottom: var(--kr-rule);
-  padding: 1.25rem 0;
-}
-.ks-ledger-number {
-  color: var(--kr-accent);
-  font-size: 0.8125rem;
-}
-.ks-ledger strong {
-  font-weight: 600;
-}
-.ks-ledger li > span:last-child {
-  color: var(--kr-ink-2);
-}
-@media (max-width: 48rem) {
-  .ks-ledger li {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-  }
-  .ks-ledger li > span:last-child {
-    grid-column: 2;
-  }
 }
 
 /* The family: one plate per product, with its files behind a disclosure. */
@@ -598,119 +512,27 @@
   }
 }
 
-/* A mark's own page opens with the mark, at a size where its details count. */
-img[src^="/marks/"][src$="/mark-on-dark.svg"]:not([class]) {
-  width: 16rem;
-  height: 16rem;
-}
-
-/* The mark and live title share the quiet center of the portrait background. */
-.ks-portrait-page .ardo-content-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .6rem;
-  min-height: clamp(19rem, 26vw, 23rem);
-  padding: 1.5rem clamp(1rem, 12%, 7rem);
-  background:
-    radial-gradient(ellipse at center, #f3f0e7f2 10%, #f3f0e7d9 35%, transparent 76%),
-    #f3f0e7 var(--ks-portrait-photo) center / cover no-repeat;
-  color: #0e2a4d;
-  text-align: center;
-}
-.ks-portrait-page .ardo-content-header::before {
-  content: "";
-  width: clamp(5.5rem, 8vw, 7rem);
-  aspect-ratio: 1;
-  background:
-    var(--ks-portrait-mark) center / contain no-repeat,
-    radial-gradient(circle closest-side, #f3f1ea 97%, transparent 98%);
-}
-.ks-portrait-page .ardo-content-title {
-  margin: 0;
-  color: inherit;
-  font: 400 clamp(2rem, 3.6vw, 3.25rem)/1 var(--kr-font-display);
-  letter-spacing: -.035em;
-  text-transform: uppercase;
-}
-.ks-portrait-page .ardo-content-description {
-  max-width: 39ch;
-  margin: 0;
-  color: #364861;
-}
-.ks-portrait-page .ardo-page-actions {
-  justify-content: center;
-}
-.ks-portrait-page .ardo-page-action {
-  background: #faf6ed;
-  border-color: #9c8b73;
-  color: #132d41;
-}
-.ks-portrait-page .ardo-page-action:hover {
-  background: #eee5d4;
-  color: #132d41;
-}
-
-.ks-mark-photos {
-  display: grid;
-  grid-template-columns: minmax(0, 9fr) minmax(0, 8fr);
-  gap: 1.75rem 1.25rem;
-  margin-block: 1.5rem;
-}
-.ardo-content-body .ks-mark-photos figure {
-  min-width: 0;
-  margin: 0;
-}
-.ks-mark-photos figure:first-child,
-.ks-mark-photos .ks-mark-photo-wide {
-  grid-column: 1 / -1;
-}
-.ks-mark-photos a {
-  display: block;
-}
-.ks-mark-photos a:focus-visible {
-  outline: var(--kr-focus-ring);
-  outline-offset: 4px;
-}
-.ardo-content-body .ks-mark-photos img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0;
-}
-.ks-mark-photos figcaption {
-  margin-top: .5rem;
-  color: var(--kr-ink-2);
-  font-size: .9rem;
-}
-.ardo-content-body #more-perspectives {
-  margin-block-start: clamp(4rem, 8vw, 6rem);
-}
-.ks-mark-photos-alternate {
+/* The alternate views of a mark: one across, two halves, then two thirds and one third. */
+.ks-gallery-mosaic {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 2rem 1.25rem;
   margin-block-start: 1.75rem;
 }
-.ks-mark-photos-alternate figure:nth-child(2),
-.ks-mark-photos-alternate figure:nth-child(3) {
+.ks-gallery-mosaic > :nth-child(2),
+.ks-gallery-mosaic > :nth-child(3) {
   grid-column: span 3;
 }
-.ks-mark-photos-alternate figure:nth-child(4) {
+.ks-gallery-mosaic > :nth-child(4) {
   grid-column: span 4;
 }
-.ks-mark-photos-alternate figure:nth-child(5) {
+.ks-gallery-mosaic > :nth-child(5) {
   grid-column: span 2;
 }
-
+.ardo-content-body #more-perspectives {
+  margin-block-start: clamp(4rem, 8vw, 6rem);
+}
 @media (max-width: 37.5rem) {
-  .ks-portrait-page .ardo-content-header {
-    padding-inline: 1rem;
-  }
-  .ks-mark-photos {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ks-mark-photos-alternate figure:nth-child(n) {
+  .ks-gallery-mosaic > :nth-child(n) {
     grid-column: 1 / -1;
   }
 }

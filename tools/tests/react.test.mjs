@@ -33,6 +33,11 @@ test("every class a component renders exists in the stylesheet", () => {
       h(kr.Listing, { code: "x" }),
       h(kr.Scheme, { scheme: "light" }),
       h(kr.Workshop, { software: "s.svg", consulting: "c.svg" }),
+      h(kr.Hero, null, h(kr.HeroHeader, { kicker: "k", title: "t", lede: "l", actions: "a", photo: "p.webp" })),
+      h(kr.HeroHeader, { composition: "center", title: "Naos", lede: "l", actions: "a", mark: "m.svg", photo: "p.webp" }),
+      h(kr.Split, null, h(kr.Photo, { className: "kr-split-media", src: "a.webp", width: 4, height: 3 })),
+      h(kr.Gallery, null, h(kr.Photo, { src: "a.webp", href: "a.webp", caption: "c", wide: true, width: 4, height: 3 })),
+      h(kr.Ledger, { items: [{ title: "t", text: "x" }] }),
     ),
   )
   const used = new Set([...markup.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(" ")))
@@ -90,6 +95,46 @@ test("the workshop keeps both logos on a light ground and takes other texts", ()
   assert.match(markup, /<img class="kr-workshop-logo" src="s\.svg" alt="Sebastian Software"\/>/)
   assert.match(markup, /<span>Beratung<\/span>/)
   assert.match(markup, /software we build and use ourselves/)
+})
+
+test("a hero header takes its heading level and sets its photograph and mark", () => {
+  const side = html(h(kr.HeroHeader, { kicker: "Tereon", title: "What people read", photo: "/hero.webp" }))
+  assert.equal(
+    side,
+    '<div class="kr-hero-header" style="--kr-hero-photo:url(&quot;/hero.webp&quot;)">' +
+      '<p class="kr-eyebrow">Tereon</p><h1 class="kr-display kr-hero-title">What people read</h1></div>',
+  )
+  assert.match(html(h(kr.HeroHeader, { title: "T", level: 3 })), /^<div class="kr-hero-header"><h3 class="kr-display kr-hero-title">T<\/h3><\/div>$/)
+  const center = html(h(kr.HeroHeader, { composition: "center", title: "Naos", lede: "One line", mark: "/m.svg", level: 2 }))
+  assert.match(center, /^<header class="kr-hero-center kr-light" style="--kr-hero-mark:url\(&quot;\/m\.svg&quot;\)">/)
+  assert.match(center, /<span class="kr-hero-mark" aria-hidden="true"><\/span><h2 class="kr-hero-name">Naos<\/h2><p class="kr-hero-line">One line<\/p>/)
+  assert.doesNotMatch(html(h(kr.HeroHeader, { composition: "center", title: "Naos" })), /kr-hero-mark/)
+  assert.equal(
+    html(h(kr.Hero, { as: "div", wrap: false }, "x")),
+    '<div class="kr-band kr-hero">x</div>',
+  )
+})
+
+test("a photo is a figure with its size and caption, and its link is named", () => {
+  const linked = html(h(kr.Photo, { src: "/a.webp", href: "/a.webp", width: 1440, height: 960, caption: "The herald raises the salpinx" }))
+  assert.equal(
+    linked,
+    '<figure class="kr-photo"><a class="kr-photo-link" href="/a.webp" aria-label="The herald raises the salpinx. View full image">' +
+      '<img class="kr-photo-image" src="/a.webp" alt="" width="1440" height="960" loading="lazy" decoding="async"/></a>' +
+      '<figcaption class="kr-photo-caption">The herald raises the salpinx</figcaption></figure>',
+  )
+  assert.match(html(h(kr.Photo, { src: "/a.webp", href: "/a.webp", width: 1, height: 1, caption: "c", label: "Ganzes Bild" })), /aria-label="Ganzes Bild"/)
+  const plain = html(h(kr.Photo, { src: "/a.webp", alt: "A vase painter", width: 1, height: 1, wide: true }))
+  assert.equal(plain, '<figure class="kr-photo kr-photo-wide"><img class="kr-photo-image" src="/a.webp" alt="A vase painter" width="1" height="1" loading="lazy" decoding="async"/></figure>')
+  assert.equal(html(h(kr.Gallery, null, h(kr.Photo, { src: undefined, width: 1, height: 1 }))), '<div class="kr-gallery"></div>')
+})
+
+test("a ledger is an ordered list whose numbers are not read twice", () => {
+  const markup = html(h(kr.Ledger, { items: [{ title: "A figure carries a mark", text: "Not a prop." }, { title: "B", text: "C" }] }))
+  assert.match(markup, /^<ol class="kr-ledger">/)
+  assert.equal(markup.match(/<li class="kr-ledger-item">/g).length, 2)
+  assert.match(markup, /<span class="kr-nums kr-ledger-number" aria-hidden="true">02<\/span><strong class="kr-ledger-title">B<\/strong><span class="kr-ledger-text">C<\/span>/)
+  assert.equal(html(h(kr.Split, { as: "section" }, "x")), '<section class="kr-split">x</section>')
 })
 
 test("the types accept the documented uses and reject wrong ones", () => {

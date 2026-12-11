@@ -1,3 +1,4 @@
+import { Gallery, Photo } from "../../../react/index.js"
 import captions from "../../../marks/photography.json"
 import alternateCaptions from "../../../marks/alternative-photography.json"
 import sizes from "../assets/photo-sizes.json"
@@ -18,25 +19,25 @@ export function MarkPhotography({ slug, section }: {
   )
   if (!images.length) return null
 
-  const classes = {
-    gallery: "ks-mark-photos",
-    history: "ks-mark-photos ks-mark-history",
-    alternates: "ks-mark-photos ks-mark-photos-alternate",
-  }
-  return (
-    <div className={classes[section]}>
+  const gallery = (
+    <Gallery className={alternate ? "ks-gallery-mosaic" : undefined}>
       {images.map(([role, caption]) => {
         const path = `/marks/${slug}/photos/${alternate ? "alternatives/" : ""}${role}.webp`
         const [width, height] = alternate ? alternateSizes[role] : primarySizes[role] ?? primarySizes.default
         return (
-          <figure key={role} className={!alternate && wideRoles.has(role) ? "ks-mark-photo-wide" : undefined}>
-            <a href={path} aria-label={`${caption}. View full image`}>
-              <img src={path} alt="" width={width} height={height} loading="lazy" decoding="async" />
-            </a>
-            <figcaption>{caption}</figcaption>
-          </figure>
+          <Photo
+            key={role}
+            src={path}
+            href={path}
+            width={width}
+            height={height}
+            caption={caption}
+            wide={!alternate && wideRoles.has(role)}
+          />
         )
       })}
-    </div>
+    </Gallery>
   )
+  // tools/tests/site.test.mjs finds the main gallery by this class.
+  return section === "gallery" ? <div className="ks-mark-photos">{gallery}</div> : gallery
 }
