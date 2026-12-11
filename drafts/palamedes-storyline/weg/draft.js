@@ -146,7 +146,7 @@
   // Things with the character of a card arrive with a small shift, once. Nothing that already stands in
   // the first window moves. Photographs come from the side they stand on, cards and tablets from below.
   (function () {
-    var sel = ".photo, .carriers__photo, .weighed__band, .why__relief, .sheet, .wax, .note, .plaque, .nofit__tag, .card, .carrier, .quote, .sender__who > div, .screen--es, .screen--fr";
+    var sel = ".photo, .carriers__photo, .weighed__band, .why__relief, .sheet, .wax, .note, .plaque, .card, .carrier, .quote, .sender__who > div, .screen--es, .screen--fr";
     var els = [].filter.call(document.querySelectorAll(sel), function (el) { return !el.closest(".crossing") && !(el.parentNode.closest && el.parentNode.closest(sel)); });
     var vh = window.innerHeight, vw = root.clientWidth, groups = new Map();
     var arrive = new IntersectionObserver(function (entries) {

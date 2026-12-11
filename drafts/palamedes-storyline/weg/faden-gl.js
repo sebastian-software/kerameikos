@@ -99,7 +99,7 @@
     out.push(pts[pts.length - 1]); return out;
   }
   // What lies above the thread: the thread passes behind these, so the ribbon is cut at their edges.
-  var OCCLUDERS = ".stop__tag, .tag, .photo img, .opening__photo img, .carriers__photo img, .weighed__band img, .wax pre, .sheet, .note, .screen, .slip, .card, .carrier, .plaque, .nofit__tag, .fired";
+  var OCCLUDERS = ".stop__tag, .tag, .photo img, .opening__photo img, .carriers__photo img, .weighed__band img, .wax pre, .sheet, .note, .screen, .slip, .card, .carrier, .plaque, .fired";
   function occluders() {
     var list = [].map.call(document.querySelectorAll(OCCLUDERS), function (el) { return shown(el) ? pageRect(el) : null; }).filter(Boolean);
     // The two green sections end in a wave. Threads outside them are covered where the green is; threads

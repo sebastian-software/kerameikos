@@ -355,7 +355,7 @@ msgstr ""</code></pre>
         <img decoding="async" src="assets/einsatz-2000.jpg" srcset="assets/einsatz-1100.jpg 1100w, assets/einsatz-2000.jpg 2000w" sizes="(min-width: 960px) 48vw, 100vw" width="2000" height="1333" loading="lazy" alt="At a small river dock a man checks a wax tablet on a wooden table while a second man loads bales into a rowing boat.">
       </figure>
 
-      <div class="fired fired--weight">
+      <div class="fired fired--weight" id="weight">
       <span class="rail" aria-hidden="true"><i></i></span>
         <div class="fired__grid">
           <div class="measure-claim measure-claim--size">
@@ -707,41 +707,19 @@ msgstr ""</code></pre>
             <li class="card"><h3 class="card__name"><a href="https://palamedes.dev/compare/tolgee">Tolgee JS SDK</a></h3><p>A framework-independent core with React, Vue, Angular and Svelte bindings. Explicit keys, data configured at runtime.</p></li>
             <li class="card"><h3 class="card__name"><a href="https://palamedes.dev/compare/intlayer">Intlayer</a></h3><p>No extraction step at all, and a wide matrix of adapters.</p></li>
         </ul>
-        <p class="others__measured">Extraction speed was measured for four of these: Lingui, React Intl, fbtee and i18next, with its CLI. The numbers are at <a href="#collected">stop II</a>. The other four were not measured.</p>
       </div>
+      <p class="others__measured">Extraction speed was measured for four of these: Lingui, React Intl, fbtee and i18next, with its CLI. The numbers are at <a href="#collected">stop II</a>. The other four were not measured.</p>
       <div class="moving">
-        <figure class="photo photo--kits">
-          <img decoding="async" src="assets/werkzeuge-anderer-1100.jpg" width="1100" height="733" loading="lazy" alt="Seen from above on pale limestone, four writing kits: a stylus with a wax tablet; a reed pen with an ink pot and papyrus; a brush with a dish of slip and a clay tile; a chisel and mallet with a block of stone.">
-        </figure>
-        <div>
-          <h3 class="also__head">Moving over</h3>
-          <p>Coming from Lingui, a migration guide and the agent skill carry your existing PO translations with you. Catalogs that already use the source text as identity are often reusable after one extraction pass. Setups with explicit IDs need cleanup. From any other stack, plan your own assessment.</p>
-          <p class="signs"><a class="sign" href="https://palamedes.dev/docs/migrate-from-lingui">Migrating from Lingui</a><a class="sign" href="https://palamedes.dev/compare">All comparisons</a></p>
-        </div>
-      </div>
-      <div class="nofit" id="fit">
-        <div class="nofit__text">
-          <p class="nofit__on">And sometimes a comparison ends with: not this one.</p>
-          <h3 class="nofit__q" id="fit-title">When is Palamedes the wrong choice?</h3>
-          <p class="fit__sub">Better to read it here than to find out three weeks in.</p>
-        </div>
-        <div class="nofit__tag">
-          <p class="tag__where">Does not fit when</p>
-        <ul class="fit__list">
-          <li><strong>You build with Angular.</strong> There is no adapter.</li>
-          <li><strong>You ship React Native.</strong> There is no adapter. fbtee, Lingui and i18next support it today.</li>
-          <li><strong>You need zero i18n JavaScript in the browser.</strong> Palamedes uses a small runtime wherever translated components run on the client.</li>
-          <li><strong>You want the i18n library to own routing.</strong> next-intl does. Palamedes leaves addresses to your router on purpose.</li>
-          <li><strong>You are looking for a hosted translation service.</strong> Palamedes covers the local workflow. It is not a translation management system and does not machine-translate your text.</li>
-        </ul>
-        </div>
+        <h3 class="also__head">Moving over</h3>
+        <p>Coming from Lingui, a migration guide and the agent skill carry your existing PO translations with you. Catalogs that already use the source text as identity are often reusable after one extraction pass. Setups with explicit IDs need cleanup. From any other stack, plan your own assessment.</p>
+        <p class="signs"><a class="sign" href="https://palamedes.dev/docs/migrate-from-lingui">Migrating from Lingui</a><a class="sign" href="https://palamedes.dev/compare">All comparisons</a></p>
       </div>
     </section>
 
       <div class="bridge" data-to="l">
         <span class="rail" aria-hidden="true"><i></i></span>
         <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M54,0 C54,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg></span>
-        <p class="bridge__say">If none of those is you, the next question is who does the setup.</p>
+        <p class="bridge__say">If you do move, the next question is who does the setup.</p>
       </div>
 
     <!-- XII — Handed on -->
@@ -786,6 +764,13 @@ msgstr ""</code></pre>
           <li><button type="button" class="askq term" popovertarget="faq-6">Can we migrate from the library we use now?</button></li>
           <li><button type="button" class="askq term" popovertarget="faq-7">Does the CLI phone home?</button></li>
           <li><button type="button" class="askq term" popovertarget="faq-8">Which Node.js version does it need?</button></li>
+        </ul>
+        <h3 class="askqs__no" id="questions-no">And where the answer is no.</h3>
+        <ul class="askqs askqs--no" aria-labelledby="questions-no">
+          <li><button type="button" class="askq term" popovertarget="faq-9">Does it support Angular?</button></li>
+          <li><button type="button" class="askq term" popovertarget="faq-10">Does it support React Native?</button></li>
+          <li><button type="button" class="askq term" popovertarget="faq-11">Does it work without i18n JavaScript in the browser?</button></li>
+          <li><button type="button" class="askq term" popovertarget="faq-12">Does it take over routing?</button></li>
         </ul>
       </div>
     </section>
@@ -852,7 +837,7 @@ msgstr ""</code></pre>
     </div>
     <div class="bubble bubble--faq" id="faq-3" popover role="note" aria-labelledby="faq-3-t">
       <p class="bubble__term" id="faq-3-t">Does it replace a translation management system, or translate with AI?</p>
-      <p>No. It covers the complete local workflow: your source messages and the catalogs in your repository.</p>
+      <p>No. Palamedes is not a hosted translation service: it is not a translation management system and does not machine-translate your text. It covers the complete local workflow: your source messages and the catalogs in your repository.</p>
       <button type="button" class="bubble__close" popovertarget="faq-3" popovertargetaction="hide" autofocus>Close</button>
     </div>
     <div class="bubble bubble--faq" id="faq-4" popover role="note" aria-labelledby="faq-4-t">
@@ -879,6 +864,26 @@ msgstr ""</code></pre>
       <p class="bubble__term" id="faq-8-t">Which Node.js version does it need?</p>
       <p>Node.js 24.3.0 or newer. <a class="sign" href="https://palamedes.dev/docs/platform-support">Platform support</a></p>
       <button type="button" class="bubble__close" popovertarget="faq-8" popovertargetaction="hide" autofocus>Close</button>
+    </div>
+    <div class="bubble bubble--faq" id="faq-9" popover role="note" aria-labelledby="faq-9-t">
+      <p class="bubble__term" id="faq-9-t">Does it support Angular?</p>
+      <p>No. There is no adapter for Angular. <a class="sign sign--back" href="#others">Stop XI, Weighed</a></p>
+      <button type="button" class="bubble__close" popovertarget="faq-9" popovertargetaction="hide" autofocus>Close</button>
+    </div>
+    <div class="bubble bubble--faq" id="faq-10" popover role="note" aria-labelledby="faq-10-t">
+      <p class="bubble__term" id="faq-10-t">Does it support React Native?</p>
+      <p>No. There is no adapter. fbtee, Lingui and i18next support it today. <a class="sign sign--back" href="#others">Stop XI, Weighed</a></p>
+      <button type="button" class="bubble__close" popovertarget="faq-10" popovertargetaction="hide" autofocus>Close</button>
+    </div>
+    <div class="bubble bubble--faq" id="faq-11" popover role="note" aria-labelledby="faq-11-t">
+      <p class="bubble__term" id="faq-11-t">Does it work without i18n JavaScript in the browser?</p>
+      <p>No. Palamedes uses a small runtime wherever translated components run on the client. <a class="sign sign--back" href="#weight">What the 3.97 kB do</a></p>
+      <button type="button" class="bubble__close" popovertarget="faq-11" popovertargetaction="hide" autofocus>Close</button>
+    </div>
+    <div class="bubble bubble--faq" id="faq-12" popover role="note" aria-labelledby="faq-12-t">
+      <p class="bubble__term" id="faq-12-t">Does it take over routing?</p>
+      <p>No. Palamedes leaves addresses to your router on purpose. If you want the i18n library to own routing, next-intl does. <a class="sign sign--back" href="#demos">Stop VII, the weave</a></p>
+      <button type="button" class="bubble__close" popovertarget="faq-12" popovertargetaction="hide" autofocus>Close</button>
     </div>
     <div class="bubble" id="note-cranes" popover role="note" aria-labelledby="note-cranes-t">
       <p class="bubble__term" id="note-cranes-t">Why cranes?</p>

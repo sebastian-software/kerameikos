@@ -500,3 +500,30 @@ length.
   front starts at the note and catches up with the usual line (58 % of the
   window) once scrolling begins. The SVG fallback still shows its first piece
   at load.
+
+### XI ends after the cards; the "no" cases are short questions (round 11)
+
+- The block "Does not fit when" has left stop XI, with its lead-in, its
+  heading "When is Palamedes the wrong choice?", the sentence below it, the
+  clay label and the photograph of the four writing kits. The photograph is
+  not used elsewhere; `assets/werkzeuge-anderer-1100.jpg` stays in the folder.
+- XI now ends with one row under the cards: the note on what was measured on
+  the left of the thread, "Moving over" on the right, both starting on the
+  same line (from 960 px; stacked below). The sentence on the bridge to XII
+  no longer refers to the removed cases: "If you do move, the next question
+  is who does the setup."
+- The cases are questions 9 to 12, a second list under the first eight with
+  the line "And where the answer is no." (an `h3` in the voice face, the
+  list is labelled by it). Each answer starts with "No." and keeps the wording
+  of the old label. The fifth case, the hosted translation service, went into
+  the existing answer on translation management systems instead of a row of
+  its own.
+- New jump target `#weight` on the panel with the 3.97 kB in stop V. The id
+  `fit` is gone; nothing linked to it.
+- Checks: no overflow at 360 to 1920 px, no console errors, heading table
+  without violations, no link target removed, no dangling fragment or id
+  reference. Answers of the new group open beside their question at 1400 px
+  and stay inside the window with the question at the lower edge. At
+  1024 px there is no room beside the list, so they open under or above the
+  question and cover neighbouring questions, as the first eight do.
+  With text 30 % longer the four new questions stay on one line from 1024 px.
