@@ -68,8 +68,8 @@ render as small capitals, so sentence-case wording appears as capitals with
 small capitals, left-aligned, tracking +0.01em, line-height 1.04–1.16. It has no
 italic either, so the coloured second line of the h1 is upright terracotta.
 Sizes: h1 step 6 (67 px at 1400), headlines up to step 5, at most three lines
-at 1400 px. Colours unchanged: fired clay `#86361d` with SVG relief
-(`assets/clay.svg`), cream `#f8f2e4`, clay wash `#f0d9c8`.
+at 1400 px. Colours unchanged: fired clay `#86361d`, cream `#f8f2e4`, clay
+wash `#f0d9c8`. Surfaces are photographed tiles now (see below).
 
 **Checked** (screenshots and scripts in `pal/shots/weg/v2/`)
 - Looked at: 1400 (all slices, twice, plus a last pass), 390 (all slices), 1024
@@ -96,7 +96,9 @@ at 1400 px. Colours unchanged: fired clay `#86361d` with SVG relief
 - Matrix links point at the German variants; the route, subdomain and domain
   demos also exist in en, es and fr.
 - The real-time race takes 7 s to finish; values are readable from the start.
-- Textures are generated (clay) or cut from a photograph (limestone).
+- The green cloth tile is strong; it sits under a 74 % overlay and barely shows.
+- At 960–1180 px the thread still crosses the caption of the catalog tablet.
+- With `traeger` and `anderswo` the first question now has two pictures close together.
 - Link targets come from the repository's route files, not from the live site.
 
 **Sizing model (added after version 2)**
@@ -115,28 +117,46 @@ at 1400 px. Colours unchanged: fired clay `#86361d` with SVG relief
   shadows, the thread and texture tiles stay in px.
 - Not taken over yet: the space scale and the twelve-column page grid of ADR-0017.
 
-**Image wishes** (place · format · what the picture must show)
-1. Stop IV, left of the text, replacing nothing · 3:2 landscape, 1100 px ·
-   close view of hands smoothing or sealing a finished wax tablet: the flat end
-   of the bronze stylus pressing the wax, or the diptych being tied shut with
-   cord. Same scribe, same limestone bench, wetland soft behind. Reads as
-   "made ready before it travels".
-2. Stop VI, left half, replacing `schulterblick` · 16:9 or wider, 2000 px ·
-   over-the-shoulder view of a reader holding the open written diptych, the
-   reader at the far left, the tablet in the left third, the right half calm
-   reeds and water (two cards overlap the lower right corner).
-3. "Does it only live in the browser?", full-bleed band above the question ·
-   panoramic 3:1 (crop of 21:9 works), 2400 px · a second writing place away
-   from the terrace: the wax tablet in use on the deck of the small river boat
-   or on a market table at the dock, terrace and olive tree small in the
-   distance. Subject in the middle third, sky upper third.
-4. "Can my coding agent set this up?", right column under the commands ·
-   3:2 landscape, 1100 px · the young man from `austausch` writing alone at the
-   table while the old scribe, soft in the background, looks on from the wall.
-5. Clay ground of the two measurement panels · square, seamless tile, 1024 px ·
-   fired terracotta slab photographed flat in raking light: fine sandy grain,
-   faint tool marks, no cracks, no objects, even colour near `#8c3a20`.
-6. Page ground · square, seamless tile, 1024 px · pale limestone surface flat
-   from above: small fossil flecks, no seams, no shadows, colour near `#d0c8ba`.
-7. Wax surface for the code tablets (optional) · square, seamless tile, 768 px ·
-   dark brown writing wax, smoothed, with faint scraper strokes, no letters.
+**Photographs and surfaces (Nano Banana series of 11 December 2026)**
+Prepared copies are in `assets/`; originals and prompts are listed in
+`pal/shared2/README.md` and `IMAGE-PROMPTS.md`.
+
+| Picture | Where | Note |
+| --- | --- | --- |
+| `siegeln` | Stop IV, left, bleeding off the edge | the two tablets after the build now lie side by side below it |
+| `uebergabe` | on the bridge between IV and V | the thread passes behind it; `einsatz` stays in stop V |
+| `ueberfahrt` | full-bleed band between the clay panel and the green shore | the thread crosses it in clay; the shore wave overlaps the water |
+| `ankunft` | Stop VI, replaces `schulterblick` | the reader is no longer the scribe; cards overlap the calm right side |
+| `anderswo` | band above "Does it only live in the browser?" | replaces `standort` |
+| `traeger` | in that question, cropped to the row of four carriers | caption names the carriers, no one-to-one mapping to the four places |
+| `ablage` | "And in two years?", small, under the relief | doorway with the modern latch cropped away |
+| `feierabend` | "What does it do on my machine?", right column | |
+| `werkzeuge-anderer` | "We already use something else.", beside the headline | |
+| `lehrling` | "Can my coding agent set this up?" | replaces `chapter` |
+
+Left out: `schulterblick`, `standort`, `chapter` (replaced; files removed).
+
+Surfaces, each a seamless tile under a colour overlay so the token colour and
+the text contrast stay as they were: `kalkstein` (page ground and, tinted, the
+sage and clay-wash sections), `ton` (measurement panels, tags, beads, buttons),
+`wachs` (code tablets and command chips), `gruen` (arrival and close),
+`papyrus` (slip, sheets, notes, bubbles). The two SVG-filter grain layers and
+`clay.svg` are gone. Cranes: three engraved cutouts per group, blue on stone,
+ivory on green; hidden on the green on phones.
+
+Checked for this round (`pal/shots/weg/img/`): screenshots at 1400, 1024 and
+390; no overflow from 360 to 1920; no console errors, no failed requests;
+slip and card heights still constant; keyboard, reduced-motion and no-JS as
+before. Text contrast measured on rendered pixels: lowest 5.1:1 (tag text on
+clay), body text on stone 12.6:1, on green
+8.6:1, on clay 5.8–6.0:1, on wax 11.5:1, on papyrus 6.3–11.7:1. A full scroll
+at 1400 px transfers 28 images, about 2.4 MB (1.9 MB at 390 px). Scroll
+measurement as in the previous round (headless, 4× throttle): main-thread
+tasks 2.1–2.2 s, style recalc about 250 ms, raster 3.5 s, frame median
+15.8 ms; within a few percent of the round before.
+
+**Image wishes** (remaining)
+1. Stop II or III could use `schulterblick`-like proofreading only if a
+   picture is wanted there; none is needed now.
+2. A wider reader picture is no longer needed (`ankunft` serves stop VI).
+3. A photographed wooden frame for the tablets, if the CSS frame should go.
