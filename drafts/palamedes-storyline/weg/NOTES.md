@@ -19,11 +19,21 @@ question (numeral beads = stops, question beads = questions).
 **A form for each kind of information (new)**
 - Duration: large number, to-scale bar race. React Intl is a row like the
   others, with an asterisk button that opens a note (its command only extracts).
-- Size: lead number 4.62 kB (React client) plus one stacked bar to scale:
-  core 3.97, React binding +0.65, rest of the public API +1.21 (hatched,
-  optional), and on a second row the booking demo's catalog, 1.22 kB. A text
-  key below carries every label; the drawn chart is `aria-hidden`. The server
-  memory comparison is gone; one sentence under the four moments remains.
+- Size: lead number 4.62 kB (React client) plus one stacked bar to scale on a
+  0-6 kB axis. The core segment (3.97 kB) is itself divided into five
+  numbered, tinted parts (25, 23, 18, 18, 16 %: formatting values, running
+  compiled messages, the i18n instance, finding the active instance,
+  formatter caches), then React binding +0.65 and the rest of the public API
+  +1.21 (hatched, optional); the booking demo's catalog, 1.22 kB, sits on a
+  second row. One bracket above marks the core, one below the React client.
+  A numbered key ("Inside the core runtime") names each part with its share,
+  "about x kB" and one line of explanation; a compact three-item key covers
+  the rest. The drawn chart is `aria-hidden`, the keys and a hidden caption
+  sentence are the text alternative. Shares are by bundled code before
+  compression (coordinator's analysis of the same build as the report of
+  8 December 2026), so the kB per part are approximate; the small print says
+  so. The server memory comparison is gone; one sentence under the four
+  moments remains.
 - A link: one signpost form (arrow, plain destination) where the question comes
   up; "↑" signposts point back up the page. The header is trimmed to anchors.
 - Side answers in a stop: three short notes under a drawn stroke. CLI checks:
@@ -201,3 +211,10 @@ tasks 2.1–2.2 s, style recalc about 250 ms, raster 3.5 s, frame median
   descendant selectors), screen readers, a real GPU, whether the Elena licence
   covers this domain, the portrait's usage rights, and that the product docs
   still call Vue, Svelte, Nuxt and SvelteKit Preview (`docs/stability.md`).
+
+**Round 4 (size bar only).** Checked with `pal/shots/r4/size.mjs` and the round 3
+scripts: no overflow 360-1920, no console errors, heading table unchanged,
+labels inside the parts keep at least 11 px of slack at 390 px (numbers only
+there; percent appears from 960 px). Contrast of the new labels is in the
+report. Not verified: the five shares themselves (taken as given), other
+browsers.

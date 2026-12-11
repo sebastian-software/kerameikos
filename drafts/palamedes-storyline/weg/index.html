@@ -330,35 +330,48 @@ msgstr ""</code></pre>
             <p>for a React client: core runtime plus React binding, gzipped.</p>
           </div>
           <div class="size-why">
-            <p>Messages are compiled while you build. So the browser gets no message parser, only a small runtime that formats numbers, dates and plurals through the platform’s <code>Intl</code>.</p>
+            <p>Nothing parses a message in the browser. Your build has already done that. What the roughly 4&nbsp;kB of core do instead is run the result: five jobs, drawn below in proportion.</p>
             <p>Solid comes to 4.37 kB and Remix to 4.60 kB. Vue and Svelte use the core alone: 3.97 kB.</p>
           </div>
 
           <figure class="sizebar" aria-labelledby="sizebar-cap">
-            <figcaption class="measure-kind" id="sizebar-cap">What is inside, drawn to scale</figcaption>
+            <figcaption class="measure-kind" id="sizebar-cap">What is inside, drawn to scale<span class="sr">: the core runtime, 3.97 kB, divided into five parts of 25, 23, 18, 18 and 16 percent, then the React binding, the optional rest of the public API and, on a second row, the demo’s catalog. Every part is listed below.</span></figcaption>
             <div class="sizebar__chart" aria-hidden="true">
-              <p class="sizebar__span sizebar__span--client" style="--w:77.02%"><span>React client: 4.62 kB</span></p>
+              <p class="sizebar__span sizebar__span--core" style="--w:66.13%"><span>Core runtime: 3.97 kB</span></p>
               <div class="sizebar__row">
-                <span class="seg seg--core" style="--w:66.13%"><b>Core runtime</b> <i>3.97 kB</i></span>
+                <span class="seg seg--core" style="--w:66.13%">
+                  <span class="part part--1" style="--p:25%"><b>1</b><i>25&nbsp;%</i></span>
+                  <span class="part part--2" style="--p:23%"><b>2</b><i>23&nbsp;%</i></span>
+                  <span class="part part--3" style="--p:18%"><b>3</b><i>18&nbsp;%</i></span>
+                  <span class="part part--4" style="--p:18%"><b>4</b><i>18&nbsp;%</i></span>
+                  <span class="part part--5" style="--p:16%"><b>5</b><i>16&nbsp;%</i></span>
+                </span>
                 <span class="seg seg--react" style="--w:10.89%"><i>+0.65</i></span>
                 <span class="seg seg--rest" style="--w:20.23%"><i>+1.21<em> kB</em></i></span>
               </div>
-              <p class="sizebar__span sizebar__span--all" style="--w:97.25%"><span>With every export: 5.84 kB</span></p>
+              <p class="sizebar__span sizebar__span--client" style="--w:77.02%"><span>React client: 4.62 kB</span></p>
               <div class="sizebar__row sizebar__row--catalog">
                 <span class="seg seg--catalog" style="--w:20.37%"><i>1.22<em> kB</em></i></span>
                 <span class="sizebar__beside">the booking demo’s messages, one language</span>
               </div>
               <p class="sizebar__scale"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 kB</span></p>
             </div>
-            <ol class="sizebar__key">
-              <li><span class="key key--core" aria-hidden="true"></span><p><strong>Core runtime</strong> <span class="num">3.97 kB</span></p><p>Client imports only. The complete string runtime, with number, date and time, and plural formatting.</p></li>
-              <li><span class="key key--react" aria-hidden="true"></span><p><strong>React binding</strong> <span class="num">+0.65 kB</span></p><p>The React entry point with <code>Trans</code>. Together 4.62 kB.</p></li>
-              <li><span class="key key--rest" aria-hidden="true"></span><p><strong>The rest of the public API</strong> <span class="num">+1.21 kB</span></p><p>Only if you import it: registration, server binding, reset, locale switch, standalone formatters. Then 5.84 kB.</p></li>
-              <li><span class="key key--catalog" aria-hidden="true"></span><p><strong>Your messages</strong> <span class="num">1.22 kB</span></p><p>Counted separately. Here the booking demo’s complete English catalog, 38 messages: one demo and one language, not an estimate per message.</p></li>
+            <p class="sizebar__keyhead">Inside the core runtime</p>
+            <ol class="sizebar__key sizebar__key--core">
+              <li><span class="key key--1" aria-hidden="true">1</span><p><strong>Formatting values</strong> <span class="num">25&nbsp;%, about 1.0 kB</span></p><p>Numbers, dates and times through the platform’s <code>Intl</code>, the plural category, and the <code>#</code> in “# seats left”.</p></li>
+              <li><span class="key key--2" aria-hidden="true">2</span><p><strong>Running compiled messages</strong> <span class="num">23&nbsp;%, about 0.9 kB</span></p><p>Runs the functions your build generated and picks the plural or select branch.</p></li>
+              <li><span class="key key--3" aria-hidden="true">3</span><p><strong>The i18n instance</strong> <span class="num">18&nbsp;%, about 0.7 kB</span></p><p>Loads and activates a catalog per language, looks a message up, reports a missing one.</p></li>
+              <li><span class="key key--4" aria-hidden="true">4</span><p><strong>Finding the active instance</strong> <span class="num">18&nbsp;%, about 0.7 kB</span></p><p><code>getI18n()</code>: one shared registry, even across separately bundled chunks, plus client start-up and lazy loading of catalogs.</p></li>
+              <li><span class="key key--5" aria-hidden="true">5</span><p><strong>Formatter caches</strong> <span class="num">16&nbsp;%, about 0.6 kB</span></p><p>Bounded caches, so <code>Intl</code> formatters are built once and reused, not once per render.</p></li>
             </ol>
+            <ul class="sizebar__key sizebar__key--rest">
+              <li><span class="key key--react" aria-hidden="true"></span><p><strong>React binding</strong> <span class="num">+0.65 kB</span> The React entry point with <code>Trans</code>. Together 4.62 kB.</p></li>
+              <li><span class="key key--rest" aria-hidden="true"></span><p><strong>The rest of the public API</strong> <span class="num">+1.21 kB</span> Only if you import it: registration, server binding, reset, locale switch, standalone formatters. Then 5.84 kB.</p></li>
+              <li><span class="key key--catalog" aria-hidden="true"></span><p><strong>Your messages</strong> <span class="num">1.22 kB</span> Counted separately: the booking demo’s complete English catalog, 38 messages. One demo and one language, not an estimate per message.</p></li>
+            </ul>
           </figure>
 
-          <p class="small size-small">Gzip level 9 on a minified ES2022 production build, measured 8 December 2026. The client imports are <code>createI18n</code>, <code>defineCompiledCatalog</code>, <code>getI18n</code>, <code>initializeClientI18n</code> and, for React, <code>Trans</code>. Not included: your framework, the host’s start-up code, your app code and Intl polyfills.</p>
+          <p class="small size-small">Gzip level 9 on a minified ES2022 production build, measured 8 December 2026. The client imports are <code>createI18n</code>, <code>defineCompiledCatalog</code>, <code>getI18n</code>, <code>initializeClientI18n</code> and, for React, <code>Trans</code>. Not included: your framework, the host’s start-up code, your app code and Intl polyfills. The five shares inside the core are by bundled code before compression, so their kB are approximate; they were measured for this page from the same build as that report.</p>
           <p class="signs fired__signs"><a class="sign" href="https://palamedes.dev/proof">Results and methodology</a></p>
         </div>
       </div>
