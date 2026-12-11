@@ -222,3 +222,21 @@
   tie();
   if ("ResizeObserver" in window) new ResizeObserver(tie).observe(box);
 })();
+
+// Hero: the photograph hangs level with the capitals of the headline's first line. The stylesheet
+// assumes a one-line eyebrow; this follows the headline wherever a wrap or a translation puts it.
+(function () {
+  var o = document.querySelector(".opening");
+  var h = o && o.querySelector("h1");
+  var text = o && o.querySelector(".opening__text");
+  if (!h || !text) return;
+  var wide = window.matchMedia("(min-width: 60em)");
+  function hang() {
+    if (!wide.matches) { o.style.removeProperty("--photo-top"); return; }
+    var top = h.getBoundingClientRect().top - o.getBoundingClientRect().top;
+    o.style.setProperty("--photo-top", (top + 0.139 * parseFloat(getComputedStyle(h).fontSize)).toFixed(1) + "px");
+  }
+  hang();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(hang);
+  if ("ResizeObserver" in window) new ResizeObserver(hang).observe(text);
+})();

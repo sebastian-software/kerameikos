@@ -488,3 +488,15 @@ labels grow, so their fixed connector lines ended in the air (about 4 cqw
 short at 1400 px). `draft.js` now extends both lines to the top edge of their
 label and follows it on resize. Without JavaScript the lines keep their fixed
 length.
+
+### Header set free, photo level with the headline, yarn waits for the scroll (round 10)
+
+- The header has no bar and no shadow any more and more air above (Sebastian's
+  own trial in the inspector). The hero photograph hangs level with the top of
+  the capitals in the headline's first line. The stylesheet computes that for
+  a one-line eyebrow; `draft.js` follows the headline when the eyebrow wraps
+  (it does at 1024 px) or a translation runs longer.
+- The yarn no longer hangs under the note when the page loads. Its drawing
+  front starts at the note and catches up with the usual line (58 % of the
+  window) once scrolling begins. The SVG fallback still shows its first piece
+  at load.

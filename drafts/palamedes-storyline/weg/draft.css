@@ -2013,3 +2013,21 @@ html.tips .bubble.is-pinned .bubble__close { display: inline; }
 @media print {
   .slip__pause, .skip { display: none; }
 }
+
+/* ── Header stands free on the page ground: no bar, no shadow, more air above. The photograph hangs
+      level with the first line of the headline (the top of its capitals). ── */
+.top { background: none; box-shadow: none; padding-top: 0.55rem; }
+.top::after { content: none; }
+@media (min-width: 60em) {
+  .top { padding-top: 1.7rem; padding-bottom: 0.45rem; }
+  .opening {
+    --text-top: clamp(1.8rem, 4.2vw, 3.5556rem);
+    --photo-top: calc(var(--text-top) + var(--step--2) * 1.3 + 1.2444rem + 0.139 * min(var(--step-5), 3.6vw));
+    --photo-h: clamp(29rem, 45vw + 4.6rem, 40.2rem);
+  }
+  .opening__text { padding-top: var(--text-top); }
+  .opening__photo { top: var(--photo-top); height: calc(var(--photo-h) - var(--photo-top)); }
+}
+@media (min-width: 60em) and (max-width: 73.75em) {
+  .opening { --photo-h: clamp(31.3rem, 45vw + 4.6rem, 40.2rem); }
+}

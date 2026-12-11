@@ -12,7 +12,7 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var mode = "svg", gl = null, canvas = null, progs = {}, buf = null, runs = [], vertCount = 0;
-  var top = 0, cssH = 0, cssW = 0, dpr = 1, front = 0, minFront = 0, raf = 0, lastT = 0, lastDraw = 0, t0 = performance.now();
+  var top = 0, cssH = 0, cssW = 0, dpr = 1, front = 0, startY = 0, raf = 0, lastT = 0, lastDraw = 0, t0 = performance.now();
   var needsBuild = true, lost = false, soft = false, cuts = {}, ends = [];
 
   // ── shaders ──────────────────────────────────────────────────────────────
@@ -114,7 +114,7 @@
   function build() {
     needsBuild = false;
     var lines = collect(), occ = occluders(), W = WIDTH[mode] || 24;
-    var dropEl = document.querySelector(".opening__drop"); minFront = dropEl ? pageRect(dropEl).b + 4 : 0;
+    var dropEl = document.querySelector(".opening__drop"); startY = dropEl ? pageRect(dropEl).t : 0;
     // arc length that continues along the whole thread: s = y + the extra length the curves have added so far
     lines.sort(function (a, b) { return a.pts[0][1] - b.pts[0][1]; });
     var extra = 0, done = [];
@@ -211,11 +211,14 @@
     if (needsBuild) { place(); build(); }
     var vh = window.innerHeight, y = window.scrollY, dt = Math.min(0.1, (now - lastT) / 1000 || 0.016); lastT = now;
     if (y < top + vh * 0.12 && top > 0 || y + vh > top + cssH - vh * 0.12 && top + cssH < root.scrollHeight) place();
-    var target = Math.max(minFront, y + vh * 0.58), moving = Math.abs(target - front) > 0.4;
+    var target = goal(y, vh), moving = Math.abs(target - front) > 0.4;
     if (moving) front += (target - front) * (1 - Math.exp(-dt * 8.5)); else front = target;   // eases after the scroll
     if (moving || now - lastDraw >= IDLE[mode]) draw(now);
     raf = requestAnimationFrame(frame);
   }
+  // At the top of the page nothing is drawn: the yarn starts at the note once scrolling begins and
+  // catches up with the usual drawing line (58 % of the window) over the first stretch.
+  function goal(y, vh) { return Math.min(y + vh * 0.58, startY - 30 + y * 2.6); }
   function wake() { if (!raf && mode !== "svg" && !lost && gl && !document.hidden) { lastT = performance.now(); raf = requestAnimationFrame(frame); } }
 
   // ── mode switching ───────────────────────────────────────────────────────
@@ -225,7 +228,7 @@
     if (ok) { mode = "garn"; ok = gl && !lost ? true : initGL(); }
     if (!ok) { mode = "svg"; root.classList.remove("faden-gl"); cancelAnimationFrame(raf); raf = 0; if (canvas) canvas.style.display = "none"; return; }
     root.classList.add("faden-gl"); canvas.style.display = "block";
-    needsBuild = true; front = Math.max(front, window.scrollY + window.innerHeight * 0.58); wake();
+    needsBuild = true; front = Math.max(front, goal(window.scrollY, window.innerHeight)); wake();
   }
   var rebuild = 0;
   function relayout() { clearTimeout(rebuild); rebuild = setTimeout(function () { needsBuild = true; wake(); }, 140); }
