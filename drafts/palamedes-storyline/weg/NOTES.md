@@ -450,3 +450,41 @@ actually measured: pmds 1.17.3, `@lingui/cli` 6.6.0, `@formatjs/cli` 6.16.16,
 fbtee 3.0.1, `i18next-cli` 1.69.0, `gtx-cli` 2.16.4. The dialog now shows
 these. The benchmark needs a fresh run with current versions (Palamedes 2,
 fbtee 6) before the page ships.
+
+**Round 9, 11 December 2026** (scripts and screenshots in `pal/shots/r9/`)
+- *End of the page:* close (green) → "Why Palamedes?" on stone with the relief
+  alone → sender band → footer. No second large emblem. The story stands on
+  stone so that the footer reads as a surface of its own.
+- *Footer in two zones:* dark green with a small lockup, one line on what
+  Palamedes is, the family line, and two link columns (Product, Project);
+  below it a closing line on wax brown with copyright, Imprint, Privacy and the
+  build stamp. The stamp reads "Built on December 11, 2026" without a commit:
+  the real build inserts date and commit.
+- *VIII:* each place is an object label, a paper slip (logos, title, text,
+  links; "Preview" as a mark in the slip). From 1180 px they lie around a
+  smaller photograph, slightly turned, each tied to its carrier by a short
+  loose line; below that a staggered pair of rows with numbers on carrier and
+  slip; on phones a stack. The slips cover the thread like other paper.
+- *Bubbles as tooltips:* with the script they open at their trigger on hover
+  (after 120 ms, only where the device hovers), on keyboard focus and on tap;
+  a click pins one; leaving closes after 200 ms, and the way into the bubble
+  does not count as leaving. One at a time, Escape always closes, scrolling
+  more than 24 px closes. Answers of the short questions open beside their
+  question where there is room. Triggers carry `aria-expanded` and
+  `aria-controls`; Tab moves into the bubble and back. Without the script they
+  stay native click popovers. (The one scroll listener only closes an open
+  bubble.)
+- Checked: no overflow at 1400, 1024, 390 (also pseudo-localised), no console
+  errors, footer contrasts 8.5:1 or more on both zones, the yarn ends at the
+  primary button, mouse into a bubble and its link, keyboard, touch emulation.
+  Not confirmed: closing the measurement bubble by a tap outside on the phone
+  (it fills the window there; its Close button and Escape work).
+
+
+### Connectors of the lower object labels in VIII (after round 9)
+
+The MDX and command-line labels sit in the flow and move down when the side
+labels grow, so their fixed connector lines ended in the air (about 4 cqw
+short at 1400 px). `draft.js` now extends both lines to the top edge of their
+label and follows it on resize. Without JavaScript the lines keep their fixed
+length.

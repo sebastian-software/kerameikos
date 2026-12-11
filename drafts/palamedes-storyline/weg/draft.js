@@ -14,8 +14,53 @@
     document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; drops.forEach(function (d) { if (d.open) { d.open = false; d.querySelector("summary").focus(); } }); });
     drops.forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) drops.forEach(function (o) { if (o !== d) o.open = false; }); }); });
   })();
-  // A link inside a bubble closes the bubble before it jumps.
-  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest(".bubble a"); if (a) { var b = a.closest(".bubble"); if (b.hidePopover) try { b.hidePopover(); } catch (err) {} } });
+  // Bubbles sit at their trigger like tooltips: they open on hover (after a moment), on keyboard focus and
+  // on tap; a click pins one until Escape or a click elsewhere. The way from the trigger into the bubble
+  // does not count as leaving, because bubbles hold links. Without this script they stay click popovers.
+  (function () {
+    var triggers = [].slice.call(document.querySelectorAll("button[popovertarget]:not(.bubble__close)"));
+    if (!triggers.length || !HTMLElement.prototype.showPopover) return;
+    var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var open = null, pinned = false, tIn = 0, tOut = 0, lastY = 0, quiet = false;
+    root.classList.add("tips");
+    triggers.forEach(function (t) {
+      var b = document.getElementById(t.getAttribute("popovertarget")); if (!b) return;
+      b.setAttribute("popover", "manual"); t.removeAttribute("popovertarget"); t.setAttribute("aria-controls", b.id); t.setAttribute("aria-expanded", "false");
+      var c = b.querySelector(".bubble__close"); if (c) { c.removeAttribute("autofocus"); c.removeAttribute("popovertarget"); c.addEventListener("click", function () { hide(true); }); }
+      t._b = b;
+      t.addEventListener("click", function (e) { e.preventDefault(); if (open === t && pinned) { hide(true); return; } show(t, true); });
+      t.addEventListener("focus", function () { if (quiet) { quiet = false; return; } if (t.matches(":focus-visible")) show(t, false); });
+      t.addEventListener("blur", function () { later(); });
+      t.addEventListener("keydown", function (e) { if (e.key === "Tab" && !e.shiftKey && open === t) { var f = b.querySelector("a[href], button:not([hidden])"); if (f && f.offsetParent !== null) { e.preventDefault(); f.focus(); } } });
+      if (canHover) { t.addEventListener("pointerenter", function () { clearTimeout(tOut); clearTimeout(tIn); tIn = setTimeout(function () { if (open !== t) show(t, false); }, 120); }); t.addEventListener("pointerleave", function () { clearTimeout(tIn); later(); }); }
+      b.addEventListener("pointerenter", function () { clearTimeout(tOut); });
+      b.addEventListener("pointerleave", function () { later(); });
+      b.addEventListener("focusin", function () { clearTimeout(tOut); });
+      b.addEventListener("focusout", function () { later(); });
+      b.addEventListener("keydown", function (e) { if (e.key !== "Tab") return; var fs = [].filter.call(b.querySelectorAll("a[href], button"), function (x) { return x.offsetParent !== null; }); if ((!e.shiftKey && document.activeElement === fs[fs.length - 1]) || (e.shiftKey && document.activeElement === fs[0])) { e.preventDefault(); t.focus(); } });
+      b.addEventListener("click", function (e) { if (e.target.closest("a")) hide(false); });
+    });
+    function later() { clearTimeout(tOut); tOut = setTimeout(function () { if (!open || pinned) return; var b = open._b; if (b.matches(":hover") || open.matches(":hover") || b.contains(document.activeElement) || (document.activeElement === open && open.matches(":focus-visible"))) return; hide(false); }, 200); }
+    function hide(refocus) { if (!open) return; var t = open, b = t._b; open = null; pinned = false; b.classList.remove("is-pinned"); t.setAttribute("aria-expanded", "false"); try { b.hidePopover(); } catch (e) {} if (refocus && document.activeElement !== t) { quiet = true; t.focus(); } }
+    function show(t, pin) {
+      if (open && open !== t) hide(false);
+      var b = t._b; pinned = pin; b.classList.toggle("is-pinned", pin); open = t; t.setAttribute("aria-expanded", "true");
+      try { if (!b.matches(":popover-open")) b.showPopover(); } catch (e) {}
+      place(t, b); lastY = window.scrollY;
+    }
+    function place(t, b) {
+      var r = t.getBoundingClientRect(), vw = root.clientWidth, vh = window.innerHeight, m = 10, gap = 9;
+      b.style.setProperty("--bh", Math.max(160, vh - 2 * m) + "px");
+      var w = b.offsetWidth, h = b.offsetHeight, x, y;
+      if (t.classList.contains("askq") && r.right + gap + w + m <= vw) { x = r.right + gap + 6; y = Math.min(Math.max(m, r.top - 8), vh - h - m); }           // beside its question
+      else { x = Math.min(Math.max(m, r.left), vw - w - m); y = r.bottom + gap; if (y + h > vh - m) { var above = r.top - gap - h; y = above >= m ? above : Math.max(m, vh - h - m); } }
+      b.style.setProperty("--bx", Math.round(x) + "px"); b.style.setProperty("--by", Math.round(y) + "px");
+    }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) hide(true); });
+    ["pointerdown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function (e) { if (open && !open.contains(e.target) && !open._b.contains(e.target)) hide(false); }, { passive: true }); });
+    window.addEventListener("scroll", function () { if (open && Math.abs(window.scrollY - lastY) > 24) hide(false); }, { passive: true });
+    window.addEventListener("resize", function () { if (open) hide(false); });
+  })();
 
   function showOnly(list, match) {
     list.forEach(function (el) {
@@ -153,4 +198,27 @@
   }, { threshold: 0.45 });
   if (race) seen.observe(race);
   grow.forEach(function (el) { seen.observe(el); });
+})();
+
+// VIII: the two lower object labels sit in the flow and move down when the side labels grow.
+// Their connectors are tied to wherever the labels land, so no line ends in the air.
+(function () {
+  var box = document.querySelector(".carriers");
+  var svg = box && box.querySelector(".carriers__lines");
+  if (!svg) return;
+  var paths = svg.querySelectorAll("path");
+  var cards = box.querySelectorAll(".carrier");
+  var base = Array.prototype.map.call(paths, function (p) { return p.getAttribute("d"); });
+  function tie() {
+    var u = box.clientWidth / 100;
+    if (!u || getComputedStyle(svg).display === "none") return;
+    [1, 2].forEach(function (i) {
+      var m = /^M([\d.]+),([\d.]+)\s*(.*)$/.exec(base[i] || "");
+      if (!m || !cards[i]) return;
+      var top = cards[i].offsetTop / u + 0.6;
+      paths[i].setAttribute("d", top > +m[2] ? "M" + m[1] + "," + top.toFixed(2) + " L" + m[1] + "," + m[2] + " " + m[3] : base[i]);
+    });
+  }
+  tie();
+  if ("ResizeObserver" in window) new ResizeObserver(tie).observe(box);
 })();
