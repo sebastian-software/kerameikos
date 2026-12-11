@@ -1,233 +1,118 @@
 ---
-title: "Style guide"
-description: "Marks, lockups, typeface, palette, and the page style the family's websites share."
+title: "Overview"
+description: "What the family's style guide covers, the principles it decides by, and where each fact lives."
 order: 1
 editLink: false
 lastUpdated: false
 ---
 
-# Design system: the Greek product family
+# The style guide
 
-This is the shared identity of our products with ancient-Greek names: Palamedes, Tereon,
-Stentaro, Terminaro, Gramano, Curano, Agoros, Naos, Hermogen, Talros, and Cassia. It covers what makes them recognizable
-as one family: the marks, the lockups, the typeface for their names, the palette, and the page
-style of their websites. Each product's own content, artwork, and product UI stay with the
-product.
-
-Ground truth is the shipped work: [palamedes.dev](https://palamedes.dev) (its
-[ADR-011](https://github.com/sebastian-software/palamedes/blob/main/adr/011-editorial-visual-brand-system.md)
-and `site/app/ardo-theme.ts`) and the Tereon homepage (`site/app/theme.ts`), which adds the dark
-variant. The front matter copies their tokens; the prose says where each goes. The marks and
-their frame are described in the [README](/guide/frame/).
-
-## Overview
+The products with ancient-Greek names (Palamedes, Tereon, Stentaro, Terminaro, Gramano, Curano,
+Agoros, Naos, Hermogen, Talros, and Cassia) share one identity: the marks, the lockups, the
+typeface for their names, the palette, and the page style of their websites. This guide says
+how to use them. Each chapter in the sidebar owns one part; this page sets the scope, the
+principles, and where each fact lives.
 
 **North star: "Inscription and ledger, opened up."** A page reads like a well-set inscription
 above an editorial page that explains before it proves. Warm paper, navy ink, one bronze
 accent, inscription-scale capitals for names and headlines, readable body text, hairline rules,
-and tabular numbers. Confidence comes from clear explanation and real evidence, not from visual
-loudness.
+tabular numbers, and photographs of the craft in its own time. Confidence comes from clear
+explanation and real evidence, not from visual loudness.
 
-- One palette for marks, pages, and documentation; light first, with a dark "night watch"
-  variant.
-- Cinzel Hellenic for product names and marketing headlines only; the reader's system face for
-  everything that is read.
-- Structure from hairlines and bands, not from boxes and shadows.
-- Bronze is spent deliberately: on the one thing that matters, never as decoration.
+## Scope
 
-## The marks
+The guide covers the family's public websites:
 
-Every product has a mark: a figure from the Greek world doing something that stands for what
-the product does, drawn like a figure on a coin or vase, in navy on paper with bronze accents,
-inside one shared ring. The frame rule, the members, and the reasons behind each mark are in
-the [README](/guide/frame/); each product's page under `marks/<product>/` records its idea and its
-history.
+- each product's home page;
+- each product's documentation, built with [Ardo](https://ardo-docs.dev/);
+- kerameikos.design itself;
+- a product's mark and name where it appears as a guest on another brand's page.
 
-| File                 | Use                                                                                |
-| -------------------- | ---------------------------------------------------------------------------------- |
-| `mark.svg`           | On paper or any light surface, transparent background                              |
-| `mark-on-dark.svg`   | On dark surfaces, with a paper disc under the mark; the motif is never inverted    |
-| `mark-mono.svg`      | Where only one color is possible: embossing, stamps, single-color print            |
-| `mark-small.svg`     | Below 192 pixels: favicons, app icons, avatars; also `-on-dark` and `-mono`        |
-| `lockup.svg`         | Mark and name side by side, on light surfaces                                      |
-| `lockup-on-dark.svg` | Mark and name side by side, on dark surfaces                                       |
-| `icons/`             | `favicon.ico`, `apple-touch-icon.png`, and the manifest icons, from the small mark |
-| `png/`               | The full mark and the lockups as PNG, for tools that do not take SVG               |
+It does not cover each product's own interface, content, or artwork; those stay with the
+product. On another brand's page, only the product's mark and name follow this guide.
 
-Every product has a brand package on the
-[overview page](https://kerameikos.design/): a zip with all of these
-files, the typeface, and a short guide with the HTML for a site's head.
+**Schemes.** Light is the default scheme and dark is a supported scheme: the tokens follow the
+system setting unless the page chooses one. How sections are colored is up to the
+[color](/guide/color/) and [layout](/guide/layout/) chapters. In forced-colors mode a page must stay
+usable, with text, focus, and actions visible in the system's colors; the shipped CSS has no
+rules of its own for it yet and relies on the browser.
 
-**Icons** use the small mark at every file size, because they are seen at icon size: the
-favicon and the manifest icons with the paper disc, since tabs and launchers can be light or
-dark; the touch icon as the small mark on an opaque paper square with room around it, since the
-system rounds its corners.
+**Language.** Copy is written in US English. Layouts must hold text that grows in translation:
+labels, actions, and navigation wrap rather than clip or overflow.
 
-- **Clear space:** at least half the mark's height on every side, free of text and edges.
-- **Which version at which size:** the full mark from 192 pixels up; below that the small
-  version, which keeps the figure and pose with less detail and without the paper ring inside
-  the gold ring. The small version works down to 32 pixels; favicons at 16 pixels use it too.
-- **Minimum size:** 24 pixels for a mark alone, 20 pixels mark height in a lockup, except for
-  favicons.
-- **Never** recolor a mark, put it on a photograph without the paper disc, stretch it, rotate
-  it, add an outline or shadow, or crop the ring.
+**Browsers.** The shipped CSS uses custom properties, `clamp()` and `min()`, grid, logical
+properties, `:where()`, `:focus-visible`, and selector lists inside `:not()`. That sets the
+baseline at Chrome and Edge 88, Firefox 85, and Safari 15.4. `text-wrap: balance` is an
+enhancement; without it, headlines wrap as usual.
 
-## Lockup and product name
+## Registers
 
-The product name is always set in **Cinzel Hellenic**, uppercase, letter-spaced at 0.16 em, at
-regular weight. Cinzel Hellenic is Cinzel with a restrained Greek tint (an A without crossbar,
-among others); it ships here as `CinzelHellenic-Regular.ttf` and `.woff2` under the SIL Open
-Font License (`OFL.txt`).
+The pages fall into three registers. They share palette, type, and rules, and differ in how
+much they spend.
 
-The lockup sets the mark to the left of the name. **The mark in a lockup is always the small
-version** (`mark-small.svg`): beside a name the mark is shown at header or button size, where
-the full mark's detail blurs.
+| Register | Surfaces                                       | Accent                                                          | Density                                                     | Photography                                                           |
+| -------- | ---------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------- |
+| Persuade | Product home pages, the kerameikos.design home | One bronze accent per view: the main action or the kicker       | Full-width bands, display headlines, short ledes, few words | A hero background at the edges; editorial photographs beside the text |
+| Read     | Documentation, this guide                      | Links, focus, and the current item in the sidebar               | Body text at reading measure, inside Ardo's shell           | None so far; specimens, code, and diagrams explain                    |
+| Show     | Mark pages, galleries                          | Bronze stays in the marks; the interface keeps its accent quiet | One subject per view, with room around it                   | A hero background behind the mark; galleries of editorial photographs |
 
-- The name's font size is 0.625 of the mark's height, so the capitals sit centered on the mark.
-- The gap between mark and name is 0.35 of the mark's height.
-- In a web header that is a 2 rem mark, a 1.25 rem name, and a 0.7 rem gap.
-- On dark surfaces the mark uses its paper disc (`mark-small-on-dark.svg`) and the name is set
-  in paper color.
+## Principles
 
-`tools/build-lockups.py` builds both lockups for every product from the small mark and the font, with
-the name converted to outlines. Use these files wherever the font cannot be loaded, such as in
-emails, slides, and documents; on websites, set the name as live text in the font so that it
-stays accessible.
+Each principle gives something up for something else, and each rules out a real choice. The
+page direction for product home pages (chapter colors beyond paper, parchment, and mist, and
+how photography and color chapters combine) is being worked out in drafts and will be recorded
+here once chosen.
 
-A product name inside running text is written normally ("Palamedes"), never in capitals and
-never in the display face.
+1. **The figure carries the brand, so the page stays quiet around it.** One mark and one bronze
+   accent per view. A site links to the family once, in its header. This rules out a row of
+   sibling marks, a second accent color, and a gradient hero.
+2. **Show the work before claiming it.** Real product output and measured numbers beat
+   adjectives and illustration. This rules out "blazingly fast" without a measurement beside it,
+   and a drawing where a screenshot of the product would do.
+3. **Structure comes from rules and proximity, not boxes.** Hairlines mark the structural
+   joins; frames are for examples and genuinely contained tools. A heading stays close to what
+   it explains, and the larger distance marks a change of subject. This rules out cards with
+   shadows around every feature and a heading that floats halfway between two sections.
+4. **Photographs show the craft in its own time and material; they never stand in for product
+   evidence.** A workshop scene can open a chapter, but it does not prove a claim. This rules
+   out a photograph beside a performance claim in place of the measurement, and stock pictures
+   of people at laptops.
 
-## Colors
+## Who owns what
 
-The palette has two bronzes, and the difference matters:
+Each fact has one owner. Link to it rather than copying it.
 
-- **Mark bronze `#bc8a45`** is the bronze of the marks and of large graphic elements. On paper it
-  reaches only 2.9:1 contrast, so it never carries text or thin lines on its own.
-- **Accent bronze `#866026`** is the bronze of interfaces: links, primary actions, focus rings,
-  the kicker above a headline. It holds 5.4:1 on paper and 5.7:1 under white text.
+| What                                       | Owner                                                                                                                             |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Exact values: colors, type scale, measures | The front matter of `DESIGN.md`, generated into `theme/` by `tools/build-theme.py`                                                |
+| Building blocks                            | `tools/components.css` (as `theme/components.css`) and the React components in `react/`                                           |
+| The marks and how they are made            | `marks/`, the [frame rule](/guide/frame/), and the [README](https://github.com/sebastian-software/kerameikos/blob/main/README.md) |
+| Photographs and their generation records   | `marks/<product>/`, `site/app/assets/homepage/`, and `storybook/design/`                                                          |
+| Usage rules and specimens                  | These guide pages                                                                                                                 |
+| The short contract for coding agents       | `DESIGN.md`                                                                                                                       |
 
-| Token                | Light                | Dark                 | Use                                                       |
-| -------------------- | -------------------- | -------------------- | --------------------------------------------------------- |
-| `paper`              | `#faf9f4`            | `#0c1724`            | The ground of every page                                  |
-| `parchment`          | `#f3efe3`            | `#111e2e`            | Alternate bands, sidebars, the footer                     |
-| `mist`               | `#e8edf2`            | `#15263a`            | A cool band for contrast with parchment; tracks of charts |
-| `ink`                | `#0e2a4d`            | `#ece6d6`            | Text and headings (13.7:1 on paper)                       |
-| `ink-2`              | `#3f5471`            | `#bcc4cf`            | Ledes and secondary text (7.3:1)                          |
-| `ink-3`              | `#526176`            | `#a3afbe`            | Captions, labels, metadata (5.5:1 on parchment)           |
-| `hair`, `hair-2`     | `#ddd6c6`, `#e8e2d3` | `#2a3d55`, `#223349` | Rules and borders; they divide, they never box            |
-| `listing`            | `#fdfcf8`            | `#0f1c2b`            | The ground of code listings: printed, not a dark editor   |
-| `accent`, `accent-2` | `#866026`, `#6f4f1e` | `#d2a660`, `#e2bd80` | Interaction and emphasis, and its hover state             |
-| `accent-wash`        | `#f4ecda`            | `#2a2416`            | A selected row, a highlighted line                        |
-| `on-accent`          | `#ffffff`            | `#0c1724`            | Text on a bronze action                                   |
+Ground truth is the shipped work: [palamedes.dev](https://palamedes.dev) (its
+[ADR-011](https://github.com/sebastian-software/palamedes/blob/main/adr/011-editorial-visual-brand-system.md)
+and `site/app/ardo-theme.ts`), the Tereon homepage (`site/app/theme.ts`), which adds the dark
+variant, and kerameikos.design. Where the guide and a shipped site disagree, the difference is
+a finding to settle, not a second rule.
 
-These tokens exist as code in `theme/`: `tokens.css` as `--kr-*` custom properties, `ardo.js` as
-the Ardo theme with the names Ardo uses (`paper` is `bg`, `accent` is `brand`, `listing` is
-`codeBg`), `tailwind.css` as a Tailwind theme, and `tokens.json`. They are generated from this
-file's front matter by `tools/build-theme.py`; change a color here, never there. The type scale
-and the measures of the front matter are tokens in the same way (`--kr-text-headline`,
-`--kr-tracking-wordmark`, `--kr-measure-lede`).
+## Shipped and proposed
 
-A part of a page can stand in the other scheme: `class="kr-dark"` sets a band in the night
-palette on a light page, and `class="kr-light"` keeps a surface light on a dark one, as the
-ground under the company logos must be.
+Chapters label their patterns with one of two words:
 
-Terminal green and amber are reserved for real CLI output. No gradients, no glow, no purple.
+- **Shipped:** in use on kerameikos.design or on a product's site.
+- **Proposed:** documented here, but not yet in use on any of them.
 
-## Typography
+A proposed pattern becomes shipped when a page uses it; until then, treat it as a suggestion
+to try, not a rule to follow.
 
-- **Cinzel Hellenic** for product names, page titles, and section headlines, at weight 400.
-  It is a display face: never for body text, buttons, navigation, or anything below about
-  1.25 rem.
-- **The system UI face** for everything that is read: ledes, body text, navigation, labels.
-- **The system monospace face** for code, numbers in tables and specimens (tabular figures),
-  eyebrows, and file names. The eyebrow above a headline is spaced 0.22 em; small labels such
-  as badges, captions, and table heads are spaced 0.14 em.
-- No third-party font service is contacted; Cinzel Hellenic is self-hosted with
-  `font-display: swap`.
+## Start here
 
-The front matter gives the sizes. Headlines wrap balanced (`text-wrap: balance`); ledes keep a
-measure of 42 rem.
+To build a product's home page:
 
-## Layout
-
-- Pages are built from full-width **bands** that alternate paper, parchment, and mist,
-  separated by one-pixel rules. Content inside a band is centered at a readable measure.
-- **Hairlines, not boxes:** structure comes from rules and a framed grid with one-pixel gaps.
-  Cards with shadows are not part of the style.
-- The documentation framework (Ardo) owns the shell: header, sidebar, outline, gutters,
-  breakpoints, and focus. Products theme it through its public options and do not restyle its
-  internals.
-- A site links to the family once, in its header, rather than listing sibling products.
-- These blocks exist as classes in `theme/components.css` (`kr-band`, `kr-band-header`,
-  `kr-grid`, `kr-rail`, `kr-action`, and the rest) and as React components in `react/`. A
-  product's site uses them instead of writing its own; a block that is missing is added there.
-
-## Shape, elevation, and motion
-
-- Marketing actions are square, bronze, and flat: no radius, no shadow.
-- Elevation is reserved for small badges, such as integration logos, with a fine border and a
-  subtle shadow.
-- Motion is optional and small; under `prefers-reduced-motion` it is off. Scroll reveals and
-  ornamental meanders are not part of the style.
-
-## Imagery
-
-- **Product specimens are the imagery:** real code, real output, real screenshots of the
-  product, produced by the site's own scripts.
-- **The mark is the only illustration of the brand.** Additional artwork must explain content,
-  not fill space. A product may use one licensed icon family consistently (Palamedes uses
-  Streamline Sharp Duo, colored with ink and accent); families are not mixed.
-- Third-party logos identify integrations, keep their own geometry, and are not shown as
-  customers.
-
-## On other brands' pages
-
-Where a product appears on a page that belongs to another brand, such as the Sebastian Software
-website, a partner's site, or a conference page, it is a guest:
-
-- It brings its mark and its name, unchanged: the small mark beside the name or the lockup,
-  never recolored, restyled, or redrawn to match the host.
-- Everything else on the page stays the host's: illustrations, photographs, colors, and type.
-  The host's illustrations may show the product's use in the host's own style; they are not
-  redrawn in the vase style, and the vase style is not used for the host's artwork.
-- The full mark is the product's own showpiece. On a host page it stays small, where it marks
-  the product rather than illustrating the page.
-
-The same holds the other way round: a product's site shows the Sebastian Software and Sebastian
-Consulting logos unchanged, on a light ground, in its footer.
-
-## Voice
-
-Precise, calm, verifiable. Name the reader's situation and the benefit in plain words first,
-then show the work. Every number on a page is backed by a checked-in measurement and shows its
-scope. No "seamless", no "blazingly fast" without a measurement beside it. Copy is written in US
-English.
-
-## Do and don't
-
-### Do
-
-- Use one bronze accent per view, on the thing that matters.
-- Set product names in Cinzel Hellenic capitals, everything read in the system face.
-- Use the mark's dark version with its paper disc on dark surfaces.
-- Show real product output and say where numbers come from.
-- Keep contrast at WCAG AA or better; check every new color pair.
-
-### Don't
-
-- Generic SaaS looks: gradient heroes, glassmorphism, rounded cards with drop shadows,
-  dark mode with glow.
-- The unthemed look of the documentation framework bleeding into the brand surface.
-- Mark bronze for text or thin lines on paper.
-- Cinzel Hellenic for body text, buttons, or long headlines in small sizes.
-- A second palette in a product's stylesheet; new colors become tokens first.
-
-## Accessibility
-
-- Text meets at least 4.5:1, large display text at least 3:1; the token table lists the
-  measured ratios.
-- Focus is always visible, in the accent color.
-- Color is never the only carrier of meaning.
-- Navigation and search are reachable by keyboard.
-- Content reads without JavaScript where prerendering allows, and pages reflow on narrow
-  screens without horizontal scrolling.
+1. Install the package and its imports with [Using the theme](/guide/theme/).
+2. Set the product's mark and name with [Marks and lockups](/guide/marks-and-lockups/).
+3. Build the page with the chapters in the sidebar, from [color](/guide/color/) to
+   accessibility, in their order.

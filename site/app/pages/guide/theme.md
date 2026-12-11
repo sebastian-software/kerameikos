@@ -1,7 +1,7 @@
 ---
 title: "Using the theme"
 description: "Install the package, import tokens, typeface, and building blocks, and set a part of a page in one scheme."
-order: 3
+order: 12
 editLink: false
 lastUpdated: false
 ---
@@ -40,7 +40,7 @@ the page is in, and `kr-only-light` and `kr-only-dark` show an element in one sc
 
 ## Building blocks
 
-Each block of the page style in [`DESIGN.md`](/guide/style-guide/) is one class, colored and sized by the
+Each block of the [page style](/guide/layout/) is one class, colored and sized by the
 tokens only. The [overview page](https://kerameikos.design/) is built from them and shows each
 with its HTML.
 
@@ -84,7 +84,7 @@ The components render the classes and nothing else, so they need the stylesheet.
 JavaScript and run on the server as they are. The classes are unlayered; a site with cascade
 layers places them with `@import "kerameikos/components.css" layer(components)`.
 
-The tokens live in the front matter of [`DESIGN.md`](/guide/style-guide/) and the classes in
+The tokens live in the front matter of [`DESIGN.md`](https://github.com/sebastian-software/kerameikos/blob/main/DESIGN.md) and the classes in
 [`tools/components.css`](https://github.com/sebastian-software/kerameikos/blob/main/tools/components.css). After changing either, run
 `python3 tools/build-theme.py`; CI fails while `theme/` is out of date. `npm ci && npm test`
 runs the checks CI runs. After changing a mark,
