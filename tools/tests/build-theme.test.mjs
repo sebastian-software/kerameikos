@@ -45,7 +45,7 @@ test("light, dark, and both scheme classes declare the same tokens", () => {
 test("the classes and the Tailwind theme use only tokens that exist", () => {
   const known = declared(read("tokens.css"))
   // Set by the page that uses a class, with a default in the class.
-  const local = new Set(["--kr-lockup-mark", "--kr-grid-columns", "--kr-grid-min"])
+  const local = new Set(["--kr-lockup-mark", "--kr-grid-columns", "--kr-grid-min", "--kr-hero-photo", "--kr-hero-mark", "--kr-hero-ground"])
   for (const file of ["components.css", "tailwind.css"]) {
     for (const [, name] of read(file).matchAll(/var\((--kr-[a-z0-9-]+)/g)) {
       assert.ok(known.has(name) || local.has(name), `${file} uses ${name}, which tokens.css does not declare`)

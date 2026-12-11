@@ -160,3 +160,118 @@ export function Workshop({ software, consulting, texts, className, ...rest }) {
     ),
   )
 }
+
+const url = (src) => `url(${JSON.stringify(src)})`
+
+/**
+ * A page's opening band: a Band with the hero's spacing. Its first child is a HeroHeader.
+ * `wrap={false}` leaves the content at full width, for a site with its own content container.
+ */
+export function Hero({ className, ...rest }) {
+  return h(Band, { ...rest, className: cx("kr-hero", className) })
+}
+
+/**
+ * The opening of a page, in one of two compositions. `side` (the default) sets kicker,
+ * headline, lede, and actions at the left, with the photogravure `photo` fading in at the right
+ * edge on wide screens in the light scheme. `center` sets the product's `mark` on its paper
+ * disc, the name (`title`), and one line (`lede`) over the photogravure, the same in both
+ * schemes. `level` is the headline's level, 1 by default; `children` follow the actions.
+ */
+export function HeroHeader({
+  as,
+  composition = "side",
+  kicker,
+  title,
+  lede,
+  actions,
+  photo,
+  mark,
+  level = 1,
+  className,
+  style,
+  children,
+  ...rest
+}) {
+  const custom = { ...style }
+  if (photo !== undefined) custom["--kr-hero-photo"] = url(photo)
+  const row = actions ? h("div", { className: "kr-hero-actions" }, actions) : null
+  if (composition === "center") {
+    if (mark !== undefined) custom["--kr-hero-mark"] = url(mark)
+    return h(
+      as ?? "header",
+      { ...rest, className: cx("kr-hero-center kr-light", className), style: custom },
+      mark !== undefined ? h("span", { className: "kr-hero-mark", "aria-hidden": "true" }) : null,
+      h(`h${level}`, { className: "kr-hero-name" }, title),
+      lede ? h("p", { className: "kr-hero-line" }, lede) : null,
+      row,
+      children,
+    )
+  }
+  return h(
+    as ?? "div",
+    { ...rest, className: cx("kr-hero-header", className), style: custom },
+    kicker ? h(Eyebrow, null, kicker) : null,
+    h(Headline, { level, size: "display", className: "kr-hero-title" }, title),
+    lede ? h(Lede, { className: "kr-hero-lede" }, lede) : null,
+    row,
+    children,
+  )
+}
+
+/**
+ * A photograph with its intrinsic `width` and `height`, loaded lazily, with an optional
+ * `caption`. With `href` the image links to the full-size file; the link is named by `label`,
+ * or by the caption followed by "View full image". `wide` spans a gallery's full width. Without
+ * `src` it renders nothing, so a gallery closes up around a photograph that is missing.
+ */
+export function Photo({
+  src,
+  alt = "",
+  width,
+  height,
+  caption,
+  href,
+  label,
+  wide = false,
+  loading = "lazy",
+  className,
+  ...rest
+}) {
+  if (!src) return null
+  const image = h("img", { className: "kr-photo-image", src, alt, width, height, loading, decoding: "async" })
+  const name = label ?? (typeof caption === "string" ? `${caption}. View full image` : undefined)
+  return h(
+    "figure",
+    { ...rest, className: cx("kr-photo", wide && "kr-photo-wide", className) },
+    href ? h("a", { className: "kr-photo-link", href, "aria-label": name }, image) : image,
+    caption ? h("figcaption", { className: "kr-photo-caption" }, caption) : null,
+  )
+}
+
+/** Photographs in two columns. The first leads across the full width, as does a wide one. */
+export function Gallery({ as = "div", className, ...rest }) {
+  return h(as, { ...rest, className: cx("kr-gallery", className) })
+}
+
+/** Media beside text on wide screens: the text first, then the media with `className="kr-split-media"`. */
+export function Split({ as = "div", className, ...rest }) {
+  return h(as, { ...rest, className: cx("kr-split", className) })
+}
+
+/** Numbered points between rules: each item has a `title` and a `text`. */
+export function Ledger({ items, className, ...rest }) {
+  return h(
+    "ol",
+    { ...rest, className: cx("kr-ledger", className) },
+    items.map((item, index) =>
+      h(
+        "li",
+        { key: item.key ?? index, className: "kr-ledger-item" },
+        h("span", { className: "kr-nums kr-ledger-number", "aria-hidden": "true" }, String(index + 1).padStart(2, "0")),
+        h("strong", { className: "kr-ledger-title" }, item.title),
+        h("span", { className: "kr-ledger-text" }, item.text),
+      ),
+    ),
+  )
+}

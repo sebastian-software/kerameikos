@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode } from "react"
 import { useArdoPageData } from "ardo/runtime"
 import { ArdoDocContent } from "ardo/ui"
 
+// A mark's page opens with the centered hero: Ardo renders the title, description, and page
+// actions, and kr-hero-doc sets them over the photogravure with the mark above them.
 export function MarkPage({ children }: { children?: ReactNode }) {
   const page = useArdoPageData()
   const slug = page?.frontmatter.markHero
@@ -9,12 +11,12 @@ export function MarkPage({ children }: { children?: ReactNode }) {
   if (typeof slug !== "string") return <ArdoDocContent>{children}</ArdoDocContent>
 
   const styles = {
-    "--ks-portrait-photo": `url("/marks/${slug}/hero.webp")`,
-    "--ks-portrait-mark": `url("/marks/${slug}/mark.svg")`,
+    "--kr-hero-photo": `url("/marks/${slug}/hero.webp")`,
+    "--kr-hero-mark": `url("/marks/${slug}/mark.svg")`,
   } as CSSProperties
 
   return (
-    <div className="ks-portrait-page" style={styles}>
+    <div className="kr-hero-doc" style={styles}>
       <ArdoDocContent contentWidth="page">{children}</ArdoDocContent>
     </div>
   )

@@ -1,0 +1,274 @@
+---
+title: "Components"
+description: "Every shared building block as it renders, with when to use it, its variants and states, and its React and HTML forms."
+order: 8
+editLink: false
+lastUpdated: false
+---
+
+import {
+  ActionSpecimens,
+  BadgeSpecimens,
+  BandHeaderSpecimens,
+  BandSpecimens,
+  EyebrowSpecimens,
+  GallerySpecimens,
+  GridSpecimens,
+  HeadlineSpecimens,
+  HeroHeaderSpecimens,
+  HeroSpecimens,
+  LedeSpecimens,
+  LedgerSpecimens,
+  ListingSpecimens,
+  LockupSpecimens,
+  PhotoSpecimens,
+  RailSpecimens,
+  SchemeSpecimens,
+  SplitSpecimens,
+  WordmarkSpecimens,
+  WorkshopSpecimens,
+} from "../../components/guide/specimens"
+
+# Components
+
+A product's home page is built from these blocks, not from copied CSS. Each one is a class in
+`kerameikos/components.css` (also part of `kerameikos/theme.css`) and a React component in
+`kerameikos/react` that renders that class and nothing else, so the HTML form works without React.
+Every specimen below is the real component with the family's own copy; the HTML under it is what
+that specimen renders.
+
+```ts
+import "kerameikos/theme.css"
+import { Hero, HeroHeader, Band, BandHeader, Action } from "kerameikos/react"
+```
+
+A block that a product needs and does not find here is added here, through
+[`tools/components.css`](https://github.com/sebastian-software/kerameikos/blob/main/tools/components.css)
+and `react/index.js`, rather than written in the product's own stylesheet.
+
+- **Type:** [Wordmark](#wordmark), [Lockup](#lockup), [Eyebrow](#eyebrow), [Headline](#headline),
+  [Lede](#lede)
+- **Page structure:** [Band](#band), [BandHeader](#bandheader), [Hero](#hero),
+  [HeroHeader](#heroheader), [Split](#split), [Grid](#grid), [Rail](#rail)
+- **Photographs and points:** [Photo](#photo), [Gallery](#gallery), [Ledger](#ledger)
+- **Actions and labels:** [Action](#action), [Badge](#badge), [Listing](#listing)
+- **Schemes and the foot:** [Scheme](#scheme), [Workshop](#workshop)
+
+## Wordmark
+
+A product name as live text, in Cinzel Hellenic capitals with the wordmark's spacing. Use it
+where a name stands alone, such as a plate's title or a site's header text; use
+[Lockup](#lockup) when the mark belongs beside the name. It takes `as`, so it can be the heading
+itself. Class: `kr-wordmark`.
+
+<WordmarkSpecimens />
+
+**Avoid** setting a sentence or a headline with it: it is for names only, and a headline is a
+[Headline](#headline).
+
+## Lockup
+
+The small mark beside the name, the way a product signs its own header. `mark` is the URL of
+`mark-small.svg`; with `markOnDark` (`mark-small-on-dark.svg`) the mark follows the page into dark
+mode. `size` sets the mark's height, 2rem by default; name and gap follow it. It is a link with
+`href` or `as` (a router's link), otherwise a span. States: hover keeps the ink color; keyboard
+focus shows the bronze ring of the page. Classes: `kr-lockup`, `kr-lockup-mark`,
+`kr-lockup-name`.
+
+<LockupSpecimens />
+
+**Avoid** the full `mark.svg` in a lockup: below 192 pixels the small version is the one drawn
+for the size.
+
+## Eyebrow
+
+The small monospaced line above a headline. The quiet tone (`kr-eyebrow`) places a page in its
+family or section; the accent tone (`kr-kicker`) names a band's subject in bronze, once per
+band. Use a [Badge](#badge) instead when the text is a status or a license that sits among other
+facts.
+
+<EyebrowSpecimens />
+
+**Avoid** a second accent eyebrow in the same view: bronze is spent on one thing.
+
+## Headline
+
+A headline in Cinzel Hellenic. `size="display"` (`kr-display`) is the one largest line of a page;
+the default (`kr-headline`) opens a band. `level` sets the heading level independently of the
+size, so the outline stays correct. Headlines wrap balanced and break long words rather than
+scroll.
+
+<HeadlineSpecimens />
+
+**Avoid** choosing the level for its size: pick the level the outline needs and set `size`.
+
+## Lede
+
+The paragraph under a headline, at a readable measure of 42rem, in the second ink. Body text
+after it is a plain paragraph. Class: `kr-lede`.
+
+<LedeSpecimens />
+
+## Band
+
+A full-width band with its content at the page measure, closed by a one-pixel rule. Pages
+alternate `tone` between `paper` (the default), `parchment`, and `mist`; `scheme` sets the band in
+`light` or `dark` whatever the page is in (see [Scheme](#scheme)). `wrap={false}` leaves the
+content at full width, for a site whose framework brings its own content container, as this site
+does with Ardo's. Classes: `kr-band`, `kr-band-parchment`, `kr-band-mist`, `kr-wrap`.
+
+<BandSpecimens />
+
+**Avoid** two neighbors in the same tone; the rule between them is then the only divider.
+
+## BandHeader
+
+Kicker, headline, and lede at the opening of a band. `id` goes to the headline, so the band can
+name itself with `aria-labelledby`. `center` centers it, for a band whose content is centered
+too. Use [HeroHeader](#heroheader) for the opening of a page. Classes: `kr-band-header`,
+`kr-band-header-center`.
+
+<BandHeaderSpecimens />
+
+## Hero
+
+A page's opening band: a [Band](#band) with the hero's spacing, its first child a
+[HeroHeader](#heroheader). It takes the band's props, `wrap={false}` included. Class:
+`kr-hero`, beside `kr-band`.
+
+<HeroSpecimens />
+
+**Avoid** a hero further down the page: a section opens with a [Band](#band) and a
+[BandHeader](#bandheader).
+
+## HeroHeader
+
+The opening of a page, in two compositions.
+
+- **`side`** (the default, `kr-hero-header`): kicker, display headline, lede, and actions at the
+  left; the photogravure in `photo` fades in at the right edge from a 60rem wide window, in the
+  light scheme only. The text never stands on the photograph, so it needs no overlay. Without
+  `photo` it is text on the page ground. This is the home page's opening.
+- **`center`** (`kr-hero-center`): the product's `mark` on its paper disc, the name (`title`), and
+  one line (`lede`) over the photogravure, with a quiet zone of the photograph's own paper behind
+  the text. Its colors are fixed, so it looks the same in both schemes, as the photograph does;
+  the ground is the ivory the photogravures are printed on, so it meets the image without a seam. This is how a mark's page opens.
+
+`level` is the heading level, 1 by default. `actions` sets a row of [Actions](#action) under the
+text. On an Ardo documentation page Ardo renders the title itself; `kr-hero-doc` on a wrapper of
+the page, with `--kr-hero-photo` and `--kr-hero-mark` set on it, gives Ardo's page header the
+centered composition, as on every [mark page](/marks/hermogen/).
+
+<HeroHeaderSpecimens />
+
+**Avoid** a dark overlay or a scrim under the text, and photographs with detail in the quiet
+zone: the composition keeps the text readable by keeping it off the busy part of the picture.
+
+## Split
+
+Media beside text: the text first, then the media, side by side from 54rem and stacked below.
+Give the media `className="kr-split-media"`; it keeps to 34rem at the end of its column. Use a
+[Grid](#grid) for several equal items. Classes: `kr-split`, `kr-split-media`.
+
+<SplitSpecimens />
+
+**Avoid** putting the media first for variety: the text leads, and the reading order matches it.
+
+## Photo
+
+A photograph with its intrinsic `width` and `height`, so the page does not shift while it loads,
+loaded lazily. With `caption` it is a figure with its caption; with `href` the image links to the
+full-size file, and the link is named by the caption followed by "View full image" (or by
+`label`, for another language). Focus draws the ring 4 pixels outside the image. `wide` spans a
+gallery. Without `src` it renders nothing. Classes: `kr-photo`, `kr-photo-link`,
+`kr-photo-image`, `kr-photo-caption`, `kr-photo-wide`.
+
+<PhotoSpecimens />
+
+**Avoid** both a caption and alt text that repeats it: with a caption, `alt` stays empty.
+
+## Gallery
+
+Photographs in two columns. The first leads across the full width, as does each `wide` one; on
+narrow screens they stack. Class: `kr-gallery`.
+
+<GallerySpecimens />
+
+## Ledger
+
+Numbered points between rules: bronze number, title, text. `items` is a list of `{ title, text }`.
+It is an ordered list, so the numbers are read once, by the list. Below 48rem the text moves
+under its title. Use a [Grid](#grid) when the points have no order. Classes: `kr-ledger`,
+`kr-ledger-item`, `kr-ledger-number`, `kr-ledger-title`, `kr-ledger-text`.
+
+<LedgerSpecimens />
+
+**Avoid** more than about six points; a longer list belongs on its own page.
+
+## Grid
+
+A framed grid with one-pixel rules between its cells; the rules are the grid's own ground showing
+through. Without `columns` it fits as many columns as `min` (12rem) allows; `columns` fixes their
+number. A single cell keeps its frame. Use [Split](#split) for media beside text. Classes:
+`kr-grid`, `kr-grid-columns`.
+
+<GridSpecimens />
+
+**Avoid** cards with shadows or gaps inside it: structure comes from the rules.
+
+## Rail
+
+An aside set off by one rule, not by a box. `tone="emphasis"` draws the rule in bronze, for the
+one aside that matters. Classes: `kr-rail`, `kr-rail-emphasis`.
+
+<RailSpecimens />
+
+## Action
+
+A square, flat action. A link with `href` or `as`, otherwise a button with `type="button"`.
+`variant="quiet"` is the second action beside a primary one; `size="small"` fits a plate or a
+row of facts. States: hover darkens the bronze (the quiet one turns bronze), keyboard focus
+shows the ring, and under `prefers-reduced-motion` the color change is immediate. Use a plain
+link for navigation inside a sentence. Classes: `kr-action`, `kr-action-quiet`,
+`kr-action-small`.
+
+<ActionSpecimens />
+
+**Avoid** more than one primary action in a view, and a disabled action: the class has no
+disabled look yet, so say why the action is not available instead.
+
+## Badge
+
+A small framed label for a fact, such as a license or a status. `tone="accent"` frames it in
+bronze. Use an [Eyebrow](#eyebrow) above a headline instead. Classes: `kr-badge`,
+`kr-badge-accent`.
+
+<BadgeSpecimens />
+
+**Avoid** a badge as a link or a button; it is not interactive.
+
+## Listing
+
+A code listing set like print: the listing ground and a hairline, never a dark editor. With
+`label` it is a named region the keyboard can reach and scroll. Class: `kr-listing`.
+
+<ListingSpecimens />
+
+## Scheme
+
+A subtree in one scheme, whatever the page is in: `scheme="light"` renders `kr-light`,
+`scheme="dark"` renders `kr-dark`. Both set every color token for the subtree, so the blocks inside
+follow. The [Workshop](#workshop) cards use `kr-light`, because the company logos keep their
+colors and need a light ground; [Band](#band) takes the same choice as its `scheme` prop.
+`kr-only-light` and `kr-only-dark` show an element in one scheme only, such as a mark with and
+without its paper disc.
+
+<SchemeSpecimens />
+
+## Workshop
+
+The Sebastian Software and Sebastian Consulting logos at a page's foot, on a light ground in both
+schemes. `texts` replaces the line under a logo, for another language. Classes: `kr-workshop`,
+`kr-workshop-card`, `kr-workshop-logo`.
+
+<WorkshopSpecimens />

@@ -41,21 +41,27 @@ the page is in, and `kr-only-light` and `kr-only-dark` show an element in one sc
 ## Building blocks
 
 Each block of the [page style](/guide/layout/) is one class, colored and sized by the
-tokens only. The [overview page](https://kerameikos.design/) is built from them and shows each
-with its HTML.
+tokens only. The [overview page](https://kerameikos.design/) is built from them, and the
+[Components](/guide/components/) chapter shows each one live, with when to use it, its states,
+and its HTML.
 
-| Class                                  | React                        | What it is                                             |
-| -------------------------------------- | ---------------------------- | ------------------------------------------------------ |
-| `kr-page`                              |                              | The page ground: paper, ink, bronze links, focus ring  |
-| `kr-lockup`, `kr-wordmark`             | `Lockup`, `Wordmark`         | The small mark beside the name, and the name alone     |
-| `kr-display`, `kr-headline`, `kr-lede` | `Headline`, `Lede`           | Headlines in Cinzel Hellenic and the paragraph below   |
-| `kr-eyebrow`, `kr-kicker`              | `Eyebrow`                    | The monospaced line above a headline, quiet or bronze  |
-| `kr-label`, `kr-nums`                  |                              | Small capitals for labels; tabular figures             |
-| `kr-band`, `kr-wrap`, `kr-band-header` | `Band`, `BandHeader`         | Full-width bands, the page measure, a band's opening   |
-| `kr-grid`, `kr-rail`                   | `Grid`, `Rail`               | A framed grid with hairline gaps; an aside on one rule |
-| `kr-action`, `kr-badge`, `kr-listing`  | `Action`, `Badge`, `Listing` | Square bronze actions, framed labels, code like print  |
-| `kr-workshop`                          | `Workshop`                   | The two company logos at a page's foot                 |
-| `kr-light`, `kr-dark`                  | `Scheme`                     | One part of a page in one scheme                       |
+| Class                                  | React                        | What it is                                                     |
+| -------------------------------------- | ---------------------------- | -------------------------------------------------------------- |
+| `kr-page`                              |                              | The page ground: paper, ink, bronze links, focus ring          |
+| `kr-lockup`, `kr-wordmark`             | `Lockup`, `Wordmark`         | The small mark beside the name, and the name alone             |
+| `kr-display`, `kr-headline`, `kr-lede` | `Headline`, `Lede`           | Headlines in Cinzel Hellenic and the paragraph below           |
+| `kr-eyebrow`, `kr-kicker`              | `Eyebrow`                    | The monospaced line above a headline, quiet or bronze          |
+| `kr-label`, `kr-nums`                  |                              | Small capitals for labels; tabular figures                     |
+| `kr-band`, `kr-wrap`, `kr-band-header` | `Band`, `BandHeader`         | Full-width bands, the page measure, a band's opening           |
+| `kr-hero`, `kr-hero-header`            | `Hero`, `HeroHeader`         | A page's opening, text beside the photogravure                 |
+| `kr-hero-center`, `kr-hero-doc`        | `HeroHeader`                 | The mark, name, and one line centered over the photogravure    |
+| `kr-split`, `kr-split-media`           | `Split`                      | Media beside text                                              |
+| `kr-photo`, `kr-gallery`               | `Photo`, `Gallery`           | A photograph with size, caption, and full-size link; a gallery |
+| `kr-ledger`                            | `Ledger`                     | Numbered points between rules                                  |
+| `kr-grid`, `kr-rail`                   | `Grid`, `Rail`               | A framed grid with hairline gaps; an aside on one rule         |
+| `kr-action`, `kr-badge`, `kr-listing`  | `Action`, `Badge`, `Listing` | Square bronze actions, framed labels, code like print          |
+| `kr-workshop`                          | `Workshop`                   | The two company logos at a page's foot                         |
+| `kr-light`, `kr-dark`                  | `Scheme`                     | One part of a page in one scheme                               |
 
 The lockup as live text, with the mark that follows the page into dark mode:
 

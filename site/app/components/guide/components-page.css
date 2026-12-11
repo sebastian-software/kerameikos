@@ -1,0 +1,76 @@
+/*
+ * The Components page's specimens: each in a frame, on the page ground, with its code under it.
+ * Only this page loads the file. The live area undoes what Ardo's article styles add to
+ * headings, paragraphs, lists, and images, so that each block looks as it does on a product
+ * page and not as prose; the resets have no specificity, so every .kr-* rule wins over them.
+ */
+.ks-gs {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.5rem 2.5rem;
+}
+.ks-gs-title {
+  margin: 0;
+  color: var(--kr-ink-3);
+}
+.ks-gs-live {
+  border: var(--kr-rule);
+  padding: 1.5rem;
+  overflow: hidden;
+}
+.ks-gs-live:has(> .kr-band, > .kr-hero-center) {
+  padding: 0;
+}
+:where(.ks-gs-live) :where(h1, h2, h3, h4, h5, h6) {
+  max-width: none;
+  border-top: 0;
+  padding-top: 0;
+}
+:where(.ks-gs-live) :where(p, li) {
+  max-width: none;
+  margin-bottom: 0;
+}
+:where(.ks-gs-live) :where(img) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.ks-gs-note {
+  margin: 0;
+  color: var(--kr-ink-2);
+  font-size: 0.9375rem;
+}
+.ks-gs .kr-listing {
+  font-size: 0.75rem;
+}
+.ks-gs-html summary {
+  color: var(--kr-ink-2);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.ks-gs-html[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+/* Arrangements that only the specimens need. */
+.ks-gs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+}
+.ks-gs-stack {
+  display: grid;
+  gap: 1rem;
+}
+.ks-gs-cells > * {
+  padding: 0.75rem 1rem;
+}
+/* The focus ring as the keyboard shows it, drawn without focus for the specimen. */
+.ks-gs-focus {
+  outline: var(--kr-focus-ring);
+  outline-offset: 2px;
+}
+.ks-gs-narrow {
+  max-width: 22rem;
+}
