@@ -83,3 +83,21 @@ test("the mark pages embed their photographs and link to their full-size files",
     }
   }
 })
+
+
+test("each mark has a second gallery with its five alternate views", { skip }, () => {
+  const galleries = JSON.parse(readFileSync(join(REPO, "marks", "alternative-photography.json"), "utf8"))
+  for (const slug of Object.keys(products)) {
+    const page = readFileSync(join(OUT, "marks", slug, "index.html"), "utf8")
+    const section = page.indexOf('<h2 id="more-perspectives">')
+    assert.ok(section > page.indexOf('<h2 id="the-mark">') && section > page.indexOf('<h2 id="photography">'), slug)
+    const gallery = page.slice(section)
+    assert.equal((gallery.match(/<img [^>]+\/photos\/alternatives\//g) ?? []).length, 5, slug)
+    for (const role of Object.keys(galleries[slug])) {
+      const file = `/marks/${slug}/photos/alternatives/${role}.webp`
+      assert.ok(gallery.includes(`href="${file}"`), file)
+      assert.ok(gallery.includes(`src="${file}"`), file)
+      assert.ok(existsSync(join(OUT, file)), file)
+    }
+  }
+})

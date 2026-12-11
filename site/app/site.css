@@ -684,11 +684,33 @@ img[src^="/marks/"][src$="/mark-on-dark.svg"]:not([class]) {
   color: var(--kr-ink-2);
   font-size: .9rem;
 }
+.ardo-content-body #more-perspectives {
+  margin-block-start: clamp(4rem, 8vw, 6rem);
+}
+.ks-mark-photos-alternate {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+  margin-block-start: 1.75rem;
+}
+.ks-mark-photos-alternate figure:nth-child(2),
+.ks-mark-photos-alternate figure:nth-child(3) {
+  grid-column: span 3;
+}
+.ks-mark-photos-alternate figure:nth-child(4) {
+  grid-column: span 4;
+}
+.ks-mark-photos-alternate figure:nth-child(5) {
+  grid-column: span 2;
+}
+
 @media (max-width: 37.5rem) {
   .ks-portrait-page .ardo-content-header {
     padding-inline: 1rem;
   }
   .ks-mark-photos {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .ks-mark-photos-alternate figure:nth-child(n) {
+    grid-column: 1 / -1;
   }
 }
