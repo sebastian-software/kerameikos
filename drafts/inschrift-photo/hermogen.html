@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermogen · Reconstruct geometry, not pixels</title>
+<meta name="description" content="A native pixel-to-vector engine that reconstructs flat-color marks, icons, and typography into clean, editable geometric SVGs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="preload" href="assets/CinzelHellenic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="draft.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap mast__inner">
+    <a class="mast__brand" href="#top"><img src="assets/marks/hermogen-lockup.svg" alt="Hermogen" width="205" height="35"></a>
+    <a class="mast__family" href="kerameikos.html">Kerameikos</a>
+    <nav aria-label="Main">
+      <a href="#output">Output</a>
+      <a href="#engine">Engine</a>
+      <a href="#scope">Scope</a>
+      <a href="https://hermogen.com">Pricing</a>
+      <a class="button" href="https://hermogen.com">Start in the browser</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" style="--hero-image: url('assets/photo/hermogen-hero.webp')" aria-labelledby="hero-title">
+  <div>
+    <img class="hero__mark" src="assets/marks/hermogen.svg" alt="" width="176" height="176">
+    <h1 class="t-name" id="hero-title">Hermogen</h1>
+    <p class="hero__sentence t-voice">Reconstruct geometry, not pixels.</p>
+    <p class="hero__tagline">Math beats AI on vector reconstruction</p>
+    <p class="hero__family"><a href="kerameikos.html">One product in Kerameikos</a></p>
+  </div>
+</section>
+
+<!-- I · The product at work -->
+<section class="section section--paper" id="output" aria-labelledby="h-output">
+  <div class="wrap">
+    <div class="intro" style="align-items:start">
+      <div class="intro__text" style="grid-column: 1 / span 5; padding-bottom:0">
+        <p class="numeral">I</p>
+        <h2 class="t-heading" id="h-output">SVGs that look hand-built by a designer</h2>
+        <p class="t-voice t-voice-m" style="color:var(--ink-soft)">Because the engine understands shapes.</p>
+        <p class="t-lede">Hermogen turns flat-color marks, icons and typography into the fewest exact primitives it can: circles, rectangles, ellipses, lines and editable strokes, instead of a mesh of traced outlines.</p>
+        <p><a class="link" href="https://hermogen.com">X-ray the actual SVG output</a></p>
+      </div>
+      <div class="pair-wrap" style="grid-column: 7 / -1">
+        <div class="compare-pair">
+          <figure>
+            <figcaption><span class="t-label">Pixels</span><span class="t-caption">Raster, 160 × 160</span></figcaption>
+            <div class="stage stage--zoom"><img src="assets/art/hermogen-drawing-160.png" alt="The Hermogen drawing as a small raster image, enlarged so its square pixels show along the dividers and the drafting board." width="160" height="160"></div>
+          </figure>
+          <figure>
+            <figcaption><span class="t-label" style="color:var(--ink-forest)">Vector</span><span class="t-caption">SVG paths, any size</span></figcaption>
+            <div class="stage stage--zoom-vector"><img src="assets/marks/hermogen.svg" alt="The Hermogen mark as vector paths at the same enlargement: the dividers and board stay crisp." width="240" height="240"></div>
+          </figure>
+        </div>
+        <p class="t-caption">Illustration: the Hermogen mark drawing as a small raster beside the family’s vector mark, both enlarged 2.6×. Not a Hermogen output sample.</p>
+      </div>
+    </div>
+
+    <ul class="facts" style="margin-top:clamp(3.5rem,6vw,5.5rem)">
+      <li><h3>Native shapes</h3><p>Circles, rectangles, ellipses and lines come out as themselves, with editable strokes where the artwork has strokes.</p></li>
+      <li><h3>Layers stay intact</h3><p>Shapes behind foreground objects remain whole, so the file can be edited the way it was drawn.</p></li>
+      <li><h3>Consistent by design</h3><p>Shared radii, stroke weights and lettering stay consistent across the reconstruction.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- II · Chapter: the engine (photographic opener, sage wash) -->
+<figure class="band">
+  <img src="assets/photo/hermogen-chapter.webp" alt="A young architect leans over a limestone slab in a colonnaded workshop, setting dividers on a drawn plan while masons work among the columns behind him." width="2000" height="1125" style="object-position:center 40%">
+  <figcaption><span class="band__caption"><b>Pl. I</b><span>The drafting yard</span></span></figcaption>
+</figure>
+<svg class="key-edge" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="key" width="22" height="14" patternUnits="userSpaceOnUse"><path d="M0 1.5H22M0 12.5H22M3 12.5V4.5H15V10H8V7.5H11.5" fill="none" stroke="currentColor" stroke-width="1.3"/></pattern></defs><rect width="100%" height="14" fill="url(#key)"/></svg>
+<section class="section section--sage section--tight-top" id="engine" aria-labelledby="h-engine">
+  <div class="wrap">
+    <header class="chapter-head">
+      <p class="numeral">II</p>
+      <h2 class="t-chapter" id="h-engine">Pure deterministic geometry</h2>
+      <p class="t-voice t-voice-l">Zero GPU cloud, zero AI hallucination.</p>
+    </header>
+    <div class="catalog">
+      <figure class="plate plate--3x2">
+        <img src="assets/photo/hermogen-detail.webp" alt="Close view of a hand drawing a bronze scriber along a straightedge across pale limestone, leaving a fine incised line." width="1600" height="1200">
+        <figcaption><b>Pl. II</b><span>One line, set exactly where the geometry says.</span></figcaption>
+      </figure>
+      <div class="catalog__side">
+        <div class="statement" style="margin:0;padding:0;border:0;grid-template-columns:1fr">
+          <p style="font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.2;max-width:28rem">Identical input yields identical output. A deterministic Rust engine on standard CPUs, in the browser or offline for enterprise teams.</p>
+        </div>
+        <aside class="aside-note" id="scope">
+          <h3>Built for flat-color geometry, not an all-purpose photo tracer</h3>
+          <p>Hermogen is made for flat, solid-color graphics. It is not meant for photos, gradients, shadows or text-to-vector generation.</p>
+          <p><a class="link" href="https://hermogen.com">How the benchmark was measured</a></p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- III · Photography -->
+<section class="section section--paper" aria-labelledby="h-work">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="numeral">III</p>
+      <h2 class="t-heading" id="h-work">From the plan to the finished line</h2>
+      <p class="t-lede">The fewest elements that still carry the whole design: the principle Hermogenes of Priene used for temple plans, and the one the engine uses for your marks.</p>
+    </header>
+    <div class="gallery">
+      <figure class="plate plate--3x2" style="grid-column: 1 / span 7">
+        <img src="assets/photo/hermogen-finished.webp" alt="A finished colonnade elevation incised in a limestone slab, dividers and a straightedge resting on it." width="1600" height="1067">
+        <figcaption><b>Pl. III</b><span>The finished elevation, every column from one measure.</span></figcaption>
+      </figure>
+      <div style="grid-column: 9 / -1; display:grid; gap:var(--space-7); align-content:start">
+        <figure class="plate plate--4x5">
+          <img src="assets/photo/hermogen-tools.webp" alt="Seen from above: hands set dividers and a wooden straightedge on a small drawn elevation on limestone, a blue cloth beside it." width="1600" height="1067">
+          <figcaption><b>Pl. IV</b><span>Dividers and straightedge.</span></figcaption>
+        </figure>
+      </div>
+      <div style="grid-column: 1 / -1; display:flex; justify-content:space-between; align-items:end; gap:var(--space-6); flex-wrap:wrap; border-top:1px solid var(--line-bronze); padding-top:var(--space-6)">
+        <h3 class="t-voice t-voice-l" style="max-width:34rem">Start in the browser. Talk to us if your team needs more.</h3>
+        <div class="close__actions" style="padding:0">
+          <a class="button" href="https://hermogen.com">Start in the browser</a>
+          <a class="button button--quiet" href="https://hermogen.com">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="#top"><img src="assets/marks/hermogen-lockup.svg" alt="Hermogen" width="160" height="27"></a>
+    <a href="kerameikos.html">Kerameikos product family</a>
+    <span class="foot__end t-caption">Upper half of a home page · design draft</span>
+  </div>
+</footer>
+</body>
+</html>

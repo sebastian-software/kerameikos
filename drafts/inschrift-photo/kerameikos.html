@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerameikos · The Greek product family</title>
+<meta name="description" content="The marks, lockups, typeface, palette, and building blocks of Sebastian Software's products with ancient-Greek names.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="preload" href="assets/CinzelHellenic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="draft.css">
+<style>
+  .k-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; font-family: var(--font-display); letter-spacing: .14em; text-transform: uppercase; font-size: 1.2rem; }
+  .k-brand img { width: 2rem; height: 2rem; }
+  .k-frieze { list-style: none; margin: clamp(2rem, 4vw, 3rem) auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.5rem, 1.2vw, 1rem); max-width: 60rem; }
+  .k-frieze a { display: block; border-radius: 50%; }
+  .k-frieze img { width: clamp(2.6rem, 4.4vw, 3.6rem); height: auto; transition: transform .25s ease-out; }
+  .k-frieze a:hover img { transform: translateY(-3px); }
+  @media (prefers-reduced-motion: reduce) { .k-frieze a:hover img { transform: none; } }
+  .k-lede { margin: clamp(1.25rem, 2.5vw, 2rem) auto 0; max-width: 42rem; color: var(--ink-soft); font-size: var(--size-lede); line-height: 1.6; text-wrap: pretty; }
+  .lessons { list-style: none; margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); counter-reset: l; }
+  .lessons li { counter-increment: l; border-top: 1px solid var(--line-bronze); padding-top: var(--space-5); display: grid; gap: var(--space-3); align-content: start; }
+  .lessons li::before { content: counter(l, upper-roman); font-family: var(--font-display); font-size: 2.2rem; line-height: 1; color: var(--ink-forest); }
+  .lessons strong { font-family: var(--font-voice); font-style: italic; font-weight: 400; font-size: 1.35rem; line-height: 1.2; }
+  .lessons span { color: var(--ink-soft); font-size: var(--size-small); }
+  .family li.is-guide a { justify-items: start; text-align: left; align-content: end; background: var(--ground-parchment); }
+  .family li.is-guide a:hover { background: var(--ground-clay); }
+  .family .what { font-family: var(--font-text); font-style: normal; font-size: .86rem; color: var(--ink-muted); line-height: 1.45; }
+  @media (max-width: 900px) { .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-7); } }
+  @media (max-width: 560px) { .lessons { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap mast__inner">
+    <a class="k-brand" href="#top"><img src="assets/marks/ring.svg" alt="" width="32" height="32">Kerameikos</a>
+    <nav aria-label="Main">
+      <a href="#family">Family</a>
+      <a href="#guide">Style guide</a>
+      <a href="#guide">Typeface</a>
+      <a href="https://github.com/sebastian-software/kerameikos">GitHub</a>
+      <a class="button" href="#guide">Use the theme</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" style="--hero-image: url('assets/photo/kerameikos-hero.webp'); min-height: clamp(38rem, 58vw, 54rem); background-position: left center" aria-labelledby="hero-title">
+  <div>
+    <p class="t-label" style="margin-bottom:clamp(1.25rem,2.5vw,2rem);color:var(--ink-soft)">Sebastian Software · The Greek product family</p>
+    <h1 class="t-name" id="hero-title">Kerameikos</h1>
+    <p class="hero__sentence t-voice">Eleven products, one potters’ quarter.</p>
+    <p class="k-lede">Each of our products with an ancient-Greek name carries a figure from the Greek world at work, drawn like the painting on a vase: navy on paper, one bronze accent, one shared ring.</p>
+    <ul class="k-frieze" aria-label="Products">
+      <li><a href="#palamedes"><img src="assets/marks/palamedes.svg" alt="Palamedes" width="58" height="58"></a></li>
+      <li><a href="#tereon"><img src="assets/marks/tereon.svg" alt="Tereon" width="58" height="58"></a></li>
+      <li><a href="#stentaro"><img src="assets/marks/stentaro.svg" alt="Stentaro" width="58" height="58"></a></li>
+      <li><a href="#terminaro"><img src="assets/marks/terminaro.svg" alt="Terminaro" width="58" height="58"></a></li>
+      <li><a href="#gramano"><img src="assets/marks/gramano.svg" alt="Gramano" width="58" height="58"></a></li>
+      <li><a href="#curano"><img src="assets/marks/curano.svg" alt="Curano" width="58" height="58"></a></li>
+      <li><a href="#agoros"><img src="assets/marks/agoros.svg" alt="Agoros" width="58" height="58"></a></li>
+      <li><a href="#naos"><img src="assets/marks/naos.svg" alt="Naos" width="58" height="58"></a></li>
+      <li><a href="#hermogen"><img src="assets/marks/hermogen.svg" alt="Hermogen" width="58" height="58"></a></li>
+      <li><a href="#talros"><img src="assets/marks/talros.svg" alt="Talros" width="58" height="58"></a></li>
+      <li><a href="#cassia"><img src="assets/marks/cassia.svg" alt="Cassia" width="58" height="58"></a></li>
+    </ul>
+    <div class="hero__actions">
+      <a class="button" href="#family">Meet the family</a>
+      <a class="button button--quiet" href="#guide">Use the theme</a>
+    </div>
+  </div>
+</section>
+
+<!-- I · The idea -->
+<section class="section section--parchment" aria-labelledby="idea">
+  <div class="wrap">
+    <div class="intro">
+      <div class="intro__text">
+        <p class="numeral">I</p>
+        <h2 class="t-heading" id="idea">A figure at work, older than software</h2>
+        <p class="t-lede">Each product is named after a figure or a word from the ancient Greek world. Its mark shows that figure, or a scene from its story: something that stands for what the product does.</p>
+      </div>
+      <figure class="plate plate--3x2 intro__plate">
+        <img src="assets/photo/kerameikos-lead.webp" alt="A vase painter brushes the figure of a craftsperson onto a dark clay vessel." width="1600" height="1067">
+        <figcaption><b>Pl. I</b><span>The Kerameikos was the quarter of Athens where those vases were made.</span></figcaption>
+      </figure>
+    </div>
+    <ol class="lessons">
+      <li><strong>A figure or a scene carries a mark</strong><span>A trumpet, a bowl, a scroll on its own stayed a prop. The herald sounding the trumpet worked at once.</span></li>
+      <li><strong>A mark must not point the wrong way</strong><span>Nobody reads translation from a youth writing on a tablet, and that is fine. A winged runner for a booking tool reads as delivery, and that is not.</span></li>
+      <li><strong>Bronze marks the one thing the picture is about</strong><span>The flame, the trumpet, the new spoke. Where there is no such thing, it sits in a few small fittings.</span></li>
+      <li><strong>Marks are made for large uses</strong><span>Websites, marketing, and documents show them large, and their details count there. At favicon size the figure only has to remain recognizable.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- II · The family -->
+<section class="section section--paper" id="family" aria-labelledby="family-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="numeral">II</p>
+      <h2 class="t-chapter" id="family-title">Eleven figures, one ring</h2>
+      <p class="t-lede">Every member with its mark, what it does, and where it lives.</p>
+    </header>
+    <ul class="family">
+      <li id="palamedes"><a href="palamedes.html"><img src="assets/marks/palamedes.svg" alt="" width="104" height="104"><h3>Palamedes</h3><p>A youth writing the first letters, watching cranes</p><span class="what">Translation and localization tooling for web applications.</span></a></li>
+      <li id="tereon"><a href="https://sebastian-software.github.io/tereon/"><img src="assets/marks/tereon.svg" alt="" width="104" height="104"><h3>Tereon</h3><p>A watchman on a roof who sees a beacon fire</p><span class="what">Cookieless web analytics: what people read, not who they are.</span></a></li>
+      <li id="stentaro"><a href="https://stentaro.com"><img src="assets/marks/stentaro.svg" alt="" width="104" height="104"><h3>Stentaro</h3><p>A herald sounding a salpinx</p><span class="what">A headless publisher for social media posts.</span></a></li>
+      <li id="terminaro"><a href="https://terminaro.eu"><img src="assets/marks/terminaro.svg" alt="" width="104" height="104"><h3>Terminaro</h3><p>Two people shaking hands</p><span class="what">Appointment booking for small businesses.</span></a></li>
+      <li id="gramano"><a href="#gramano"><img src="assets/marks/gramano.svg" alt="" width="104" height="104"><h3>Gramano</h3><p>Clio reading a scroll</p><span class="what">Files documents automatically: read, named, tagged, archived, searchable.</span></a></li>
+      <li id="curano"><a href="#curano"><img src="assets/marks/curano.svg" alt="" width="104" height="104"><h3>Curano</h3><p>A wheelwright fitting a new spoke</p><span class="what">Daily dependency care, as reviewed, project-aware pull requests.</span></a></li>
+      <li id="agoros"><a href="#agoros"><img src="assets/marks/agoros.svg" alt="" width="104" height="104"><h3>Agoros</h3><p>A woman at her market stall, with a shop sign</p><span class="what">Websites for small local businesses.</span></a></li>
+      <li id="naos"><a href="https://naos-ui.dev"><img src="assets/marks/naos.svg" alt="" width="104" height="104"><h3>Naos</h3><p>A master builder setting a block into a wall</p><span class="what">A TSX compiler for lightweight Web Components.</span></a></li>
+      <li id="hermogen"><a href="hermogen.html"><img src="assets/marks/hermogen.svg" alt="" width="104" height="104"><h3>Hermogen</h3><p>A young architect drafting a plan with dividers</p><span class="what">A native pixel-to-vector engine for clean, editable SVGs.</span></a></li>
+      <li id="talros"><a href="#talros"><img src="assets/marks/talros.svg" alt="" width="104" height="104"><h3>Talros</h3><p>Talos holding a boulder above the approaching Argo</p><span class="what">Reviews GitHub pull requests and returns when they change.</span></a></li>
+      <li id="cassia"><a href="#cassia"><img src="assets/marks/cassia.svg" alt="" width="104" height="104"><h3>Cassia</h3><p>A vase painter applying a bronze band to an amphora</p><span class="what">Zero-runtime CSS-in-TypeScript styling.</span></a></li>
+      <li class="is-guide"><a href="#guide"><p class="t-label">The style guide</p><h3>A new member</h3><span class="what">The frame, the palette and the building blocks a new member starts from.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- III · Into the style guide: clay chapter -->
+<section class="section section--clay section--edge-terracotta" id="guide" aria-labelledby="guide-title">
+  <div class="wrap">
+    <div class="intro" style="align-items:center">
+      <div class="intro__text" style="padding:0">
+        <p class="numeral numeral--terracotta">III</p>
+        <h2 class="t-chapter" id="guide-title">Navy, bronze, paper</h2>
+        <p class="t-lede">The marks use three colors, and they never change. This is the rest of the quarter: the marks, the typeface, the palette, and the building blocks of the family’s websites.</p>
+        <p><a class="button" href="index.html" style="background:var(--ink-terracotta)">Open the style guide</a></p>
+      </div>
+      <figure class="plate plate--3x2 intro__plate">
+        <img src="assets/photo/kerameikos-detail.webp" alt="Close view of a black-glazed vase with a terracotta band on which a small figure is painted at work." width="1400" height="933">
+        <figcaption><b>Pl. II</b><span>One bronze accent on a dark, matte body.</span></figcaption>
+      </figure>
+    </div>
+    <ul class="guide-links" style="margin-top:clamp(3rem,6vw,5rem)">
+      <li><h3>Marks</h3><p>One ring, one number: everything is measured on a 240-unit square, and the ring is ten units wide.</p><p><a class="link" style="color:var(--ink-terracotta)" href="#guide">Read the frame rule</a></p></li>
+      <li><h3>Typeface</h3><p>Cinzel Hellenic sets product names and headlines, in capitals. Everything that is read stays in the reader’s own face.</p><p><a class="link" style="color:var(--ink-terracotta)" href="#guide">See the typeface</a></p></li>
+      <li><h3>Photography</h3><p>Natural light, tactile surfaces, earth and stone colors, and selective bronze across the family.</p><p><a class="link" style="color:var(--ink-terracotta)" href="#guide">See the series</a></p></li>
+      <li><h3>Building blocks</h3><p>Tokens, bands and actions for the family’s websites, as CSS and as React components.</p><p><a class="link" style="color:var(--ink-terracotta)" href="#guide">Use the theme</a></p></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="k-brand" href="#top" style="font-size:1rem"><img src="assets/marks/ring.svg" alt="" width="26" height="26" style="width:1.6rem;height:1.6rem">Kerameikos</a>
+    <a href="https://github.com/sebastian-software/kerameikos">Source on GitHub</a>
+    <span class="foot__end t-caption">Top of the family home page · design draft</span>
+  </div>
+</footer>
+</body>
+</html>
