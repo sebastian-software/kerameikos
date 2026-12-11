@@ -110,7 +110,7 @@
     race.classList.add("is-armed");
     if (live && again) { live.hidden = false; again.addEventListener("click", run); }
   }
-  var grow = [].slice.call(document.querySelectorAll(".ruler, .areas"));
+  var grow = [].slice.call(document.querySelectorAll(".sizebar"));
   grow.forEach(function (el) { el.classList.add("is-armed"); });
 
   var seen = new IntersectionObserver(function (entries) {

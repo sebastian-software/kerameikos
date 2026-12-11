@@ -17,15 +17,29 @@ visitor's screen a thinner dotted path continues with a hollow "?" bead at each
 question (numeral beads = stops, question beads = questions).
 
 **A form for each kind of information (new)**
-- Duration: very large number, to-scale bar race, React Intl set apart (stop II).
-- Size: large number plus a kB ruler. Footprint: two squares to scale by area (V).
+- Duration: large number, to-scale bar race. React Intl is a row like the
+  others, with an asterisk button that opens a note (its command only extracts).
+- Size: lead number 4.62 kB (React client) plus one stacked bar to scale:
+  core 3.97, React binding +0.65, rest of the public API +1.21 (hatched,
+  optional), and on a second row the booking demo's catalog, 1.22 kB. A text
+  key below carries every label; the drawn chart is `aria-hidden`. The server
+  memory comparison is gone; one sentence under the four moments remains.
 - A link: one signpost form (arrow, plain destination) where the question comes
   up; "↑" signposts point back up the page. The header is trimmed to anchors.
 - Side answers in a stop: three short notes under a drawn stroke. CLI checks:
   command left, one line right, no invented output.
 - Places, foundations, machine behaviour: label-and-text rows with a different
   kind of label each (place, number, state). Other libraries: a two-column list.
-- Example apps: a matrix of live-demo links, six frameworks plus four in Preview.
+- Example apps: a matrix of 40 live-demo links, ten frameworks in alphabetical
+  order, each with its logo; no Preview tier for frameworks (Rust keeps it).
+- Frameworks: logo grid in "Where it runs"; logos sit on small light plates so
+  dark marks (Next.js, Remix) do not sink into the green.
+- "And in two years?": two shelves. "What stays yours" (PO, OPEN) and "What you
+  can check today" (2.0, 31, 40), each a row of keys standing on a wooden
+  board, beside the shelf photograph. The legend of the name is a small note
+  with the relief; the quotation with the author's portrait closes the part.
+- Photographs have no visible captions any more; alt texts stay. File labels
+  on code tablets and sheets stay.
 
 **Interaction and motion** (all content is in the HTML; `draft.js` has no scroll handler)
 - One-shot reveals: an IntersectionObserver adds `.is-reached` once per element.
@@ -44,10 +58,10 @@ question (numeral beads = stops, question beads = questions).
   green). Without popover support they render as a plain list before the close.
 - Short questions are native `<details>`. URL rows highlight on hover (CSS only).
 - Example matrix: every cell links to its live demo (↗, German variant where the
-  address carries the language): 24 for the six first-party frameworks, 16 for
-  the four Preview integrations, plus the Vite MDX demo and the Node backend
-  source. URL shapes come from `docs/demo-deployments.md`; all 42 links
-  answered 200 on 2026-12-11.
+  address carries the language): 40 for ten frameworks, plus the Vite MDX demo
+  and the Node backend source. URL shapes come from
+  `docs/demo-deployments.md`; all 42 links answered 200 on 2026-12-11 (not
+  re-requested in round 3; the URLs are unchanged).
 - `prefers-reduced-motion`: no reveals, no cycling, final state.
   Automated browsers get the still state too; add `?motion` to see motion there.
 
@@ -59,17 +73,28 @@ in headless Chromium at 1400×900 with 4× CPU throttling over a 12 s scroll
 850–1070 ms → about 190 ms, raster 10.0–10.2 s → 3.2–3.4 s. The still state
 needs 0.5 s of tasks and 2.3 s of raster. Not measured on a real GPU.
 
-**Type and colour.** Two faces, no network fonts: Cinzel Hellenic (local woff2, one
-weight) for the h1, the stop and question headlines, the closing headline and the
-big measurement numerals; `system-ui` for everything else, including the italic
-voice (hand-overs, the travelling sentence, the quotation) at weight 500;
-`ui-monospace` for code. Cinzel Hellenic has no lowercase: lowercase letters
-render as small capitals, so sentence-case wording appears as capitals with
-small capitals, left-aligned, tracking +0.01em, line-height 1.04–1.16. It has no
-italic either, so the coloured second line of the h1 is upright terracotta.
-Sizes: h1 step 6 (67 px at 1400), headlines up to step 5, at most three lines
-at 1400 px. Colours unchanged: fired clay `#86361d`, cream `#f8f2e4`, clay
-wash `#f0d9c8`. Surfaces are photographed tiles now (see below).
+**Type (round 3, 11 December 2026).** Four roles and nothing else:
+- *Inscription*: Cinzel Hellenic (local woff2, one weight), always capitals
+  (`text-transform: uppercase`, tracking 0.045em on headlines, 0.09em on stop
+  names). Only the h1, the closing headline, the six stop names, the numerals
+  on the beads, the large measurement numerals and the five shelf keys.
+- *Voice*: Elena regular and italic, loaded from
+  `assets.sebastian-software.com/fonts/Elena/` (two files of 43 KB each for
+  Latin text, `font-display: swap`, preconnect, metric-matched "Elena
+  Fallback" on Georgia). Regular: stop headlines, reader questions, FAQ
+  questions, lead sentences. Italic: hand-overs, conclusion lines, the
+  travelling sentence on slip and tags, units beside numerals, the quotation.
+  Weight 400 only, `font-synthesis: none`. No font binary is in the draft.
+- *Information*: `system-ui` with `-webkit-font-smoothing: antialiased`.
+  Body 400, emphasis 600, labels and signposts 500, nothing above 600.
+- *Code*: `ui-monospace`. Code named in running text sits on a chip (tinted
+  wax ground, fine border), with variants for clay and green.
+Sizes: h1 50 px at 1400 (was 67), stop headlines and questions 36 px (Elena),
+closing headline 50 px (was 88), measurement numerals 92 px (was 158), quote
+32 px. Rule checked by `pal/shots/r3/headings.mjs`: no heading over three
+lines anywhere, none over two from 960 px. Marginalia (small print under
+measurements, the matrix aside, notes) are `--step--1` in a secondary colour.
+Colours unchanged.
 
 **Checked** (screenshots and scripts in `pal/shots/weg/v2/`)
 - Looked at: 1400 (all slices, twice, plus a last pass), 390 (all slices), 1024
@@ -97,7 +122,6 @@ wash `#f0d9c8`. Surfaces are photographed tiles now (see below).
   demos also exist in en, es and fr.
 - The real-time race takes 7 s to finish; values are readable from the start.
 - The green cloth tile is strong; it sits under a 74 % overlay and barely shows.
-- At 960–1180 px the thread still crosses the caption of the catalog tablet.
 - With `traeger` and `anderswo` the first question now has two pictures close together.
 - Link targets come from the repository's route files, not from the live site.
 
@@ -160,3 +184,20 @@ tasks 2.1–2.2 s, style recalc about 250 ms, raster 3.5 s, frame median
    picture is wanted there; none is needed now.
 2. A wider reader picture is no longer needed (`ankunft` serves stop VI).
 3. A photographed wooden frame for the tablets, if the CSS frame should go.
+
+**Round 3, checked** (scripts and screenshots in `pal/shots/r3/`)
+- No overflow at ten widths from 360 to 1920; no console errors; no failed
+  requests; Elena loads (two requests). With the font host blocked the page
+  reads in the fallback, no overflow, headlines keep their line counts.
+- Slip and card heights constant over a full language cycle (1400, 1024, 390).
+- Keyboard: the asterisk opens with Enter and Space, focus moves into the
+  note, Escape returns it. Reduced motion and no-JS as before.
+- Text contrast on rendered pixels: lowest real value 5.6:1 (note label on
+  sage); the hatched segment got a solid ground under its label.
+- Scroll measurement as before (headless, 4x throttle): tasks 2.1-2.2 s, style
+  recalc 220-235 ms, raster 3.9-4.0 s; the backup measured in the same run
+  gave the same numbers.
+- Not verified: Safari and Firefox (`tan(atan2())`, popover, `:not()` with
+  descendant selectors), screen readers, a real GPU, whether the Elena licence
+  covers this domain, the portrait's usage rights, and that the product docs
+  still call Vue, Svelte, Nuxt and SvelteKit Preview (`docs/stability.md`).
