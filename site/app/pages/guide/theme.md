@@ -8,6 +8,11 @@ lastUpdated: false
 
 # Using the theme
 
+The page frame and building blocks of the product sites are also React components with Vanilla
+Extract styles, imported from `kerameikos/ui`; their [Storybook](https://kerameikos.design/storybook/)
+shows each one, and the [README](https://github.com/sebastian-software/kerameikos#components) says
+how a product site uses them. This page describes the older classes and tokens of `theme.css`.
+
 The repository is the npm package `kerameikos`, installed from GitHub until it is published:
 
 ```sh

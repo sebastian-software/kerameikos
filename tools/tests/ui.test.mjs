@@ -1,0 +1,52 @@
+// Checks the Vanilla Extract components as a product site gets them: the committed build in dist/
+// runs in Node (as on a server), renders the classes its stylesheet holds, keeps its tokens apart
+// from the older ones, and the licensed Elena files never enter the repository.
+//
+//   npm ci && node --test tools/tests/
+import { test } from "node:test"
+import assert from "node:assert/strict"
+import { spawnSync } from "node:child_process"
+import { readFileSync } from "node:fs"
+import { dirname, join } from "node:path"
+import { fileURLToPath } from "node:url"
+import { createElement as h } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import * as ui from "../../dist/index.js"
+
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..")
+const css = readFileSync(join(REPO, "dist/index.css"), "utf8")
+const classes = (markup) => [...markup.matchAll(/class="([^"]*)"/g)].flatMap((match) => match[1].split(/\s+/))
+
+test("the build renders on the server, and every class it renders is in the stylesheet", () => {
+  const markup = renderToStaticMarkup(h(ui.Surface, { tone: "clay", as: "section" }, "Chapter"))
+  assert.match(markup, /^<section class="kr-[^"]+">Chapter<\/section>$/)
+  for (const name of classes(markup)) assert.ok(css.includes(`.${name}`), `.${name} is not in dist/index.css`)
+})
+
+test("the tokens are custom properties with stable names", () => {
+  assert.equal(ui.vars.color.clay, "var(--kr-color-clay)")
+  assert.equal(ui.vars.surface.ground, "var(--kr-surface-ground)")
+  assert.equal(ui.vars.step["-2"], "var(--kr-step--2)")
+  assert.match(css, /:root\s*{[^}]*--kr-color-clay: #a94b29;/)
+})
+
+test("the new tokens do not redeclare the older ones of theme/tokens.css", () => {
+  const declared = (sheet) => new Set([...sheet.matchAll(/(--kr-[a-z0-9-]+)\s*:/g)].map((match) => match[1]))
+  const older = declared(readFileSync(join(REPO, "theme/tokens.css"), "utf8"))
+  const shared = [...declared(css)].filter((name) => older.has(name))
+  assert.deepEqual(shared, [])
+})
+
+test("the faces: Cinzel Hellenic beside the stylesheet, Elena only by URL", () => {
+  assert.match(css, /src: url\("\.\/assets\/CinzelHellenic-Regular-[A-Z0-9]+\.woff2"\)/)
+  assert.match(css, /url\("?https:\/\/assets\.sebastian-software\.com\/fonts\/Elena\/Elena-Regular-latin-[0-9a-f]+\.woff2"?\)/)
+  assert.match(css, /@font-face {[^}]*size-adjust: 83\.5%;[^}]*font-family: "?Elena Fallback"?;/)
+  const tracked = spawnSync("git", ["ls-files"], { cwd: REPO, encoding: "utf8" }).stdout.split("\n")
+  assert.deepEqual(tracked.filter((path) => /elena/i.test(path) && /\.(woff2?|ttf|otf)$/i.test(path)), [])
+})
+
+test("the page stylesheet sets the fluid root and reads the tokens without declaring them", () => {
+  const page = readFileSync(join(REPO, "dist/page.css"), "utf8")
+  assert.match(page, /html\s*{[^}]*font-size: min\(/)
+  assert.doesNotMatch(page, /--kr-[a-z-]+\s*:/)
+})

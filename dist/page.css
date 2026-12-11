@@ -1,0 +1,32 @@
+/* src/page.css.ts */
+html {
+  font-size: min(calc(1rem + clamp(0rem, -0.5625rem + 2.5svmin, 0.125rem) + clamp(0rem, -0.5rem + 0.7813svmin, 0.125rem)), clamp(1.125rem, 1rem + 0.1563vw, 1.25rem));
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--kr-surface-ink);
+  font: var(--kr-weight-regular) var(--kr-step-0)/var(--kr-line-height-body) var(--kr-font-information);
+  background: var(--kr-surface-ground);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:focus-visible {
+  outline: 3px solid var(--kr-surface-focus);
+  outline-offset: 3px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--kr-surface-link-hover);
+}

@@ -1,6 +1,8 @@
 name: Publish asset overview
 
-# Builds the authored Ardo pages and their downloads, runs the checks, and publishes to GitHub Pages.
+# Builds the authored Ardo pages and their downloads and the component Storybook beside them under
+# /storybook/, runs the checks, proves that a product site can install the package by Git URL, and
+# publishes to GitHub Pages.
 
 on:
   push:
@@ -21,7 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -36,8 +38,16 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Check that the committed component build is current
+        run: |
+          npm run build:ui
+          git diff --exit-code --stat -- dist || { echo "::error::dist/ is out of date: run npm run build:ui and commit it"; exit 1; }
+
       - name: Build the overview page
         run: npm run build
+
+      - name: Build the Storybook into the page, under /storybook/
+        run: npm run build-storybook -- --quiet
 
       - name: Typecheck the site
         run: npm run typecheck
@@ -51,9 +61,28 @@ jobs:
         with:
           path: site/build/client
 
+  consumer:
+    # A minimal Ardo site outside this repository installs kerameikos from GitHub at the commit
+    # under test, the way a product site's package.json names it, and builds a page from it.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+
+      - name: Install kerameikos by Git URL into an Ardo site and build it
+        env:
+          KERAMEIKOS_SPEC: github:${{ github.repository }}#${{ github.event.pull_request.head.sha || github.sha }}
+        run: node tools/check-consumer.mjs
+
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, consumer]
     permissions:
       contents: read
       pages: write
