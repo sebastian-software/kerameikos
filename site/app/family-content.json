@@ -1,0 +1,77 @@
+{
+  "products": {
+    "palamedes": {
+      "what": "Translation and localization tooling for web applications.",
+      "motif": "A youth writing the first letters, watching cranes",
+      "stands": "the inventor of letters"
+    },
+    "tereon": {
+      "what": "Cookieless web analytics: what people read, not who they are.",
+      "motif": "A watchman on a roof who sees a beacon fire",
+      "stands": "the one who keeps watch for a signal"
+    },
+    "stentaro": {
+      "what": "A headless publisher for social media posts.",
+      "motif": "A herald sounding a salpinx",
+      "stands": "the voice that carries what others say"
+    },
+    "terminaro": {
+      "what": "Appointment booking for small businesses: connect a calendar, define availability, let customers book themselves.",
+      "motif": "Two people shaking hands",
+      "stands": "an appointment as an agreement between two"
+    },
+    "gramano": {
+      "what": "Files documents automatically: a file dropped into the inbox is read, named, tagged, moved into the archive, and made searchable.",
+      "motif": "Clio reading a scroll",
+      "stands": "the keeper of records who reads what is written"
+    },
+    "curano": {
+      "what": "Daily dependency care: it keeps repositories current by finding what is worth updating and turning it into reviewed, project-aware pull requests.",
+      "motif": "A wheelwright fitting a new spoke",
+      "stands": "replacing one part so that the whole keeps running"
+    },
+    "agoros": {
+      "what": "Websites for small local businesses; in the German market it runs under the name Vorort.",
+      "motif": "A woman at her market stall, with a shop sign",
+      "stands": "the place where customers find a small business"
+    },
+    "naos": {
+      "what": "A TSX compiler that turns declarative TypeScript into lightweight Web Components, without a framework runtime; the components ship as the `@naos-ui` package family.",
+      "motif": "A master builder setting a block into a wall",
+      "stands": "uniform building blocks that fit together"
+    },
+    "hermogen": {
+      "what": "A native pixel-to-vector engine that reconstructs flat-color marks, icons, and typography into clean, editable geometric SVGs.",
+      "motif": "A young architect drafting a plan with dividers",
+      "stands": "reducing complexity to clean geometric primitives"
+    },
+    "talros": {
+      "what": "Talros reviews GitHub pull requests and returns when they change.",
+      "motif": "Talos holding a boulder above the approaching Argo",
+      "stands": "a guardian at the entrance to the harbor"
+    },
+    "cassia": {
+      "what": "A zero-runtime CSS-in-TypeScript styling engine that extracts typed style definitions into static stylesheets at build time.",
+      "motif": "A vase painter applying a bronze band to an amphora",
+      "stands": "styling and refining structure into finished form"
+    }
+  },
+  "paletteUses": {
+    "paper": "The ground of every page",
+    "parchment": "Alternate bands, sidebars, the footer",
+    "mist": "A cool band for contrast with parchment; tracks of charts",
+    "ink": "Text and headings (13.7:1 on paper)",
+    "ink-2": "Ledes and secondary text (7.3:1)",
+    "ink-3": "Captions, labels, metadata (5.5:1 on parchment)",
+    "hair": "Rules and borders; they divide, they never box",
+    "hair-2": "Rules and borders; they divide, they never box",
+    "listing": "The ground of code listings: printed, not a dark editor",
+    "accent": "Interaction and emphasis, and its hover state",
+    "accent-2": "Interaction and emphasis, and its hover state",
+    "accent-wash": "A selected row, a highlighted line",
+    "on-accent": "Text on a bronze action",
+    "mark-navy": "The mass of every motif; the same in light and dark",
+    "mark-bronze": "The ring and the accents in the marks; never for text",
+    "mark-paper": "The paper disc under a mark on dark surfaces"
+  }
+}

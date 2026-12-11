@@ -17,7 +17,7 @@ measures. This script turns it into:
 Run it after changing a token in DESIGN.md or a class in tools/components.css:
 
   python3 tools/build-theme.py           # write the files
-  python3 tools/build-theme.py --check   # fail if the files are out of date (CI)
+  python3 tools/build-theme.py --check   # verify that the generated files are up to date
 
 It needs only Python's standard library.
 """

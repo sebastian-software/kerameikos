@@ -1,10 +1,10 @@
-import "kerameikos/theme.css"
-import "kerameikos/ardo.css"
+import "../../theme/theme.css"
+import "../../theme/ardo.css"
 import "./site.css"
 
 import { ArdoFooter, ArdoHeader, ArdoHeaderActions, ArdoNav, ArdoNavLink, ArdoRoot, ArdoSocialLink } from "ardo/ui"
-import { KERAMEIKOS_ARDO_THEME } from "kerameikos/ardo"
-import { Wordmark } from "kerameikos/react"
+import { KERAMEIKOS_ARDO_THEME } from "../../theme/ardo.js"
+import { Wordmark } from "../../react/index.js"
 import { MarkPage } from "./components/MarkPage"
 
 const REPOSITORY = "https://github.com/sebastian-software/kerameikos"

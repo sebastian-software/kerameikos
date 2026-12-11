@@ -1,4 +1,4 @@
-import { Action, Badge, Grid, Wordmark } from "kerameikos/react"
+import { Action, Badge, Grid, Wordmark } from "../../../react/index.js"
 
 import type { Product } from "../family"
 import { Mark } from "./Mark"

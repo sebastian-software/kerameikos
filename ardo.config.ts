@@ -11,6 +11,8 @@ export default defineArdoConfig({
     repository: "https://github.com/sebastian-software/kerameikos",
   },
   sidebar: { sectionOrder: ["guide", "marks"] },
-  // The pages link to the files tools/build-site.py puts into public/; a missing one is an error.
+  routesDir: "site/app/pages",
+  outDir: "site/build",
+  vite: { publicDir: "site/.public" },
   linkCheck: { level: "error" },
 })

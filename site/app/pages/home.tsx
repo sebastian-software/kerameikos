@@ -14,7 +14,7 @@ import {
   Lockup,
   Rail,
   Workshop,
-} from "kerameikos/react"
+} from "../../../react/index.js"
 
 import { Mark } from "../components/Mark"
 import { ProductPlate } from "../components/Product"
