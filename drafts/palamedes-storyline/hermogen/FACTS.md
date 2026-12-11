@@ -1,7 +1,7 @@
 # Hermogen — facts and sources for the page draft
 
 Everything on the page traces to this sheet. Checked on 2026-12-11 against the
-Hermogen repository (`the Hermogen repository`, HEAD `3db24df`) and
+Hermogen repository (HEAD `3db24df`) and
 the Kerameikos repository. The live sites were not opened. No invented quotes,
 customers, numbers or outputs.
 

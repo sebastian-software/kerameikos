@@ -4,7 +4,7 @@ Second page of the family, built next to the Palamedes page (`../weg/`) so the
 style guide can be derived from both. Facts: `FACTS.md`. Image prompts:
 `IMAGE-PROMPTS.md`. `index.html` is generated: edit `build/template.html` and
 the texts in `build/page.py`, then run `build/prep.py` (specimens) and
-`build/page.py` (page). The scripts hold absolute scratchpad paths.
+`build/page.py` (page). `prep.py` needs `HERMOGEN_SITE_APP` (the `site/app` folder of a Hermogen checkout); both scripts keep intermediate data in `build/.tmp` unless `HERMOGEN_BUILD_TMP` is set. The scripts were adapted for the repository after the page was generated and have not been re-run from here.
 
 ## The story
 

@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermogen — get the drawing back</title>
+<meta name="description" content="Hermogen rebuilds flat-colour logos and icons from pixels as clean SVG: real circles, rectangles and strokes instead of traced outlines. Free preview, pay per anchor point.">
+<link rel="icon" href="assets/marks/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/CinzelHellenic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="draft.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__logo" href="#top" aria-label="Hermogen, start of page"><img src="assets/marks/lockup.svg" width="245" height="42" alt="Hermogen"></a>
+    <nav class="top__nav" aria-label="On this page">
+      <a href="#file">Open a result</a>
+      <a href="#measured">Measurements</a>
+      <a href="#price">Price</a>
+      <a href="#limits">Limits</a>
+      <a class="btn ext" href="https://app.hermogen.design">Open the web app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ── Opening ─────────────────────────────────────────── -->
+<section class="opening" id="top" aria-labelledby="h-top">
+  <div class="wrap opening__in">
+    <div class="opening__text">
+      <p class="eyebrow">Pixels to vectors, for logos and icons</p>
+      <h1 id="h-top">Get the drawing back.</h1>
+      <p class="lede">Someone sent you the logo as a PNG. Hermogen works out the shapes it was drawn with and hands you an SVG made of real circles, rectangles and strokes. You edit it. You don’t clean it up.</p>
+      <div class="actions">
+        <a class="btn ext" href="https://app.hermogen.design">Try it on your own file</a>
+        <a class="btn btn--quiet" href="#file">Open a result ↓</a>
+      </div>
+      <p class="fineprint">Converting and previewing are free. You pay when you export, and you see the price first.</p>
+    </div>
+    <figure class="opening__photo">
+      <img src="assets/photos/action-2000.jpg" width="2000" height="1333" alt="A young architect in a blue-grey tunic leans over a limestone slab and strikes an arc with bronze dividers, a straightedge under his other hand; a colonnade stands behind him.">
+      <figcaption class="slip">One arc, struck once from its centre. Not a hundred small steps along it.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stone" id="work">
+    <div class="stone__slab">
+      <div class="stone__head">
+        <p class="eyebrow">Real input, real output</p>
+        <p>Five files from Hermogen’s own demo set. Each SVG is the engine’s output, unedited.</p>
+      </div>
+      <figure class="compare">
+        <div class="compare__stage" id="compare">
+          <div class="compare__side compare__side--in"><span class="compare__tag">What you were sent</span><div class="stack">
+{{RASTER}}
+          </div></div>
+          <div class="compare__side compare__side--out"><span class="compare__tag">What you get back</span><div class="stack">
+{{VECTOR}}
+          </div></div>
+          <span class="compare__cut" aria-hidden="true"></span>
+          <input class="compare__range" id="cut" type="range" min="0" max="100" value="50" step="1" aria-label="Move the cut between the picture you sent and the SVG you get back">
+        </div>
+        <figcaption>Pixels on one side, the SVG on the other.<span class="compare__hint"> Drag the handle, or use the arrow keys.</span></figcaption>
+      </figure>
+      <div>
+        <fieldset class="picks">
+          <legend>Pick an example</legend>
+{{PICKS}}
+        </fieldset>
+        <div class="stack told" style="margin-top:1.6rem">
+{{TOLD}}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap handover"><p class="say">At this size every vectorizer looks fine. The difference shows when you open the file.</p></div>
+</section>
+
+<!-- ── Open the file ───────────────────────────────────── -->
+<section class="file on-dark" id="file" aria-labelledby="h-file">
+  <div class="wrap">
+    <div class="file__head">
+      <div>
+        <p class="eyebrow">One picture, vectorized twice</p>
+        <h2 id="h-file">Now open the file.</h2>
+      </div>
+      <p class="lede">On the left, what a <button class="term" type="button" popovertarget="b-tracer">contour tracer</button> makes of the picture. On the right, Hermogen. Switch from the picture to the <button class="term" type="button" popovertarget="b-anchor">anchor points</button> you would have to work with.</p>
+    </div>
+
+    <fieldset class="views">
+      <legend>Show me</legend>
+      <label class="view"><input type="radio" name="view" id="view-picture"><span>The picture</span></label>
+      <label class="view"><input type="radio" name="view" id="view-points" checked><span>The points</span></label>
+      <label class="view"><input type="radio" name="view" id="view-source"><span>The source</span></label>
+    </fieldset>
+
+    <div class="twins">
+      <figure class="twin twin--tracer">
+        <figcaption class="twin__name"><b>A contour tracer</b><span>VTracer 1.0.0, poster preset</span></figcaption>
+        <div class="twin__stage"><div class="stack">
+{{TWIN_V}}
+        </div></div>
+        <div class="stack">
+{{DIMS_V}}
+        </div>
+      </figure>
+      <figure class="twin twin--ours">
+        <figcaption class="twin__name"><b>Hermogen</b><span>the same input</span></figcaption>
+        <div class="twin__stage"><div class="stack">
+{{TWIN_H}}
+        </div></div>
+        <div class="stack">
+{{DIMS_H}}
+        </div>
+      </figure>
+    </div>
+
+    <div class="look stack">
+{{LOOK}}
+    </div>
+
+    <div class="file__picks"><span>Another example</span>
+{{CHIPS}}
+    </div>
+
+    <p class="scope">The bars under each picture are drawn to one scale. Tracer output: VTracer 1.0.0, <code>vtracer --preset poster</code>, run on the same input for this page on 11 December 2026 and left as it came out. Hermogen output: the unedited SVG from the product’s demo set. Anchor points are counted the same way for both, as a vector editor shows them: a circle, ellipse or rectangle has 4, a rounded rectangle 8, a line 2, a path one per segment. A tracer is the right tool for other jobs; <a href="#limits">see the limits</a>.</p>
+  </div>
+  <div class="wrap handover"><p class="say">Fewer points are not the goal. Being able to change things is.</p></div>
+</section>
+
+<!-- ── Change something ────────────────────────────────── -->
+<section class="edit" id="edit" aria-labelledby="h-edit">
+  <div class="wrap">
+    <p class="eyebrow">What a real shape is good for</p>
+    <h2 id="h-edit">It is a stroke, so change the stroke.</h2>
+    <div class="edit__grid">
+      <div class="bench">
+        <div class="bench__art">
+{{CAM}}
+        </div>
+        <div class="knobs">
+          <div class="knob"><label for="k-sw">Outline width</label><input id="k-sw" type="range" min="2" max="34" step="0.5" value="{{SW}}"><output for="k-sw" id="o-sw">{{SW}}</output></div>
+          <div class="knob"><label for="k-rx">Corner radius</label><input id="k-rx" type="range" min="0" max="110" step="0.5" value="{{RX}}"><output for="k-rx" id="o-rx">{{RX}}</output></div>
+          <button class="bench__reset" type="button" id="k-reset">Back to Hermogen’s values</button>
+        </div>
+        <pre aria-label="The camera body in the SVG source"><code>{{CODE}}</code></pre>
+        <p class="small bench__note">This is the SVG from above, live in the page. The sliders write two attributes of one element; nothing is redrawn.<span class="nojs-note"> The sliders need JavaScript. Without it you see the file as Hermogen returned it.</span></p>
+      </div>
+      <div class="edit__text">
+        <p class="lede">In a traced file an outline is a filled band with an inner and an outer edge. To make it heavier you redraw both. In Hermogen’s file the outline is a <button class="term" type="button" popovertarget="b-stroke">stroke</button> on the shape, so its weight is one number.</p>
+        <p>The same holds for the rest of the drawing. A corner has a radius. A circle has a centre. A line has two ends and a width. Those are the handles your editor gives you, in Figma, in Illustrator or in the code.</p>
+        <figure class="edit__photo reveal">
+          <img loading="lazy" src="assets/photos/tools-1100.jpg" width="1100" height="733" alt="Seen from above: two hands hold a wooden straightedge and bronze dividers on a small stone plate with the incised front view of a colonnade.">
+          <figcaption>Dividers and a straightedge leave circles and lines. A vectorizer should, too.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="proofs">
+      <div class="proof">
+        <h3>Layers come back whole.</h3>
+        <p>In the picture the dark bar is cut in two by the amber one. Hermogen works out that it carries on underneath and returns it as one rectangle. Move either bar and nothing is missing behind it.</p>
+        <div class="layers">
+          <div class="layers__art">
+{{BARS}}
+          </div>
+          <div>
+            <label class="toggle"><input type="checkbox" id="lift"> Lift the amber bar</label>
+            <p class="small" style="margin-top:0.8rem">The input was a JPEG at quality 80. The SVG has two rectangles and 375 bytes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="proof proof--photo reveal">
+        <figure>
+          <img loading="lazy" src="assets/photos/detail-1100.jpg" width="1100" height="825" alt="Close up: a bronze point held in a hand rests at the end of a fresh incision in pale limestone, a little stone dust beside it.">
+          <figcaption>The edge is where the point ends, not where the nearest pixel is.</figcaption>
+        </figure>
+        <h3>Soft pixels are information.</h3>
+        <p>Logos arrive out of slide decks, screenshots and compressed JPEGs. Their edges are grey steps, the result of <button class="term" type="button" popovertarget="b-aa">anti-aliasing</button>. Hermogen reads each grey pixel as “this much of me is covered” and places the edge between the pixels, so a soft input still gives a crisp shape.</p>
+      </div>
+    </div>
+
+    <div class="sure">
+      <h3>No model guesses your logo.</h3>
+      <div>
+        <p>Hermogen is not a generative model. It finds the flat colours, fits shapes and strokes to them, and checks every candidate against the pixels you uploaded. The same file gives the same SVG every time.</p>
+        <p>Lettering stays the lettering you had: custom letterforms come back as geometry, and no font is swapped in for them.</p>
+        <ul class="signs"><li><a class="sign" href="https://hermogen.com/how-hermogen-works">How Hermogen works, next to tracers and AI tools</a></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap handover"><p class="say">One good example proves little. So it was measured, on 61 logos, against the tools you already have.</p></div>
+</section>
+
+<!-- ── Measured ────────────────────────────────────────── -->
+<section class="measured" id="measured" aria-labelledby="h-measured">
+  <div class="wrap">
+    <div class="measured__head">
+      <div>
+        <p class="eyebrow">Measured, December 2026</p>
+        <h2 id="h-measured">Sixty-one logos, six ways to vectorize them.</h2>
+      </div>
+      <p class="lede">Three things decide whether a vectorized logo is usable: does it look like the original, how heavy is the file, and is it made of shapes you can edit. Each is a different kind of quantity, so each gets its own picture.</p>
+    </div>
+
+    <div class="m">
+      <div class="m__claim">
+        <p class="kind">How close it looks</p>
+        <p class="pull"><b>87.91</b></p>
+        <p>is Hermogen’s mean <button class="term" type="button" popovertarget="b-ssim">SSIMULACRA2</button> score. 96.7 % of its results score 80 or more.</p>
+      </div>
+      <div>
+        <div class="ruler__axis" aria-hidden="true"><span style="left:0%">50</span><span style="left:20%">60</span><span style="left:40%">70</span><span style="left:60%">80</span><span style="left:80%">90</span><span style="left:100%">100</span></div>
+        <ul class="ruler" aria-label="Mean SSIMULACRA2 score per tool, higher is closer to the original">
+          <li class="us"><b>Hermogen</b><span class="ruler__track" style="--at:75.82%"><i></i></span><span class="ruler__val">87.91</span></li>
+          <li><b>Vectorizer.AI<small>EasyEditingMode</small></b><span class="ruler__track" style="--at:73.92%"><i></i></span><span class="ruler__val">86.96</span></li>
+          <li><b>Adobe Illustrator 2027<small>Image Trace, exact colour count</small></b><span class="ruler__track" style="--at:63%"><i></i></span><span class="ruler__val">81.50</span></li>
+          <li><b>Affinity Studio 3.3.3<small>Image Trace, high detail</small></b><span class="ruler__track" style="--at:42.42%"><i></i></span><span class="ruler__val">71.21</span></li>
+          <li><b>Inkscape 1.4.4<small>Trace Bitmap</small></b><span class="ruler__track" style="--at:38.8%"><i></i></span><span class="ruler__val">69.40</span></li>
+          <li><b>VTracer 1.0.0<small>poster preset, simplify 1.5</small></b><span class="ruler__track" style="--at:20.54%"><i></i></span><span class="ruler__val">60.27</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="m">
+      <div class="m__claim">
+        <p class="kind">How heavy the file is</p>
+        <p class="pull"><b>2,152</b><span>bytes</span></p>
+        <p>is the average size of Hermogen’s SVGs. Small enough to put straight into your markup.</p>
+      </div>
+      <ul class="bars reveal-bars" aria-label="Average SVG size per tool in bytes, bars drawn to scale">
+        <li class="us"><b>Hermogen</b><span>2,152 B</span><i style="--w:16.93%"></i></li>
+        <li><b>VTracer 1.0.0</b><span>2,232 B</span><i style="--w:17.56%"></i></li>
+        <li><b>Vectorizer.AI</b><span>3,550 B</span><i style="--w:27.92%"></i></li>
+        <li><b>Adobe Illustrator 2027</b><span>3,591 B</span><i style="--w:28.24%"></i></li>
+        <li><b>Affinity Studio 3.3.3</b><span>6,319 B</span><i style="--w:49.7%"></i></li>
+        <li><b>Inkscape 1.4.4</b><span>12,714 B</span><i style="--w:100%"></i></li>
+      </ul>
+    </div>
+
+    <div class="m">
+      <div class="m__claim">
+        <p class="kind">What it is made of</p>
+        <p class="pull"><b>112</b><span>+ 62</span></p>
+        <p>real shapes and editable strokes across the 61 results. A <button class="term" type="button" popovertarget="b-primitive">real shape</button> is a circle, rectangle, ellipse or line in the file.</p>
+      </div>
+      <table class="pairs">
+        <caption class="sr">Native shapes and editable strokes across all 61 results, per tool</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col" class="num">Real shapes</th><th scope="col" class="num">Strokes</th></tr></thead>
+        <tbody>
+          <tr class="us"><th scope="row">Hermogen</th><td class="num">112</td><td class="num">62</td></tr>
+          <tr><th scope="row">Vectorizer.AI</th><td class="num">36</td><td class="num">0</td></tr>
+          <tr><th scope="row">Adobe Illustrator 2027</th><td class="num">17</td><td class="num">0</td></tr>
+          <tr><th scope="row">Affinity Studio 3.3.3</th><td class="num">0</td><td class="num">0</td></tr>
+          <tr><th scope="row">Inkscape 1.4.4</th><td class="num">0</td><td class="num">0</td></tr>
+          <tr><th scope="row">VTracer 1.0.0</th><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="scope">All three: 61 flat-colour brand logos from Wikimedia Commons, given to each tool as a 512 px PNG, results compared at 1024 px. Each tool ran in the mode named on its comparison page. Measured in December 2026 by the makers of Hermogen; the outputs and the method are on the comparison pages.</p>
+
+    <div class="ahead">
+      <h3>Where the others are ahead</h3>
+      <p>From 256 px inputs Vectorizer.AI scores slightly higher than Hermogen (77.52 against 76.93). And tracers are far quicker: Hermogen takes about a second per logo on an ordinary CPU (1.07 s at 512 px), VTracer 8 to 13 milliseconds, Potrace 25 to 47.</p>
+    </div>
+
+    <div class="others">
+      <figure class="reveal">
+        <img loading="lazy" src="assets/photos/austausch-1100.jpg" width="1100" height="733" alt="The architect and an older mason bend over the same stone slab; one holds the dividers, the other a wooden rule, with a bronze straightedge between them.">
+        <figcaption>Checked by someone else, with his own rule.</figcaption>
+      </figure>
+      <div>
+        <h3>Using one of these today?</h3>
+        <p>Each comparison shows the files side by side, says where the other tool is stronger and names its price.</p>
+        <ul class="vs">
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-vectorizer-ai">Vectorizer.AI</a><small>cloud app and API</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-adobe-illustrator">Adobe Illustrator</a><small>Image Trace</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-affinity-studio">Affinity Studio</a><small>Image Trace</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-inkscape">Inkscape</a><small>Trace Bitmap</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-vtracer">VTracer</a><small>open-source tracer</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-potrace">Potrace</a><small>one-colour tracer</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-recraft">Recraft.ai</a><small>AI vectorizer</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-quiver-ai">QuiverAI</a><small>AI vectorizer</small></li>
+          <li><a href="https://hermogen.com/comparisons/hermogen-vs-vector-magic">Vector Magic</a><small>web and desktop tracer</small></li>
+        </ul>
+        <ul class="signs"><li><a class="sign" href="https://hermogen.com/comparisons">All comparisons and the full table</a></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap handover"><p class="say">Good output has to be worth its price. Here is the price, and you see it before you pay.</p></div>
+</section>
+
+<!-- ── Price ───────────────────────────────────────────── -->
+<section class="price" id="price" aria-labelledby="h-price">
+  <div class="wrap">
+    <div class="price__head">
+      <div>
+        <p class="eyebrow">What it costs</p>
+        <h2 id="h-price">You pay for anchor points, not for pictures.</h2>
+        <p class="lede" style="margin-top:1.4rem">An export costs as many <button class="term" type="button" popovertarget="b-anchor">nodes</button> as the result has anchor points, counted the way your vector editor shows them. The cleaner the result, the smaller the bill. Our interest and yours point the same way.</p>
+        <ul class="rule" aria-label="How nodes are counted">
+          <li><b>4</b> circle, ellipse, rectangle</li>
+          <li><b>8</b> rounded rectangle</li>
+          <li><b>2</b> line</li>
+          <li><b>1</b> per segment of a path</li>
+        </ul>
+      </div>
+      <figure class="legend reveal">
+        <img loading="lazy" src="assets/photos/history-1100.jpg" width="1100" height="733" alt="A pale limestone slab with an incised temple plan: one rectangular inner chamber and a single ring of round column footprints around it, with a wide open passage in between.">
+        <figcaption>Hermogenes of Priene, the architect Hermogen is named after, is remembered for the columns he left out: his temple plan dropped a whole inner row and kept the building.</figcaption>
+      </figure>
+    </div>
+
+    <div class="calc">
+      <div class="calc__art"><div class="stack">
+{{CALC_ART}}
+      </div></div>
+      <div>
+        <h3>What would this one cost?</h3>
+        <div class="stack">
+{{CALC}}
+        </div>
+        <div class="calc__picks" aria-label="Pick an example">
+{{CHIPS}}
+        </div>
+        <p class="small" style="margin-top:1rem">Counted by this page with the rule above; the number the app shows in its free preview is the one that counts. For scale: across the 61-logo corpus the median logo has 63 nodes, nine in ten have 130 or fewer, the largest 186.</p>
+      </div>
+    </div>
+
+    <div class="tables">
+      <div>
+        <h3>Packs</h3>
+        <p>Buy once. Nodes stay valid for 12 months.</p>
+        <table class="tariff">
+          <caption class="sr">Node packs</caption>
+          <thead><tr><th scope="col">Pack</th><th scope="col" class="num">Nodes</th><th scope="col" class="num wide">Typical logos</th><th scope="col" class="num">Price</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Starter</th><td class="num">1,000</td><td class="num wide">about 15</td><td class="eur">€9</td></tr>
+            <tr class="best"><th scope="row">Studio<small>most for the money</small></th><td class="num">5,000</td><td class="num wide">about 80</td><td class="eur">€29</td></tr>
+            <tr><th scope="row">Agency</th><td class="num">25,000</td><td class="num wide">about 400</td><td class="eur">€119</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Plans</h3>
+        <p>Nodes arrive monthly and expire at the end of the month. Paying for a year gives two months free.</p>
+        <table class="tariff">
+          <caption class="sr">Monthly plans</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Nodes a month</th><th scope="col" class="num wide">Typical logos</th><th scope="col" class="num">A month</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Basic</th><td class="num">2,500</td><td class="num wide">about 40</td><td class="eur">€9</td></tr>
+            <tr class="best"><th scope="row">Pro<small>most for the money</small></th><td class="num">7,500</td><td class="num wide">about 120</td><td class="eur">€19</td></tr>
+            <tr><th scope="row">Studio</th><td class="num">25,000</td><td class="num wide">about 400</td><td class="eur">€49</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul class="rule launch" aria-label="The rules, one line each">
+      <li>Converting and previewing are free.</li>
+      <li>The preview shows the node price before you export.</li>
+      <li>Every export counts at least <b>25</b> nodes.</li>
+      <li>Downloading an export again is free.</li>
+      <li>Plans run at least 3 months, then month by month.</li>
+      <li>When a month’s nodes run out, exports pause or you add a pack.</li>
+    </ul>
+    <p class="small" style="margin-top:1.2rem">Launch prices in euros, December 2026. “Typical logos” assumes the median of 63 nodes.</p>
+
+    <div class="walls">
+      <div>
+        <h3>Need it inside your own walls?</h3>
+        <p>Unreleased marks and regulated assets should not leave the building. For that there is the same engine as a command-line tool and a library.</p>
+        <ul>
+          <li>Runs on your machines, offline, on ordinary CPUs. No GPU.</li>
+          <li>An annual licence with updates and support, for internal use.</li>
+          <li>No charge per image. The price is agreed with us directly.</li>
+        </ul>
+        <a class="btn ext" href="mailto:info@sebastian-software.de?subject=Hermogen%20Enterprise%20License%20Inquiry">Ask about an enterprise licence</a>
+      </div>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/photos/einsatz-1100.jpg" width="1100" height="733" alt="On the building site, the architect and a mason kneel on the stone floor of a colonnade and mark out a line with dividers and a cord.">
+        <figcaption>The plan, used where the work happens.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ── Limits ──────────────────────────────────────────── -->
+<section class="limits" id="limits" aria-labelledby="h-limits">
+  <div class="wrap handover"><p class="say">Hermogen is a specialist. Better to say here what it is not for.</p></div>
+  <div class="wrap limits__grid">
+    <div>
+      <p class="eyebrow">Honest scope</p>
+      <h2 id="h-limits">When Hermogen is the wrong tool.</h2>
+      <p style="margin-top:1.3rem">It is built for flat-colour logos, brand marks, icons, badges and diagrams. Outside of that, something else will serve you better, and it is quicker to hear it from us.</p>
+    </div>
+    <ul class="nots">
+      <li><b>Photos, gradients, drop shadows, textures.</b><span>Hermogen works with flat, solid colours only. Illustrator’s Image Trace or Vectorizer.AI handle these.</span></li>
+      <li><b>You want new artwork from a prompt.</b><span>Hermogen reconstructs what is there and invents nothing. Recraft.ai and QuiverAI are made for generating.</span></li>
+      <li><b>You need a trace in milliseconds.</b><span>If dense outlines are acceptable, VTracer and Potrace are about a hundred times quicker.</span></li>
+      <li><b>Ornate brushwork, or marks only a few pixels wide.</b><span>Dense tracers currently follow very irregular shapes more closely.</span></li>
+      <li><b>You need live, editable text.</b><span>Letterforms come back as geometry. Hermogen does not recognise fonts and writes no <code>&lt;text&gt;</code>.</span></li>
+      <li><b>Dashed lines and see-through overlaps.</b><span>Dashes come back as separate pieces, and half-transparent shapes on top of each other are not separated.</span></li>
+    </ul>
+  </div>
+  <div class="wrap handover"><p class="say">If your file is a flat-colour logo or icon, what is left are the practical questions.</p></div>
+</section>
+
+<!-- ── Questions ───────────────────────────────────────── -->
+<section class="asks" id="asks" aria-labelledby="h-asks">
+  <div class="wrap">
+    <p class="eyebrow">Before you upload</p>
+    <h2 id="h-asks">The practical questions.</h2>
+    <div class="asks__grid">
+      <div>
+        <details class="q" open><summary>Where does my file go?</summary><div>
+          <p>The web app runs on servers in the EU. Uploads are not used to train anything and are not passed on. With the enterprise licence nothing is uploaded at all: the engine runs on your machines.</p>
+          <ul class="signs"><li><a class="sign" href="#price">The enterprise licence</a></li></ul>
+        </div></details>
+        <details class="q"><summary>What can I give it?</summary><div>
+          <p>A PNG or JPEG of a flat-colour graphic, from 16 × 16 pixels upward. Soft edges, scaling blur and light JPEG compression are expected, not a problem. Large images are reduced to a fixed working size, and the result is mapped back to the coordinates of your image.</p>
+        </div></details>
+        <details class="q"><summary>What exactly do I get?</summary><div>
+          <p>One SVG in the pixel coordinates of your image, with native elements where the picture has them, explicit stroke caps and joins, and two decimals of precision. It opens in Figma and Illustrator and reads well in a code editor.</p>
+        </div></details>
+        <details class="q"><summary>How does it get there without AI?</summary><div>
+          <ol class="steps">
+            <li>It finds the true colours from the calm inside of each area.</li>
+            <li>It reads the soft edge pixels as partial coverage and locates each edge between the pixels.</li>
+            <li>It fits circles, rectangles, lines and strokes, and keeps a candidate only if it matches the pixels.</li>
+            <li>It puts the layers back in order and completes shapes that are partly hidden.</li>
+            <li>It aligns what belongs together: equal stroke widths, equal radii, common centres.</li>
+          </ol>
+          <ul class="signs"><li><a class="sign" href="https://hermogen.com/how-hermogen-works">How Hermogen works</a></li></ul>
+        </div></details>
+        <details class="q"><summary>Can I automate it?</summary><div>
+          <p>The web app is made for working by hand. Pipelines use the command-line tool and library of the enterprise licence. A public developer API does not exist yet.</p>
+        </div></details>
+        <details class="q"><summary>Who is behind it?</summary><div>
+          <p>Hermogen is a commercial product of Sebastian Software GmbH. The engine is written in Rust and its source is closed. It shares its mark, type and palette with the <a href="../index.html">Kerameikos product family</a>.</p>
+        </div></details>
+      </div>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/photos/schulterblick-1100.jpg" width="1100" height="733" alt="Over the architect’s shoulder: he holds bronze dividers above a stone slab with a faintly incised plan, a wooden straightedge lying across it.">
+        <figcaption>Look over his shoulder before you decide.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<figure class="site">
+  <img loading="lazy" src="assets/photos/standort-2000.jpg" width="2000" height="1125" alt="Wide view of a building site on an olive-covered slope: a long colonnade under construction, masons at work, and the architect at his drafting table in the foreground.">
+  <figcaption class="slip">A plan is worth what someone can build from it.</figcaption>
+</figure>
+
+<!-- ── Close ───────────────────────────────────────────── -->
+<section class="close on-dark" aria-labelledby="h-close">
+  <svg class="arc" viewBox="0 0 400 300" aria-hidden="true"><path class="arc__a" pathLength="1" d="M 20 290 A 330 330 0 0 1 390 30"/><path class="arc__c" d="M 300 250 v 20 M 290 260 h 20"/></svg>
+  <div class="wrap close__in">
+    <div>
+      <h2 id="h-close">Bring a logo. See its points before you pay.</h2>
+      <p>Upload a file, look at the shapes Hermogen found and at the node price. If the drawing is right, export it.</p>
+      <div class="actions">
+        <a class="btn btn--light ext" href="https://app.hermogen.design">Open the web app</a>
+        <a class="btn btn--ghost ext" href="mailto:info@sebastian-software.de?subject=Hermogen%20Enterprise%20License%20Inquiry">Ask about a licence</a>
+      </div>
+    </div>
+    <ul class="signs" style="flex-direction:column">
+      <li><a class="sign" href="https://hermogen.com/demo">More examples in the specimen studio</a></li>
+      <li><a class="sign" href="https://hermogen.com/comparisons">All tool comparisons</a></li>
+      <li><a class="sign" href="https://hermogen.com/how-hermogen-works">How Hermogen works</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/marks/lockup-on-dark.svg" width="233" height="40" alt="Hermogen">
+    <p>A product of Sebastian Software GmbH. Part of the <a href="../index.html">Kerameikos product family</a>.</p>
+    <p>Example icons: Microsoft Fluent UI Emoji (MIT License); astronaut illustration by Streamline (CC BY 4.0). The photographs are generated brand images, not documentation.</p>
+  </div>
+</footer>
+
+<!-- term bubbles -->
+<div class="bubble" id="b-anchor" popover><b>Anchor point (node)</b><p>A point your vector editor lets you grab and move. A circle has four, a traced circle can have a dozen. Hermogen’s price is counted in them.</p><button type="button" popovertarget="b-anchor" popovertargetaction="hide">Close</button></div>
+<div class="bubble" id="b-tracer" popover><b>Contour tracer</b><p>A tool that follows the outline of each coloured area and writes that outline down as a path. Quick and general, but it knows nothing about circles or strokes.</p><button type="button" popovertarget="b-tracer" popovertargetaction="hide">Close</button></div>
+<div class="bubble" id="b-stroke" popover><b>Stroke</b><p>A line with a width, stored as its centre line plus one number. Change the number and the line gets heavier. A traced line is stored as the outline around it instead.</p><button type="button" popovertarget="b-stroke" popovertargetaction="hide">Close</button></div>
+<div class="bubble" id="b-primitive" popover><b>Real shape</b><p>An element the SVG format has a word for: <code>&lt;circle&gt;</code>, <code>&lt;rect&gt;</code>, <code>&lt;ellipse&gt;</code>, <code>&lt;line&gt;</code>. Editors show it with its own handles, such as a radius.</p><button type="button" popovertarget="b-primitive" popovertargetaction="hide">Close</button></div>
+<div class="bubble" id="b-aa" popover><b>Anti-aliasing</b><p>The grey pixels along an edge. Each one is a mix of the two colours it lies between, in proportion to how much of the pixel the shape covers.</p><button type="button" popovertarget="b-aa" popovertargetaction="hide">Close</button></div>
+<div class="bubble" id="b-ssim" popover><b>SSIMULACRA2</b><p>A measure of how alike two images look to a person, from 100 (identical) downward. Here it compares each tool’s SVG, rendered at 1024 px, with the original.</p><button type="button" popovertarget="b-ssim" popovertargetaction="hide">Close</button></div>
+
+<script src="draft.js" defer></script>
+</body>
+</html>
