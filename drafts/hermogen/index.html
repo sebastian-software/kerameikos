@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermogen home page — three directions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="shared/assets/mark-small.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://assets.sebastian-software.com" crossorigin>
+<link rel="stylesheet" href="shared/family.css">
+<style>
+  main { max-width: 68rem; margin-inline: auto; padding: clamp(2rem, 6vw, 4.5rem) var(--pad) 5rem; }
+  .intro { max-width: 40rem; }
+  .intro h1 { margin: 0.4rem 0 1.2rem; }
+  .intro p { font-size: var(--step-1); line-height: 1.5; }
+  .ways { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
+  .ways a { display: block; height: 100%; text-decoration: none; color: inherit; }
+  .ways a:hover { color: inherit; }
+  .ways .card { height: 100%; transition: translate 0.2s ease; }
+  .ways a:hover .card { translate: 0 -4px; }
+  .ways h2 { margin: 0.9rem 0 0.5rem; font-size: var(--step-3); }
+  .ways p { margin: 0; font-size: var(--step--1); line-height: 1.55; }
+  .ways .stop { margin: 0; }
+  .ways .go { display: block; margin-top: 1rem; }
+  .small { margin-top: 3rem; font-size: var(--step--1); color: var(--ink-2); max-width: 44rem; }
+  @media (max-width: 59.9375em) { .ways { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <p class="eyebrow">Drafts · 12 December 2026</p>
+    <h1>Hermogen <em>three directions</em></h1>
+    <p>Three ways for the home page to carry what the product does: turn a cloud of pixels into a few true shapes. Same family, same facts, same real results; a different idea each time for how the page itself shows it.</p>
+  </div>
+  <ul class="ways">
+    <li><a href="tesserae/index.html"><div class="card">
+      <p class="stop"><span class="stop__tag"><span class="stop__no">I</span><span class="stop__name">Tesserae</span></span></p>
+      <h2>Pixels are stones.</h2>
+      <p>The file you were sent is a mosaic of 16,384 stones. As you scroll, the stones fly off and eleven shapes are struck in their place.</p>
+      <span class="sign go">Open direction one</span>
+    </div></a></li>
+    <li><a href="closer/index.html"><div class="card">
+      <p class="stop"><span class="stop__tag"><span class="stop__no">II</span><span class="stop__name">Closer</span></span></p>
+      <h2>The scroll is the glass.</h2>
+      <p>PNG and SVG side by side, from ×1 to ×512 on the same spot. The picture gives up, the drawing holds, and the zoom ends on an anchor point.</p>
+      <span class="sign go">Open direction two</span>
+    </div></a></li>
+    <li><a href="apart/index.html"><div class="card">
+      <p class="stop"><span class="stop__tag"><span class="stop__no">III</span><span class="stop__name">Apart</span></span></p>
+      <h2>A drawing has parts.</h2>
+      <p>The result lifts off the flat picture as a stack of eleven parts. Each has a name, and one number changes it.</p>
+      <span class="sign go">Open direction three</span>
+    </div></a></li>
+  </ul>
+  <p class="small">Every before and after on these pages is real: the emblems of the Kerameikos family, rendered to 128-pixel PNGs and run through the Hermogen command-line tool on 11 December 2026. What is real, what is a placeholder and what is open is in <a href="NOTES.md">NOTES.md</a>; the facts behind every sentence are in <a href="FACTS.md">FACTS.md</a>. Add <code>?still</code> to an address to see a page without motion.</p>
+</main>
+</body>
+</html>

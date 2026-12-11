@@ -1,0 +1,22 @@
+{
+  "elapsed_ms": 380.31516700000003,
+  "height": 128.0,
+  "input": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/palamedes-128.png",
+  "output": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/palamedes-128.svg",
+  "stats": {
+    "element_count": 11,
+    "fill_count": 10,
+    "primitive_counts": {
+      "Circle": 2,
+      "CompositePath": 3,
+      "CompoundFill": 2,
+      "Polygon": 4
+    },
+    "stroke_count": 1,
+    "stroked_fill_count": 0,
+    "total_dof": 475.0,
+    "total_nodes": 140
+  },
+  "trace_files_written": null,
+  "width": 128.0
+}

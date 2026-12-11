@@ -1,0 +1,183 @@
+
+<main id="main">
+
+  <!-- ───────────── Opening: the result, lifted apart ───────────── -->
+  <section class="opening wrap" aria-labelledby="opening-title">
+    <div class="opening__text">
+      <p class="eyebrow">Pixel-to-vector for logos, marks and icons</p>
+      <h1 id="opening-title">A picture is flat. <em>A drawing has parts.</em></h1>
+      <p class="lede">Hermogen turns the PNG of a logo into an SVG made of real parts: circles, lines with a width, shapes with as few points as will do. Lift one out, change it, put it back.</p>
+      <p class="actions">
+        <a class="btn" href="#signup">Get the launch email</a>
+        <a class="btn btn--quiet" href="#idea">Name the parts <span aria-hidden="true">↓</span></a>
+      </p>
+      <p class="fineprint">The web app is not open yet. Leave your address and we will tell you when you can try it on your own file.</p>
+    </div>
+    <div class="opening__kit">
+      <div class="kit" id="kit" data-no-arrive>
+        <div class="kit__stack">
+        {{sheets:hermogen}}
+        </div>
+      </div>
+      <p class="olabel kit__say" id="kit-say"><b>What Hermogen returned</b><span>11 parts, in the order of the file</span></p>
+      <div class="kit__ctl" id="kit-ctl" hidden>
+        <label for="kit-lift">Flat</label>
+        <input type="range" id="kit-lift" min="0" max="100" value="100" aria-label="How far the parts are lifted apart">
+        <span aria-hidden="true">Apart</span>
+        <span class="kit__hint">Drag the stack to turn it.</span>
+      </div>
+      <p class="olabel kit__base"><b>The PNG it was given</b><span>16,384 pixels, no parts</span></p>
+    </div>
+  </section>
+
+  <!-- ───────────── The carrying idea: every part has a name, and one number changes it ───────────── -->
+  <section class="bench" id="idea" aria-labelledby="bench-title">
+    <div class="wrap bench__inner">
+      <div class="bench__head">
+        <p class="voice">The PNG had 16,384 pixels and no parts at all.</p>
+        <h2 id="bench-title">Eleven parts, and each one has a name.</h2>
+        <p>This is the file exactly as Hermogen wrote it. <span class="bench__hint">Point at a part in the list to find it in the drawing, or the other way round.</span></p>
+      </div>
+      <figure class="bench__draw card" data-no-arrive>
+        <div class="bench__svg" id="bench-svg">{{file:shared/data/hermogen-128.svg}}</div>
+        <figcaption class="bench__src" id="bench-src" aria-live="polite"><code>&lt;circle cx="64" cy="63.99" r="59.71" fill="none" stroke="#bc8a45" stroke-width="5.33"/&gt;</code></figcaption>
+      </figure>
+      <div class="bench__side">
+        <p class="label partlist__head"><span>Part</span><span>Element</span><span>Anchor points</span></p>
+        <ol class="partlist" id="partlist">
+          {{partlist:hermogen}}
+        </ol>
+        <p class="partlist__sum"><span>The whole emblem</span><b class="num">209</b></p>
+      </div>
+      <div class="tune" id="tune" hidden>
+        <div class="tune__say">
+          <h3>Now change one number.</h3>
+          <p>The ring is a circle with a stroke, so its weight is one attribute. In a traced outline you would be redrawing two curves.</p>
+        </div>
+        <div class="tune__ctl">
+          <label for="tune-ring">Ring <output id="tune-ring-o" class="num">5.33</output></label>
+          <input type="range" id="tune-ring" min="1" max="12" step="0.01" value="5.33" data-parts="5">
+          <label for="tune-edge">Straightedge <output id="tune-edge-o" class="num">7.83</output></label>
+          <input type="range" id="tune-edge" min="2" max="14" step="0.01" value="7.83" data-parts="3">
+          <label for="tune-board">Board lines <output id="tune-board-o" class="num">1.59</output></label>
+          <input type="range" id="tune-board" min="0.4" max="5" step="0.01" value="1.59" data-parts="6,7">
+          <div class="tune__row" role="group" aria-label="Second colour">
+            <span>Second colour</span>
+            <button type="button" class="swatch" data-colour="#bc8a45" aria-pressed="true" style="--c:#bc8a45"><span class="sr">Bronze, as found</span></button>
+            <button type="button" class="swatch" data-colour="#a94b29" aria-pressed="false" style="--c:#a94b29"><span class="sr">Terracotta</span></button>
+            <button type="button" class="swatch" data-colour="#5f6d3a" aria-pressed="false" style="--c:#5f6d3a"><span class="sr">Green</span></button>
+            <button type="button" class="tune__reset" id="tune-reset">Put it back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── What you get ───────────── -->
+  <section class="get" id="get" aria-labelledby="get-title">
+    <div class="wrap get__inner">
+      <figure class="photo get__photo">
+        <img decoding="async" loading="lazy" src="../shared/assets/tools-1100.jpg" width="1100" height="733" alt="Seen from above: two hands hold a wooden straightedge and a pair of bronze dividers over a limestone slab with a temple front scratched into it.">
+      </figure>
+      <div class="get__text">
+        <h2 id="get-title">What makes it a drawing.</h2>
+        <dl class="makes">
+          <div><dt>Real shapes</dt><dd>Circles, ellipses, rectangles and lines come back as exactly that. What is no simple shape becomes a path with as few points as will do.</dd></div>
+          <div><dt>True strokes</dt><dd>A line is a line with a width, not the outline of a thin area. That is why the sliders above need one number each.</dd></div>
+          <div><dt>Things that agree</dt><dd>Two lines of the board came back at the same width, 1.59. Hermogen aligns widths, radii and angles that were clearly meant to match.</dd></div>
+          <div><dt>No guessing</dt><dd>There is no generative model in it. The same file gives the same drawing every time.</dd></div>
+        </dl>
+        <p class="get__not">Built for flat colour: logos, brand marks, icons and simple sketches, as PNG or JPEG from 16 by 16 pixels up. Not for photographs, gradients or shadows; lettering comes back as shapes, not as text.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Ten more ───────────── -->
+  <section class="kits" aria-labelledby="kits-title">
+    <div class="wrap">
+      <div class="kits__head">
+        <h2 id="kits-title">Ten emblems, taken apart.</h2>
+        <p>Our own product family, each handed over as a 128-pixel PNG. Beside every emblem lie the parts Hermogen returned, untouched.</p>
+      </div>
+      <ul class="kits__grid">
+        {{kits}}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────────── How it is sold ───────────── -->
+  <section class="price" id="price" aria-labelledby="price-title">
+    <div class="wrap price__inner">
+      <div class="price__text">
+        <p class="eyebrow">How it is sold</p>
+        <h2 id="price-title">You pay for the points that hold the parts.</h2>
+        <p class="price__lead">Converting and looking at the result costs nothing. You pay when you export the SVG: one <button type="button" class="term" popovertarget="term-node">node</button> for every anchor point. The preview shows the number first, and a cleaner drawing costs less.</p>
+        <table class="plans">
+          <caption class="sr">Launch prices for nodes, in euros</caption>
+          <thead><tr><th scope="col">Packs, valid twelve months</th><th scope="col">Nodes</th><th scope="col">Price</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Starter</th><td class="num">1,000</td><td class="num">€9</td></tr>
+            <tr><th scope="row">Studio</th><td class="num">5,000</td><td class="num">€29</td></tr>
+            <tr><th scope="row">Agency</th><td class="num">25,000</td><td class="num">€119</td></tr>
+          </tbody>
+          <thead><tr><th scope="col">Plans, per month</th><th scope="col">Nodes</th><th scope="col">Price</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Basic</th><td class="num">2,500</td><td class="num">€9</td></tr>
+            <tr><th scope="row">Pro</th><td class="num">7,500</td><td class="num">€19</td></tr>
+            <tr><th scope="row">Studio</th><td class="num">25,000</td><td class="num">€49</td></tr>
+          </tbody>
+        </table>
+        <p class="price__small">Launch prices in euros. A plan runs for at least three months; its nodes are for the month. Downloading an export again is free.</p>
+      </div>
+      <div class="price__show">
+        <div class="note bill">
+          <p class="note__head">Bill of parts · the emblem above</p>
+          <dl>
+            <div><dt>2 circles, 1 ellipse</dt><dd class="num">12</dd></div>
+            <div><dt>3 lines</dt><dd class="num">6</dd></div>
+            <div><dt>1 polyline, 1 polygon</dt><dd class="num">7</dd></div>
+            <div><dt>3 paths</dt><dd class="num">184</dd></div>
+            <div class="bill__sum"><dt>Nodes for this export</dt><dd class="num">209</dd></div>
+          </dl>
+          <p class="bill__eg">From a Starter pack that is about €1.90. A typical logo has about 63 nodes; the smallest export counts as 25.</p>
+        </div>
+        <div class="price__ent">
+          <h3>On your own machines</h3>
+          <p>For companies that cannot upload their files, Hermogen is also licensed as a local command-line tool and library: per year, with updates and support, for internal use. The price is on request.</p>
+          <p class="signs"><a class="sign" href="mailto:info@sebastian-software.de?subject=Hermogen%20Enterprise%20License%20Inquiry">Ask about the enterprise licence</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── The main action ───────────── -->
+  <section class="close chapter--green on-dark" id="signup" aria-labelledby="signup-title">
+    <div class="wrap close__inner">
+      <div class="close__text">
+        <h2 class="inscription" id="signup-title">Get the drawing back. <em>Be there when it opens.</em></h2>
+        <p class="voice">The web app is being finished. Leave your address and we will write when you can take your own logo apart.</p>
+      </div>
+      <div class="close__form">
+        <p class="news__closed">The list is not open yet.</p>
+        <form class="news" aria-labelledby="signup-title" novalidate hidden>
+          <label for="signup-email">Email address</label>
+          <div class="news__row">
+            <input type="email" id="signup-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="signup-msg signup-honest">
+            <button class="btn" type="submit">Tell me when it opens</button>
+          </div>
+          <p class="news__msg" id="signup-msg" role="status"></p>
+          <p class="news__honest" id="signup-honest">This form is a placeholder in a draft. There is no list yet: nothing is sent and nothing is stored.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="bubble" id="term-node" popover role="note" aria-labelledby="term-node-t">
+  <p class="bubble__term" id="term-node-t">Node</p>
+  <p>The billing word for an anchor point: the points a vector editor shows when you select a shape. A circle counts 4, a line 2, a path one per segment.</p>
+  <button class="bubble__close" type="button" popovertarget="term-node" popovertargetaction="hide">Close</button>
+</div>
+
+{{why}}
+{{sender}}

@@ -1,0 +1,21 @@
+{
+  "elapsed_ms": 604.245958,
+  "height": 128.0,
+  "input": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/curano-128.png",
+  "output": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/curano-128.svg",
+  "stats": {
+    "element_count": 6,
+    "fill_count": 5,
+    "primitive_counts": {
+      "Circle": 3,
+      "CompositePath": 2,
+      "Polygon": 1
+    },
+    "stroke_count": 1,
+    "stroked_fill_count": 0,
+    "total_dof": 376.0,
+    "total_nodes": 98
+  },
+  "trace_files_written": null,
+  "width": 128.0
+}

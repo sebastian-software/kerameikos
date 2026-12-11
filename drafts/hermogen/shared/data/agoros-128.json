@@ -1,0 +1,23 @@
+{
+  "elapsed_ms": 147.975917,
+  "height": 128.0,
+  "input": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/agoros-128.png",
+  "output": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/agoros-128.svg",
+  "stats": {
+    "element_count": 8,
+    "fill_count": 7,
+    "primitive_counts": {
+      "Circle": 2,
+      "CompositePath": 2,
+      "CompoundFill": 2,
+      "Polygon": 1,
+      "RoundedRect": 1
+    },
+    "stroke_count": 1,
+    "stroked_fill_count": 0,
+    "total_dof": 487.0,
+    "total_nodes": 130
+  },
+  "trace_files_written": null,
+  "width": 128.0
+}

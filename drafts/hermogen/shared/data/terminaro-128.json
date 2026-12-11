@@ -1,0 +1,22 @@
+{
+  "elapsed_ms": 300.97329099999996,
+  "height": 128.0,
+  "input": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/terminaro-128.png",
+  "output": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/terminaro-128.svg",
+  "stats": {
+    "element_count": 7,
+    "fill_count": 6,
+    "primitive_counts": {
+      "Circle": 3,
+      "CompoundFill": 1,
+      "Ellipse": 1,
+      "RoundedRect": 2
+    },
+    "stroke_count": 1,
+    "stroked_fill_count": 0,
+    "total_dof": 415.0,
+    "total_nodes": 112
+  },
+  "trace_files_written": null,
+  "width": 128.0
+}

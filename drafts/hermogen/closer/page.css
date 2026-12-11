@@ -1,0 +1,159 @@
+/* Direction 2 — Closer. The scroll is the magnifying glass: the PNG and the SVG Hermogen made of it,
+   side by side, from ×1 to ×512 on the same spot. The PNG gives up; the drawing holds; the zoom ends
+   on an anchor point, which is also the unit of the price. */
+
+.px { image-rendering: pixelated; }
+
+/* ── Opening: a large lens bleeding off the left edge, pixels and drawing split along a cut ── */
+.opening { position: relative; min-height: clamp(34rem, 52vw, 44rem); overflow-x: clip; }
+.lens {
+  --d: clamp(30rem, 54vw, 47rem);
+  position: absolute; left: calc(50% - var(--d) * 1.13); top: 1.2rem; width: var(--d); height: var(--d); border-radius: 50%; overflow: hidden;
+  background: #fff; box-shadow: 0 0 0 0.55rem #b9a47c, 0 0 0 calc(0.55rem + 1px) rgba(60, 40, 20, 0.35), 0 36px 50px -28px rgba(40, 26, 12, 0.75);
+}
+.lens img { position: absolute; left: -62%; top: -34%; width: 235%; max-width: none; height: auto; }
+.lens .vec { clip-path: polygon(51.5% 0, 100% 0, 100% 100%, 39.5% 100%); }
+.lens__cut { position: absolute; left: 50%; top: -10%; width: 2px; height: 120%; margin-left: -1px; background: #fffaf2; box-shadow: 0 0 0 1px rgba(22, 36, 47, 0.35); transform: rotate(6.85deg); transform-origin: 50% 50%; translate: -4.5% 0; }
+.lens__label { position: absolute; z-index: 2; margin: 0; }
+.lens__label--px { left: max(var(--pad), calc(50% - 38rem)); top: clamp(24rem, 40vw, 34rem); transform: rotate(-1.6deg); }
+.lens__label--vec { left: calc(50% - 6.5rem); top: clamp(3rem, 6vw, 5rem); transform: rotate(1.4deg); }
+.opening__wrap { position: relative; z-index: 1; display: flex; justify-content: flex-end; pointer-events: none; }
+.opening__text { width: 41%; padding-top: clamp(4.5rem, 9.5vw, 8.5rem); pointer-events: auto; }
+@media (max-width: 59.9375em) {
+  .opening { min-height: 0; padding-bottom: 2.6rem; }
+  .lens { --d: 112vw; position: relative; left: -24vw; top: 0; margin-top: 0.6rem; }
+  .lens__label--px { left: var(--edge); top: calc(112vw - 5.4rem); }
+  .lens__label--vec { left: auto; right: var(--edge); top: 2.2rem; }
+  .opening__wrap { display: block; }
+  .opening__text { width: auto; padding-top: 2.6rem; }
+}
+
+/* ── The zoom ── */
+.zoom { position: relative; }
+.zoom__inner { display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 62fr); column-gap: 6%; align-items: center; }
+.caps { list-style: none; margin: 0; padding: 0; }
+.cap h3 { font: 400 var(--step-3)/1.2 var(--voice); margin-bottom: 0.8rem; text-wrap: balance; }
+.cap p { margin: 0; }
+.cap__x { margin: 0 0 1rem !important; }
+.cap__plates { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.3rem; }
+.cap__plates img { width: 100%; background: #fff; box-shadow: 0 14px 22px -16px rgba(40, 26, 12, 0.7); }
+.zoom__scale { margin: 0 0 1.2rem; }
+.zoom__scale .stop__tag { font-size: var(--step-2); }
+.zoom__scale .stop__name { min-width: 3.4em; }
+.panes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; width: 100%; max-width: calc((100svh - 13.5rem) * 2 + 1.3rem); margin-inline: auto 0; }
+.pane { position: relative; margin: 0; aspect-ratio: 1; background: #fff; box-shadow: 0 0 0 0.4rem #b9a47c, 0 0 0 calc(0.4rem + 1px) rgba(60, 40, 20, 0.35), 0 30px 44px -26px rgba(40, 26, 12, 0.7); }
+.pane canvas, .pane__svg, .pane__svg > svg, .pane__marks { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pane { overflow: visible; }
+.pane__svg { overflow: hidden; }
+.pane__marks { overflow: hidden; pointer-events: none; }
+.pane__marks * { fill: none; stroke: #fffaf2; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.pane__marks .m-circle circle { stroke-dasharray: 5 5; }
+.pane__marks .m-anchor path { stroke: var(--clay-line); stroke-width: 2px; }
+.pane__marks g { opacity: 0; }
+.pane__r, .pane__a { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+.pane__r { padding: 0.1rem 0.4rem; font: 500 var(--step--2)/1.3 var(--mono); color: var(--ink); background: #fffaf2; border-radius: 2px; translate: 0.5rem -50%; }
+.pane__a { width: 0.9rem; height: 0.9rem; margin: -0.45rem 0 0 -0.45rem; background: #fffaf2; border: 2px solid var(--clay); }
+.pane figcaption { position: absolute; left: -0.9rem; bottom: -1.5rem; z-index: 2; min-width: 11.5rem; transform: rotate(-1.2deg); }
+.pane--vec figcaption { transform: rotate(1deg); }
+.ruler { position: relative; grid-column: 2; display: flex; justify-content: space-between; width: 100%; max-width: calc((100svh - 13.5rem) * 2 + 1.3rem); margin: 3.4rem 0 0 auto; padding-top: 0.9rem; border-top: 1.5px solid var(--bronze-deep); font: 500 var(--step--2)/1 var(--sans); color: var(--ink-2); }
+.ruler span { position: relative; width: 0; display: flex; justify-content: center; white-space: nowrap; }
+.ruler span::before { content: ""; position: absolute; top: -0.9rem; left: 0; width: 1.5px; height: 0.45rem; margin-left: -0.75px; background: var(--bronze-deep); }
+.ruler i { position: absolute; top: -0.5rem; left: 0; width: 0.9rem; height: 0.9rem; margin-left: -0.45rem; border-radius: 50%; background: var(--clay); box-shadow: 0 0 0 3px rgba(249, 245, 236, 0.95); }
+
+/* With the script (and motion allowed) the section is a tall scroll track with a pinned stage. */
+html.js:not(.is-still) .zoom { height: 620vh; }
+html.js:not(.is-still) .zoom__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-content: center; }
+html.js:not(.is-still) .caps { display: grid; }
+html.js:not(.is-still) .cap { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+html.js:not(.is-still) .cap.is-on { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+html.js:not(.is-still) .cap__plates, html.js:not(.is-still) .cap__x { display: none; }
+/* Without it the five steps are a plain list, each with its pair of plates. */
+html:not(.js) .zoom, html.is-still .zoom { padding: clamp(2rem, 5vw, 4rem) 0; }
+html:not(.js) .zoom__inner, html.is-still .zoom__inner { display: block; }
+html:not(.js) :is(.panes, .ruler, .zoom__scale), html.is-still :is(.panes, .ruler, .zoom__scale) { display: none; }
+html:not(.js) .caps, html.is-still .caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 3rem 2.4rem; }
+
+@media (max-width: 59.9375em) {
+  .zoom__inner { display: block; }
+  html.js:not(.is-still) .zoom__stage { align-content: start; padding-top: 0.8rem; }
+  html.js:not(.is-still) .zoom__head { min-height: 13.2rem; }
+  .zoom__scale { margin-bottom: 0.7rem; }
+  .zoom__scale .stop__tag { font-size: var(--step-0); }
+  .cap h3 { font-size: var(--step-2); margin-bottom: 0.45rem; }
+  .cap p { font-size: var(--step--1); line-height: 1.5; }
+  .panes { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; width: min(100%, calc((100svh - 19.5rem) / 2)); margin-inline: auto; }
+  .pane { box-shadow: 0 0 0 0.25rem #b9a47c, 0 0 0 calc(0.25rem + 1px) rgba(60, 40, 20, 0.35), 0 20px 30px -22px rgba(40, 26, 12, 0.7); }
+  .pane figcaption { left: -0.5rem; bottom: -1.1rem; min-width: 0; padding: 0.3rem 0.6rem 0.35rem; font-size: var(--step--2); }
+  .ruler { display: none; }
+}
+
+/* ── What you get: the size ladder ── */
+.get { padding: clamp(3.4rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 4.6rem); }
+.get__head { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 40fr); column-gap: 8%; align-items: end; }
+.get__head .voice { margin: 0; }
+.ladder { margin-top: 2.6rem; }
+.ladder__row { display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(1.2rem, 4vw, 3.4rem); }
+.ladder__row figure { margin: 0; }
+.ladder__row img { width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 12px 18px -12px rgba(40, 26, 12, 0.6); }
+.ladder__row figcaption { margin-top: 0.6rem; font: 500 var(--step--2)/1.3 var(--sans); letter-spacing: 0.13em; text-transform: uppercase; color: var(--clay-deep); white-space: nowrap; }
+.ladder__row--px { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1.5px dashed rgba(22, 36, 47, 0.28); }
+.facts { list-style: none; margin: clamp(2.8rem, 6vw, 4.4rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 2.4rem; }
+.facts li { padding-top: 1rem; border-top: 1.5px solid var(--bronze-deep); }
+.facts h3 { font: 400 var(--step-2)/1.25 var(--voice); margin-bottom: 0.4rem; }
+.facts p { margin: 0; font-size: var(--step--1); line-height: 1.55; }
+@media (max-width: 59.9375em) {
+  .get__head { display: block; }
+  .get__head .voice { margin-top: 1rem; }
+  .ladder { overflow: hidden; }
+  .ladder__row { gap: 1rem; }
+  .ladder__row img { width: calc(var(--s) * 0.62); height: calc(var(--s) * 0.62); }
+  .ladder__row figure:last-child { margin-right: -6rem; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+}
+@media (min-width: 60em) and (max-width: 73.75em) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── Ten marks, each split down the middle ── */
+.glass { padding: 0 0 clamp(3.6rem, 8vw, 6rem); }
+.glass__say { margin: 0.9rem 0 2.2rem; max-width: 34rem; }
+.glass__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.6rem; }
+.glass__row li { display: grid; justify-items: center; text-align: center; }
+.half { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 16px 24px -18px rgba(40, 26, 12, 0.7); }
+.half img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.half .vec { clip-path: inset(0 0 0 50%); }
+.half::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; margin-left: -0.75px; background: rgba(255, 250, 242, 0.9); box-shadow: 0 0 0 0.5px rgba(22, 36, 47, 0.3); }
+.glass__row b { margin-top: 0.9rem; font: 400 var(--step-0)/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.09em; }
+.glass__row .num { font-size: var(--step--2); color: var(--ink-2); }
+@media (max-width: 59.9375em) { .glass__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; } }
+
+/* ── Price: the anchor point as the unit, on forest green ── */
+.price { padding: clamp(3.6rem, 8vw, 6.2rem) 0 clamp(3.4rem, 7vw, 5.4rem); }
+.price__inner { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 52fr); column-gap: 9%; align-items: center; }
+.price__circle { display: block; width: 100%; overflow: visible; }
+.price__circle .h path { fill: none; stroke: #f4efe1; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.price__circle .a rect { fill: #fffaf2; stroke: var(--clay); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.price__count { margin: 1.2rem 0 0; text-align: center; font: italic 400 var(--step-1)/1.2 var(--voice); color: var(--green-light); }
+.price__count .num { font: 400 var(--step-5)/1 var(--display); color: #f4efe1; margin-right: 0.15em; }
+.price__lead { margin: 1.2rem 0 0; font-size: var(--step-1); line-height: 1.5; max-width: 32rem; }
+.tally { margin: 1.8rem 0 0; max-width: 32rem; }
+.tally div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 0.55rem 0; border-top: 1px solid rgba(244, 239, 225, 0.28); }
+.tally div:last-child { border-bottom: 1px solid rgba(244, 239, 225, 0.28); }
+.tally dt { margin: 0; }
+.tally dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.price__from { margin: 1.6rem 0 0; font-size: var(--step-1); line-height: 1.5; max-width: 32rem; }
+.price__small { margin: 1rem 0 0; font-size: var(--step--2); line-height: 1.55; color: rgba(244, 239, 225, 0.82); max-width: 34rem; }
+@media (max-width: 59.9375em) {
+  .price__inner { display: block; }
+  .price__unit { width: min(64%, 15rem); margin: 0 auto 2.4rem; }
+}
+
+/* ── The close: the main action on fired clay ── */
+.close { padding: clamp(3.8rem, 9vw, 6.6rem) 0 clamp(3.6rem, 8vw, 5.6rem); }
+.close__inner { display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 40fr); column-gap: 8%; align-items: center; }
+.close h2 { font-size: min(var(--step-5), 3.6vw); }
+.close .voice { margin: 1.3rem 0 0; max-width: 30rem; }
+.close .news__closed { font-size: var(--step-1); }
+@media (max-width: 59.9375em) {
+  .close__inner { display: block; }
+  .close h2 { font-size: clamp(1.35rem, 6vw, var(--step-5)); letter-spacing: 0.03em; }
+  .close__form { margin-top: 2rem; }
+}

@@ -1,0 +1,23 @@
+{
+  "elapsed_ms": 387.68087499999996,
+  "height": 128.0,
+  "input": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/stentaro-128.png",
+  "output": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/stentaro-128.svg",
+  "stats": {
+    "element_count": 6,
+    "fill_count": 5,
+    "primitive_counts": {
+      "Circle": 2,
+      "CompositePath": 1,
+      "CompoundFill": 1,
+      "Ellipse": 1,
+      "Rect": 1
+    },
+    "stroke_count": 1,
+    "stroked_fill_count": 0,
+    "total_dof": 288.0,
+    "total_nodes": 73
+  },
+  "trace_files_written": null,
+  "width": 128.0
+}

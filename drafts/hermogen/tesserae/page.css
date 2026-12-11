@@ -1,0 +1,164 @@
+/* Direction 1 — Tesserae. Pixels are the stones of a mosaic; Hermogen gives back the drawing.
+   One stage carries the page: it is the picture in the opening and it changes state as the four
+   steps pass (scroll-linked, drawn by page.js on a canvas plus the real SVG). */
+
+.px { image-rendering: pixelated; }
+
+/* ── The scene: hero, stage, steps ── */
+.scene { position: relative; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 48fr); column-gap: 6%; padding-top: clamp(1.8rem, 4.2vw, 3.5556rem); }
+.scene__hero { grid-column: 1; grid-row: 1; min-height: min(78vh, 40rem); padding-bottom: 3rem; }
+.scene__steps { grid-column: 1; grid-row: 2; }
+.scene__stage { grid-column: 2; grid-row: 1 / 3; }
+.stage { position: sticky; top: max(1.2rem, calc(50vh - 20.5rem)); width: min(100%, 34rem); margin-left: auto; padding-bottom: 4rem; }
+.stage__bed {
+  position: relative; aspect-ratio: 1; border-radius: 3px;
+  background: #cdc2aa;
+  box-shadow: 0 0 0 0.5rem #b9a47c, 0 0 0 calc(0.5rem + 1px) rgba(60, 40, 20, 0.35), 0 30px 44px -26px rgba(40, 26, 12, 0.7);
+}
+.stage__vector, .stage__vector > svg, .stage__fallback { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* The stones' canvas reaches 30 % beyond the bed on every side, so they can leave the frame. */
+.stage__stones { position: absolute; z-index: 1; left: -30%; top: -30%; width: 160%; height: 160%; max-width: none; pointer-events: none; }
+.stage__vector > svg .anchors rect { fill: #fffaf2; stroke: var(--clay); stroke-width: 0.35; }
+.stage__fallback { margin: 0; }
+.stage__fallback img { position: absolute; width: 62%; height: auto; box-shadow: 0 14px 22px -14px rgba(40, 26, 12, 0.7); }
+.stage__fallback img:first-child { left: 4%; top: 4%; }
+.stage__fallback img:last-child { right: 4%; bottom: 4%; }
+/* With the script the canvas and the inline SVG take over; without it (or in the still state) the pair of images stands. */
+.stage__stones, .stage__vector { display: none; }
+html.js:not(.is-still) .stage__stones, html.js:not(.is-still) .stage__vector { display: block; }
+html.js:not(.is-still) .stage__fallback { display: none; }
+html.js:not(.is-still) .stage__bed { background: #cdc2aa; }
+
+.stage__hud { position: absolute; left: -1.6rem; bottom: 0.6rem; z-index: 2; display: grid; min-width: 15.5rem; transform: rotate(-1.3deg); }
+.stage__hud > span { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.25s ease; }
+.stage__hud > span.is-on { opacity: 1; visibility: visible; }
+.stage__hud i { font-style: normal; }
+html:not(.js) .stage__hud, html.is-still .stage__hud { display: none; }
+
+.step { min-height: 78vh; padding: 1rem 0 5rem; max-width: 27rem; }
+.step:last-child { min-height: 70vh; }
+.step h2 { margin-bottom: 1rem; }
+.step__real { font-size: var(--step--1); color: var(--ink-2); }
+
+@media (max-width: 59.9375em) {
+  .scene { display: block; padding-top: 1.5rem; }
+  .scene__hero { min-height: 0; padding-bottom: 2.4rem; }
+  /* On a phone the stage is pinned under the top edge and the steps pass beneath it. */
+  .scene__stage { position: sticky; top: 0; z-index: 3; margin-inline: calc(-1 * var(--edge)); padding: 0.7rem var(--edge) 0;
+    background: linear-gradient(rgba(249, 245, 236, 0.42), rgba(249, 245, 236, 0.42)), url("../shared/assets/kalkstein.jpg") 0 0 / 34rem, var(--stone); box-shadow: 0 14px 14px -14px rgba(40, 26, 12, 0.4); }
+  .stage { position: relative; top: auto; width: min(100%, 50svh, 24rem); margin-inline: auto; padding-bottom: 2.9rem; }
+  .stage__bed { box-shadow: 0 0 0 0.3rem #b9a47c, 0 0 0 calc(0.3rem + 1px) rgba(60, 40, 20, 0.35), 0 20px 30px -22px rgba(40, 26, 12, 0.7); }
+  .stage__hud { left: 0.4rem; bottom: 0.3rem; min-width: 0; }
+  .step { min-height: 80svh; max-width: none; padding: 1.6rem 0 3rem; }
+  .step:last-child { min-height: 60svh; }
+  html:not(.js) .step, html.is-still .step { min-height: 0; }
+  html:not(.js) .scene__stage, html.is-still .scene__stage { position: static; box-shadow: none; }
+}
+html:not(.js) .step, html.is-still .step { min-height: 0; padding-bottom: 3rem; }
+
+/* ── A rule that starts as stones and ends as a line ── */
+.tessrule {
+  height: 0.5rem; max-width: 30rem; margin: 0 0 1.6rem;
+  background:
+    linear-gradient(90deg, transparent, transparent 34%, var(--clay-line) 34%) center / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--clay) 0 0.5rem, transparent 0.5rem 0.72rem) left / 36% 100% no-repeat;
+  -webkit-mask: linear-gradient(90deg, #000 0, #000 100%);
+}
+.on-dark .tessrule { filter: brightness(2.2) saturate(0.6); }
+
+/* ── What comes back ── */
+.get { padding: clamp(3rem, 7vw, 5.4rem) 0 clamp(3.4rem, 7vw, 5.6rem); }
+.get__inner { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 52fr); column-gap: 8%; align-items: start; }
+.get__say { margin: 0 0 1.4rem; max-width: 24rem; }
+.get h2 { max-width: 22rem; }
+.checks { list-style: none; margin: 1.6rem 0 0; padding: 0; counter-reset: check; }
+.checks li { position: relative; padding: 0 0 0 2.6rem; margin-bottom: 1.25rem; counter-increment: check; max-width: 26rem; }
+.checks li::before { content: counter(check); position: absolute; left: 0; top: -0.1rem; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--bronze-deep); color: var(--bronze-deep); font: 500 var(--step--1)/1 var(--sans); }
+.checks h3 { font: 400 var(--step-1)/1.3 var(--voice); margin-bottom: 0.2rem; }
+.checks p { margin: 0; }
+.get__show { position: relative; padding-bottom: 2rem; }
+.get__photo { margin: 0 0 0 18%; }
+.get__photo img { width: 100%; box-shadow: 0 22px 32px -22px rgba(40, 26, 12, 0.65); }
+.get__wax { position: relative; z-index: 2; width: 88%; margin-top: -3.4rem; transform: rotate(-0.8deg); }
+.get__wax pre { max-height: 19rem; }
+@media (max-width: 59.9375em) {
+  .get__inner { display: block; }
+  .get__show { margin-top: 2.4rem; }
+  .get__photo { margin-left: 0; margin-right: calc(-1 * var(--edge)); }
+  .get__wax { width: 100%; margin-top: -1.6rem; }
+}
+
+/* ── Ten marks ── */
+.floors { padding: 0 0 clamp(3.6rem, 8vw, 6rem); }
+.floors__head { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 52fr); column-gap: 8%; align-items: end; margin-bottom: 2.2rem; }
+.floors__head p { margin: 0; max-width: 31rem; }
+.floors__hint { color: var(--ink-2); }
+html:not(.js) .floors__hint, html.is-still .floors__hint { display: none; }
+.floors__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.6rem; }
+.floor { display: grid; justify-items: center; text-align: center; }
+.floor__pic { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 16px 24px -18px rgba(40, 26, 12, 0.7); }
+.floor__pic img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Without the script each tile is split down the middle: pixels left, drawing right. */
+.floor__pic .vec { clip-path: inset(0 0 0 50%); }
+html.js:not(.is-still) .floor__pic .vec { clip-path: inset(0 0 0 100%); transition: clip-path 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); transition-delay: var(--fd, 0ms); }
+html.js:not(.is-still) .floor.is-drawn .floor__pic .vec { clip-path: inset(0 0 0 0); }
+html.js:not(.is-still) .floor.is-drawn:is(:hover, .is-peek) .floor__pic .vec { clip-path: inset(0 0 0 100%); transition-duration: 0.35s; transition-delay: 0ms; }
+.floor__name { margin-top: 0.9rem; font: 400 var(--step-0)/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.09em; }
+.floor__num { font-size: var(--step--2); color: var(--ink-2); }
+@media (max-width: 59.9375em) {
+  .floors__head { display: block; }
+  .floors__head h2 { margin-bottom: 0.8rem; }
+  .floors__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; }
+}
+
+/* ── Price: a fired-clay chapter ── */
+.price { padding: clamp(3.4rem, 8vw, 6rem) 0 clamp(3.2rem, 7vw, 5.2rem); }
+.price__inner { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 50fr); column-gap: 8%; align-items: start; }
+.price h2 { max-width: 24rem; }
+.price__lead { margin: 1.2rem 0 0; font-size: var(--step-1); line-height: 1.5; max-width: 27rem; }
+.rules { list-style: none; margin: 1.6rem 0 0; padding: 0; max-width: 27rem; }
+.rules li { padding: 0.7rem 0; border-top: 1px solid rgba(255, 245, 232, 0.34); }
+.rules li:last-child { border-bottom: 1px solid rgba(255, 245, 232, 0.34); }
+.price__show { position: relative; }
+.price__slip { position: relative; z-index: 2; width: min(17rem, 80%); margin: 0 0 1.3rem 1.2rem; transform: rotate(-2deg); }
+.price__big { margin: 0.1rem 0 0.2rem !important; font: 400 var(--step-6)/1 var(--display); color: var(--ink); }
+.price__big i { font: italic 400 var(--step-1)/1 var(--voice); color: var(--clay-deep); }
+.packs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+.packs .card { padding: 1.1rem 1rem 1.1rem; }
+.packs p { margin: 0; }
+.packs__n { font-size: var(--step--1); }
+.packs__p { font: 400 var(--step-5)/1.1 var(--display); margin: 0.35rem 0 0.4rem !important; }
+.packs__t { font-size: var(--step--2); line-height: 1.4; color: var(--ink-2); }
+.price__small { margin: 1.1rem 0 0; font-size: var(--step--2); line-height: 1.55; color: rgba(255, 245, 232, 0.88); max-width: 34rem; }
+.price__more { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 50fr); column-gap: 8%; margin-top: clamp(2.6rem, 5vw, 4rem); padding-top: 2rem; border-top: 1px solid rgba(255, 245, 232, 0.34); }
+.price__more h3 { font: 400 var(--step-2)/1.25 var(--voice); margin-bottom: 0.5rem; }
+.price__more p { max-width: 30rem; }
+@media (max-width: 59.9375em) {
+  .price__inner, .price__more { display: block; }
+  .price__show { margin-top: 2.6rem; }
+  .price__slip { margin-left: 0.4rem; }
+  .price__more > div + div { margin-top: 2rem; }
+}
+@media (max-width: 34em) {
+  .packs { grid-template-columns: minmax(0, 1fr); }
+  .packs .card { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: baseline; padding: 1rem 1rem 0.9rem; }
+  .packs .label { grid-column: 1 / -1; }
+  .packs__p { grid-column: 2; grid-row: 2 / 4; align-self: center; margin: 0 !important; }
+}
+
+/* ── The close: the main action on forest green ── */
+.close { padding: clamp(3.8rem, 9vw, 6.6rem) 0 clamp(3.6rem, 8vw, 5.6rem); }
+.close__inner { display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 58fr); column-gap: 8%; align-items: center; }
+.close__mark { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 0 0 0.45rem rgba(244, 239, 225, 0.16), 0 26px 40px -20px rgba(0, 0, 0, 0.8); }
+.close__mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.close__mark .vec { clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%); }
+.close h2 { font-size: min(var(--step-5), 3.6vw); }
+.close .voice { margin: 1.3rem 0 1.6rem; max-width: 30rem; color: #f4efe1; }
+.close .news { max-width: 34rem; }
+.close .news label { color: #f4efe1; }
+.close .news__closed { font-size: var(--step-1); }
+@media (max-width: 59.9375em) {
+  .close__inner { display: block; }
+  .close__mark { width: min(62%, 15rem); margin-bottom: 2rem; }
+  .close h2 { font-size: clamp(1.35rem, 6vw, var(--step-5)); letter-spacing: 0.03em; }
+}

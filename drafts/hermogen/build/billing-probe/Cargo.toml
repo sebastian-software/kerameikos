@@ -1,0 +1,17 @@
+# A probe, not a product: runs the Hermogen engine exactly as its CLI does and prints the node
+# count the billing module (ADR 0009) charges, per element. To build it, copy this folder to a
+# scratch place, put the path of a Hermogen checkout in place of @HERMOGEN_REPO@ below, copy that
+# checkout's Cargo.lock next to it and run `cargo build --release --offline` with CARGO_TARGET_DIR
+# outside the Hermogen repository. Pass the binary to make-data.sh as BILLING_PROBE.
+[package]
+name = "billing-probe"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+hermogen-core = { path = "@HERMOGEN_REPO@/crates/hermogen-core" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+serde_json = "1"
+
+[workspace]

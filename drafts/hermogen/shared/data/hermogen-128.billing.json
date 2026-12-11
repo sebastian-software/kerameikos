@@ -1,0 +1,78 @@
+{
+ "billing": {
+  "billable_nodes": 209,
+  "breakdown": {
+   "Circle": 8,
+   "CompositePath": 4,
+   "CompoundFill": 180,
+   "Ellipse": 4,
+   "Line": 6,
+   "Polygon": 4,
+   "Polyline": 3
+  },
+  "element_count": 11,
+  "min_billable_nodes": 25,
+  "minimum_applied": false,
+  "primitive_count": 8,
+  "raw_nodes": 209,
+  "stroke_count": 5
+ },
+ "elements": [
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 4,
+   "kind": "Polygon"
+  },
+  {
+   "billing_nodes": 17,
+   "ir_nodes": 17,
+   "kind": "CompoundFill"
+  },
+  {
+   "billing_nodes": 2,
+   "ir_nodes": 2,
+   "kind": "Line"
+  },
+  {
+   "billing_nodes": 163,
+   "ir_nodes": 161,
+   "kind": "CompoundFill"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 1,
+   "kind": "Circle"
+  },
+  {
+   "billing_nodes": 2,
+   "ir_nodes": 2,
+   "kind": "Line"
+  },
+  {
+   "billing_nodes": 3,
+   "ir_nodes": 3,
+   "kind": "Polyline"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 1,
+   "kind": "Ellipse"
+  },
+  {
+   "billing_nodes": 2,
+   "ir_nodes": 2,
+   "kind": "Line"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 1,
+   "kind": "Circle"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 4,
+   "kind": "CompositePath"
+  }
+ ],
+ "stats_total_nodes": 198
+}

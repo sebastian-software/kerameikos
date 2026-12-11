@@ -1,0 +1,203 @@
+
+<main id="main">
+
+  <!-- ───────────── Opening ───────────── -->
+  <section class="opening" aria-labelledby="opening-title">
+    <div class="lens" aria-hidden="true">
+      <img class="px" src="../shared/data/hermogen-128.png" width="128" height="128" alt="">
+      <img class="vec" src="../shared/data/hermogen-128.svg" width="128" height="128" alt="">
+      <span class="lens__cut"></span>
+    </div>
+    <p class="olabel lens__label lens__label--px"><b>The PNG</b>128 × 128 pixels, enlarged</p>
+    <p class="olabel lens__label lens__label--vec"><b>Hermogen’s SVG</b>11 shapes, at the same size</p>
+    <div class="wrap opening__wrap">
+      <div class="opening__text">
+        <p class="eyebrow">Pixel-to-vector for logos, marks and icons</p>
+        <h1 id="opening-title">Come closer. <em>It holds.</em></h1>
+        <p class="lede">Enlarge a PNG and it turns into squares. Hermogen rebuilds your logo from its pixels as real shapes, so it stays sharp at any size and stays editable in your tools.</p>
+        <p class="actions">
+          <a class="btn" href="#signup">Get the launch email</a>
+          <a class="btn btn--quiet" href="#idea">Zoom in <span aria-hidden="true">↓</span></a>
+        </p>
+        <p class="fineprint">The web app is not open yet. Leave your address and we will tell you when you can try it on your own file.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── The carrying idea: the scroll is the magnifying glass ───────────── -->
+  <section class="zoom" id="idea" aria-labelledby="zoom-title">
+    <div class="zoom__stage">
+      <div class="wrap zoom__inner">
+        <h2 class="sr" id="zoom-title">The same spot of both files, five times closer each step</h2>
+        <div class="zoom__head">
+          <p class="zoom__scale" aria-hidden="true"><span class="stop__tag"><span class="stop__no">×</span><span class="stop__name num" id="zoom-x">1</span></span></p>
+          <ol class="caps" id="caps">
+            <li class="cap is-on" data-z="1">
+              <p class="cap__x"><span class="stop__tag"><span class="stop__no" aria-hidden="true">×</span><span class="stop__name">1</span></span></p>
+              <h3>At the size it arrived, they are the same picture.</h3>
+              <p>Left the PNG someone sent you, right the SVG Hermogen made from it. Keep scrolling: the page is the magnifying glass.</p>
+              <div class="cap__plates"><img class="px" src="../shared/data/zoom/px-1.png" width="480" height="480" loading="lazy" alt="The PNG at its original size: the Hermogen emblem."><img src="../shared/data/zoom/vec-1.svg" width="480" height="480" loading="lazy" alt="The SVG at the same size: the same emblem."></div>
+            </li>
+            <li class="cap" data-z="2.5">
+              <p class="cap__x"><span class="stop__tag"><span class="stop__no" aria-hidden="true">×</span><span class="stop__name">8</span></span></p>
+              <h3>On a poster, the PNG shows its squares.</h3>
+              <p>It has only the pixels it came with. The drawing has none to show: it is drawn again at every size.</p>
+              <div class="cap__plates"><img class="px" src="../shared/data/zoom/px-8.png" width="480" height="480" loading="lazy" alt="The PNG eight times enlarged: the shoulder of the figure, built from visible squares."><img src="../shared/data/zoom/vec-8.svg" width="480" height="480" loading="lazy" alt="The SVG eight times enlarged: the same shoulder with clean edges."></div>
+            </li>
+            <li class="cap" data-z="9">
+              <p class="cap__x"><span class="stop__tag"><span class="stop__no" aria-hidden="true">×</span><span class="stop__name">16</span></span></p>
+              <h3>A seven-pixel blot, or a circle.</h3>
+              <p>This is the clasp on his shoulder. In the SVG it is <code>&lt;circle r="3.69"&gt;</code>: one centre, one radius, nothing that could come apart.</p>
+              <div class="cap__plates"><img class="px" src="../shared/data/zoom/px-16.png" width="480" height="480" loading="lazy" alt="The PNG 16 times enlarged: the clasp as a rough octagon of bronze squares, with muddy squares around it."><img src="../shared/data/zoom/vec-16.svg" width="480" height="480" loading="lazy" alt="The SVG 16 times enlarged: the clasp as a clean bronze circle on navy."></div>
+            </li>
+            <li class="cap" data-z="40">
+              <p class="cap__x"><span class="stop__tag"><span class="stop__no" aria-hidden="true">×</span><span class="stop__name">128</span></span></p>
+              <h3>One pixel, and it is neither colour.</h3>
+              <p>A <button type="button" class="term" popovertarget="term-soft">soft pixel</button> on the rim of the clasp, part navy and part bronze. Hermogen reads such pixels as measurements. Here it placed the edge a third of the way into the square, finer than the grid.</p>
+              <div class="cap__plates"><img class="px" src="../shared/data/zoom/px-128.png" width="480" height="480" loading="lazy" alt="The PNG 128 times enlarged: a single pixel, a muddy blue-grey."><img src="../shared/data/zoom/vec-128.svg" width="480" height="480" loading="lazy" alt="The SVG 128 times enlarged: navy above, bronze below, the edge a third of the way up."></div>
+            </li>
+            <li class="cap" data-z="260">
+              <p class="cap__x"><span class="stop__tag"><span class="stop__no" aria-hidden="true">×</span><span class="stop__name">512</span></span></p>
+              <h3>And here the zoom ends: on an anchor point.</h3>
+              <p>One of the four that hold this circle. The whole emblem has 209 of them. They are what you would move in your editor, and they are what you pay for.</p>
+              <div class="cap__plates"><img class="px" src="../shared/data/zoom/px-512.png" width="480" height="480" loading="lazy" alt="The PNG 512 times enlarged: still the same single pixel."><img src="../shared/data/zoom/vec-512.svg" width="480" height="480" loading="lazy" alt="The SVG 512 times enlarged: the edge between navy and bronze, as sharp as before."></div>
+            </li>
+          </ol>
+        </div>
+        <div class="panes" aria-hidden="true">
+          <figure class="pane pane--px">
+            <canvas width="1" height="1"></canvas>
+            <figcaption class="olabel"><b>The PNG</b><span id="pane-px-say">128 × 128 pixels</span></figcaption>
+          </figure>
+          <figure class="pane pane--vec">
+            <div class="pane__svg">{{file:shared/data/hermogen-128.svg}}</div>
+            <svg class="pane__marks" viewBox="0 0 128 128" preserveAspectRatio="none">
+              <g class="m-circle"><circle cx="31.35" cy="61.36" r="3.69"/><path d="M30.35 61.36h2M31.35 60.36v2"/><path class="m-radius" d="M31.35 61.36V57.67"/></g>
+              <g class="m-anchor"><path d="M29.31 57.67h4.08"/><rect x="31.35" y="57.67" width="0" height="0"/></g>
+            </svg>
+            <span class="pane__r" id="pane-r">r 3.69</span>
+            <span class="pane__a" id="pane-a"></span>
+            <figcaption class="olabel"><b>Hermogen’s SVG</b><span id="pane-vec-say">11 shapes</span></figcaption>
+          </figure>
+        </div>
+        <div class="ruler" aria-hidden="true"><i id="ruler-at"></i><span>×1</span><span>×2</span><span>×4</span><span>×8</span><span>×16</span><span>×32</span><span>×64</span><span>×128</span><span>×256</span><span>×512</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── What you get ───────────── -->
+  <section class="get" id="get" aria-labelledby="get-title">
+    <div class="wrap">
+      <div class="get__head">
+        <h2 id="get-title">One file, at every size you will ever need.</h2>
+        <p class="voice">The same SVG, from a favicon to as large as this column allows. Below it, the PNG it was made from.</p>
+      </div>
+      <div class="ladder">
+        <div class="ladder__row ladder__row--vec">
+          <figure><img src="../shared/data/hermogen-128.svg" width="128" height="128" style="--s:1.5rem" alt="The SVG at 27 pixels."><figcaption>favicon</figcaption></figure>
+          <figure><img src="../shared/data/hermogen-128.svg" width="128" height="128" style="--s:4rem" alt="The SVG at 72 pixels."><figcaption>app icon</figcaption></figure>
+          <figure><img src="../shared/data/hermogen-128.svg" width="128" height="128" style="--s:9rem" alt="The SVG at 162 pixels."><figcaption>letterhead</figcaption></figure>
+          <figure><img src="../shared/data/hermogen-128.svg" width="128" height="128" style="--s:24rem" alt="The SVG at 430 pixels, still sharp."><figcaption>shop sign</figcaption></figure>
+        </div>
+        <div class="ladder__row ladder__row--px" aria-hidden="true">
+          <figure><img class="px" src="../shared/data/hermogen-128.png" width="128" height="128" style="--s:1.5rem" alt=""></figure>
+          <figure><img class="px" src="../shared/data/hermogen-128.png" width="128" height="128" style="--s:4rem" alt=""></figure>
+          <figure><img class="px" src="../shared/data/hermogen-128.png" width="128" height="128" style="--s:9rem" alt=""></figure>
+          <figure><img class="px" src="../shared/data/hermogen-128.png" width="128" height="128" style="--s:24rem" alt=""></figure>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><h3>Real shapes</h3><p>Circles, ellipses, rectangles and lines come back as exactly that. What is no simple shape becomes a path with as few points as will do.</p></li>
+        <li><h3>True strokes</h3><p>A line is a line with a width, not the outline of a thin area. Make it bolder by changing one number.</p></li>
+        <li><h3>No guessing</h3><p>There is no generative model in it. The same file gives the same drawing every time, on an ordinary processor.</p></li>
+        <li><h3>For flat colour</h3><p>Logos, brand marks, icons and simple sketches, as PNG or JPEG from 16 by 16 pixels up. Not for photographs, gradients or shadows.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────────── Ten more ───────────── -->
+  <section class="glass" aria-labelledby="glass-title">
+    <div class="wrap">
+      <h2 id="glass-title">Ten marks under the same glass.</h2>
+      <p class="glass__say">The emblems of our own product family. Left half: the 128-pixel PNG. Right half: what Hermogen returned, untouched.</p>
+      <ul class="glass__row">
+        <li><span class="half"><img class="px" src="../shared/data/hermogen-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/hermogen-128.svg" width="128" height="128" alt="Hermogen emblem" loading="lazy"></span><b>Hermogen</b><span class="num">11 shapes · 209 points</span></li>
+        <li><span class="half"><img class="px" src="../shared/data/palamedes-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/palamedes-128.svg" width="128" height="128" alt="Palamedes emblem" loading="lazy"></span><b>Palamedes</b><span class="num">11 shapes · 152 points</span></li>
+        <li><span class="half"><img class="px" src="../shared/data/naos-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/naos-128.svg" width="128" height="128" alt="Naos emblem" loading="lazy"></span><b>Naos</b><span class="num">9 shapes · 109 points</span></li>
+        <li><span class="half"><img class="px" src="../shared/data/stentaro-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/stentaro-128.svg" width="128" height="128" alt="Stentaro emblem" loading="lazy"></span><b>Stentaro</b><span class="num">6 shapes · 85 points</span></li>
+        <li><span class="half"><img class="px" src="../shared/data/tereon-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/tereon-128.svg" width="128" height="128" alt="Tereon emblem" loading="lazy"></span><b>Tereon</b><span class="num">7 shapes · 142 points</span></li>
+        <li><span class="half"><img class="px" src="../shared/data/terminaro-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/terminaro-128.svg" width="128" height="128" alt="Terminaro emblem" loading="lazy"></span><b>Terminaro</b><span class="num">7 shapes · 132 points</span></li>
+        <li><span class="half"><img class="px" src="../shared/data/gramano-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/gramano-128.svg" width="128" height="128" alt="Gramano emblem" loading="lazy"></span><b>Gramano</b><span class="num">9 shapes · 128 points</span></li>
+        <li><span class="half"><img class="px" src="../shared/data/curano-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/curano-128.svg" width="128" height="128" alt="Curano emblem" loading="lazy"></span><b>Curano</b><span class="num">6 shapes · 107 points</span></li>
+        <li><span class="half"><img class="px" src="../shared/data/agoros-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/agoros-128.svg" width="128" height="128" alt="Agoros emblem" loading="lazy"></span><b>Agoros</b><span class="num">8 shapes · 144 points</span></li>
+        <li><span class="half"><img class="px" src="../shared/data/talros-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/talros-128.svg" width="128" height="128" alt="Talros emblem" loading="lazy"></span><b>Talros</b><span class="num">16 shapes · 202 points</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────────── How it is sold ───────────── -->
+  <section class="price chapter--green on-dark" id="price" aria-labelledby="price-title">
+    <div class="wrap price__inner">
+      <div class="price__unit" aria-hidden="true">
+        <svg viewBox="26.2 56.2 10.3 10.3" class="price__circle">
+          <circle cx="31.35" cy="61.36" r="3.69" fill="#bc8a45"/>
+          <g class="h"><path d="M29.31 57.67h4.08M29.31 65.05h4.08M27.66 59.32v4.08M35.04 59.32v4.08"/></g>
+          <g class="a"><rect x="31.05" y="57.37" width=".6" height=".6"/><rect x="31.05" y="64.75" width=".6" height=".6"/><rect x="27.36" y="61.06" width=".6" height=".6"/><rect x="34.74" y="61.06" width=".6" height=".6"/></g>
+        </svg>
+        <p class="price__count"><span class="num">4</span> anchor points</p>
+      </div>
+      <div class="price__text">
+        <p class="eyebrow">How it is sold</p>
+        <h2 id="price-title">The anchor point is the unit.</h2>
+        <p class="price__lead">Converting and looking at the result costs nothing. You pay when you export the SVG: one <button type="button" class="term" popovertarget="term-node">node</button> for every anchor point, and the preview shows the number before you decide.</p>
+        <dl class="tally">
+          <div><dt>A circle, an ellipse, a rectangle</dt><dd class="num">4</dd></div>
+          <div><dt>A line</dt><dd class="num">2</dd></div>
+          <div><dt>A path</dt><dd>1 per segment</dd></div>
+          <div><dt>The emblem on this page</dt><dd class="num">209</dd></div>
+          <div><dt>A typical logo</dt><dd>about 63</dd></div>
+          <div><dt>The smallest export</dt><dd class="num">25</dd></div>
+        </dl>
+        <p class="price__from">Nodes come in packs, from <b>€9 for 1,000</b>, or as a monthly plan. Downloading an export again is free.</p>
+        <p class="price__small">Launch price in euros. “Typical” is the median of 61 brand logos at 512 pixels. For companies that cannot upload their files, Hermogen is also licensed as a local command-line tool and library, per year, price on request.</p>
+        <p class="signs"><a class="sign" href="mailto:info@sebastian-software.de?subject=Hermogen%20Enterprise%20License%20Inquiry">Ask about the enterprise licence</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── The main action ───────────── -->
+  <section class="close chapter--clay on-dark" id="signup" aria-labelledby="signup-title">
+    <div class="wrap close__inner">
+      <div class="close__text">
+        <h2 class="inscription" id="signup-title">Bring a file. <em>We bring the glass.</em></h2>
+        <p class="voice">The web app is being finished. Leave your address and we will write when you can look at your own logo this closely.</p>
+      </div>
+      <div class="close__form">
+        <p class="news__closed">The list is not open yet.</p>
+        <form class="news" aria-labelledby="signup-title" novalidate hidden>
+          <label for="signup-email">Email address</label>
+          <div class="news__row">
+            <input type="email" id="signup-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="signup-msg signup-honest">
+            <button class="btn" type="submit">Tell me when it opens</button>
+          </div>
+          <p class="news__msg" id="signup-msg" role="status"></p>
+          <p class="news__honest" id="signup-honest">This form is a placeholder in a draft. There is no list yet: nothing is sent and nothing is stored.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="bubble" id="term-soft" popover role="note" aria-labelledby="term-soft-t">
+  <p class="bubble__term" id="term-soft-t">Soft pixels</p>
+  <p>When a shape is drawn into pixels, the squares along its edge get a blend of the colours on either side, so the edge looks smooth. This is called anti-aliasing. Scaling and JPEG compression add more of them.</p>
+  <button class="bubble__close" type="button" popovertarget="term-soft" popovertargetaction="hide">Close</button>
+</div>
+<div class="bubble" id="term-node" popover role="note" aria-labelledby="term-node-t">
+  <p class="bubble__term" id="term-node-t">Node</p>
+  <p>The billing word for an anchor point. An export costs as many nodes as the drawing has anchor points.</p>
+  <button class="bubble__close" type="button" popovertarget="term-node" popovertargetaction="hide">Close</button>
+</div>
+
+{{why}}
+{{sender}}

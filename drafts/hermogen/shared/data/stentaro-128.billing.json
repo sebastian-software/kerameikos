@@ -1,0 +1,51 @@
+{
+ "billing": {
+  "billable_nodes": 85,
+  "breakdown": {
+   "Circle": 8,
+   "CompositePath": 6,
+   "CompoundFill": 63,
+   "Ellipse": 4,
+   "Rect": 4
+  },
+  "element_count": 6,
+  "min_billable_nodes": 25,
+  "minimum_applied": false,
+  "primitive_count": 4,
+  "raw_nodes": 85,
+  "stroke_count": 1
+ },
+ "elements": [
+  {
+   "billing_nodes": 6,
+   "ir_nodes": 6,
+   "kind": "CompositePath"
+  },
+  {
+   "billing_nodes": 63,
+   "ir_nodes": 60,
+   "kind": "CompoundFill"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 1,
+   "kind": "Circle"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 4,
+   "kind": "Rect"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 1,
+   "kind": "Circle"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 1,
+   "kind": "Ellipse"
+  }
+ ],
+ "stats_total_nodes": 73
+}

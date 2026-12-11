@@ -1,0 +1,25 @@
+{
+  "elapsed_ms": 1279.317625,
+  "height": 128.0,
+  "input": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/hermogen-128.png",
+  "output": "/Users/sebastian/Workspace/kerameikos/.claude/worktrees/drafts-hermogen-concepts-408ebf/drafts/hermogen/shared/data/hermogen-128.svg",
+  "stats": {
+    "element_count": 11,
+    "fill_count": 6,
+    "primitive_counts": {
+      "Circle": 2,
+      "CompositePath": 1,
+      "CompoundFill": 2,
+      "Ellipse": 1,
+      "Line": 3,
+      "Polygon": 1,
+      "Polyline": 1
+    },
+    "stroke_count": 5,
+    "stroked_fill_count": 0,
+    "total_dof": 666.0,
+    "total_nodes": 198
+  },
+  "trace_files_written": null,
+  "width": 128.0
+}
