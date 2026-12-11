@@ -23,6 +23,28 @@ test("the build renders on the server, and every class it renders is in the styl
   for (const name of classes(markup)) assert.ok(css.includes(`.${name}`), `.${name} is not in dist/index.css`)
 })
 
+test("the header and the lockup render their parts on the server", () => {
+  const markup = renderToStaticMarkup(
+    h(ui.Header, {
+      lockup: h(ui.Lockup, { name: "Palamedes", emblem: "e.svg", href: "/", label: "Palamedes, home" }),
+      links: [{ label: "Docs", href: "/docs/" }],
+      github: { href: "https://github.com/x/y" },
+      languages: [
+        { code: "en", label: "English", current: true },
+        { code: "el", label: "Ελληνικά" },
+      ],
+      navLabel: "Palamedes",
+    }),
+  )
+  assert.match(markup, /<a href="\/" aria-label="Palamedes, home"/)
+  assert.match(markup, /<nav class="[^"]+" aria-label="Palamedes"><a class="[^"]+" href="\/docs\/">Docs<\/a>/)
+  assert.match(markup, /<span>EN<\/span><span class="[^"]+">, Language: English<\/span>/)
+  assert.match(markup, /aria-current="true" lang="en">English</)
+  assert.match(markup, /aria-disabled="true"><span lang="el">Ελληνικά<\/span> <small>not available yet<\/small>/)
+  assert.equal((markup.match(/<details/g) ?? []).length, 2)
+  for (const name of classes(markup)) assert.ok(css.includes(`.${name}`), `.${name} is not in dist/index.css`)
+})
+
 test("the tokens are custom properties with stable names", () => {
   assert.equal(ui.vars.color.clay, "var(--kr-color-clay)")
   assert.equal(ui.vars.surface.ground, "var(--kr-surface-ground)")
