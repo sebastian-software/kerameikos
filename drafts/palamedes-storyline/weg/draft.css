@@ -2031,3 +2031,13 @@ html.tips .bubble.is-pinned .bubble__close { display: inline; }
 @media (min-width: 60em) and (max-width: 73.75em) {
   .opening { --photo-h: clamp(31.3rem, 45vw + 4.6rem, 40.2rem); }
 }
+
+/* ── Emblem flush with the text edge. The header's side padding used to be 6 % of the window while the
+      text below sits 6 % into the page column, so above 1400 px the emblem drifted to the right.
+      A disc set flush with a straight edge also reads as indented (and this one has a hair of margin
+      inside its file), so it is pushed out by a few per cent of its own width. ── */
+@media (min-width: 60em) {
+  .top { container-type: inline-size; }
+  .top__inner { padding-inline: min(6cqi, 4.6667rem); }
+}
+.top__seal { translate: -4.5% 0; }
