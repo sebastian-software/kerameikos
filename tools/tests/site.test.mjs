@@ -60,10 +60,32 @@ test("a shared link shows the family's picture, and the icons are the family's o
   assert.match(icon, /aria-label="Palamedes"/)
 })
 
-test("the style guide, the frame rule, and every mark have their own page", { skip }, () => {
-  for (const page of ["guide/style-guide", "guide/frame", "guide/theme", "marks", ...Object.keys(products).map((slug) => `marks/${slug}`)]) {
+// The style guide's chapters, in their sidebar order. Orders 8 and 9 are kept for chapters to come.
+const CHAPTERS = [
+  "style-guide",
+  "marks-and-lockups",
+  "frame",
+  "color",
+  "typography",
+  "layout",
+  "photography",
+  "voice",
+  "accessibility",
+  "theme",
+]
+
+test("every chapter of the style guide and every mark has its own page", { skip }, () => {
+  for (const page of [...CHAPTERS.map((chapter) => `guide/${chapter}`), "marks", ...Object.keys(products).map((slug) => `marks/${slug}`)]) {
     assert.ok(existsSync(join(OUT, page, "index.html")), page)
   }
+})
+
+test("the sidebar lists the style guide's chapters in their order", { skip }, () => {
+  const html = readFileSync(join(OUT, "guide", "style-guide", "index.html"), "utf8")
+  const page = html.slice(html.indexOf('<aside class="ardo-sidebar'), html.indexOf("</aside>"))
+  const positions = CHAPTERS.map((chapter) => page.indexOf(`href="/guide/${chapter}/"`))
+  for (const [index, position] of positions.entries()) assert.ok(position >= 0, CHAPTERS[index])
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions)
 })
 
 test("the mark pages embed their photographs and link to their full-size files", { skip }, () => {

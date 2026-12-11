@@ -254,11 +254,14 @@ measure of 42 rem.
 
 ## Imagery
 
-- **Product specimens are the imagery:** real code, real output, real screenshots of the
-  product, produced by the site's own scripts.
-- **The mark is the only illustration of the brand.** Additional artwork must explain content,
-  not fill space. A product may use one licensed icon family consistently (Palamedes uses
-  Streamline Sharp Duo, colored with ink and accent); families are not mixed.
+- **Product specimens are the evidence:** real code, real output, real screenshots of the
+  product, produced by the site's own scripts. A photograph never stands in for a specimen.
+- **The mark is the only drawn figure of the brand.** Photographs show the craft it comes
+  from: wide photogravure hero backgrounds in pale ivory and misty blue, and editorial
+  photographs of the product's figure, place, and materials (`storybook/design/PHOTOGRAPHY.md`).
+  Additional artwork must explain content, not fill space. A product may use one licensed
+  icon family consistently (Palamedes uses Streamline Sharp Duo, colored with ink and accent);
+  families are not mixed.
 - Third-party logos identify integrations, keep their own geometry, and are not shown as
   customers.
 

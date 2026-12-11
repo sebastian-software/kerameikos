@@ -1,7 +1,7 @@
 ---
 title: "The frame"
 description: "The ring every mark shares, how a motif is placed in it, and how a mark is made from a drawing."
-order: 2
+order: 3
 editLink: false
 lastUpdated: false
 ---
