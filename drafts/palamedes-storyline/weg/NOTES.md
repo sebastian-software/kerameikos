@@ -271,3 +271,67 @@ browsers.
 - Not verified: Safari and Firefox (Firefox should get the static thread), a
   real GPU, a classic 15 px scrollbar (headless Chromium did not render one;
   the tablet no longer depends on the window width), screen readers.
+
+**Round 6: the second half as stops VII to XII (11 December 2026)**
+The reader questions on a dotted path are gone. The same thread runs through six
+more stops in the grammar of I to VI: docked label, Elena headline, hand-over
+sentence, one thing shown, a photograph in the layout, links in place. It ends in
+the primary action of the close.
+- *Hinge* (after VI): "The hard part isn’t translating. It’s the wiring.", then
+  the turn (one sentence is a thread, an app is a cloth; the *texere* remark)
+  and the four moments of a visit as one thread crossing four posts, over and
+  under, with the per-request sentence below.
+- *VII Woven in*: a real `<table>` (rows = frameworks, columns = strategies,
+  explicit ARIA roles) drawn as a weave. From 960 px CSS grid turns it
+  (`grid-auto-flow: column`, rows and groups `display: contents`): ten warps
+  hang from a wooden beam, four weft bands cross them, plain weave drawn by
+  z-order, 40 knots link to the demos. Warp heads link to the framework
+  guides. The fifth address strategy is a weft label without a band; four clay
+  weights at the hem carry Server Components (full text behind a button),
+  hardening, Vite with MDX and the Node backend. Below, the four cords gather
+  into the thread again. On phones the table keeps its shape (frameworks as
+  rows, the weave turned), with the address patterns as a legend below
+  (`aria-hidden`; the header cells keep the same text for screen readers).
+  Hovering or focusing a knot lights its warp and weft (`:has()`, CSS only).
+- *VIII Carried further*: the four-carriers photograph large; four tags docked
+  to the objects by leader lines (numbered pins and a numbered list on phones).
+  The long Rust paragraph is behind a button. `anderswo` moved to XI.
+- *IX Kept*: the two shelves side by side, the thread running between them;
+  quote, portrait and name note kept.
+- *X Guarded*: the three house rules as one stone plaque in carved Cinzel, the
+  three telemetry commands on a tablet overlapping it, `feierabend` above.
+- *XI Weighed*: the trader with scales as the entry; eight sample cards hanging
+  from two wooden rails, four marked "timed at stop II"; the migration note;
+  "When is Palamedes the wrong choice?" as a large clay tag "Does not fit when".
+- *XII Handed on*: the apprentice photograph with both commands on one tablet.
+- Short questions: the eight `details`, beside the thread. Close: the thread
+  comes down the left and ends in "Find your starting point". Headline kept.
+- Grounds: green cloth for hinge and weave (uneven lower edge), stone for the
+  rest, clay only as objects (weights, tags).
+- Header anchors: The journey, Where it runs (the weave), Short questions.
+- Ledger (`pal/r6/`): all 86 link targets of the old second half are present,
+  none added. Reworded: "Every knot opens …" (was cell), "Each card says …"
+  (was line), the fifth-strategy sentence, the guide sentence, the two command
+  captions merged. Dropped: "the thread ends here. From now on the questions
+  are yours." and the visible demo slugs (accessible names remain). New copy
+  without facts: the VII headline and lead, the turn, three hand-over or lead
+  lines, weight labels. One new statement of fact from verified material:
+  "the MDX example runs online".
+- Checked (`pal/shots/r6/`): no overflow, console errors or failed requests at
+  eight widths 360–1920; knots at least 45×45 px on phones; heading table
+  without violations; keyboard order runs down each warp; the accessibility
+  tree still reports table, 11 rows, 15 headers, 40 cells; reduced motion and
+  no-JS read completely. Thread: 45 animations, 43 composited in Chrome's
+  trace, two report flag 131072 (not identified). Scroll measurement in the
+  same run: tasks 2.73–2.80 s against 1.69–1.70 s for phase A, style recalc
+  247–254 ms against 145–155 ms, raster 3.5 s (same), frame median 10.7 ms and
+  no frame over 33 ms in both. About half of the increase is the 24 additional
+  thread animations, the rest is the new content.
+- Not verified: Safari and Firefox (grid-turned table, `:has()`, popover,
+  scroll timelines), screen readers in practice, a real GPU. Contrast of the
+  new text measured on rendered pixels (`contrast.mjs`): lowest 5.1:1 (labels
+  on the clay weights and the clay tag).
+- Old rules of the former second half (`.behind`, `.matrix`, `.places`,
+  `.urls`, `.ask*`, `.rows`, `.states`, `.others`, `.agent__*`) are still in
+  the stylesheet and unused. Image prompts for a loom photograph:
+  `pal/IMAGE-PROMPTS-R6.md`.

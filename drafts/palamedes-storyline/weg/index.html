@@ -22,8 +22,8 @@
     </a>
     <nav class="top__nav" aria-label="Main">
       <a href="#written">The journey</a>
-      <a href="#read">Where it runs</a>
-      <a href="#elsewhere">Your questions</a>
+      <a href="#woven">Where it runs</a>
+      <a href="#questions">Short questions</a>
       <a class="top__out" href="https://github.com/sebastian-software/palamedes" rel="noopener">GitHub<span aria-hidden="true">↗</span></a>
     </nav>
   </div>
@@ -415,9 +415,9 @@ msgstr ""</code></pre>
       </div>
 
       <div class="station rail-r station--read">
+        <span class="rail" aria-hidden="true"><i></i></span>
         <div class="station__text">
           <div class="read__head">
-      <span class="rail" aria-hidden="true"><i></i></span>
           <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">VI</span><span class="stop__name"><span class="sr">Stop 6: </span>Read</span></span></p>
           <h2 id="read-title">Someone opens the page, and simply reads.</h2>
           <p>The right words are already in the HTML your server sends. They stay the same when the page becomes interactive, and a form that answers a moment later still answers in German.</p>
@@ -462,151 +462,150 @@ msgstr ""</code></pre>
         </div>
       </div>
 
-      <div class="behind">
-        <div class="behind__intro">
-          <h3 class="behind__title">What had to be true for that</h3>
-          <p class="behind__lead">The hard part isn’t translating. It’s the wiring.</p>
-          <p>Modern frameworks run your components in several places: on the server, in the browser, inside server actions. The right messages have to be ready in each of them, for each visitor. Palamedes ships that wiring as a first-party adapter for your framework and tests it as a real app.</p>
-        </div>
-        <div class="moments-wrap">
-        <ol class="moments">
-          <li><strong>The page is rendered.</strong> The adapter knows the visitor’s <button type="button" class="term" popovertarget="term-locale">language</button> and loads that catalog once, shared by every request that needs it.</li>
-          <li><strong>HTML arrives translated.</strong> Visitors and search engines get finished text in the first response. No flash of English.</li>
-          <li><strong>The page comes alive.</strong> The same words survive <button type="button" class="term" popovertarget="term-hydration">hydration</button>, and screens loaded later bring their own messages.</li>
-          <li><strong>A server action replies.</strong> Code that runs later still answers in the visitor’s language.</li>
-        </ol>
-        <p class="moments__note">Every request gets its own instance, with its own language and time zone, while the compiled catalogs are loaded once and shared: in the checked-in test a retained request held about 1.4 kB with eight languages of 2,000 messages loaded (11 September 2026). <a class="sign" href="https://palamedes.dev/proof">Results and methodology</a></p>
-        </div>
+      <div class="bridge" data-to="l">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M54,0 C54,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg></span>
+        <p class="bridge__say">What had to be true for that.</p>
+      </div>
 
-        <div class="places">
-          <h3 class="behind__title">Where it runs</h3>
-          <ul class="logos">
-            <li><a href="https://palamedes.dev/frameworks/nextjs"><span class="logo"><img src="assets/logos/nextjs-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Next.js</span></a></li>
-            <li><a href="https://palamedes.dev/frameworks/tanstack-start"><span class="logo"><img src="assets/logos/tanstack-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>TanStack Start</span></a></li>
-            <li><a href="https://palamedes.dev/frameworks/react-router"><span class="logo"><img src="assets/logos/react-router-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>React Router</span></a></li>
-            <li><a href="https://palamedes.dev/frameworks/waku"><span class="logo"><img src="assets/logos/waku-icon.png" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Waku</span></a></li>
-            <li><a href="https://palamedes.dev/frameworks/remix-v3"><span class="logo"><img src="assets/logos/remix-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Remix&nbsp;3</span></a></li>
-            <li><a href="https://palamedes.dev/frameworks/solid"><span class="logo"><img src="assets/logos/solid.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Solid and SolidStart</span></a></li>
-            <li><a href="https://palamedes.dev/frameworks/vue"><span class="logo"><img src="assets/logos/vue.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Vue&nbsp;3</span></a></li>
-            <li><a href="https://palamedes.dev/frameworks/nuxt"><span class="logo"><img src="assets/logos/nuxt.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Nuxt</span></a></li>
-            <li><a href="https://palamedes.dev/frameworks/svelte"><span class="logo"><img src="assets/logos/svelte.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Svelte&nbsp;5</span></a></li>
-            <li><a href="https://palamedes.dev/frameworks/sveltekit"><span class="logo"><img src="assets/logos/svelte.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>SvelteKit</span></a></li>
-            <li><a href="https://palamedes.dev/frameworks/vite"><span class="logo"><img src="assets/logos/vite-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Vite <small>MDX included</small></span></a></li>
-          </ul>
-          <p class="places__note">Each name leads to its own guide with a working example.</p>
+      <div class="station station--hinge" id="wiring">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        <div class="hinge">
+          <p class="hinge__line">The hard part isn’t translating. It’s the wiring.</p>
+          <div class="hinge__text">
+            <p>Modern frameworks run your components in several places: on the server, in the browser, inside server actions. The right messages have to be ready in each of them, for each visitor. Palamedes ships that wiring as a first-party adapter for your framework and tests it as a real app.</p>
+            <p class="hinge__turn">One sentence is a thread. An app is a cloth: the same sentence has to cross every one of those places and hold. <span>“Text” comes from the Latin <i lang="la">texere</i>, to weave.</span></p>
+          </div>
+          <div class="crossings">
+            <p class="crossings__thread" aria-hidden="true"><span class="tag tag--small"><code><b lang="de">Deine Reise beginnt morgen.</b></code></span></p>
+            <ol aria-label="One visit, four crossings">
+              <li><strong>The page is rendered.</strong> The adapter knows the visitor’s <button type="button" class="term" popovertarget="term-locale">language</button> and loads that catalog once, shared by every request that needs it.</li>
+              <li><strong>HTML arrives translated.</strong> Visitors and search engines get finished text in the first response. No flash of English.</li>
+              <li><strong>The page comes alive.</strong> The same words survive <button type="button" class="term" popovertarget="term-hydration">hydration</button>, and screens loaded later bring their own messages.</li>
+              <li><strong>A server action replies.</strong> Code that runs later still answers in the visitor’s language.</li>
+            </ol>
+            <p class="crossings__note">Every request gets its own instance, with its own language and time zone, while the compiled catalogs are loaded once and shared: in the checked-in test a retained request held about 1.4 kB with eight languages of 2,000 messages loaded (11 September 2026). <a class="sign" href="https://palamedes.dev/proof">Results and methodology</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VII — Woven in -->
+      <section class="station station--woven" id="woven" aria-labelledby="woven-title">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        <div class="station__text">
+          <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">VII</span><span class="stop__name"><span class="sr">Stop 7: </span>Woven in</span></span></p>
+          <h2 id="woven-title">Will it fit the stack I already have?</h2>
+          <p class="ask__lead">Each warp thread is a framework, with its own guide and a working example. Each weft is a way to carry the language in the address. Every knot is a running app.</p>
+        </div>
+        <div class="woven__count">
+          <p class="matrix__num"><b class="num">40</b> live demos</p>
+          <p>Ten frameworks, the first four address strategies, one running app for each pairing. Every knot opens its live demo, in German where the address carries the language.</p>
+        </div>
+      </section>
+
+      <div class="loom" id="demos">
+        <span class="rail loom__rail" aria-hidden="true"><i></i></span>
+        <div class="loom__how">
+          <span class="rail" aria-hidden="true"><i></i></span>
+          <h3 class="behind__title">The language in the address</h3>
+          <p>Your router decides. Palamedes receives the language and works with any of these five.</p>
           <p class="signs"><a class="sign" href="https://palamedes.dev/frameworks">All frameworks and live demos</a></p>
         </div>
+        <table class="weave" role="table">
+          <caption class="sr">Live demos by framework and address strategy. Every link leaves this page.</caption>
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader" scope="col" class="weave__corner"><span class="sr">Framework</span></th><th role="columnheader" scope="col" class="weft"><span class="weft__name">Cookie</span><span class="weft__more"><code>example.com/booking</code><span>One address for every language. The choice is remembered. Good for signed-in apps.</span></span></th><th role="columnheader" scope="col" class="weft"><span class="weft__name">Route</span><span class="weft__more"><code>example.com/<b>de</b>/booking</code><span>A path per language. Easy to index and to share.</span></span></th><th role="columnheader" scope="col" class="weft"><span class="weft__name">Subdomain</span><span class="weft__more"><code><b>de</b>.example.com/booking</code><span>A host per language or market.</span></span></th><th role="columnheader" scope="col" class="weft"><span class="weft__name">Domain</span><span class="weft__more"><code>example.<b>de</b>/booking</code><span>A country domain per market.</span></span></th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row" class="warp"><a href="https://palamedes.dev/frameworks/nextjs"><span class="logo"><img src="assets/logos/nextjs-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Next.js</span></a></th><td role="cell"><a href="https://nextjs-cookie.examples.palamedes.dev" rel="noopener" aria-label="Next.js with cookie strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://nextjs-route.examples.palamedes.dev/de" rel="noopener" aria-label="Next.js with route strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://de.nextjs-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Next.js with subdomain strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://nextjs.examples.palamedes-i18n.de" rel="noopener" aria-label="Next.js with domain strategy, live demo"><span class="knot"></span></a></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="warp"><a href="https://palamedes.dev/frameworks/nuxt"><span class="logo"><img src="assets/logos/nuxt.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Nuxt</span></a></th><td role="cell"><a href="https://nuxt-cookie.examples.palamedes.dev" rel="noopener" aria-label="Nuxt with cookie strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://nuxt-route.examples.palamedes.dev/de" rel="noopener" aria-label="Nuxt with route strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://de.nuxt-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Nuxt with subdomain strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://nuxt.examples.palamedes-i18n.de" rel="noopener" aria-label="Nuxt with domain strategy, live demo"><span class="knot"></span></a></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="warp"><a href="https://palamedes.dev/frameworks/react-router"><span class="logo"><img src="assets/logos/react-router-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>React Router</span></a></th><td role="cell"><a href="https://react-router-cookie.examples.palamedes.dev" rel="noopener" aria-label="React Router with cookie strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://react-router-route.examples.palamedes.dev/de" rel="noopener" aria-label="React Router with route strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://de.react-router-subdomain.examples.palamedes.dev" rel="noopener" aria-label="React Router with subdomain strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://react-router.examples.palamedes-i18n.de" rel="noopener" aria-label="React Router with domain strategy, live demo"><span class="knot"></span></a></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="warp"><a href="https://palamedes.dev/frameworks/remix-v3"><span class="logo"><img src="assets/logos/remix-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Remix&nbsp;3</span></a></th><td role="cell"><a href="https://remix-cookie.examples.palamedes.dev" rel="noopener" aria-label="Remix with cookie strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://remix-route.examples.palamedes.dev/de" rel="noopener" aria-label="Remix with route strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://de.remix-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Remix with subdomain strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://remix.examples.palamedes-i18n.de" rel="noopener" aria-label="Remix with domain strategy, live demo"><span class="knot"></span></a></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="warp"><a href="https://palamedes.dev/frameworks/solid"><span class="logo"><img src="assets/logos/solid.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Solid and SolidStart</span></a></th><td role="cell"><a href="https://solid-cookie.examples.palamedes.dev" rel="noopener" aria-label="Solid with cookie strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://solid-route.examples.palamedes.dev/de" rel="noopener" aria-label="Solid with route strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://de.solid-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Solid with subdomain strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://solid.examples.palamedes-i18n.de" rel="noopener" aria-label="Solid with domain strategy, live demo"><span class="knot"></span></a></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="warp"><a href="https://palamedes.dev/frameworks/svelte"><span class="logo"><img src="assets/logos/svelte.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Svelte&nbsp;5</span></a></th><td role="cell"><a href="https://svelte-cookie.examples.palamedes.dev" rel="noopener" aria-label="Svelte with cookie strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://svelte-route.examples.palamedes.dev/de" rel="noopener" aria-label="Svelte with route strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://de.svelte-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Svelte with subdomain strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://svelte.examples.palamedes-i18n.de" rel="noopener" aria-label="Svelte with domain strategy, live demo"><span class="knot"></span></a></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="warp"><a href="https://palamedes.dev/frameworks/sveltekit"><span class="logo"><img src="assets/logos/svelte.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>SvelteKit</span></a></th><td role="cell"><a href="https://sveltekit-cookie.examples.palamedes.dev" rel="noopener" aria-label="SvelteKit with cookie strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://sveltekit-route.examples.palamedes.dev/de" rel="noopener" aria-label="SvelteKit with route strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://de.sveltekit-subdomain.examples.palamedes.dev" rel="noopener" aria-label="SvelteKit with subdomain strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://sveltekit.examples.palamedes-i18n.de" rel="noopener" aria-label="SvelteKit with domain strategy, live demo"><span class="knot"></span></a></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="warp"><a href="https://palamedes.dev/frameworks/tanstack-start"><span class="logo"><img src="assets/logos/tanstack-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>TanStack Start</span></a></th><td role="cell"><a href="https://tanstack-cookie.examples.palamedes.dev" rel="noopener" aria-label="TanStack Start with cookie strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://tanstack-route.examples.palamedes.dev/de" rel="noopener" aria-label="TanStack Start with route strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://de.tanstack-subdomain.examples.palamedes.dev" rel="noopener" aria-label="TanStack Start with subdomain strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://tanstack.examples.palamedes-i18n.de" rel="noopener" aria-label="TanStack Start with domain strategy, live demo"><span class="knot"></span></a></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="warp"><a href="https://palamedes.dev/frameworks/vue"><span class="logo"><img src="assets/logos/vue.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Vue&nbsp;3</span></a></th><td role="cell"><a href="https://vue-cookie.examples.palamedes.dev" rel="noopener" aria-label="Vue with cookie strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://vue-route.examples.palamedes.dev/de" rel="noopener" aria-label="Vue with route strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://de.vue-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Vue with subdomain strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://vue.examples.palamedes-i18n.de" rel="noopener" aria-label="Vue with domain strategy, live demo"><span class="knot"></span></a></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="warp"><a href="https://palamedes.dev/frameworks/waku"><span class="logo"><img src="assets/logos/waku-icon.png" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Waku</span></a></th><td role="cell"><a href="https://waku-cookie.examples.palamedes.dev" rel="noopener" aria-label="Waku with cookie strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://waku-route.examples.palamedes.dev/de" rel="noopener" aria-label="Waku with route strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://de.waku-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Waku with subdomain strategy, live demo"><span class="knot"></span></a></td><td role="cell"><a href="https://waku.examples.palamedes-i18n.de" rel="noopener" aria-label="Waku with domain strategy, live demo"><span class="knot"></span></a></td></tr>
+          </tbody>
+        </table>
+        <ul class="addresses" aria-hidden="true"><li><b>Cookie</b><code>example.com/booking</code><span>One address for every language. The choice is remembered. Good for signed-in apps.</span></li><li><b>Route</b><code>example.com/<b>de</b>/booking</code><span>A path per language. Easy to index and to share.</span></li><li><b>Subdomain</b><code><b>de</b>.example.com/booking</code><span>A host per language or market.</span></li><li><b>Domain</b><code>example.<b>de</b>/booking</code><span>A country domain per market.</span></li></ul>
+        <ul class="hem">
+          <li><h3 class="hem__name">Own names per language</h3><p><code>mein-produkt.de/booking</code> The fifth strategy: each language mapped to a complete hostname, even when the names differ. Covered by focused core tests, not by a demo.</p><p class="signs"><a class="sign" href="https://palamedes.dev/locale-routing">Choosing a locale strategy</a></p></li>
+          <li><h3 class="hem__name">And Server Components?</h3><p>One accessor, <code>getI18n()</code>, asks the request instead of the component tree. <button type="button" class="term" popovertarget="note-rsc">Why that matters</button></p><p class="signs"><a class="sign" href="https://palamedes.dev/react-server-components-i18n">i18n with React Server Components</a></p></li>
+          <li><h3 class="hem__name">Before it goes live</h3><p>A server that renders per language should not trust every host header it is sent. There is a short hardening checklist for that: allowed hosts, cookies, CSP nonces.</p><p class="signs"><a class="sign" href="https://palamedes.dev/docs/security">Security and deployment hardening</a></p></li>
+          <li><h3 class="hem__name">Vite, MDX included</h3><p>Vite has its own guide, and the MDX example runs online.</p><p class="signs"><a class="sign" href="https://palamedes.dev/frameworks/vite">Vite</a><a class="sign sign--out" href="https://vite-mdx.examples.palamedes.dev" rel="noopener">The Vite MDX demo</a></p></li>
+          <li><h3 class="hem__name">Without a browser</h3><p>A backend example lives in the repository.</p><p class="signs"><a class="sign sign--out" href="https://github.com/sebastian-software/palamedes/tree/main/examples/node-backend" rel="noopener">The Node backend example, as source</a></p></li>
+        </ul>
+      </div>
 
-        <div class="urls">
-          <h3 class="behind__title">How the address carries the language</h3>
-          <p>Your router decides. Palamedes receives the language and works with any of these five.</p>
-          <dl class="urllist">
-            <div><dt>Cookie</dt><dd><code>example.com/booking</code><span>One address for every language. The choice is remembered. Good for signed-in apps.</span></dd></div>
-            <div><dt>Route</dt><dd><code>example.com/<b>de</b>/booking</code><span>A path per language. Easy to index and to share.</span></dd></div>
-            <div><dt>Subdomain</dt><dd><code><b>de</b>.example.com/booking</code><span>A host per language or market.</span></dd></div>
-            <div><dt>Domain</dt><dd><code>example.<b>de</b>/booking</code><span>A country domain per market.</span></dd></div>
-            <div><dt>Own names</dt><dd><code><b>mein-produkt.de</b>/booking</code><span>Each language mapped to a complete hostname, even when the names differ.</span></dd></div>
-          </dl>
-          <p class="signs"><a class="sign" href="https://palamedes.dev/locale-routing">Choosing a locale strategy</a></p>
-        </div>
-
-        <div class="matrix" id="demos">
-          <div class="matrix__head">
-            <p class="matrix__num"><b class="num">40</b> live demos</p>
-            <p>Ten frameworks, the first four address strategies, one running app for each pairing. Every cell opens its live demo, in German where the address carries the language. The fifth strategy, own names per language, is covered by focused core tests.</p>
-            <p class="signs"><a class="sign sign--out" href="https://vite-mdx.examples.palamedes.dev" rel="noopener">The Vite MDX demo</a><a class="sign sign--out" href="https://github.com/sebastian-software/palamedes/tree/main/examples/node-backend" rel="noopener">The Node backend example, as source</a></p>
-          </div>
-          <table>
-            <caption class="sr">Live demos by framework and address strategy. Every link leaves this page.</caption>
-            <thead>
-              <tr><th scope="col"><span class="sr">Framework</span></th><th scope="col">Cookie</th><th scope="col">Route</th><th scope="col">Subdomain</th><th scope="col">Domain</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row"><span class="fw"><span class="logo logo--s"><img src="assets/logos/nextjs-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Next.js</span></span></th><td><a href="https://nextjs-cookie.examples.palamedes.dev" rel="noopener" aria-label="Next.js with cookie strategy, live demo"><span>nextjs-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://nextjs-route.examples.palamedes.dev/de" rel="noopener" aria-label="Next.js with route strategy, live demo"><span>nextjs-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.nextjs-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Next.js with subdomain strategy, live demo"><span>nextjs-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://nextjs.examples.palamedes-i18n.de" rel="noopener" aria-label="Next.js with domain strategy, live demo"><span>nextjs-tld</span><b aria-hidden="true">↗</b></a></td></tr>
-              <tr><th scope="row"><span class="fw"><span class="logo logo--s"><img src="assets/logos/nuxt.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Nuxt</span></span></th><td><a href="https://nuxt-cookie.examples.palamedes.dev" rel="noopener" aria-label="Nuxt with cookie strategy, live demo"><span>nuxt-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://nuxt-route.examples.palamedes.dev/de" rel="noopener" aria-label="Nuxt with route strategy, live demo"><span>nuxt-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.nuxt-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Nuxt with subdomain strategy, live demo"><span>nuxt-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://nuxt.examples.palamedes-i18n.de" rel="noopener" aria-label="Nuxt with domain strategy, live demo"><span>nuxt-tld</span><b aria-hidden="true">↗</b></a></td></tr>
-              <tr><th scope="row"><span class="fw"><span class="logo logo--s"><img src="assets/logos/react-router-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>React Router</span></span></th><td><a href="https://react-router-cookie.examples.palamedes.dev" rel="noopener" aria-label="React Router with cookie strategy, live demo"><span>react-router-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://react-router-route.examples.palamedes.dev/de" rel="noopener" aria-label="React Router with route strategy, live demo"><span>react-router-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.react-router-subdomain.examples.palamedes.dev" rel="noopener" aria-label="React Router with subdomain strategy, live demo"><span>react-router-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://react-router.examples.palamedes-i18n.de" rel="noopener" aria-label="React Router with domain strategy, live demo"><span>react-router-tld</span><b aria-hidden="true">↗</b></a></td></tr>
-              <tr><th scope="row"><span class="fw"><span class="logo logo--s"><img src="assets/logos/remix-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Remix</span></span></th><td><a href="https://remix-cookie.examples.palamedes.dev" rel="noopener" aria-label="Remix with cookie strategy, live demo"><span>remix-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://remix-route.examples.palamedes.dev/de" rel="noopener" aria-label="Remix with route strategy, live demo"><span>remix-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.remix-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Remix with subdomain strategy, live demo"><span>remix-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://remix.examples.palamedes-i18n.de" rel="noopener" aria-label="Remix with domain strategy, live demo"><span>remix-tld</span><b aria-hidden="true">↗</b></a></td></tr>
-              <tr><th scope="row"><span class="fw"><span class="logo logo--s"><img src="assets/logos/solid.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Solid</span></span></th><td><a href="https://solid-cookie.examples.palamedes.dev" rel="noopener" aria-label="Solid with cookie strategy, live demo"><span>solid-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://solid-route.examples.palamedes.dev/de" rel="noopener" aria-label="Solid with route strategy, live demo"><span>solid-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.solid-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Solid with subdomain strategy, live demo"><span>solid-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://solid.examples.palamedes-i18n.de" rel="noopener" aria-label="Solid with domain strategy, live demo"><span>solid-tld</span><b aria-hidden="true">↗</b></a></td></tr>
-              <tr><th scope="row"><span class="fw"><span class="logo logo--s"><img src="assets/logos/svelte.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Svelte</span></span></th><td><a href="https://svelte-cookie.examples.palamedes.dev" rel="noopener" aria-label="Svelte with cookie strategy, live demo"><span>svelte-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://svelte-route.examples.palamedes.dev/de" rel="noopener" aria-label="Svelte with route strategy, live demo"><span>svelte-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.svelte-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Svelte with subdomain strategy, live demo"><span>svelte-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://svelte.examples.palamedes-i18n.de" rel="noopener" aria-label="Svelte with domain strategy, live demo"><span>svelte-tld</span><b aria-hidden="true">↗</b></a></td></tr>
-              <tr><th scope="row"><span class="fw"><span class="logo logo--s"><img src="assets/logos/svelte.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>SvelteKit</span></span></th><td><a href="https://sveltekit-cookie.examples.palamedes.dev" rel="noopener" aria-label="SvelteKit with cookie strategy, live demo"><span>sveltekit-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://sveltekit-route.examples.palamedes.dev/de" rel="noopener" aria-label="SvelteKit with route strategy, live demo"><span>sveltekit-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.sveltekit-subdomain.examples.palamedes.dev" rel="noopener" aria-label="SvelteKit with subdomain strategy, live demo"><span>sveltekit-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://sveltekit.examples.palamedes-i18n.de" rel="noopener" aria-label="SvelteKit with domain strategy, live demo"><span>sveltekit-tld</span><b aria-hidden="true">↗</b></a></td></tr>
-              <tr><th scope="row"><span class="fw"><span class="logo logo--s"><img src="assets/logos/tanstack-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>TanStack Start</span></span></th><td><a href="https://tanstack-cookie.examples.palamedes.dev" rel="noopener" aria-label="TanStack Start with cookie strategy, live demo"><span>tanstack-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://tanstack-route.examples.palamedes.dev/de" rel="noopener" aria-label="TanStack Start with route strategy, live demo"><span>tanstack-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.tanstack-subdomain.examples.palamedes.dev" rel="noopener" aria-label="TanStack Start with subdomain strategy, live demo"><span>tanstack-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://tanstack.examples.palamedes-i18n.de" rel="noopener" aria-label="TanStack Start with domain strategy, live demo"><span>tanstack-tld</span><b aria-hidden="true">↗</b></a></td></tr>
-              <tr><th scope="row"><span class="fw"><span class="logo logo--s"><img src="assets/logos/vue.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Vue</span></span></th><td><a href="https://vue-cookie.examples.palamedes.dev" rel="noopener" aria-label="Vue with cookie strategy, live demo"><span>vue-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://vue-route.examples.palamedes.dev/de" rel="noopener" aria-label="Vue with route strategy, live demo"><span>vue-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.vue-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Vue with subdomain strategy, live demo"><span>vue-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://vue.examples.palamedes-i18n.de" rel="noopener" aria-label="Vue with domain strategy, live demo"><span>vue-tld</span><b aria-hidden="true">↗</b></a></td></tr>
-              <tr><th scope="row"><span class="fw"><span class="logo logo--s"><img src="assets/logos/waku-icon.png" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span>Waku</span></span></th><td><a href="https://waku-cookie.examples.palamedes.dev" rel="noopener" aria-label="Waku with cookie strategy, live demo"><span>waku-cookie</span><b aria-hidden="true">↗</b></a></td><td><a href="https://waku-route.examples.palamedes.dev/de" rel="noopener" aria-label="Waku with route strategy, live demo"><span>waku-route</span><b aria-hidden="true">↗</b></a></td><td><a href="https://de.waku-subdomain.examples.palamedes.dev" rel="noopener" aria-label="Waku with subdomain strategy, live demo"><span>waku-subdomain</span><b aria-hidden="true">↗</b></a></td><td><a href="https://waku.examples.palamedes-i18n.de" rel="noopener" aria-label="Waku with domain strategy, live demo"><span>waku-tld</span><b aria-hidden="true">↗</b></a></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="behind__note">
-          <h3 class="behind__title">And Server Components?</h3>
-          <p>Most i18n libraries find the active language through React Context, and Context does not exist in a server component. Palamedes asks the request instead of the component tree: one accessor, <code>getI18n()</code>, on the server and in the browser. That is why it works in Waku as well as in Next.js.</p>
-          <p class="signs"><a class="sign" href="https://palamedes.dev/react-server-components-i18n">i18n with React Server Components</a></p>
-        </div>
-        <div class="behind__note">
-          <h3 class="behind__title">Before it goes live</h3>
-          <p>A server that renders per language should not trust every host header it is sent. There is a short hardening checklist for that: allowed hosts, cookies, CSP nonces.</p>
-          <p class="signs"><a class="sign" href="https://palamedes.dev/docs/security">Security and deployment hardening</a></p>
-        </div>
+      <div class="bridge bridge--gather" data-to="l">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M35.6,0 C35.6,40 6,30 6,66 M53.4,0 C53.4,44 6,28 6,66 M71.2,0 C71.2,48 6,26 6,66 M89,0 C89,52 6,24 6,66 M6,66 L6,100" vector-effect="non-scaling-stroke"/></svg></span>
+        <p class="bridge__say">That is the browser, woven in. The same sentence can be carried further than that.</p>
       </div>
     </div>
   </section>
 
-  <!-- ═════════════ Second half: the reader’s own questions ═════════════ -->
-  <div class="asks">
+  <!-- ═════════════ The sentence lives on: stops VIII to XII ═════════════ -->
+  <div class="journey journey--after">
 
-    <!-- 1 — Elsewhere -->
-    <section class="ask ask--elsewhere" id="elsewhere" aria-labelledby="elsewhere-title">
-      <figure class="ask__band">
-        <img decoding="async" src="assets/anderswo-2000.jpg" srcset="assets/anderswo-1100.jpg 1100w, assets/anderswo-2000.jpg 2000w" sizes="100vw" width="2000" height="857" loading="lazy" alt="At a ferry landing a trader in a rust-brown tunic leans over a rough market table with scales and writes in a wax tablet; a boat is moored behind him and the wetland stretches out.">
-      </figure>
-      <div class="ask__inner"><div class="ask__body">
-        <p class="ask__on">The sentence has arrived, and the thread ends here. From now on the questions are yours.</p>
-        <h2 class="ask__q" id="elsewhere-title"><span class="qbead" aria-hidden="true">?</span>Does it only live in the browser?</h2>
+    <!-- VIII — Carried further -->
+    <section class="station station--carried" id="elsewhere" aria-labelledby="elsewhere-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <div class="station__text">
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">VIII</span><span class="stop__name"><span class="sr">Stop 8: </span>Carried further</span></span></p>
+        <h2 id="elsewhere-title">Does it only live in the browser?</h2>
         <p class="ask__lead">No. The same sentence, from the same catalogs, can be spoken wherever your code runs. Only the last stop changes.</p>
-        <figure class="photo photo--carriers">
-          <img decoding="async" src="assets/traeger-2000.jpg" srcset="assets/traeger-1100.jpg 1100w, assets/traeger-2000.jpg 2000w" sizes="(min-width: 960px) 84vw, 100vw" width="2000" height="1333" loading="lazy" alt="Seen from above on pale limestone: a wax tablet, a sheet of papyrus, a potsherd and a strip of lead, each carrying the same five Greek capital letters; a bronze stylus and a reed pen lie below.">
-        </figure>
-        <dl class="rows">
-          <div>
-            <dt>A backend server<span class="dt-logos" aria-hidden="true"><span class="logo logo--s"><img src="assets/logos/hono.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="logo logo--s"><img src="assets/logos/express-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="logo logo--s"><img src="assets/logos/nodejs.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span></span></dt>
-            <dd>Hono, Express or your own Node server get a request-local i18n from the same catalogs. For emails, for HTML an API renders, for small services next to the frontend.
-              <span class="signs"><a class="sign" href="https://palamedes.dev/docs/backend-servers">Palamedes in backend servers</a></span></dd>
-          </div>
-          <div>
-            <dt>A command-line tool<span class="dt-logos" aria-hidden="true"><span class="logo logo--s"><img src="assets/logos/nodejs.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span></span></dt>
-            <dd>Node command-line tools use that same backend runtime. The guide for servers covers them.</dd>
-          </div>
-          <div>
-            <dt>MDX documentation<span class="dt-logos" aria-hidden="true"><span class="logo logo--s"><img src="assets/logos/mdx.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="logo logo--s"><img src="assets/logos/vite-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span></span></dt>
-            <dd><code>.mdx</code> is a first-class source format. The extractor and the Vite compiler read the same syntax tree, so the message that is extracted is the message that is rendered. For React and Solid.
-              <span class="signs"><a class="sign" href="https://palamedes.dev/docs/mdx">MDX messages</a><a class="sign" href="https://vite-mdx.examples.palamedes.dev">The MDX live demo</a></span></dd>
-          </div>
-          <div>
-            <dt>A Rust application <span class="preview preview--ink">Preview</span><span class="dt-logos" aria-hidden="true"><span class="logo logo--s"><img src="assets/logos/rust.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span></span></dt>
-            <dd>Catalogs are prepared during the Cargo build and loaded from files when the program runs. Every language, English included, stays outside the executable, so a compatible translation edit ships without a rebuild. Today that covers text, display arguments, string selects, and cardinal and ordinal plurals. Localized number, date and time formatting, rich text and contexts are rejected.
-              <span class="signs"><a class="sign" href="https://palamedes.dev/docs/rust-applications">Rust applications</a></span></dd>
-          </div>
-        </dl>
+      </div>
+      <div class="carried__entry">
         <p class="tag tag--loose"><span class="tag__where">In all of them, the same catalog entry</span><code>msgid "<b>Your trip starts tomorrow.</b>"</code></p>
-      </div></div>
+      </div>
+      <div class="carriers">
+        <figure class="carriers__photo">
+          <img decoding="async" src="assets/traeger-2000.jpg" srcset="assets/traeger-1100.jpg 1100w, assets/traeger-2000.jpg 2000w" sizes="(min-width: 960px) 88vw, 100vw" width="2000" height="1333" loading="lazy" alt="Seen from above on pale limestone: a wax tablet, a sheet of papyrus, a potsherd and a strip of lead, each carrying the same five Greek capital letters; a bronze stylus and a reed pen lie below.">
+          <span class="pin pin--1" aria-hidden="true">1</span><span class="pin pin--2" aria-hidden="true">2</span><span class="pin pin--3" aria-hidden="true">3</span><span class="pin pin--4" aria-hidden="true">4</span>
+        </figure>
+        <ol class="carriers__tags">
+          <li class="carrier carrier--1"><h3 class="carrier__name">A backend server</h3><span class="dt-logos" aria-hidden="true"><span class="logo logo--s"><img src="assets/logos/hono.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="logo logo--s"><img src="assets/logos/express-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="logo logo--s"><img src="assets/logos/nodejs.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span></span>
+            <p>Hono, Express or your own Node server get a request-local i18n from the same catalogs. For emails, for HTML an API renders, for small services next to the frontend.</p>
+            <p class="signs"><a class="sign" href="https://palamedes.dev/docs/backend-servers">Palamedes in backend servers</a></p></li>
+          <li class="carrier carrier--2"><h3 class="carrier__name">MDX documentation</h3><span class="dt-logos" aria-hidden="true"><span class="logo logo--s"><img src="assets/logos/mdx.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="logo logo--s"><img src="assets/logos/vite-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span></span>
+            <p><code>.mdx</code> is a first-class source format. The extractor and the Vite compiler read the same syntax tree, so the message that is extracted is the message that is rendered. For React and Solid.</p>
+            <p class="signs"><a class="sign" href="https://palamedes.dev/docs/mdx">MDX messages</a><a class="sign" href="https://vite-mdx.examples.palamedes.dev">The MDX live demo</a></p></li>
+          <li class="carrier carrier--3"><h3 class="carrier__name">A command-line tool</h3><span class="dt-logos" aria-hidden="true"><span class="logo logo--s"><img src="assets/logos/nodejs.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span></span>
+            <p>Node command-line tools use that same backend runtime. The guide for servers covers them.</p></li>
+          <li class="carrier carrier--4"><h3 class="carrier__name">A Rust application <span class="preview preview--ink">Preview</span></h3><span class="dt-logos" aria-hidden="true"><span class="logo logo--s"><img src="assets/logos/rust.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span></span>
+            <p>Catalogs are prepared during the Cargo build and loaded from files when the program runs. <button type="button" class="term" popovertarget="note-rust">What it covers today</button></p>
+            <p class="signs"><a class="sign" href="https://palamedes.dev/docs/rust-applications">Rust applications</a></p></li>
+        </ol>
+      </div>
     </section>
 
-    <!-- 2 — Two years later -->
-    <section class="ask ask--later" id="later" aria-labelledby="later-title">
-      <div class="ask__inner"><div class="ask__body">
-        <p class="ask__on">It runs in more places than you need today. A foundation has to hold on the day you do need them.</p>
-        <h2 class="ask__q" id="later-title"><span class="qbead" aria-hidden="true">?</span>And in two years?</h2>
-        <p class="later__lead">i18n should be a foundation, not a migration you repeat. That is the goal Palamedes is built toward. It is a goal, not a guarantee. So look at two shelves: what stays yours whatever happens, and what you can check today.</p>
+      <div class="bridge" data-to="r">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg></span>
+        <p class="bridge__say">It runs in more places than you need today. A foundation has to hold on the day you do need them.</p>
+      </div>
 
-        <div class="later__grid">
-          <div class="later__side">
-            <figure class="photo photo--shelf">
-                <img decoding="async" src="assets/ablage-760.jpg" width="760" height="724" loading="lazy" alt="A niche in a stone wall with three wooden shelves; tied writing tablets with small tags stand on them in rows, a basket of rolls below.">
-            </figure>
-            <aside class="namenote" aria-label="About the name">
-              <img decoding="async" src="assets/history-1100.jpg" width="1100" height="733" loading="lazy" alt="A weathered limestone relief: a seated scribe writes on a tablet, three cranes are carved in flight above him, reeds below.">
-              <p><span class="note__head">The name</span> Greek legend credits Palamedes with inventing letters of the alphabet. In one telling he read them from cranes in flight.</p>
-            </aside>
-          </div>
+    <!-- IX — Kept -->
+    <section class="station rail-r station--kept" id="later" aria-labelledby="later-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <div class="station__text">
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">IX</span><span class="stop__name"><span class="sr">Stop 9: </span>Kept</span></span></p>
+        <h2 id="later-title">And in two years?</h2>
+        <p class="later__lead">i18n should be a foundation, not a migration you repeat. That is the goal Palamedes is built toward. It is a goal, not a guarantee. So look at two shelves: what stays yours whatever happens, and what you can check today.</p>
+      </div>
+      <div class="kept__side">
+        <figure class="photo photo--shelf">
+          <img decoding="async" src="assets/ablage-760.jpg" width="760" height="724" loading="lazy" alt="A niche in a stone wall with three wooden shelves; tied writing tablets with small tags stand on them in rows, a basket of rolls below.">
+        </figure>
+        <aside class="namenote" aria-label="About the name">
+          <img decoding="async" src="assets/history-1100.jpg" width="1100" height="733" loading="lazy" alt="A weathered limestone relief: a seated scribe writes on a tablet, three cranes are carved in flight above him, reeds below.">
+          <p><span class="note__head">The name</span> Greek legend credits Palamedes with inventing letters of the alphabet. In one telling he read them from cranes in flight.</p>
+        </aside>
+      </div>
+      <div class="kept__shelves">
           <div class="shelves">
             <section class="shelf" aria-labelledby="shelf-yours">
               <h3 class="shelf__label" id="shelf-yours">What stays yours</h3>
@@ -649,8 +648,8 @@ msgstr ""</code></pre>
               </ul>
             </section>
           </div>
-        </div>
-
+      </div>
+      <div class="kept__origin">
         <div class="origin">
           <div class="origin__text">
             <p>Palamedes is the third generation of i18n tooling from Sebastian Werner, after qooxdoo’s gettext-style tooling and an enterprise migration of thousands of hardcoded strings to Lingui. Each round taught the same lesson: a shortcut that feels good on the first screen becomes a migration two years later.</p>
@@ -665,85 +664,86 @@ msgstr ""</code></pre>
             </figcaption>
           </figure>
         </div>
-      </div></div>
+      </div>
     </section>
 
-    <!-- 3 — On my machine -->
-    <section class="ask ask--machine" id="machine" aria-labelledby="machine-title">
-      <div class="ask__inner"><div class="ask__body">
-        <p class="ask__on">Before a tool becomes a foundation, it runs on your laptop and in your CI. Fair to ask what it does there.</p>
-        <h2 class="ask__q" id="machine-title"><span class="qbead" aria-hidden="true">?</span>What does it do on my machine?</h2>
+      <div class="bridge" data-to="l">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M54,0 C54,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg></span>
+        <p class="bridge__say">Before a tool becomes a foundation, it runs on your laptop and in your CI. Fair to ask what it does there.</p>
+      </div>
+
+    <!-- X — Guarded -->
+    <section class="station station--guarded" id="machine" aria-labelledby="machine-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <div class="station__text">
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">X</span><span class="stop__name"><span class="sr">Stop 10: </span>Guarded</span></span></p>
+        <h2 id="machine-title">What does it do on my machine?</h2>
+        <p class="ask__lead">Three house rules, and the commands to check the first one yourself.</p>
+      </div>
+      <div class="guard">
+        <ol class="plaque" aria-label="Three house rules">
+          <li><h3 class="plaque__rule">Off until you say so</h3><p>The CLI can send optional usage reports. That is off until you opt in. The npm launcher, the framework and build plugins, the APIs and the runtimes inside your app do not report.</p><p class="signs"><a class="sign" href="https://palamedes.dev/docs/telemetry">Optional CLI usage reporting</a></p></li>
+          <li><h3 class="plaque__rule">Local from start to end</h3><p>Extracting, checking and compiling happen on your machine and in your CI. There is no account and no hosted service in the workflow.</p></li>
+          <li><h3 class="plaque__rule">Yours to review</h3><p>Compiled catalogs run as modules in your app. So treat <code>.po</code> and <code>.fcl</code> files like code: review what changes in them, and let <code>pmds audit</code> run on translation changes.</p><p class="signs"><a class="sign" href="https://palamedes.dev/docs/security">Security and deployment hardening</a></p></li>
+        </ol>
+        <figure class="wax wax--cmd guard__cmds">
+          <figcaption>Check the first rule yourself</figcaption>
+<pre tabindex="0"><code><i>$</i> pmds telemetry status   <i># answers locally, without a request</i>
+<i>$</i> pmds telemetry preview  <i># shows what would be sent, and sends nothing</i>
+<i>$</i> pmds telemetry enable   <i># is where opting in starts</i></code></pre>
+        </figure>
         <figure class="photo photo--evening">
           <img decoding="async" src="assets/feierabend-800.jpg" width="800" height="600" loading="lazy" alt="A wooden table on a stone terrace in evening light, nobody there: closed writing tablets, a clay cup and a roll lie on it, the bench is pushed back, the wetland behind the wall.">
         </figure>
-        <dl class="states">
-          <div>
-            <dt><span class="state">Off</span> until you say so</dt>
-            <dd>
-              <p>The CLI can send optional usage reports. That is off until you opt in. The npm launcher, the framework and build plugins, the APIs and the runtimes inside your app do not report.</p>
-              <ul class="cmds">
-                <li><code>pmds telemetry status</code><span>answers locally, without a request</span></li>
-                <li><code>pmds telemetry preview</code><span>shows what would be sent, and sends nothing</span></li>
-                <li><code>pmds telemetry enable</code><span>is where opting in starts</span></li>
-              </ul>
-              <p class="signs"><a class="sign" href="https://palamedes.dev/docs/telemetry">Optional CLI usage reporting</a></p>
-            </dd>
-          </div>
-          <div>
-            <dt><span class="state">Local</span> from start to end</dt>
-            <dd><p>Extracting, checking and compiling happen on your machine and in your CI. There is no account and no hosted service in the workflow.</p></dd>
-          </div>
-          <div>
-            <dt><span class="state">Yours</span> to review</dt>
-            <dd>
-              <p>Compiled catalogs run as modules in your app. So treat <code>.po</code> and <code>.fcl</code> files like code: review what changes in them, and let <code>pmds audit</code> run on translation changes.</p>
-              <p class="signs"><a class="sign" href="https://palamedes.dev/docs/security">Security and deployment hardening</a></p>
-            </dd>
-          </div>
-        </dl>
-      </div></div>
+      </div>
     </section>
 
-    <!-- 4 — Something else in use -->
-    <section class="ask ask--others" id="others" aria-labelledby="others-title">
-      <div class="ask__inner"><div class="ask__body">
-        <div class="ask__head">
-          <div>
-            <p class="ask__on">So much for a fresh start. Most teams do not have one.</p>
-            <h2 class="ask__q" id="others-title"><span class="qbead" aria-hidden="true">?</span>We already use something else.</h2>
-            <p class="ask__lead">Then start with what your current tool does well. Each line says it plainly and leads to the full comparison, which also says when you should stay where you are.</p>
-          </div>
-          <figure class="photo photo--kits">
-            <img decoding="async" src="assets/werkzeuge-anderer-1100.jpg" width="1100" height="733" loading="lazy" alt="Seen from above on pale limestone, four writing kits: a stylus with a wax tablet; a reed pen with an ink pot and papyrus; a brush with a dish of slip and a clay tile; a chisel and mallet with a block of stone.">
-          </figure>
-        </div>
-        <dl class="others">
-          <div><dt><a href="https://palamedes.dev/compare/lingui">Lingui</a></dt><dd>The closest relative: macros in components, source strings as identity, native PO catalogs. Also React Native and a published Vue adapter.</dd></div>
-          <div><dt><a href="https://palamedes.dev/compare/i18next">i18next</a></dt><dd>A modular core and plugins for a wide range of runtimes, backends and detectors. Angular and jQuery too.</dd></div>
-          <div><dt><a href="https://palamedes.dev/compare/next-intl">next-intl</a></dt><dd>Deep App Router and Server Components integration. Treats localized routing as part of the product.</dd></div>
-          <div><dt><a href="https://palamedes.dev/compare/react-intl">React Intl</a></dt><dd>The reference implementation of ICU MessageFormat in JavaScript, with Intl polyfills.</dd></div>
-          <div><dt><a href="https://palamedes.dev/compare/fbtee">fbtee</a></dt><dd>A grammar-first message model: plurals, gendered pronouns, enums, lists. Documents a path for Expo.</dd></div>
-          <div><dt><a href="https://palamedes.dev/compare/paraglide">Paraglide</a></dt><dd>No runtime at all: messages become plain functions and unused ones are tree-shaken. Wins on bundle size by construction.</dd></div>
-          <div><dt><a href="https://palamedes.dev/compare/tolgee">Tolgee JS SDK</a></dt><dd>A framework-independent core with React, Vue, Angular and Svelte bindings. Explicit keys, data configured at runtime.</dd></div>
-          <div><dt><a href="https://palamedes.dev/compare/intlayer">Intlayer</a></dt><dd>No extraction step at all, and a wide matrix of adapters.</dd></div>
-        </dl>
+      <div class="bridge" data-to="r">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6,0 C6,36 54,8 54,54 L54,100" vector-effect="non-scaling-stroke"/></svg></span>
+        <p class="bridge__say">So much for a fresh start. Most teams do not have one.</p>
+      </div>
+    <!-- XI — Weighed -->
+    <section class="station rail-r station--weighed" id="others" aria-labelledby="others-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <figure class="weighed__band">
+        <img decoding="async" src="assets/anderswo-2000.jpg" srcset="assets/anderswo-1100.jpg 1100w, assets/anderswo-2000.jpg 2000w" sizes="(min-width: 960px) 60vw, 100vw" width="2000" height="857" loading="lazy" alt="At a ferry landing a trader in a rust-brown tunic leans over a rough market table with scales and writes in a wax tablet; a boat is moored behind him and the wetland stretches out.">
+      </figure>
+      <div class="station__text">
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">XI</span><span class="stop__name"><span class="sr">Stop 11: </span>Weighed</span></span></p>
+        <h2 id="others-title">We already use something else.</h2>
+        <p class="ask__lead">Then start with what your current tool does well. Each card says it plainly and leads to the full comparison, which also says when you should stay where you are.</p>
+      </div>
+      <div class="samples">
+        <ul class="cards">
+            <li class="card card--timed"><h3 class="card__name"><a href="https://palamedes.dev/compare/lingui">Lingui</a></h3><p>The closest relative: macros in components, source strings as identity, native PO catalogs. Also React Native and a published Vue adapter.</p><p class="card__timed"><a href="#collected">timed at stop II</a></p></li>
+            <li class="card card--timed"><h3 class="card__name"><a href="https://palamedes.dev/compare/i18next">i18next</a></h3><p>A modular core and plugins for a wide range of runtimes, backends and detectors. Angular and jQuery too.</p><p class="card__timed"><a href="#collected">timed at stop II</a></p></li>
+            <li class="card"><h3 class="card__name"><a href="https://palamedes.dev/compare/next-intl">next-intl</a></h3><p>Deep App Router and Server Components integration. Treats localized routing as part of the product.</p></li>
+            <li class="card card--timed"><h3 class="card__name"><a href="https://palamedes.dev/compare/react-intl">React Intl</a></h3><p>The reference implementation of ICU MessageFormat in JavaScript, with Intl polyfills.</p><p class="card__timed"><a href="#collected">timed at stop II</a></p></li>
+            <li class="card card--timed"><h3 class="card__name"><a href="https://palamedes.dev/compare/fbtee">fbtee</a></h3><p>A grammar-first message model: plurals, gendered pronouns, enums, lists. Documents a path for Expo.</p><p class="card__timed"><a href="#collected">timed at stop II</a></p></li>
+            <li class="card"><h3 class="card__name"><a href="https://palamedes.dev/compare/paraglide">Paraglide</a></h3><p>No runtime at all: messages become plain functions and unused ones are tree-shaken. Wins on bundle size by construction.</p></li>
+            <li class="card"><h3 class="card__name"><a href="https://palamedes.dev/compare/tolgee">Tolgee JS SDK</a></h3><p>A framework-independent core with React, Vue, Angular and Svelte bindings. Explicit keys, data configured at runtime.</p></li>
+            <li class="card"><h3 class="card__name"><a href="https://palamedes.dev/compare/intlayer">Intlayer</a></h3><p>No extraction step at all, and a wide matrix of adapters.</p></li>
+        </ul>
         <p class="others__measured">Extraction speed was measured for four of these: Lingui, React Intl, fbtee and i18next, with its CLI. The numbers are at <a href="#collected">stop II</a>. The other four were not measured.</p>
-        <div class="moving">
+      </div>
+      <div class="moving">
+        <figure class="photo photo--kits">
+          <img decoding="async" src="assets/werkzeuge-anderer-1100.jpg" width="1100" height="733" loading="lazy" alt="Seen from above on pale limestone, four writing kits: a stylus with a wax tablet; a reed pen with an ink pot and papyrus; a brush with a dish of slip and a clay tile; a chisel and mallet with a block of stone.">
+        </figure>
+        <div>
           <h3 class="also__head">Moving over</h3>
           <p>Coming from Lingui, a migration guide and the agent skill carry your existing PO translations with you. Catalogs that already use the source text as identity are often reusable after one extraction pass. Setups with explicit IDs need cleanup. From any other stack, plan your own assessment.</p>
           <p class="signs"><a class="sign" href="https://palamedes.dev/docs/migrate-from-lingui">Migrating from Lingui</a><a class="sign" href="https://palamedes.dev/compare">All comparisons</a></p>
         </div>
-      </div></div>
-    </section>
-
-    <!-- 5 — Honest fit -->
-    <section class="ask ask--fit" id="fit" aria-labelledby="fit-title">
-      <div class="ask__inner"><div class="ask__body ask__body--split">
-        <div class="fit__head">
-          <p class="ask__on">And sometimes a comparison ends with: not this one.</p>
-          <h2 class="ask__q" id="fit-title"><span class="qbead" aria-hidden="true">?</span>When is Palamedes the wrong choice?</h2>
-          <p class="fit__sub">Better to read it here than to find out three weeks in.</p>
-        </div>
+      </div>
+      <div class="nofit" id="fit">
+        <p class="nofit__on">And sometimes a comparison ends with: not this one.</p>
+        <h3 class="nofit__q" id="fit-title">When is Palamedes the wrong choice?</h3>
+        <p class="fit__sub">Better to read it here than to find out three weeks in.</p>
+        <div class="nofit__tag">
+          <p class="tag__where">Does not fit when</p>
         <ul class="fit__list">
           <li><strong>You build with Angular.</strong> There is no adapter.</li>
           <li><strong>You ship React Native.</strong> There is no adapter. fbtee, Lingui and i18next support it today.</li>
@@ -751,42 +751,49 @@ msgstr ""</code></pre>
           <li><strong>You want the i18n library to own routing.</strong> next-intl does. Palamedes leaves addresses to your router on purpose.</li>
           <li><strong>You are looking for a hosted translation service.</strong> Palamedes covers the local workflow. It is not a translation management system and does not machine-translate your text.</li>
         </ul>
-      </div></div>
-    </section>
-
-    <!-- 6 — Coding agent -->
-    <section class="ask ask--agent" id="agent" aria-labelledby="agent-title">
-      <div class="ask__inner"><div class="ask__body">
-        <p class="ask__on">If none of those is you, the next question is who does the setup.</p>
-        <h2 class="ask__q" id="agent-title"><span class="qbead" aria-hidden="true">?</span>Can my coding agent set this up?</h2>
-        <div class="agent__grid">
-          <div class="agent__text">
-            <p class="ask__lead">Yes. The repository ships a portable skill for coding agents. It knows three jobs: setting up Next.js&nbsp;16 with the App Router, setting up Vite with React, and migrating from Lingui into either.</p>
-            <p>The skill reads what your project already uses, keeps existing catalogs, and checks the rendered result. For the loop afterwards, the lint runs on just the changed files and answers in JSON. And <code>llms.txt</code> and <code>llms-full.txt</code> in the repository give an assistant the context in one file.</p>
-            <p class="signs"><a class="sign" href="https://palamedes.dev/docs/agent-skill">Set up or migrate with the agent skill</a></p>
-          </div>
-          <div class="agent__show">
-            <figure class="wax wax--cmd">
-              <figcaption>Install the skill</figcaption>
-<pre tabindex="0"><code><i>$</i> npx skills add sebastian-software/palamedes --skill palamedes</code></pre>
-            </figure>
-            <figure class="wax wax--cmd">
-              <figcaption>What an agent runs after each change</figcaption>
-<pre tabindex="0"><code><i>$</i> pmds lint &lt;files&gt; --json --fail-on warning</code></pre>
-            </figure>
-            <figure class="photo photo--apprentice">
-              <img decoding="async" src="assets/lehrling-1100.jpg" width="1100" height="733" loading="lazy" alt="A young man writes in a wax tablet at a wooden table on the terrace; the older scribe stands behind his shoulder and looks on. Cranes fly over the wetland.">
-            </figure>
-          </div>
         </div>
-      </div></div>
+      </div>
     </section>
 
-    <!-- 7 — Short questions -->
-    <section class="ask ask--faq" id="questions" aria-labelledby="questions-title">
-      <div class="ask__inner"><div class="ask__body">
-        <p class="ask__on">What is left are the short ones.</p>
-        <h2 class="ask__q" id="questions-title"><span class="qbead" aria-hidden="true">?</span>Questions teams ask first</h2>
+      <div class="bridge" data-to="l">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M54,0 C54,36 6,8 6,54 L6,100" vector-effect="non-scaling-stroke"/></svg></span>
+        <p class="bridge__say">If none of those is you, the next question is who does the setup.</p>
+      </div>
+
+    <!-- XII — Handed on -->
+    <section class="station station--handed" id="agent" aria-labelledby="agent-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <div class="station__text">
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">XII</span><span class="stop__name"><span class="sr">Stop 12: </span>Handed on</span></span></p>
+        <h2 id="agent-title">Can my coding agent set this up?</h2>
+        <p class="ask__lead">Yes. The repository ships a portable skill for coding agents. It knows three jobs: setting up Next.js&nbsp;16 with the App Router, setting up Vite with React, and migrating from Lingui into either.</p>
+        <p>The skill reads what your project already uses, keeps existing catalogs, and checks the rendered result. For the loop afterwards, the lint runs on just the changed files and answers in JSON. And <code>llms.txt</code> and <code>llms-full.txt</code> in the repository give an assistant the context in one file.</p>
+        <p class="signs"><a class="sign" href="https://palamedes.dev/docs/agent-skill">Set up or migrate with the agent skill</a></p>
+      </div>
+      <div class="handed">
+        <figure class="photo photo--apprentice">
+          <img decoding="async" src="assets/lehrling-1100.jpg" width="1100" height="733" loading="lazy" alt="A young man writes in a wax tablet at a wooden table on the terrace; the older scribe stands behind his shoulder and looks on. Cranes fly over the wetland.">
+        </figure>
+        <figure class="wax wax--cmd handed__cmds">
+          <figcaption>Install the skill, then what an agent runs after each change</figcaption>
+<pre tabindex="0"><code><i>$</i> npx skills add sebastian-software/palamedes --skill palamedes
+<i>$</i> pmds lint &lt;files&gt; --json --fail-on warning</code></pre>
+        </figure>
+      </div>
+    </section>
+
+      <div class="bridge bridge--straight" data-to="l">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        <span class="bridge__draw" aria-hidden="true"><svg class="bridge__line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6,0 L6,100" vector-effect="non-scaling-stroke"/></svg></span>
+        <p class="bridge__say">What is left are the short ones.</p>
+      </div>
+
+    <!-- The short questions -->
+    <section class="station station--faq" id="questions" aria-labelledby="questions-title">
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <div class="faqwrap">
+        <h2 id="questions-title">Questions teams ask first</h2>
         <div class="faq">
           <details class="q"><summary><span>Is it ready for production use?</span></summary><p>Palamedes 2.0 is published on npm. Start with the guide for your framework and its checked example. Which API sits in which support tier is listed in the stability guide. <a class="sign" href="https://palamedes.dev/docs/stability">Stability and versioning</a></p></details>
           <details class="q"><summary><span>What can I translate with it?</span></summary><p>Frontend interfaces, backend content, Node command-line tools, MDX documentation and, in Preview, Rust applications. <a class="sign sign--back" href="#elsewhere">Where else it runs</a></p></details>
@@ -797,7 +804,7 @@ msgstr ""</code></pre>
           <details class="q"><summary><span>Does the CLI phone home?</span></summary><p>Not unless you opt in. <a class="sign sign--back" href="#machine">What it does on your machine</a></p></details>
           <details class="q"><summary><span>Which Node.js version does it need?</span></summary><p>Node.js 24.3.0 or newer. <a class="sign" href="https://palamedes.dev/docs/platform-support">Platform support</a></p></details>
         </div>
-      </div></div>
+      </div>
     </section>
   </div>
 
@@ -839,6 +846,16 @@ msgstr ""</code></pre>
       <p>The command measured for React Intl only extracts messages. Every other row also updates the catalogs in the same run. So its 424.33 ms cover less work than the rows around it.</p>
       <button type="button" class="bubble__close" popovertarget="note-react-intl" popovertargetaction="hide" autofocus>Close</button>
     </div>
+    <div class="bubble" id="note-rsc" popover role="note" aria-labelledby="note-rsc-t">
+      <p class="bubble__term" id="note-rsc-t">And Server Components?</p>
+      <p>Most i18n libraries find the active language through React Context, and Context does not exist in a server component. Palamedes asks the request instead of the component tree: one accessor, <code>getI18n()</code>, on the server and in the browser. That is why it works in Waku as well as in Next.js.</p>
+      <button type="button" class="bubble__close" popovertarget="note-rsc" popovertargetaction="hide" autofocus>Close</button>
+    </div>
+    <div class="bubble" id="note-rust" popover role="note" aria-labelledby="note-rust-t">
+      <p class="bubble__term" id="note-rust-t">A Rust application, in Preview</p>
+      <p>Catalogs are prepared during the Cargo build and loaded from files when the program runs. Every language, English included, stays outside the executable, so a compatible translation edit ships without a rebuild. Today that covers text, display arguments, string selects, and cardinal and ordinal plurals. Localized number, date and time formatting, rich text and contexts are rejected.</p>
+      <button type="button" class="bubble__close" popovertarget="note-rust" popovertargetaction="hide" autofocus>Close</button>
+    </div>
     <div class="bubble" id="term-locale" popover role="note" aria-labelledby="term-locale-t">
       <p class="bubble__term" id="term-locale-t">Locale</p>
       <p>A language, sometimes with a region: <code>de</code>, <code>fr-CA</code>, <code>ja</code>. Your app decides which one a visitor gets, from the address, the domain, or a remembered choice.</p>
@@ -849,8 +866,11 @@ msgstr ""</code></pre>
   <!-- ───────────── Close ───────────── -->
   <section class="close" aria-labelledby="close-title">
     <div class="close__inner">
+      <div class="close__head">
+      <span class="rail" aria-hidden="true"><i></i></span>
       <h2 id="close-title">Write one sentence.<br><em>Watch it speak German.</em></h2>
       <p class="close__pair" aria-hidden="true"><span>Your trip starts tomorrow.</span><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path d="M2 11C30 4 60 16 92 9l20 1m-9-7 9 7-10 6" vector-effect="non-scaling-stroke"/></svg><span lang="de">Deine Reise beginnt morgen.</span></p>
+      </div>
       <div class="close__act">
         <p class="actions">
           <a class="btn" href="https://palamedes.dev/frameworks">Find your starting point</a>
