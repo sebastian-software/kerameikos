@@ -73,6 +73,22 @@ with SVG relief (`assets/clay.svg`), cream `#f8f2e4`, clay wash `#f0d9c8`.
 - Textures are generated (clay) or cut from a photograph (limestone).
 - Link targets come from the repository's route files, not from the live site.
 
+**Sizing model (added after version 2)**
+- Layout reference width is 1400 px: the page container is 77.78rem (1400 px at an
+  18 px root), fluid below through container units, stacked below 960 px (60em),
+  tightened between 960 and 1180 px. Grounds and bleeding photographs reach the
+  viewport edge at any width.
+- Root font size and type scale follow the Sebastian Software sites
+  (sebastian-websites ADR-0016 and ADR-0018): root 16 px at 360 px, 17 px at 400 px,
+  18 px from large phones to laptops, up to 20 px on large monitors that are also
+  wide. Body text is the root. Font sizes are steps `--step--2` … `--step-9`
+  (ratio 1.125 on phones, 1.2 from 960 px, growing 1.5 % per step). Display sizes
+  keep a fluid middle term and are capped by a step.
+- Lengths are in rem against the 18 px root, so a laptop renders the original
+  design and a large monitor up to 11 % larger. Breakpoints are in em. Hairlines,
+  shadows, the thread and texture tiles stay in px.
+- Not taken over yet: the space scale and the twelve-column page grid of ADR-0017.
+
 **Image wishes** (place · format · what the picture must show)
 1. Stop IV, left of the text, replacing nothing · 3:2 landscape, 1100 px ·
    close view of hands smoothing or sealing a finished wax tablet: the flat end
