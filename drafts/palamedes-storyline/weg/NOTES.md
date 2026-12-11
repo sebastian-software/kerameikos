@@ -559,3 +559,39 @@ length.
   "The list is not open yet." stands in its place. **Before it goes live it
   needs: a provider, the consent text, a link to the privacy policy at the
   form, and double opt-in.**
+
+### Italian and Greek in the menu and in the running examples (round 13)
+
+- *Language menu:* English (current), then Deutsch, Français, Español,
+  Italiano and Ελληνικά, the five marked "not available yet", each with its
+  own `lang`. The page itself is English only; the two new languages are show
+  pieces for now, not supported page languages.
+- *Slip in the opening:* the sentence now walks through six languages (en, de,
+  es, fr, it, el). The list below it keeps three rows and moves along with the
+  current language (a `transform` on the rows, one step at a time, a soft dim
+  at the edge where more rows wait), so the slip is as tall as it was with
+  three languages at phone and desktop widths (27 px taller around 768 px,
+  where two entries used to share a row). With reduced motion, without
+  JavaScript and in print all five rows show and nothing moves; the slip is
+  then 52 px taller and still ends inside the opening.
+- *Visitor's card at stop VI:* Italian and Greek joined the switch, with their
+  seat lines.
+- **Draft translations.** The Italian and Greek lines, like the Spanish and
+  French ones, are draft translations and must be checked by a speaker before
+  the page goes live: "Il tuo viaggio inizia domani.", "1 posto libero",
+  "3 posti liberi"; "Το ταξίδι σου ξεκινά αύριο.", "1 ελεύθερη θέση",
+  "3 ελεύθερες θέσεις". Greek has the two plural forms one and other, like
+  German; the card shows exactly those two counts (1 and 3), and no further
+  forms were made up.
+- *Greek in the voice face:* Elena has no Greek (its webfont files cover
+  Latin only). Measured in Chromium on macOS before the change: the Greek
+  letters of the italic sentence fell back to upright Georgia through "Elena
+  Fallback", which has no italic. Now a face "Elena Greek" sits behind Elena
+  in `--voice`: local Georgia and Georgia Italic (then Noto Serif, Times New
+  Roman), limited to the Greek ranges and scaled like the Elena stand-in
+  (83.5 %). Measured after: 22 glyphs Georgia Italic, the spaces and the full
+  stop from Elena Italic. Greek in the information face (list, card, menu) is
+  set in the system font, which has Greek. Not checked: Windows, Android, iOS
+  (where the local names decide which serif is found).
+- The close stays German ("Watch it speak German", "Deine Reise beginnt
+  morgen.").

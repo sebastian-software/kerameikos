@@ -70,7 +70,8 @@
     });
   }
 
-  // 1 — The sentence on the opening slip walks through its four languages.
+  // 1 — The sentence on the opening slip walks through its six languages.
+  // The list below it keeps three rows and moves along, so the slip stays as tall as it was with three.
   // All variants sit in the same grid cell, so the slip keeps the height of the tallest one.
   (function () {
     var sentence = document.getElementById("slip-sentence");
@@ -80,7 +81,8 @@
 
     var variants = [].slice.call(sentence.children);
     var names = [].slice.call(label.children);
-    var items = [].slice.call(document.querySelectorAll(".slip__all li"));
+    var list = document.querySelector(".slip__all");
+    var items = [].slice.call(list.children);
     var index = 0;
     var timer = null;
 
@@ -88,7 +90,12 @@
       var lang = variants[i].lang;
       variants.forEach(function (el, n) { el.classList.toggle("is-on", n === i); });
       names.forEach(function (el, n) { el.classList.toggle("is-on", n === i); });
-      items.forEach(function (li) { li.classList.toggle("is-on", li.querySelector("bdi").lang === lang); });
+      var at = -1;
+      items.forEach(function (li, n) { var on = li.querySelector("bdi").lang === lang; li.classList.toggle("is-on", on); if (on) at = n; });
+      var top = Math.max(0, Math.min(items.length - 3, at - 1));   // the current row sits in the middle where it can
+      list.style.setProperty("--at", top);
+      list.classList.toggle("has-above", top > 0);
+      list.classList.toggle("has-below", top < items.length - 3);
     }
     function start() {
       timer = window.setInterval(function () { index = (index + 1) % variants.length; show(index); }, 2800);
@@ -97,13 +104,15 @@
     function stop() { window.clearInterval(timer); timer = null; pause.textContent = "Play"; }
 
     pause.hidden = false;
+    sentence.parentNode.classList.add("is-run");
+    show(0);
     pause.addEventListener("click", function () { if (timer) stop(); else start(); });
     if (!still) start(); else pause.textContent = "Play";
   })();
 
   // 2 — Stop VI: read the component as a visitor from another language, with one or three seats.
   // Every variant is already in the card; the switch only decides which one shows.
-  // The es and fr seat lines are illustrations for this draft.
+  // The es, fr, it and el lines are draft translations, to be checked before the page goes live.
   (function () {
     var box = document.getElementById("switch");
     var card = document.getElementById("visitor");

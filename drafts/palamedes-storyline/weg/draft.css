@@ -35,6 +35,20 @@
   src: local("Georgia"), local("Times New Roman");
   size-adjust: 83.5%; ascent-override: 107.8%; descent-override: 29.9%; line-gap-override: 0%;
 }
+/* Elena has no Greek. Greek letters in the voice face are set in Georgia on purpose, upright and
+   in its true italic, scaled like the stand-in above so that they sit at Elena's size. */
+@font-face {
+  font-family: "Elena Greek"; font-style: normal; font-weight: 400;
+  src: local("Georgia"), local("Noto Serif"), local("Times New Roman");
+  unicode-range: U+370-3FF, U+1F00-1FFF;
+  size-adjust: 83.5%; ascent-override: 107.8%; descent-override: 29.9%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Elena Greek"; font-style: italic; font-weight: 400;
+  src: local("Georgia Italic"), local("Georgia-Italic"), local("Noto Serif Italic"), local("NotoSerif-Italic"), local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
+  unicode-range: U+370-3FF, U+1F00-1FFF;
+  size-adjust: 83.5%; ascent-override: 107.8%; descent-override: 29.9%; line-gap-override: 0%;
+}
 
 :root {
   /* Sizing model of the Sebastian Software sites: a fluid root font size and a type
@@ -76,7 +90,7 @@
 
   /* Four roles: inscription (Cinzel Hellenic, always capitals), voice (Elena), information (system), code. */
   --display: "Cinzel Hellenic", "Times New Roman", serif;
-  --voice: "Elena", "Elena Fallback", ui-serif, Georgia, serif;
+  --voice: "Elena", "Elena Greek", "Elena Fallback", ui-serif, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -2044,3 +2058,14 @@ html.tips .bubble.is-pinned .bubble__close { display: inline; }
   .news button { align-self: flex-start; }
 }
 @media print { .foot__news { display: none; } }
+
+/* ══ Version 13 — Italian and Greek join the slip; its list keeps three rows and moves along ══ */
+.slip__all { display: block; --row: 1.715em; }
+.slip__all li { height: var(--row); line-height: var(--row); overflow: hidden; text-overflow: ellipsis; }
+.slip.is-run .slip__all { height: calc(3 * var(--row)); overflow: hidden; }
+.slip.is-run .slip__all li { transform: translateY(calc(var(--at, 0) * -1 * var(--row))); transition: transform 0.5s cubic-bezier(0.3, 0.1, 0.2, 1); }
+.slip.is-run .slip__all { --dim: rgba(0, 0, 0, 0.38); }
+.slip.is-run .slip__all.has-below { -webkit-mask-image: linear-gradient(#000 80%, var(--dim)); mask-image: linear-gradient(#000 80%, var(--dim)); }
+.slip.is-run .slip__all.has-above { -webkit-mask-image: linear-gradient(var(--dim), #000 20%); mask-image: linear-gradient(var(--dim), #000 20%); }
+.slip.is-run .slip__all.has-above.has-below { -webkit-mask-image: linear-gradient(var(--dim), #000 20%, #000 80%, var(--dim)); mask-image: linear-gradient(var(--dim), #000 20%, #000 80%, var(--dim)); }
+@media print { .slip.is-run .slip__all { height: auto; -webkit-mask-image: none; mask-image: none; } .slip.is-run .slip__all li { transform: none; } }
