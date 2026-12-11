@@ -1,0 +1,14 @@
+{
+  "primary": {
+    "default": [1440, 960],
+    "detail": [1440, 1080],
+    "chapter": [1440, 720]
+  },
+  "alternates": {
+    "standort": [1600, 800],
+    "schulterblick": [1200, 800],
+    "austausch": [1200, 800],
+    "einsatz": [1200, 800],
+    "hochformat": [768, 1024]
+  }
+}

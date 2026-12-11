@@ -50,11 +50,11 @@ licensed for use outside its products. The typeface Cinzel Hellenic is free soft
 | [`theme/`](theme)                                                                                    | Tokens, typeface, classes, Tailwind and Ardo themes, generated from `DESIGN.md`         |
 | [`tools/components.css`](tools/components.css)                                                       | The page style as classes (`.kr-*`), the source of `theme/components.css`               |
 | [`react/`](react)                                                                                    | The building blocks as React components, with their types                               |
-| [`tools/build-theme.py`](tools/build-theme.py)                                                       | Writes `theme/` from `DESIGN.md` and `tools/components.css`; `--check` runs in CI       |
+| [`tools/build-theme.py`](tools/build-theme.py)                                                       | Regenerates `theme/` after an edit to the design tokens or components       |
 | [`tools/build-og.mjs`](tools/build-og.mjs)                                                           | Renders `site/og-image.png`, the picture a shared link to the overview page shows       |
 | [`tools/build-icons.mjs`](tools/build-icons.mjs)                                                     | Renders `icons/` and `png/` of every mark                                               |
 | [`site/`](site)                                                                                      | The overview page: an Ardo site built from the package's own building blocks            |
-| [`tools/build-site.py`](tools/build-site.py)                                                         | Prepares the page's downloads, brand packages, product data, and Markdown pages         |
+| [`site/build-assets.mjs`](site/build-assets.mjs) | Prepares the WebP photos, icons, and brand ZIP downloads |
 | [`tools/tests/`](tools/tests)                                                                        | Tests of the build tools, run in CI with `node --test tools/tests/*.test.mjs`           |
 | [`tools/sheet.mjs`](tools/sheet.mjs), [`tools/split-sheet.py`](tools/split-sheet.py)                 | Put all marks on one sheet for an image model, and cut its answer apart                 |
 | [`frame/style-reference.png`](frame/style-reference.png)                                             | Three finished marks, to attach to an image prompt                                      |
@@ -141,8 +141,7 @@ layers places them with `@import "kerameikos/components.css" layer(components)`.
 
 The tokens live in the front matter of [`DESIGN.md`](DESIGN.md) and the classes in
 [`tools/components.css`](tools/components.css). After changing either, run
-`python3 tools/build-theme.py`; CI fails while `theme/` is out of date. `npm ci && npm test`
-runs the checks CI runs. After changing a mark,
+`python3 tools/build-theme.py`. The Node tests check the committed theme against those sources. After changing a mark,
 run `NODE_PATH=$(npm root -g) node tools/build-icons.mjs <product>` to render its icons again;
 a name it does not know stops it before anything is written.
 
@@ -159,28 +158,25 @@ fails, only the numbers are missing. oss-metrics lists public repositories with 
 
 ## The overview page
 
-The page at https://kerameikos.design/ is an [Ardo](https://ardo-docs.dev) site in
-[`site/`](site). Its home page is written with the building blocks of this package, and
-[`tools/build-site.py`](tools/build-site.py) prepares what it shows: every download under
-`site/public/`, the products and the palette as data, and the Markdown pages made from
-`DESIGN.md`, this file, and each mark's page.
+The page at https://kerameikos.design/ is an [Ardo](https://ardo-docs.dev) site.
+Edit the [mark portraits](site/app/pages/marks) and [guides](site/app/pages/guide)
+directly in Markdown and MDX. The homepage uses the same theme and React components
+as the published package. Edit its product descriptions and palette notes in
+[`family-content.json`](site/app/family-content.json).
 
-The site build renders WebPs from the original photos in the repository. The mark pages
-use `/marks/<product>/hero.webp` and embed the WebPs under `/marks/<product>/photos/`,
-with captions from `marks/photography.json`.
-The [photography archive](storybook/design/PHOTOGRAPHY.md) records the series and prompts.
+The build uses [`site/build-assets.mjs`](site/build-assets.mjs) to derive WebPs from
+the checked-in originals and assemble the brand ZIP downloads. The photography
+[captions](marks/photography.json), [alternate captions](marks/alternative-photography.json)
+and [generation records](storybook/design/PHOTOGRAPHY.md) are kept with the assets.
+
+Run these commands from the repository root with Node.js 22.22 or newer.
 
 ```sh
-cd site
 npm ci
-npm run dev      # prepares the files, then serves the page and follows changes
-npm run build    # writes the static page to site/build/client and checks every link
+npm run dev
+npm run build    # writes the static website to site/build/client and checks its links
+npm test
 ```
-
-The site takes this package as a packed copy, the way a product's site gets it, because Ardo does
-not follow a link to the directory that contains the site. `npm run dev` and `npm run build`
-renew that copy; after changing `theme/` or `react/` while the server runs, run
-`npm run package` and start it again. It needs Node.js 22.22 or newer.
 
 ## The idea
 

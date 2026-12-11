@@ -1,7 +1,11 @@
 node_modules/
 build/
 
-# Written by tools/build-site.py
+# Written by build-assets.mjs
+.public/
+.asset-build-*/
+
+# Left by the previous site build in existing checkouts
 public/
 app/generated/
 app/routes/marks/

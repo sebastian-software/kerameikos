@@ -1,4 +1,0 @@
-{
-  "extends": "ardo/tsconfig",
-  "include": ["app/**/*", "*.ts", "*.config.ts"]
-}

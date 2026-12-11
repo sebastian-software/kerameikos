@@ -2,7 +2,7 @@
 // product can be reached by its anchor, and what a shared link shows. Ardo itself checks every
 // internal link during the build. Without a build the checks are skipped:
 //
-//   npm --prefix site run build && node --test tools/tests/
+//   npm run build && npm test
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url"
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..")
 const OUT = join(REPO, "site", "build", "client")
 const built = existsSync(join(OUT, "index.html"))
-const skip = built ? false : "site/build/client is missing; run `npm --prefix site run build` first"
+const skip = built ? false : "site/build/client is missing; run `npm run build` first"
 const html = built ? readFileSync(join(OUT, "index.html"), "utf8") : ""
 const products = JSON.parse(readFileSync(join(REPO, "products.json"), "utf8"))
 
