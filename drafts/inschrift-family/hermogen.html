@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermogen · Deterministic vector reconstruction</title>
+<meta name="description" content="Reconstruct geometry, not pixels. Hermogen is a native pixel-to-vector engine, one product in Kerameikos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<link rel="preload" href="assets/fonts/CinzelHellenic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="draft.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="frame mast-inner">
+    <div class="mast-id">
+      <a href="#top"><img class="mast-lockup" src="assets/marks/hermogen-lockup.svg" width="233" height="40" alt="Hermogen"></a>
+      <a class="mast-family" href="kerameikos.html">Kerameikos</a>
+    </div>
+    <nav class="mast-nav" aria-label="Main navigation">
+      <a href="https://hermogen.com/how-hermogen-works/">How it works</a>
+      <a href="https://hermogen.com/comparisons/">Benchmarks</a>
+      <a href="https://hermogen.com/demo/">Demo</a>
+      <a href="mailto:info@sebastian-software.de">For teams</a>
+      <a class="button" href="https://app.hermogen.com">Open web app <span class="arrow" aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-art"><img src="assets/photo/hero-hermogen.webp" width="2000" height="1125" alt="" fetchpriority="high"></div>
+  <div class="frame hero-inner">
+    <img class="hero-mark" src="assets/marks/hermogen.svg" width="216" height="216" alt="">
+    <h1 class="hero-name" id="hero-title">Hermogen</h1>
+    <img class="sprig" src="assets/art/inschrift-zweig.webp" width="550" height="93" alt="">
+    <p class="hero-sentence voice">Reconstruct geometry, not pixels.</p>
+    <p class="hero-tagline">Deterministic vector reconstruction engine</p>
+    <div class="hero-actions">
+      <a class="button" href="https://app.hermogen.com">Open web app <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="button button--quiet" href="https://hermogen.com/demo/">Interactive demo</a>
+    </div>
+    <p class="hero-plaque"><a href="kerameikos.html">One product in Kerameikos</a></p>
+  </div>
+</section>
+
+<!-- At work: pixels to clean vector -->
+<section class="band band--lifted" aria-labelledby="s-work">
+  <div class="frame">
+    <header class="head head--center">
+      <h2 class="display" id="s-work">SVGs that look <span style="white-space:nowrap">hand-built</span> by a designer</h2>
+      <p class="lede">Contour tracers produce bloated polygons; generative models drift brand colors. Hermogen rebuilds the shapes a designer drew, as real circles, rectangles, ellipses, lines and editable strokes.</p>
+    </header>
+    <div class="atwork">
+      <figure class="plate">
+        <div class="plate-frame">
+          <div class="compare-slider" id="slider">
+            <div class="stage">
+              <img class="raster" src="assets/photo/hermogen-raster-160.png" width="160" height="160" alt="The Hermogen source drawing as a 160 pixel raster.">
+              <img class="vector" src="assets/marks/hermogen.svg" width="900" height="900" alt="The Hermogen mark as a vector SVG.">
+              <span class="tag tag--l">Raster · 160 px</span>
+              <span class="tag tag--r">Vector</span>
+              <span class="handle" aria-hidden="true"></span>
+              <input type="range" min="0" max="100" value="50" aria-label="Move the divide between the raster drawing and the vector mark">
+            </div>
+          </div>
+        </div>
+        <figcaption><span class="label">Illustration</span><span>The Hermogen mark’s source drawing reduced to 160 pixels, beside its finished SVG. Drag to compare. Not a benchmark output.</span></figcaption>
+      </figure>
+
+      <div>
+        <p class="label">Measured on 61 flat-color logos</p>
+        <dl class="figures nums" style="margin-top:var(--space-m)">
+          <div><dd>87.91</dd><dt><strong>Fidelity</strong>Mean SSIMULACRA2 at 512&nbsp;px. Vectorizer.AI 86.96, Illustrator 2027 81.50.</dt></div>
+          <div><dd>2,152&nbsp;B</dd><dt><strong>Average SVG</strong>At 512&nbsp;px, smaller on 61 of 61 logos than Vectorizer.AI and Illustrator 2027.</dt></div>
+          <div><dd>112 + 62</dd><dt><strong>Shapes and strokes</strong>Real shapes and editable strokes across the 61 logos.</dt></div>
+          <div><dd>99.38%</dd><dt><strong>Crisp-1024 FG-IoU</strong>Native PNG alpha and opaque white interiors are preserved.</dt></div>
+        </dl>
+        <p class="caption" style="margin-top:var(--space-m)">Wikimedia Commons brand logos at 256&nbsp;px and 512&nbsp;px, December 2026.</p>
+        <p style="margin-top:var(--space-m)"><a class="small-link" href="https://hermogen.com/comparisons/">Inspect 8 measured benchmarks</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Forest chapter -->
+<section class="band chapter chapter--forest" aria-labelledby="s-det">
+  <div class="key-edge" aria-hidden="true"></div>
+  <div class="band-art forest-art forest-art--right" aria-hidden="true"><img src="assets/art/inschrift-waldgruen.webp" width="1774" height="887" alt=""></div>
+  <div class="frame det">
+    <div>
+      <header class="head" style="margin-bottom:0">
+        <p class="label">Math beats AI guesswork</p>
+        <h2 class="display" id="s-det">Pure deterministic geometry</h2>
+        <p class="lede">A native Rust engine on standard CPUs: identical input yields identical geometry. Zero GPU cloud, zero AI hallucination. In the browser, or privately offline for enterprise teams.</p>
+      </header>
+      <ul class="virtues">
+        <li><h3>Real shapes &amp; editable strokes</h3><p>Output as <code>&lt;circle&gt;</code>, <code>&lt;rect&gt;</code>, <code>&lt;ellipse&gt;</code>, <code>&lt;line&gt;</code> and strokes you can still edit.</p></li>
+        <li><h3>Math beats AI guesswork</h3><p>No brand colors drifting, no paths invented.</p></li>
+        <li><h3>Whole layers, zero hairline cracks</h3><p>Background shapes stay intact behind the objects in front.</p></li>
+        <li><h3>Consistent proportions &amp; clean lettering</h3><p>Radii, stroke weights and baselines are aligned.</p></li>
+      </ul>
+    </div>
+    <aside class="xray" aria-labelledby="h-xray">
+      <p class="label">X-ray the actual SVG output</p>
+      <h3 id="h-xray">Olympic Rings at 512&nbsp;px</h3>
+      <div class="table-scroll" role="region" tabindex="0" aria-labelledby="h-xray">
+        <table class="data">
+          <thead><tr><th scope="col">Tool</th><th scope="col" class="num">Size</th><th scope="col" class="num">SSIMULACRA2</th><th scope="col" class="num">Shapes + strokes</th></tr></thead>
+          <tbody>
+            <tr class="is-ours"><th scope="row">Hermogen</th><td class="num">1,020&nbsp;B</td><td class="num">82.39</td><td class="num">5 + 9</td></tr>
+            <tr><th scope="row">Illustrator 2027</th><td class="num">4,567&nbsp;B</td><td class="num">74.11</td><td class="num">0 + 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Unmodified 512&nbsp;px outputs, inspected side by side with Vectorizer.AI, Illustrator 2027, Affinity 3.3.3, Recraft.ai, QuiverAI and Inkscape.</p>
+      <p style="margin-top:var(--space-m)"><a class="button button--gold" href="https://hermogen.com/comparisons/">See every comparison <span class="arrow" aria-hidden="true">→</span></a></p>
+    </aside>
+  </div>
+</section>
+
+<!-- Photography and the name -->
+<section class="band band--paper" aria-labelledby="s-name">
+  <div class="frame">
+    <div class="namesake">
+      <figure class="plate">
+        <div class="plate-frame"><img src="assets/photo/hermogen-lead.webp" width="1400" height="933" alt="A young architect in a blue tunic sets dividers on a limestone slab, drafting a colonnade plan under a portico."></div>
+      </figure>
+      <div class="copy">
+        <p class="label">The name</p>
+        <h2 class="display" id="s-name">Hermogenes of Priene</h2>
+        <p class="voice" style="font-size:var(--size-voice-m)">Fewer structural elements, the same spatial clarity.</p>
+        <p>The Hellenistic architectural theorist, admired by Vitruvius, systematized ground plans and simplified classical temple proportions. His <em>pseudodipteros</em> omitted an entire inner row of columns and kept the same clarity.</p>
+        <p>Hermogen does the same with a mark: dense raster pixels become the fewest exact primitives, centerline strokes and clean arcs that reproduce it faithfully.</p>
+      </div>
+    </div>
+    <div class="scope">
+      <div>
+        <h3>Choose Hermogen for</h3>
+        <ul>
+          <li>Flat-color logos and brand marks</li>
+          <li>UI icons, badges and diagrams</li>
+          <li>Geometric wordmarks</li>
+          <li>Private offline CPU execution for enterprise pipelines</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Choose another tool for</h3>
+        <ul>
+          <li>Photos, gradients and drop shadows</li>
+          <li>Painterly brushwork</li>
+          <li>Text-to-vector and creative restyling</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  const slider = document.getElementById("slider");
+  slider.querySelector("input").addEventListener("input", (e) => slider.style.setProperty("--pos", e.target.value + "%"));
+</script>
+</body>
+</html>
