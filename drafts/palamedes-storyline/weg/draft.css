@@ -1635,6 +1635,26 @@ h3 { font-family: var(--sans); font-weight: 600; }
   .close h2 { font-size: min(var(--step-4), calc((100vw - 2.2222rem - 2.5411rem) / 14.3)); }
 }
 
+/* ═════════ Version 7 (experiment): the thread drawn by a shader, see faden-gl.js ═════════ */
+.faden-canvas { position: absolute; z-index: 5; left: 0; top: 0; display: none; pointer-events: none; will-change: transform; }
+.faden-tool {
+  position: fixed; z-index: 30; left: 0.7rem; bottom: 0.7rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; max-width: calc(100vw - 1.4rem);
+  padding: 0.35rem 0.45rem; border: 1.5px dashed #16242f; border-radius: 6px; background: #fff7c9; color: #16242f; font: 500 12px/1.2 ui-monospace, Menlo, monospace;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+}
+.faden-tool__label { padding: 0 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.faden-tool button { padding: 0.25rem 0.5rem; border: 1px solid #16242f; border-radius: 4px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.faden-tool button[aria-pressed="true"] { background: #16242f; color: #fff7c9; }
+.faden-tool__note:not(:empty) { flex-basis: 100%; padding: 0.15rem 0.3rem 0; }
+@media screen {
+  /* in shader mode the drawn strokes go, and their scroll animations with them */
+  html.faden-gl .rail > i, html.faden-gl .bridge__draw, html.faden-gl .bridge__draw > .bridge__line { animation: none !important; will-change: auto !important; }
+  html.faden-gl .rail > i, html.faden-gl .bridge__line, html.faden-gl .crossings__thread { visibility: hidden; }
+  html.faden-gl .crossings__thread .tag { visibility: visible; }
+  html.faden-gl .opening__drop { background: none; }
+}
+@media print { .faden-canvas, .faden-tool { display: none !important; } }
+
 @media print {
   .slip__pause, .skip { display: none; }
 }

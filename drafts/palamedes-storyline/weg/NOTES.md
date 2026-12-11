@@ -335,3 +335,47 @@ the primary action of the close.
   `.urls`, `.ask*`, `.rows`, `.states`, `.others`, `.agent__*`) are still in
   the stylesheet and unused. Image prompts for a loom photograph:
   `pal/IMAGE-PROMPTS-R6.md`.
+
+**Round 7 (experiment): the thread as a WebGL shader, 11 December 2026**
+`faden-gl.js` plus a short block at the end of `draft.css`. `?faden=garn|tusche|strom`
+switches it on; without the parameter nothing changes. A dashed yellow draft tool at
+the bottom left (SVG · Garn · Tusche · Strom) switches live, keeps the scroll
+position and writes the parameter with `history.replaceState`.
+- One canvas, one context, hand-written GLSL, no library, no request. The canvas
+  is absolutely positioned in the document, two windows high, scrolls natively
+  and is moved (a transform) and redrawn when the window comes within 12 % of
+  its edge. DPR capped at 1.5 (2 up to 800 px width).
+- Geometry from the DOM at run time: curve paths via `getPointAtLength` and
+  `getScreenCTM` (sub-paths separately), rails and the opening drop as wavy
+  verticals, the hinge's crossing thread as a horizontal run. Each becomes a
+  triangle strip 48–52 px wide carrying arc length (continuous along the whole
+  thread), a cross coordinate and a reveal coordinate. Rebuilt on resize, font
+  load, image load, `details` toggle and any height change of `main`.
+- Layer: one canvas cannot sit inside the page's stacking contexts, so it lies
+  above the content (below the header) and the ribbons are cut on the CPU where
+  the thread passes behind labels, tags, photographs, tablets, sheets, cards,
+  the plaque, the clay panels and the two green sections. Clickable things stay
+  DOM. The ten warps, four wefts and the knots of the weave stay CSS. The
+  crossing thread at the hinge is drawn by the shader and therefore lies over
+  all four posts (the over-under is lost there in shader mode).
+- Front: one value for the whole page, eased toward 58 % of the window height;
+  the first run below the slip is always drawn. rAF runs only while the tab is
+  visible; every frame while the front moves, otherwise throttled (Garn 11 fps,
+  Tusche 9 fps, Strom 30 fps).
+- Fallback to the SVG thread: reduced motion, print, no WebGL, software
+  rendering (SwiftShader, llvmpipe; override `?faden-soft`), the still state of
+  automated browsers, context loss (restored when the context returns).
+- In shader mode the SVG strokes are hidden and their 45 scroll animations are
+  off.
+- Checked in headless Chromium on SwiftShader (`pal/shots/r7/`): no console
+  errors, no overflow at 390–1920, switching in both directions, resize,
+  simulated context loss and restore, reduced motion, WebGL off. Scroll
+  measurement in the same run: SVG frame median 10.8 ms, tasks 2.83 s; each
+  shader variant frame median 29–30 ms, about 150 of 390 frames over 33 ms,
+  10.2 s "Commit" and 7.5 s of GPU task. All three variants cost the same, so
+  this is the price of presenting a 1400×1800 canvas in software, not of the
+  shaders; it says nothing about a real GPU and is the reason for the software
+  fallback. Main-thread style and script work is lower than with the SVG
+  thread (recalc 135 ms against 259 ms).
+- Not verified: any real GPU, Safari, Firefox, retina at desktop width, very
+  fast flings (the canvas edge could show for a frame), battery cost of Strom.
