@@ -33,7 +33,7 @@ export function Lockup({ name, emblem, wordmark, size = "header", href, linkAs, 
       {...(linked ? { href, "aria-label": label ?? name } : {})}
       className={cx(css.root, css.size[size], className)}
     >
-      <img className={css.emblemImage} src={emblem} alt="" width={240} height={240} decoding="async" />
+      <img className={cx(css.emblemImage, size === "header" && css.seal)} src={emblem} alt="" width={240} height={240} decoding="async" />
       {wordmark ? (
         <img className={css.wordmarkImage} src={wordmark} alt={linked ? "" : name} decoding="async" />
       ) : (

@@ -39,6 +39,9 @@ export declare const vars: {
         line: `var(--${string})`;
         rule: `var(--${string})`;
         focus: `var(--${string})`;
+        sign: `var(--${string})`;
+        signLine: `var(--${string})`;
+        signHover: `var(--${string})`;
     };
     font: {
         inscription: `var(--${string})`;

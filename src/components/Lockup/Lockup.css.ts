@@ -35,6 +35,10 @@ export const emblemImage = style({
   flex: "none",
   width: emblem,
   height: emblem,
+})
+
+/** In the header the emblem casts a small shadow and sits out by a hair; in the footer it lies flat. */
+export const seal = style({
   filter: vars.shadow.seal,
   // A disc set flush with a straight edge reads as indented, and the emblem files have a hair of
   // margin inside, so it is pushed out by a few per cent of its own width (draft, round 10).

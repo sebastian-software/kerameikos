@@ -20,6 +20,9 @@ used two values for one thing, the table says which one was taken.
 | Header                      | A stone bar with a double rule (round 5), then a warm shadow (round 8), then no bar and no shadow (round 10) | No bar, no shadow                                                                                                        |
 | Paper card                  | Hung from a wooden rail by a pin (round 6), then a plain paper slip (round 8)                                | The paper slip                                                                                                           |
 | Info bubble                 | A slip fixed at the bottom of the window (version 2), then a tooltip at its trigger (round 9)              | The tooltip at its trigger                                                                                               |
+| `surface.sign*`             | Signposts are clay-deep on stone, `#f9cbb0` on green, `#fff8ef` on clay; no hover color off stone            | Tokens per ground from those values; on clay, where the stone hover (ink) would be unreadable, the hover is white       |
+| Footer column heads         | `.foot__head` sets `0.35rem 0 0.7rem`, but the later `.foot p` rule wins and renders `0 0 0.2667rem`          | What renders                                                                                                             |
+| Sign-up status line         | Hidden with `display: none` while empty                                                                      | Only its margin is dropped while empty: it looks the same and keeps the live region in the accessibility tree           |
 
 The photographed surfaces (`stone`, `clay`, `wax`, `forest`, `papyrus` in `src/assets/surfaces/`)
 are the draft's tiles (`kalkstein`, `ton`, `wachs`, `gruen`, `papyrus`), generated brand images.

@@ -1,6 +1,8 @@
 export declare const root: string;
 export declare const size: Record<"footer" | "header", string>;
 export declare const emblemImage: string;
+/** In the header the emblem casts a small shadow and sits out by a hair; in the footer it lies flat. */
+export declare const seal: string;
 export declare const wordmarkImage: string;
 /**
  * The name as live text: Cinzel Hellenic capitals at the lockup's proportions, whose cap height

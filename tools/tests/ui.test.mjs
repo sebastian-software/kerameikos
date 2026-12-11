@@ -45,6 +45,39 @@ test("the header and the lockup render their parts on the server", () => {
   for (const name of classes(markup)) assert.ok(css.includes(`.${name}`), `.${name} is not in dist/index.css`)
 })
 
+test("the footer, the sender band, and the sign-up form render their parts on the server", () => {
+  const markup = renderToStaticMarkup(
+    h("div", null, [
+      h(ui.Sender, {
+        key: "sender",
+        statement: "Made by us.",
+        consulting: { note: "Help.", link: { label: "Work with us", href: "https://sebastian-consulting.com/" } },
+      }),
+      h(ui.Footer, {
+        key: "footer",
+        lockup: h(ui.Lockup, { name: "Palamedes", emblem: "e.svg", size: "footer", href: "#top" }),
+        line: "One line.",
+        signUp: h(ui.SignUpForm, { heading: "News", closedNote: "Not open yet." }),
+        columns: [{ title: "Project", links: [{ label: "GitHub", href: "https://github.com/x/y", icon: h(ui.GitHubMark), external: true }] }],
+        copyright: "© Sebastian Software GmbH",
+        legal: [{ label: "Imprint", href: "/imprint" }],
+        built: "Built today",
+      }),
+    ]),
+  )
+  assert.match(markup, /<section class="[^"]+" aria-labelledby="([^"]+)">.*<p class="[^"]+" id="\1">Made by us\.<\/p>/)
+  assert.match(markup, /<img class="[^"]+" src="[^"]*sebastian-software[^"]*\.svg" width="212" height="41" alt="Sebastian Software GmbH"/)
+  assert.match(markup, /<img class="[^"]+" src="[^"]*sebastian-consulting[^"]*\.svg" width="212" height="40" alt="Sebastian Consulting"/)
+  assert.match(markup, /<a rel="noopener" href="https:\/\/sebastian-consulting.com\/" class="[^"]+">Work with us<\/a>/)
+  assert.match(markup, /<footer class="[^"]+">/)
+  assert.match(markup, /<nav class="[^"]+" aria-label="Project"><p class="[^"]+">Project<\/p>/)
+  assert.match(markup, /rel="noopener"><svg[^>]+aria-hidden="true"[^>]*>.*<\/svg><span>GitHub<\/span><\/a>/)
+  // Without script the form stays hidden behind its closed note.
+  assert.match(markup, /Not open yet\.<\/p><form[^>]+hidden=""/)
+  assert.match(markup, /role="status"><\/p>/)
+  for (const name of classes(markup)) assert.ok(css.includes(`.${name}`), `.${name} is not in dist/index.css`)
+})
+
 test("the tokens are custom properties with stable names", () => {
   assert.equal(ui.vars.color.clay, "var(--kr-color-clay)")
   assert.equal(ui.vars.surface.ground, "var(--kr-surface-ground)")

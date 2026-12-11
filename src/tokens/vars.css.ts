@@ -64,6 +64,10 @@ const contract = {
     /** A neutral hairline. */
     rule: "",
     focus: "",
+    /** A signpost: an arrow link at the spot where the question comes up, its underline and hover. */
+    sign: "",
+    signLine: "",
+    signHover: "",
   },
   /** Four roles and nothing else. */
   font: {
