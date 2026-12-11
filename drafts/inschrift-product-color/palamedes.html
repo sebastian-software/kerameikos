@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palamedes · Just write the sentence</title>
+<meta name="description" content="Source-first i18n for TypeScript. One product in Kerameikos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<link rel="preload" href="assets/CinzelHellenic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="draft.css">
+</head>
+<body data-product="palamedes">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="mast paper" id="top">
+  <div class="frame mast-inner">
+    <div class="mast-id">
+      <a href="#top"><img src="assets/palamedes-lockup.svg" alt="Palamedes" width="176" height="30"></a>
+      <a class="mast-family" href="kerameikos.html">Kerameikos</a>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#workflow">Product</a>
+      <a href="#integrations" class="nav-secondary">Integrations</a>
+      <a href="#benchmarks" class="nav-secondary">Benchmarks</a>
+      <a href="https://palamedes.dev/docs">Docs</a>
+      <a href="https://github.com/sebastian-software/palamedes">GitHub</a>
+      <a href="https://palamedes.dev/docs" class="button">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title" style="--hero-image: url('assets/pal-hero.webp'); --hero-position: center 40%">
+    <div class="hero-content">
+      <img class="hero-mark" src="assets/marks/palamedes.svg" alt="" width="236" height="236">
+      <h1 id="hero-title">Palamedes</h1>
+      <span class="sprig" aria-hidden="true"></span>
+      <p class="voice hero-sentence">Just write the sentence.</p>
+      <p class="hero-tagline">Source-first i18n for TypeScript</p>
+      <p class="hero-family"><a href="kerameikos.html">One product in Kerameikos</a></p>
+    </div>
+  </section>
+
+  <section id="workflow" class="band" aria-labelledby="workflow-title">
+    <div class="frame">
+      <header class="heading heading--center">
+        <h2 id="workflow-title">Single source in TypeScript</h2>
+        <p class="lede">Keep your text next to your code, in TypeScript. Palamedes turns it into localized output for the web.</p>
+      </header>
+      <div class="workbench">
+        <figure class="editor">
+          <figcaption class="editor-bar"><span class="editor-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>TripCard.tsx</span></figcaption>
+          <pre role="region" aria-label="TripCard.tsx" tabindex="0"><code><span class="code-line"><span class="tok-key">import</span> { Trans } <span class="tok-key">from</span> <span class="tok-str">"@palamedes/react/macro"</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="tok-key">export</span> <span class="tok-key">function</span> TripCard() {</span>
+<span class="code-line">  <span class="tok-key">return</span> (</span>
+<span class="code-line">    &lt;h3&gt;<span class="tok-tag">&lt;Trans&gt;</span>Your trip starts tomorrow.<span class="tok-tag">&lt;/Trans&gt;</span>&lt;/h3&gt;</span>
+<span class="code-line">  )</span>
+<span class="code-line">}</span></code></pre>
+        </figure>
+        <div class="live" aria-label="Live preview">
+          <div class="live-bar">
+            <p class="label">Live preview</p>
+            <select class="select" aria-label="Preview language" data-live-select>
+              <option value="de">Deutsch</option>
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+          <p class="voice live-result" lang="de" aria-live="polite" data-live-result>Deine Reise beginnt morgen.</p>
+          <span class="rule-swash" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--tint" aria-labelledby="catalog-title">
+    <div class="frame">
+      <header class="heading heading--center">
+        <h2 id="catalog-title">Follow one sentence</h2>
+        <p class="lede">From the source sentence in your component to the translated text on screen.</p>
+      </header>
+      <ol class="stages">
+        <li><div class="stage-head"><h3>Write</h3><span class="arrow" aria-hidden="true"></span></div><p>Put the source sentence where the interface uses it.</p></li>
+        <li><div class="stage-head"><h3>Extract</h3><span class="arrow" aria-hidden="true"></span></div><p>Run <code>pmds extract</code> to update the language catalogs.</p></li>
+        <li><div class="stage-head"><h3>Translate</h3><span class="arrow" aria-hidden="true"></span></div><p>Review the translated wording in a PO file.</p></li>
+        <li><div class="stage-head"><h3>Compile</h3></div><p>Build translations for the app to load.</p></li>
+      </ol>
+      <div class="catalog-spread">
+        <figure class="editor">
+          <figcaption class="editor-bar"><span class="editor-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>src/locales/de.po</span></figcaption>
+          <pre role="region" aria-label="src/locales/de.po" tabindex="0"><code><span class="code-line"><span style="color:var(--color-code-quiet)">#: src/TripCard.tsx</span></span>
+<span class="code-line"><span class="tok-key">msgid</span> <span class="tok-str">"Your trip starts tomorrow."</span></span>
+<span class="code-line"><span class="tok-key">msgstr</span> <span class="tok-str">"Deine Reise beginnt morgen."</span></span></code></pre>
+        </figure>
+        <aside class="note" aria-labelledby="git-title">
+          <h3 id="git-title">Why keep a catalog in Git?</h3>
+          <p>A reviewer can read the original and translated sentence in a pull request. A translator can open the same file in a gettext editor.</p>
+          <a class="text-link" href="https://palamedes.dev/architecture">See how catalogs work</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <figure class="chapter-photo" style="--photo-position: center 38%">
+    <img src="assets/pal-chapter.webp" alt="A man writes on a wax tablet on a stone terrace above a salt marsh while cranes fly over the water." width="2000" height="1125">
+  </figure>
+  <div class="key" aria-hidden="true"></div>
+  <section class="chapter" aria-labelledby="runtime-title">
+    <div class="frame">
+      <div class="chapter-head">
+        <header class="heading">
+          <h2 id="runtime-title">What the browser receives</h2>
+          <p class="lede">Your app already splits its code. Palamedes lets the active language’s messages load with the code that uses them.</p>
+        </header>
+        <p class="voice chapter-claim">Even with <strong>10,000+ strings</strong> in the catalog, the first screen needs only its own messages.</p>
+      </div>
+
+      <figure class="delivery">
+        <div class="sequence-head"><h3>Network log</h3></div>
+        <ol class="sequence" data-sequence aria-hidden="true">
+          <li class="visit">
+            <p class="visit-step"><span class="num">I</span><span>First visit</span></p>
+            <div class="screens"><div class="screen" data-open="true"><div class="screen-frame"><span></span><span></span><span></span></div><span class="screen-name">Overview</span></div><div class="screen"><div class="screen-frame"><span></span><span></span><span></span></div><span class="screen-name">Billing</span></div></div>
+            <ul class="requests"><li>Load code chunk</li><li>Load English messages</li></ul>
+          </li>
+          <li class="visit">
+            <p class="visit-step"><span class="num">II</span><span>Open Billing</span></p>
+            <div class="screens"><div class="screen"><div class="screen-frame"><span></span><span></span><span></span></div><span class="screen-name">Overview</span></div><div class="screen" data-open="true"><div class="screen-frame"><span></span><span></span><span></span></div><span class="screen-name">Billing</span></div></div>
+            <ul class="requests"><li>Load code chunk</li><li>Load English messages</li></ul>
+          </li>
+          <li class="visit">
+            <p class="visit-step"><span class="num">III</span><span>Back to Overview</span></p>
+            <div class="screens"><div class="screen" data-open="true"><div class="screen-frame"><span></span><span></span><span></span></div><span class="screen-name">Overview</span></div><div class="screen"><div class="screen-frame"><span></span><span></span><span></span></div><span class="screen-name">Billing</span></div></div>
+            <ul class="requests"><li class="none">No new requests</li></ul>
+          </li>
+        </ol>
+        <figcaption class="visually-hidden">First visit to Overview loads its code chunk and English messages. Opening Billing loads its own code chunk and English messages. Returning to Overview makes no new requests in this example.</figcaption>
+      </figure>
+      <div class="chapter-foot"><a class="text-link" href="https://palamedes.dev/message-splitting">Watch messages load</a></div>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="band evidence" aria-labelledby="evidence-title">
+    <div class="art" aria-hidden="true"></div>
+    <div class="frame">
+      <header class="heading">
+        <h2 id="evidence-title" class="display">What reaches <br>the application?</h2>
+        <p class="lede">An app can split its code and still load the whole language catalog up front.</p>
+        <span class="rule-swash" aria-hidden="true"></span>
+      </header>
+
+      <div class="evidence-top">
+        <figure class="paths" aria-label="Two ways to load a 10,000+ string catalog">
+          <div class="path">
+            <h3>Whole catalog up front</h3>
+            <div class="path-body">
+              <span class="path-bar" aria-hidden="true"></span>
+              <dl><div><dt>First visit:</dt> <dd>Overview code + 10,000+ strings for the active language.</dd></div></dl>
+            </div>
+          </div>
+          <div class="path">
+            <h3 id="split-title">Messages follow the code</h3>
+            <div class="path-body">
+              <dl class="split" aria-labelledby="split-title">
+                <div><dt>First visit</dt><dd>Overview code + its messages</dd></div>
+                <span class="split-arrow" aria-hidden="true">→</span>
+                <div><dt>Open Billing</dt><dd>Billing code + its messages</dd></div>
+              </dl>
+              <p class="path-note">Compiled messages can load as a separate ES module.</p>
+              <a class="text-link" href="https://palamedes.dev/message-splitting">Watch the live fragment demo</a>
+            </div>
+          </div>
+        </figure>
+
+        <aside class="heap" aria-labelledby="heap-title">
+          <h3 id="heap-title" class="label">Retained request heap</h3>
+          <dl class="numerals">
+            <div><dt>Shared catalog</dt><dd>2.97 MiB</dd></div>
+            <div><dt>Copied map per request</dt><dd>190.90 MiB</dd></div>
+          </dl>
+          <p class="supporting">Median of 5 runs with Palamedes 2.2.0, eight locales, 2,000 messages each and 2,000 retained requests.</p>
+        </aside>
+      </div>
+
+      <div class="evidence-bottom">
+        <section class="measure speed" aria-labelledby="speed-title">
+          <h3 id="speed-title">Extraction speed</h3>
+          <p class="supporting" id="speed-desc">1,500 React files, 6,000 messages. 7 cold CLI runs on an Apple M1 Ultra, 7 December 2026.</p>
+          <table class="data" aria-labelledby="speed-title" aria-describedby="speed-desc speed-note">
+            <thead><tr><th scope="col">Tool</th><th scope="col"><span class="visually-hidden">Relative time</span></th><th scope="col" class="num">Median</th></tr></thead>
+            <tbody>
+                <tr class="own-row"><th scope="row">Palamedes <span class="version">2.2.0</span></th><td class="bar" aria-hidden="true"><span class="track"><i style="--w:1.17%"></i></span></td><td class="num">71.96&nbsp;ms</td></tr>
+                <tr><th scope="row">React Intl <span class="version">6.23.2</span></th><td class="bar" aria-hidden="true"><span class="track"><i style="--w:3.17%"></i></span></td><td class="num">195.53&nbsp;ms</td></tr>
+                <tr><th scope="row">fbtee <span class="version">6.0.1</span></th><td class="bar" aria-hidden="true"><span class="track"><i style="--w:4.72%"></i></span></td><td class="num">291.35&nbsp;ms</td></tr>
+                <tr><th scope="row">Lingui <span class="version">6.12.0</span></th><td class="bar" aria-hidden="true"><span class="track"><i style="--w:35.15%"></i></span></td><td class="num">2,169.40&nbsp;ms</td></tr>
+                <tr><th scope="row">General Translation <span class="version">2.29.0</span></th><td class="bar" aria-hidden="true"><span class="track"><i style="--w:60.14%"></i></span></td><td class="num">3,711.54&nbsp;ms</td></tr>
+                <tr><th scope="row">i18next-cli <span class="version">1.97.0</span></th><td class="bar" aria-hidden="true"><span class="track"><i style="--w:100.00%"></i></span></td><td class="num">6,171.59&nbsp;ms</td></tr>
+            </tbody>
+          </table>
+          <p class="note-small" id="speed-note">The React Intl result covers extraction and export only.</p>
+          <a class="text-link" href="https://palamedes.dev/benchmarks">Results and methodology</a>
+        </section>
+
+        <section class="measure" aria-labelledby="size-title">
+          <h3 id="size-title">Browser runtime size</h3>
+          <p class="supporting" id="size-desc">Minified and gzipped i18n runtimes and bindings.</p>
+          <div class="table-region" role="region" tabindex="0" aria-labelledby="size-title">
+            <table class="data runtime-table" aria-labelledby="size-title" aria-describedby="size-desc size-notes">
+              <thead><tr><th scope="col">Profile</th><th scope="col" class="num own">Palamedes</th><th scope="col" class="num">Framework Specific</th><th scope="col" class="num">i18next</th><th scope="col" class="num">Lingui</th><th scope="col" class="num">General Translation</th><th scope="col" class="num">FormatJS</th><th scope="col" class="num">fbtee</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Core only</th><td class="num own">3.87&nbsp;kB</td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num">17.42&nbsp;kB</td><td class="num">2.66&nbsp;kB</td><td class="num">15.23&nbsp;kB</td><td class="num">6.40&nbsp;kB</td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td></tr>
+                <tr><th scope="row">React</th><td class="num own">4.53&nbsp;kB</td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num">24.88&nbsp;kB</td><td class="num">4.57&nbsp;kB</td><td class="num">43.36&nbsp;kB</td><td class="num">7.65&nbsp;kB</td><td class="num">8.99&nbsp;kB</td></tr>
+                <tr><th scope="row">Vue</th><td class="num own">3.87&nbsp;kB</td><td class="num"><span class="framework-stack"><span>18.12&nbsp;kB</span></span></td><td class="num">18.26&nbsp;kB</td><td class="num">4.55&nbsp;kB</td><td class="num">23.94&nbsp;kB</td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td></tr>
+                <tr><th scope="row">Svelte</th><td class="num own">3.87&nbsp;kB</td><td class="num"><span class="framework-stack"><span>6.76&nbsp;kB</span><span>20.81&nbsp;kB</span></span></td><td class="num">17.59&nbsp;kB</td><td class="num">4.44&nbsp;kB</td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td></tr>
+                <tr><th scope="row">Solid 2</th><td class="num own">4.24&nbsp;kB</td><td class="num"><span class="framework-stack"><span>0.96&nbsp;kB</span></span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td></tr>
+                <tr><th scope="row">Remix 3</th><td class="num own">4.47&nbsp;kB</td><td class="num"><span class="framework-stack"><span>8.67&nbsp;kB</span></span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td><td class="num"><span class="dash" aria-hidden="true">—</span><span class="visually-hidden">No measurement</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="size-notes" class="measure" style="gap:var(--space-2)">
+            <p class="note-small">Vue and Svelte use Palamedes Core. The FormatJS React profile uses React Intl. Dashes mark unmeasured profiles.</p>
+            <p class="note-small"><strong>General Translation.</strong> Core covers the string and locale APIs in <code>gt-i18n</code>. React and Vue include <code>initializeGTSPA</code>, string lookup and rich-text components.</p>
+          </div>
+          <div>
+            <details class="disclosure">
+              <summary>Framework-specific libraries</summary>
+              <dl>
+                <div><dt>Vue</dt><dd class="library-note"><span>Vue I18n</span><span>18.12&nbsp;kB</span></dd></div>
+                <div><dt>Svelte</dt><dd class="library-note"><span>svelte-i18n</span><span>6.76&nbsp;kB</span></dd><dd class="library-note"><span>sveltekit-i18n</span><span>20.81&nbsp;kB</span></dd></div>
+                <div><dt>Solid 2</dt><dd class="library-note"><span>Solid Primitives</span><span>0.96&nbsp;kB</span></dd></div>
+                <div><dt>Remix 3</dt><dd class="library-note"><span>@sdxc/i18n</span><span>8.67&nbsp;kB</span></dd></div>
+              </dl>
+            </details>
+            <details class="disclosure">
+              <summary>What Core includes</summary>
+              <dl>
+                <div><dt>Palamedes <span>3.87&nbsp;kB gzip</span></dt><dd>Browser setup, shared compiled catalogs, message lookup, interpolation, plurals, and number and date/time formatting.</dd><dd><code>createI18n, defineCompiledCatalog, getI18n, initializeClientI18n</code></dd></div>
+                <div><dt>Lingui <span>2.66&nbsp;kB gzip</span></dt><dd>Locale and catalog management, compiled ICU messages, interpolation, plurals, and number and date/time formatting.</dd><dd><code>setupI18n</code></dd></div>
+                <div><dt>i18next <span>17.42&nbsp;kB gzip</span></dt><dd>Resource storage, namespaces and language fallbacks, interpolation, plurals, and number, date, relative-time and list formatting.</dd><dd><code>createInstance</code></dd></div>
+                <div><dt>FormatJS <span>6.40&nbsp;kB gzip</span></dt><dd>Precompiled ICU message trees and a formatter cache for numbers, dates, relative times, lists and display names.</dd><dd><code>createIntl, createIntlCache</code></dd></div>
+                <div><dt>General Translation <span>15.23&nbsp;kB gzip</span></dt><dd>String translation, message descriptors and active locale access. The host adapter supplies initialization.</dd><dd><code>getLocale, msg, t</code></dd></div>
+              </dl>
+            </details>
+          </div>
+          <a class="text-link" href="https://palamedes.dev/benchmarks">Package versions and results</a>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="integrations" class="band integrations band--deep" aria-labelledby="integrations-title">
+    <div class="art" aria-hidden="true"></div>
+    <div class="frame integrations-spread">
+      <div>
+        <header class="heading">
+          <h2 id="integrations-title">Use the stack you <br>already have</h2>
+          <p class="voice">Working examples across frameworks and language strategies.</p>
+          <span class="rule-swash" aria-hidden="true" style="margin-inline:0"></span>
+        </header>
+        <ul class="frameworks">
+            <li><a href="https://palamedes.dev/frameworks/nextjs"><img src="assets/icons/next-js.svg" alt="" width="16" height="16">Next.js</a></li>
+            <li><a href="https://palamedes.dev/frameworks/tanstack-start"><img src="assets/icons/tanstack-start.svg" alt="" width="16" height="16">TanStack Start</a></li>
+            <li><a href="https://palamedes.dev/frameworks/solid"><img src="assets/icons/solid.svg" alt="" width="16" height="16">Solid</a></li>
+            <li><a href="https://palamedes.dev/frameworks/waku"><img src="assets/icons/waku.png" alt="" width="16" height="16">Waku</a></li>
+            <li><a href="https://palamedes.dev/frameworks/react-router"><img src="assets/icons/react-router.svg" alt="" width="16" height="16">React Router</a></li>
+            <li><a href="https://palamedes.dev/frameworks/remix-v3"><img src="assets/icons/remix.svg" alt="" width="16" height="16">Remix</a></li>
+            <li><a href="https://palamedes.dev/frameworks/vue"><img src="assets/icons/vue.svg" alt="" width="16" height="16">Vue</a></li>
+            <li><a href="https://palamedes.dev/frameworks/nuxt"><img src="assets/icons/nuxt.svg" alt="" width="16" height="16">Nuxt</a></li>
+            <li><a href="https://palamedes.dev/frameworks/svelte"><img src="assets/icons/svelte.svg" alt="" width="16" height="16">Svelte</a></li>
+            <li><a href="https://palamedes.dev/frameworks/sveltekit"><img src="assets/icons/sveltekit.svg" alt="" width="16" height="16">SvelteKit</a></li>
+        </ul>
+      </div>
+      <section class="routing" aria-labelledby="routing-title">
+        <h3 id="routing-title">How does your app <br>pick a language?</h3>
+        <span class="rule-swash" aria-hidden="true"></span>
+        <dl class="strategies">
+          <div><dt>Cookie</dt><dd><code>example.com/booking</code><span>Remembers a visitor’s choice without changing the address. The same link can open in different languages.</span></dd></div>
+          <div><dt>Route</dt><dd><code>example.com/<mark>de</mark>/booking</code><span>A shared link keeps the language in the path. Your router handles the language prefix.</span></dd></div>
+          <div><dt>Subdomain</dt><dd><code><mark>de</mark>.example.com/booking</code><span>Each language gets its own host under one registered domain. Each language host needs DNS and server setup.</span></dd></div>
+          <div><dt>Domain</dt><dd><code>example.<mark>de</mark>/booking</code><span>Each market gets a recognizable country domain. Your team maintains multiple registered domains.</span></dd></div>
+        </dl>
+        <a class="text-link" href="https://palamedes.dev/docs/locale-strategies">Read the locale strategy guide</a>
+      </section>
+    </div>
+  </section>
+
+  <section id="demos" class="band" aria-labelledby="demos-title">
+    <div class="frame">
+      <header class="heading">
+        <h2 id="demos-title">Try a verified booking demo</h2>
+        <p class="lede">See the same booking flow, localized with different strategies.</p>
+      </header>
+      <div class="table-region" tabindex="0" role="region" aria-labelledby="demos-title">
+        <table class="data matrix" aria-labelledby="demos-title">
+          <thead><tr><th scope="col">Framework</th><th scope="col">Cookie</th><th scope="col">Route</th><th scope="col">Subdomain</th><th scope="col">Domain</th></tr></thead>
+          <tbody>
+              <tr><th scope="row"><span class="framework-name"><img src="assets/icons/next-js.svg" alt="" width="16" height="16">Next.js</span></th><td><a href="https://nextjs-cookie.examples.palamedes.dev" aria-label="Open Next.js demo using cookie">Open demo</a></td><td><a href="https://nextjs-route.examples.palamedes.dev/de" aria-label="Open Next.js demo using route">Open demo</a></td><td><a href="https://de.nextjs-subdomain.examples.palamedes.dev" aria-label="Open Next.js demo using subdomain">Open demo</a></td><td><a href="https://nextjs.examples.palamedes-i18n.de" aria-label="Open Next.js demo using domain">Open demo</a></td></tr>
+              <tr><th scope="row"><span class="framework-name"><img src="assets/icons/tanstack-start.svg" alt="" width="16" height="16">TanStack Start</span></th><td><a href="https://tanstack-cookie.examples.palamedes.dev" aria-label="Open TanStack Start demo using cookie">Open demo</a></td><td><a href="https://tanstack-route.examples.palamedes.dev/de" aria-label="Open TanStack Start demo using route">Open demo</a></td><td><a href="https://de.tanstack-subdomain.examples.palamedes.dev" aria-label="Open TanStack Start demo using subdomain">Open demo</a></td><td><a href="https://tanstack.examples.palamedes-i18n.de" aria-label="Open TanStack Start demo using domain">Open demo</a></td></tr>
+              <tr><th scope="row"><span class="framework-name"><img src="assets/icons/solid.svg" alt="" width="16" height="16">Solid</span></th><td><a href="https://solid-cookie.examples.palamedes.dev" aria-label="Open Solid demo using cookie">Open demo</a></td><td><a href="https://solid-route.examples.palamedes.dev/de" aria-label="Open Solid demo using route">Open demo</a></td><td><a href="https://de.solid-subdomain.examples.palamedes.dev" aria-label="Open Solid demo using subdomain">Open demo</a></td><td><a href="https://solid.examples.palamedes-i18n.de" aria-label="Open Solid demo using domain">Open demo</a></td></tr>
+              <tr><th scope="row"><span class="framework-name"><img src="assets/icons/waku.png" alt="" width="16" height="16">Waku</span></th><td><a href="https://waku-cookie.examples.palamedes.dev" aria-label="Open Waku demo using cookie">Open demo</a></td><td><a href="https://waku-route.examples.palamedes.dev/de" aria-label="Open Waku demo using route">Open demo</a></td><td><a href="https://de.waku-subdomain.examples.palamedes.dev" aria-label="Open Waku demo using subdomain">Open demo</a></td><td><a href="https://waku.examples.palamedes-i18n.de" aria-label="Open Waku demo using domain">Open demo</a></td></tr>
+              <tr><th scope="row"><span class="framework-name"><img src="assets/icons/react-router.svg" alt="" width="16" height="16">React Router</span></th><td><a href="https://react-router-cookie.examples.palamedes.dev" aria-label="Open React Router demo using cookie">Open demo</a></td><td><a href="https://react-router-route.examples.palamedes.dev/de" aria-label="Open React Router demo using route">Open demo</a></td><td><a href="https://de.react-router-subdomain.examples.palamedes.dev" aria-label="Open React Router demo using subdomain">Open demo</a></td><td><a href="https://react-router.examples.palamedes-i18n.de" aria-label="Open React Router demo using domain">Open demo</a></td></tr>
+              <tr><th scope="row"><span class="framework-name"><img src="assets/icons/remix.svg" alt="" width="16" height="16">Remix</span></th><td><a href="https://remix-cookie.examples.palamedes.dev" aria-label="Open Remix demo using cookie">Open demo</a></td><td><a href="https://remix-route.examples.palamedes.dev/de" aria-label="Open Remix demo using route">Open demo</a></td><td><a href="https://de.remix-subdomain.examples.palamedes.dev" aria-label="Open Remix demo using subdomain">Open demo</a></td><td><a href="https://remix.examples.palamedes-i18n.de" aria-label="Open Remix demo using domain">Open demo</a></td></tr>
+              <tr><th scope="row"><span class="framework-name"><img src="assets/icons/vue.svg" alt="" width="16" height="16">Vue</span></th><td><a href="https://vue-cookie.examples.palamedes.dev" aria-label="Open Vue demo using cookie">Open demo</a></td><td><a href="https://vue-route.examples.palamedes.dev/de" aria-label="Open Vue demo using route">Open demo</a></td><td><a href="https://de.vue-subdomain.examples.palamedes.dev" aria-label="Open Vue demo using subdomain">Open demo</a></td><td><a href="https://vue.examples.palamedes-i18n.de" aria-label="Open Vue demo using domain">Open demo</a></td></tr>
+              <tr><th scope="row"><span class="framework-name"><img src="assets/icons/nuxt.svg" alt="" width="16" height="16">Nuxt</span></th><td><a href="https://nuxt-cookie.examples.palamedes.dev" aria-label="Open Nuxt demo using cookie">Open demo</a></td><td><a href="https://nuxt-route.examples.palamedes.dev/de" aria-label="Open Nuxt demo using route">Open demo</a></td><td><a href="https://de.nuxt-subdomain.examples.palamedes.dev" aria-label="Open Nuxt demo using subdomain">Open demo</a></td><td><a href="https://nuxt.examples.palamedes-i18n.de" aria-label="Open Nuxt demo using domain">Open demo</a></td></tr>
+              <tr><th scope="row"><span class="framework-name"><img src="assets/icons/svelte.svg" alt="" width="16" height="16">Svelte</span></th><td><a href="https://svelte-cookie.examples.palamedes.dev" aria-label="Open Svelte demo using cookie">Open demo</a></td><td><a href="https://svelte-route.examples.palamedes.dev/de" aria-label="Open Svelte demo using route">Open demo</a></td><td><a href="https://de.svelte-subdomain.examples.palamedes.dev" aria-label="Open Svelte demo using subdomain">Open demo</a></td><td><a href="https://svelte.examples.palamedes-i18n.de" aria-label="Open Svelte demo using domain">Open demo</a></td></tr>
+              <tr><th scope="row"><span class="framework-name"><img src="assets/icons/sveltekit.svg" alt="" width="16" height="16">SvelteKit</span></th><td><a href="https://sveltekit-cookie.examples.palamedes.dev" aria-label="Open SvelteKit demo using cookie">Open demo</a></td><td><a href="https://sveltekit-route.examples.palamedes.dev/de" aria-label="Open SvelteKit demo using route">Open demo</a></td><td><a href="https://de.sveltekit-subdomain.examples.palamedes.dev" aria-label="Open SvelteKit demo using subdomain">Open demo</a></td><td><a href="https://sveltekit.examples.palamedes-i18n.de" aria-label="Open SvelteKit demo using domain">Open demo</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="band band--tint" aria-labelledby="compare-title">
+    <div class="frame compare-spread">
+      <header class="heading">
+        <h2 id="compare-title">Choose the model you can keep</h2>
+        <span class="sprig" aria-hidden="true"></span>
+      </header>
+      <div>
+        <div class="table-region" tabindex="0" role="region" aria-labelledby="compare-title">
+          <table class="data model" aria-labelledby="compare-title">
+            <thead><tr><th scope="col"><span class="visually-hidden">Decision</span></th><th scope="col" class="own">Palamedes</th><th scope="col">Lingui</th><th scope="col">i18next</th><th scope="col">next-intl</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Message identity</th><td class="own">Source text + context</td><td>Source text or IDs</td><td>Keys + namespaces</td><td>Namespaced keys</td></tr>
+              <tr><th scope="row">Catalog format</th><td class="own">Gettext PO / FCL</td><td>Gettext PO</td><td>JSON resources</td><td>JSON messages</td></tr>
+              <tr><th scope="row">Locale routing</th><td class="own">Your app’s router</td><td>Your app’s router</td><td>Chosen integration</td><td>Built-in routing</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a class="text-link" href="https://palamedes.dev/compare">Read the detailed comparisons</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="adopt-title">
+    <div class="frame adoption">
+      <div class="adoption-title">
+        <h2 id="adopt-title">Before you <br>adopt it</h2>
+        <span class="sprig" aria-hidden="true"></span>
+      </div>
+      <div class="faq">
+        <details><summary>Where do translators work?</summary><p>Palamedes writes source-string-first gettext PO catalogs in your repository. Translators can edit them directly or use a tool that imports and exports PO files.</p></details>
+        <details><summary>Can we keep our current router?</summary><p>Yes. Your application resolves the locale from a cookie, route, subdomain, or domain. The integration receives the active locale.</p></details>
+        <details open><summary>Does the local workflow need a hosted service?</summary><p>No account is needed for the open-source CLI and packages. You can connect the resulting catalogs to the localization tools your team already uses.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="close" style="--close-image: url('assets/pal-close.webp')">
+  <div class="frame">
+    <section aria-label="Get started with Palamedes">
+      <h2 class="voice close-line" style="font-family:var(--font-voice);text-transform:none;letter-spacing:-0.01em;font-size:var(--text-display)">Just write the sentence.</h2>
+      <span class="rule-swash" aria-hidden="true"></span>
+      <div class="close-actions">
+        <a class="button" href="https://palamedes.dev/docs">Read the docs</a>
+        <a href="https://github.com/sebastian-software/palamedes">Browse the source</a>
+      </div>
+    </section>
+    <footer class="footer">
+      <a href="#top"><img src="assets/palamedes-lockup.svg" alt="Palamedes" width="141" height="24"></a>
+      <a class="footer-family" href="kerameikos.html">Kerameikos product family</a>
+      <a class="footer-end" href="https://www.streamlinehq.com/">Icons by Streamline</a>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Live preview: the same sentence in the chosen language.
+  (() => {
+    const select = document.querySelector('[data-live-select]');
+    const out = document.querySelector('[data-live-result]');
+    if (!select || !out) return;
+    const text = { de: 'Deine Reise beginnt morgen.', en: 'Your trip starts tomorrow.', fr: 'Votre voyage commence demain.' };
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    select.addEventListener('change', () => {
+      const swap = () => { out.textContent = text[select.value]; out.lang = select.value; out.classList.remove('is-changing'); };
+      if (still.matches) return swap();
+      out.classList.add('is-changing');
+      setTimeout(swap, 180);
+    });
+  })();
+  // The network log plays once, in order, when it comes into view.
+  (() => {
+    const seq = document.querySelector('[data-sequence]');
+    // Automated captures (navigator.webdriver) get the finished state.
+    if (!seq || navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    seq.classList.add('is-armed');
+    const play = () => { seq.classList.add('is-playing'); removeEventListener('scroll', check); io.disconnect(); };
+    const check = () => { const r = seq.getBoundingClientRect(); if (r.top < innerHeight * 0.85 && r.bottom > 0) play(); };
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) play(); }, { threshold: 0.2 });
+    io.observe(seq);
+    addEventListener('scroll', check, { passive: true });
+  })();
+</script>
+</body>
+</html>

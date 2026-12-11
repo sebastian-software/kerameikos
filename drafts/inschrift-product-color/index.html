@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft · Inschrift, one color per product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<link rel="stylesheet" href="draft.css">
+</head>
+<body data-product="palamedes">
+<main class="frame cover">
+  <header class="cover-head">
+    <div>
+      <p class="label">Kerameikos style guide · design draft</p>
+      <h1>Inschrift, one color per product</h1>
+      <p class="voice">The family shares the paper, the ink, and the bronze. Each product owns one deep color.</p>
+    </div>
+    <div style="display:grid;gap:var(--space-4)">
+      <p>This draft keeps Inschrift’s manner: warm paper, the real mark over a pale photogravure, Cinzel Hellenic capitals, an italic serif voice, and bronze hairlines.</p>
+      <p>Every product then takes one deep chapter color and one pale tint from its own photographs, and spends the color once per page, on a chapter entered through its wide photograph and a Greek key.</p>
+      <p>Twelve colors at one depth make the siblings easy to tell apart and keep the family whole; the rule on the Kerameikos page says where the color may go and where it may not.</p>
+    </div>
+  </header>
+
+  <nav class="cover-pages" aria-label="Pages of the draft">
+    <a class="cover-page" href="palamedes.html" data-product="palamedes">
+      <span class="cover-page-top"><img src="assets/marks/palamedes.svg" alt="" width="64" height="64"><span><strong>Palamedes</strong><span>The full home page · Marsh olive</span></span></span>
+      <p>Every section of the Inschrift page, with the forest chapter rebuilt as a network log that fills its stage and the comparison set on the tint.</p>
+    </a>
+    <a class="cover-page" href="hermogen.html" data-product="hermogen">
+      <span class="cover-page-top"><img src="assets/marks/hermogen.svg" alt="" width="64" height="64"><span><strong>Hermogen</strong><span>The upper half · Drafting slate</span></span></span>
+      <p>The same system on a second product: a raster-to-vector comparator, the measured evidence in slate, and the architect’s photographs.</p>
+    </a>
+    <a class="cover-page" href="kerameikos.html" data-product="kerameikos">
+      <span class="cover-page-top" style="padding-inline-start:var(--space-5)"><span><strong>Kerameikos</strong><span>The family’s top · Fired clay</span></span></span>
+      <p>The eleven marks with their proposed colors and measured contrast, the rule that keeps color under control, and a clay chapter into the style guide.</p>
+    </a>
+  </nav>
+
+  <section class="specimen" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="visually-hidden">Specimen</h2>
+    <div>
+      <p class="label" style="margin-block-end:var(--space-4)">Family colors</p>
+      <div class="swatches swatches--family">
+          <div class="swatch"><i style="background:#f7f2e7"></i><b>Paper</b><code>--color-paper</code><span>#f7f2e7 · Ground of every page</span></div>
+          <div class="swatch"><i style="background:#efe7d6"></i><b>Paper deep</b><code>--color-paper-deep</code><span>#efe7d6 · Alternate band</span></div>
+          <div class="swatch"><i style="background:#15212c"></i><b>Ink</b><code>--color-ink</code><span>#15212c · Text, 14.6:1</span></div>
+          <div class="swatch"><i style="background:#3a4653"></i><b>Ink soft</b><code>--color-ink-soft</code><span>#3a4653 · Ledes, 8.6:1</span></div>
+          <div class="swatch"><i style="background:#59626c"></i><b>Ink quiet</b><code>--color-ink-quiet</code><span>#59626c · Captions, 5.0:1+</span></div>
+          <div class="swatch"><i style="background:#cdbd9f"></i><b>Hairline</b><code>--color-hair</code><span>#cdbd9f · Rules only</span></div>
+          <div class="swatch"><i style="background:#7a5430"></i><b>Bronze text</b><code>--color-bronze-text</code><span>#7a5430 · Links, actions, 6.0:1</span></div>
+          <div class="swatch"><i style="background:#b08048"></i><b>Bronze ornament</b><code>--color-bronze-ornament</code><span>#b08048 · Sprigs, bars, never text</span></div>
+          <div class="swatch"><i style="background:#e2c08a"></i><b>Bronze light</b><code>--color-bronze-light</code><span>#e2c08a · Bronze on a chapter</span></div>
+          <div class="swatch"><i style="background:#18232e"></i><b>Code ground</b><code>--color-code-ground</code><span>#18232e · Editor</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="label" style="margin-block-end:var(--space-4)">Product chapter colors and tints</p>
+      <div class="swatches swatches--products">
+          <div class="swatch"><i style="background:linear-gradient(#2b3e21 0 68%, #e9eddd 68% 100%)"></i><b>Palamedes</b><span>Marsh olive</span><code>#2b3e21 / #e9eddd</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#163c50 0 68%, #e4eded 68% 100%)"></i><b>Tereon</b><span>Dusk sea</span><code>#163c50 / #e4eded</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#2c3657 0 68%, #e9ebf0 68% 100%)"></i><b>Stentaro</b><span>Herald blue</span><code>#2c3657 / #e9ebf0</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#422f4c 0 68%, #f1e8ec 68% 100%)"></i><b>Terminaro</b><span>Vine purple</span><code>#422f4c / #f1e8ec</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#49371f 0 68%, #f3e9dc 68% 100%)"></i><b>Gramano</b><span>Archive walnut</span><code>#49371f / #f3e9dc</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#5f2621 0 68%, #f8e7df 68% 100%)"></i><b>Curano</b><span>Wheelwright rust</span><code>#5f2621 / #f8e7df</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#413f1a 0 68%, #eeecda 68% 100%)"></i><b>Agoros</b><span>Olive press</span><code>#413f1a / #eeecda</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#273d38 0 68%, #e8ede5 68% 100%)"></i><b>Naos</b><span>Cypress</span><code>#273d38 / #e8ede5</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#293c50 0 68%, #e8ecec 68% 100%)"></i><b>Hermogen</b><span>Drafting slate</span><code>#293c50 / #e8ecec</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#144340 0 68%, #e3eee7 68% 100%)"></i><b>Talros</b><span>Verdigris</span><code>#144340 / #e3eee7</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#572533 0 68%, #f8e6e4 68% 100%)"></i><b>Cassia</b><span>Amphora wine</span><code>#572533 / #f8e6e4</code></div>
+          <div class="swatch"><i style="background:linear-gradient(#6f3512 0 68%, #f7e8db 68% 100%)"></i><b>Kerameikos</b><span>Fired clay</span><code>#6f3512 / #f7e8db</code></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="label" style="margin-block-end:var(--space-2)">Type roles</p>
+      <div class="type-roles">
+        <div class="type-role"><span><b>Name</b>Cinzel Hellenic, 48–128 px, +0.045em</span><p style="font:400 clamp(2.5rem,1.6rem + 3vw,4.5rem)/1 var(--font-display);letter-spacing:var(--tracking-name);text-transform:uppercase">Palamedes</p></div>
+        <div class="type-role"><span><b>Headline</b>Cinzel Hellenic, 32–56 px, +0.018em</span><p class="headline">What the browser receives</p></div>
+        <div class="type-role"><span><b>Voice</b>EB Garamond italic, 22–30 px</span><p class="voice">Just write the sentence.</p></div>
+        <div class="type-role"><span><b>Lede</b>System sans, 19 px</span><p class="lede">Keep your text next to your code, in TypeScript. Palamedes turns it into localized output for the web.</p></div>
+        <div class="type-role"><span><b>Body</b>System sans, 17 px / 1.6</span><p>A reviewer can read the original and translated sentence in a pull request. A translator can open the same file in a gettext editor.</p></div>
+        <div class="type-role"><span><b>Label</b>Cinzel Hellenic, 13 px, +0.16em, bronze</span><p class="label">Retained request heap</p></div>
+        <div class="type-role"><span><b>Code</b>System mono, 14 px</span><p><code>msgstr "Deine Reise beginnt morgen."</code></p></div>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <a class="button" href="palamedes.html">Get started</a>
+      <a class="button button--quiet" href="kerameikos.html">Use the theme</a>
+      <a class="text-link" href="hermogen.html">Read the detailed comparisons</a>
+      <table class="data" style="width:auto;min-width:22rem"><thead><tr><th scope="col">Framework</th><th scope="col">Cookie</th><th scope="col">Route</th><th scope="col" class="own">Palamedes</th></tr></thead></table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
