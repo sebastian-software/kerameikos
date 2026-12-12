@@ -43,6 +43,8 @@ try {
   const html = readFileSync(join(client, "index.html"), "utf8")
   assert.match(html, /data-consumer-check="surface"/, "the page renders the component")
   assert.match(html, /class="kr-[^"]*forest[^"]*"/, "the component carries its Vanilla Extract class")
+  assert.match(html, /<header class="kr-[a-z0-9]+">/, "the header renders on the server")
+  assert.match(html, /<img class="kr-[a-z0-9]+" src="\/assets\/mark-on-dark-[^"]+\.svg"/, "the emblem comes from the package")
 
   const assets = join(client, "assets")
   const sheets = readdirSync(assets).filter((file) => file.endsWith(".css"))

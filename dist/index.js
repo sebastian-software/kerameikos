@@ -79,8 +79,153 @@ function Surface({ tone, as, className, ...rest }) {
   const Element = as ?? "div";
   return /* @__PURE__ */ jsx(Element, { ...rest, className: cx(surface[tone], className) });
 }
+
+// src/components/Lockup/Lockup.css.ts
+var emblemImage = "kr-14fl5up6";
+var root = "kr-14fl5up3";
+var size = { header: "kr-header-14fl5up4", footer: "kr-footer-14fl5up5" };
+var wordmarkImage = "kr-14fl5up7";
+var wordmarkText = "kr-14fl5up8";
+
+// src/components/Lockup/Lockup.tsx
+function Lockup({ name, emblem, wordmark, size: size2 = "header", href, linkAs, label, className, ...rest }) {
+  const Element = href === void 0 ? "span" : linkAs ?? "a";
+  const linked = href !== void 0;
+  return /* @__PURE__ */ jsxs(
+    Element,
+    {
+      ...rest,
+      ...linked ? { href, "aria-label": label ?? name } : {},
+      className: cx(root, size[size2], className),
+      children: [
+        /* @__PURE__ */ jsx("img", { className: emblemImage, src: emblem, alt: "", width: 240, height: 240, decoding: "async" }),
+        wordmark ? /* @__PURE__ */ jsx("img", { className: wordmarkImage, src: wordmark, alt: linked ? "" : name, decoding: "async" }) : /* @__PURE__ */ jsx("span", { className: wordmarkText, "aria-hidden": linked || void 0, children: name })
+      ]
+    }
+  );
+}
+
+// src/components/Header/Header.tsx
+import { useId, useRef } from "react";
+
+// src/a11y.css.ts
+var visuallyHidden = "kr-19wc5ep0";
+
+// src/components/Header/Header.css.ts
+var current = "kr-ny0k0ud";
+var drop = "kr-ny0k0u5";
+var icon = "kr-ny0k0u4";
+var inner = "kr-ny0k0u1";
+var item = "kr-ny0k0uc";
+var language = "kr-ny0k0u6";
+var list = "kr-ny0k0ub";
+var menu = "kr-ny0k0u7";
+var menuSummary = "kr-ny0k0u9";
+var menuWord = "kr-ny0k0ua";
+var nav = "kr-ny0k0u2";
+var navLink = "kr-ny0k0u3";
+var root2 = "kr-ny0k0u0";
+var summary = "kr-ny0k0u8";
+var unavailable = "kr-ny0k0ue";
+
+// src/components/Header/icons.tsx
+function GitHubMark() {
+  return /* @__PURE__ */ jsx("svg", { className: icon, viewBox: "0 0 16 16", width: "16", height: "16", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ jsx(
+    "path",
+    {
+      fill: "currentColor",
+      d: "M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+    }
+  ) });
+}
+function Globe() {
+  return /* @__PURE__ */ jsx("svg", { className: icon, viewBox: "0 0 16 16", width: "16", height: "16", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ jsxs("g", { fill: "none", stroke: "currentColor", strokeWidth: "1.2", children: [
+    /* @__PURE__ */ jsx("circle", { cx: "8", cy: "8", r: "6.6" }),
+    /* @__PURE__ */ jsx("path", { d: "M1.4 8h13.2M8 1.4c2.2 2 2.2 11.2 0 13.2M8 1.4c-2.2 2-2.2 11.2 0 13.2" })
+  ] }) });
+}
+
+// src/components/Header/useDropdowns.ts
+import { useEffect } from "react";
+function useDropdowns(container) {
+  useEffect(() => {
+    const root3 = container.current;
+    if (!root3) return;
+    const drops = () => [...root3.querySelectorAll("details")];
+    const onClick = (event) => {
+      for (const drop2 of drops()) if (drop2.open && !drop2.contains(event.target)) drop2.open = false;
+    };
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      for (const drop2 of drops()) {
+        if (!drop2.open) continue;
+        drop2.open = false;
+        drop2.querySelector("summary")?.focus();
+      }
+    };
+    const onToggle = (event) => {
+      const opened = event.target;
+      if (opened.open) {
+        for (const drop2 of drops()) if (drop2 !== opened) drop2.open = false;
+      }
+    };
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    root3.addEventListener("toggle", onToggle, true);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+      root3.removeEventListener("toggle", onToggle, true);
+    };
+  }, [container]);
+}
+
+// src/components/Header/Header.tsx
+function Header({ lockup, links, github, languages = [], navLabel, labels = {}, linkAs, className }) {
+  const ref = useRef(null);
+  useDropdowns(ref);
+  const group = useId();
+  const Link = linkAs ?? "a";
+  const { language: languageWord = "Language", unavailable: unavailable2 = "not available yet", menu: menu2 = "Menu" } = labels;
+  const current2 = languages.find((language2) => language2.current) ?? languages[0];
+  const githubLabel = github?.label ?? "GitHub";
+  return /* @__PURE__ */ jsx("header", { ref, className: cx(root2, className), children: /* @__PURE__ */ jsxs("div", { className: inner, children: [
+    lockup,
+    /* @__PURE__ */ jsxs("nav", { className: nav, "aria-label": navLabel, children: [
+      links.map((link) => /* @__PURE__ */ jsx(Link, { className: navLink, href: link.href, children: link.label }, link.href)),
+      github && /* @__PURE__ */ jsxs("a", { className: navLink, href: github.href, rel: "noopener", children: [
+        /* @__PURE__ */ jsx(GitHubMark, {}),
+        /* @__PURE__ */ jsx("span", { children: githubLabel })
+      ] })
+    ] }),
+    languages.length > 1 && current2 && /* @__PURE__ */ jsxs("details", { className: cx(drop, language), name: group, children: [
+      /* @__PURE__ */ jsxs("summary", { className: summary, children: [
+        /* @__PURE__ */ jsx(Globe, {}),
+        /* @__PURE__ */ jsx("span", { children: current2.code.toUpperCase() }),
+        /* @__PURE__ */ jsx("span", { className: visuallyHidden, children: `, ${languageWord}: ${current2.label}` })
+      ] }),
+      /* @__PURE__ */ jsx("ul", { className: list, children: languages.map((language2) => /* @__PURE__ */ jsx("li", { children: language2 === current2 ? /* @__PURE__ */ jsx("span", { className: cx(item, current), "aria-current": "true", lang: language2.code, children: language2.label }) : language2.href ? /* @__PURE__ */ jsx("a", { className: item, href: language2.href, hrefLang: language2.code, lang: language2.code, children: language2.label }) : /* @__PURE__ */ jsxs("span", { className: cx(item, unavailable), "aria-disabled": "true", children: [
+        /* @__PURE__ */ jsx("span", { lang: language2.code, children: language2.label }),
+        " ",
+        /* @__PURE__ */ jsx("small", { children: unavailable2 })
+      ] }) }, language2.code)) })
+    ] }),
+    /* @__PURE__ */ jsxs("details", { className: cx(drop, menu), name: group, children: [
+      /* @__PURE__ */ jsx("summary", { className: cx(summary, menuSummary), children: /* @__PURE__ */ jsx("span", { className: menuWord, children: menu2 }) }),
+      /* @__PURE__ */ jsxs("ul", { className: list, children: [
+        links.map((link) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, { className: item, href: link.href, children: link.label }) }, link.href)),
+        github && /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("a", { className: item, href: github.href, rel: "noopener", children: [
+          /* @__PURE__ */ jsx(GitHubMark, {}),
+          githubLabel
+        ] }) })
+      ] })
+    ] })
+  ] }) });
+}
 export {
   FONT_HOST,
+  Header,
+  Lockup,
   Surface,
   media,
   palette,
