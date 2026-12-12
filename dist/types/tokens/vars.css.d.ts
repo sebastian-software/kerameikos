@@ -36,6 +36,7 @@ export declare const vars: {
         label: `var(--${string})`;
         accent: `var(--${string})`;
         onAccent: `var(--${string})`;
+        accentHover: `var(--${string})`;
         line: `var(--${string})`;
         rule: `var(--${string})`;
         focus: `var(--${string})`;

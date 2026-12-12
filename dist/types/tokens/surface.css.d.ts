@@ -13,6 +13,7 @@ export declare const surfaceValues: {
         label: string;
         accent: string;
         onAccent: "#8a3d22";
+        accentHover: string;
         line: "#f3b793";
         rule: string;
         focus: string;
@@ -31,6 +32,7 @@ export declare const surfaceValues: {
         label: "#c8d4a2";
         accent: "#f3b793";
         onAccent: string;
+        accentHover: string;
         line: "#f3b793";
         rule: string;
         focus: "#f3b793";
@@ -49,6 +51,7 @@ export declare const surfaceValues: {
         label: "#c8d4a2";
         accent: "#f3b793";
         onAccent: string;
+        accentHover: string;
         line: "#f3b793";
         rule: string;
         focus: "#f3b793";
@@ -67,6 +70,7 @@ export declare const surfaceValues: {
         label: "#b9a68c";
         accent: "#f3b793";
         onAccent: string;
+        accentHover: string;
         line: "#f3b793";
         rule: string;
         focus: "#f3b793";

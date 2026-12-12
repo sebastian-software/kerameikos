@@ -168,14 +168,17 @@ https://kerameikos.design/storybook/ shows each one with its states, on a phone 
 with long text, and in the still state of reduced motion. They take their content as props or
 children; nothing in them belongs to one product.
 
-| Component                     | What it is                                                                       |
-| ----------------------------- | -------------------------------------------------------------------------------- |
-| `Surface`                     | A part of the page on its own ground: stone, clay, forest, and the footer's two  |
-| `Lockup`                      | Emblem and name as one unit, sized for the header or the footer                  |
-| `Header`                      | Lockup, pages, GitHub, and a language menu; a menu below 1024 px                 |
-| `Sender`                      | Who makes the product: Sebastian Software and Sebastian Consulting with logos    |
-| `Footer`, `SignUpForm`        | Two zones: lockup, line, link columns, and a form slot; then copyright and stamp |
-| `Sign`, `Signs`, `GitHubMark` | An arrow link at the spot where the question comes up; GitHub's mark             |
+| Component                     | What it is                                                                        |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| `Surface`                     | A part of the page on its own ground: stone, clay, forest, and the footer's two   |
+| `Lockup`                      | Emblem and name as one unit, sized for the header or the footer                   |
+| `Header`                      | Lockup, pages, GitHub, and a language menu; a menu below 1024 px                  |
+| `Sender`                      | Who makes the product: Sebastian Software and Sebastian Consulting with logos     |
+| `Footer`, `SignUpForm`        | Two zones: lockup, line, link columns, and a form slot; then copyright and stamp  |
+| `Sign`, `Signs`, `GitHubMark` | An arrow link at the spot where the question comes up; GitHub's mark              |
+| `StationLabel`                | Numeral and name in one tag, docked on a line; hollow until the reader gets there |
+| `Card`, `Cards`               | Paper slips on the stone, tilted a little, four across                            |
+| `Term`, `Bubble`              | A word with a "?" that opens its explanation beside it, like a tooltip            |
 
 ### Using them on a product site
 
@@ -217,7 +220,8 @@ import { Surface } from "kerameikos/ui";
   (`var(--kr-surface-ink)`, `var(--kr-step-3)`). They do not overlap with the older `--kr-*` tokens of
   `theme/`, so both stylesheets can be loaded during the move.
 - **Ardo.** The check below builds with Ardo 6.9.1; because the package is precompiled, any Ardo 6
-  works, and Ardo's own Vanilla Extract plugin serves the site's `.css.ts` files. React 18 or newer.
+  works, and Ardo's own Vanilla Extract plugin serves the site's `.css.ts` files. React 19: `Term` and
+  `Bubble` use its popover attributes.
 - **Fonts.** Cinzel Hellenic ships with the package. Elena is licensed and is never part of this
   repository: the stylesheet loads it from `assets.sebastian-software.com`, Latin only, with "Elena
   Fallback", Georgia scaled to Elena's metrics, while it loads or where it cannot. Greek in the voice

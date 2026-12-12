@@ -59,6 +59,8 @@ const contract = {
     /** A filled marker or button on this ground, and the text on it. */
     accent: "",
     onAccent: "",
+    /** The accent under the pointer or the keyboard focus. */
+    accentHover: "",
     /** The thread and other drawn lines. */
     line: "",
     /** A neutral hairline. */

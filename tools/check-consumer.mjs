@@ -47,6 +47,7 @@ try {
   assert.match(html, /<img class="kr-[a-z0-9]+" src="\/assets\/mark-on-dark-[^"]+\.svg"/, "the emblem comes from the package")
   assert.match(html, /src="\/assets\/sebastian-software-[^"]+\.svg"[^>]*alt="Sebastian Software GmbH"/, "the sender band brings its logos")
   assert.match(html, /<footer class="kr-[a-z0-9]+">/, "the footer renders on the server")
+  assert.match(html, /<div id="consumer" popover="auto" role="note"/, "the bubble is a native popover before the script runs")
 
   const assets = join(client, "assets")
   const sheets = readdirSync(assets).filter((file) => file.endsWith(".css"))

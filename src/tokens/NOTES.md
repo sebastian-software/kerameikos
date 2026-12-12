@@ -23,6 +23,9 @@ used two values for one thing, the table says which one was taken.
 | `surface.sign*`             | Signposts are clay-deep on stone, `#f9cbb0` on green, `#fff8ef` on clay; no hover color off stone            | Tokens per ground from those values; on clay, where the stone hover (ink) would be unreadable, the hover is white       |
 | Footer column heads         | `.foot__head` sets `0.35rem 0 0.7rem`, but the later `.foot p` rule wins and renders `0 0 0.2667rem`          | What renders                                                                                                             |
 | Sign-up status line         | Hidden with `display: none` while empty                                                                      | Only its margin is dropped while empty: it looks the same and keeps the live region in the accessibility tree           |
+| `surface.accentHover`       | The "?" disc darkens to clay-deep on stone and lightens to `#fff3e6` on green; clay sets no hover            | A token per ground; on clay the disc turns white                                                                         |
+| Station label docking       | `left: calc(-1 * var(--gap) - 1.35rem)`, with `+ 7px` on phones where the thread runs off the rail's center | `dock` gives where the line runs; the label subtracts half the numeral cell (1.35 rem, 1.15 rem on phones)               |
+| Info bubble markup          | Bubbles are collected at the end of the page, outside the paragraphs                                         | The same: `Term` names its `Bubble` by id; the bubble is a block and must not sit inside a paragraph                     |
 
 The photographed surfaces (`stone`, `clay`, `wax`, `forest`, `papyrus` in `src/assets/surfaces/`)
 are the draft's tiles (`kalkstein`, `ton`, `wachs`, `gruen`, `papyrus`), generated brand images.
