@@ -1,0 +1,390 @@
+/* src/tokens/vars.css.ts */
+:root {
+  --kr-color-stone: #f3eee3;
+  --kr-color-stone-light: #faf6ee;
+  --kr-color-ink: #16242f;
+  --kr-color-ink2: #44515a;
+  --kr-color-clay: #a94b29;
+  --kr-color-clay-line: #b5522e;
+  --kr-color-clay-deep: #8a3d22;
+  --kr-color-clay-wash: #f0d9c8;
+  --kr-color-clay-light: #f3b793;
+  --kr-color-green: #5f6d3a;
+  --kr-color-green-text: #4c5a2c;
+  --kr-color-green-deep: #2c3a25;
+  --kr-color-green-darker: #212c1c;
+  --kr-color-green-light: #c8d4a2;
+  --kr-color-sage: #dde2cc;
+  --kr-color-sage-light: #eceee0;
+  --kr-color-wax: #2f2620;
+  --kr-color-wax-ink: #f0e4d0;
+  --kr-color-wax-dim: #b9a68c;
+  --kr-color-wood: #8a6a47;
+  --kr-color-blue: #3d5a7a;
+  --kr-color-note: #f7ead0;
+  --kr-color-plate: #ffffff;
+  --kr-surface-ground:
+    linear-gradient(rgba(249, 245, 236, 0.42), rgba(249, 245, 236, 0.42)),
+    url("./assets/stone-FG4ZA5OV.jpg") 0 0 / 34rem,
+    #f3eee3;
+  --kr-surface-ground-color: #f3eee3;
+  --kr-surface-ink: #16242f;
+  --kr-surface-ink-soft: #44515a;
+  --kr-surface-link: #16242f;
+  --kr-surface-link-hover: #8a3d22;
+  --kr-surface-label: #8a3d22;
+  --kr-surface-accent: #a94b29;
+  --kr-surface-on-accent: #fff8ef;
+  --kr-surface-line: #b5522e;
+  --kr-surface-rule: rgba(22, 36, 47, 0.14);
+  --kr-surface-focus: #3d5a7a;
+  --kr-font-inscription:
+    "Cinzel Hellenic",
+    "Times New Roman",
+    serif;
+  --kr-font-voice:
+    "Elena",
+    "Elena Greek",
+    "Elena Fallback",
+    ui-serif,
+    Georgia,
+    serif;
+  --kr-font-information:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  --kr-font-code:
+    ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  --kr-weight-regular: 400;
+  --kr-weight-medium: 500;
+  --kr-weight-semibold: 600;
+  --kr-caps-inscription: 0.045em;
+  --kr-caps-stop-name: 0.1em;
+  --kr-caps-wordmark: 0.16em;
+  --kr-caps-label: 0.13em;
+  --kr-line-height-body: 1.62;
+  --kr-line-height-tight: 1.2;
+  --kr-line-height-snug: 1.3;
+  --kr-line-height-voice: 1.34;
+  --kr-step-0: 1rem;
+  --kr-step-1: calc(1rem * clamp(1.125, 1.125 + 0.075 * var(--kr-type-progress), 1.2));
+  --kr-step-2: calc(1rem * clamp(1.2846, 1.2846 + 0.177 * var(--kr-type-progress), 1.4616));
+  --kr-step-3: calc(1rem * clamp(1.4889, 1.4889 + 0.3181 * var(--kr-type-progress), 1.8069));
+  --kr-step-4: calc(1rem * clamp(1.7515, 1.7515 + 0.5159 * var(--kr-type-progress), 2.2674));
+  --kr-step-5: calc(1rem * clamp(2.0913, 2.0913 + 0.7965 * var(--kr-type-progress), 2.8878));
+  --kr-step-6: calc(1rem * clamp(2.5346, 2.5346 + 1.1986 * var(--kr-type-progress), 3.7332));
+  --kr-step-7: calc(1rem * clamp(3.1178, 3.1178 + 1.7806 * var(--kr-type-progress), 4.8984));
+  --kr-step-8: calc(1rem * clamp(3.8929, 3.8929 + 2.6309 * var(--kr-type-progress), 6.5238));
+  --kr-step-9: calc(1rem * clamp(4.9334, 4.9334 + 3.8853 * var(--kr-type-progress), 8.8188));
+  --kr-step--2: calc(1rem * clamp(0.7262, 0.8262 - 0.1 * var(--kr-type-progress), 0.8262));
+  --kr-step--1: calc(1rem * clamp(0.8458, 0.9022 - 0.0564 * var(--kr-type-progress), 0.9022));
+  --kr-space-xs: 0.4444rem;
+  --kr-space-s: 0.8889rem;
+  --kr-space-m: 1.3333rem;
+  --kr-space-l: 1.7778rem;
+  --kr-space-xl: 2.6667rem;
+  --kr-space-xxl: 3.5556rem;
+  --kr-layout-page: 77.7778rem;
+  --kr-layout-inset: min(6cqi, 4.6667rem);
+  --kr-layout-edge: 1.1111rem;
+  --kr-radius-hair: 2px;
+  --kr-radius-chip: 3px;
+  --kr-radius-plate: 0.5rem;
+  --kr-radius-tag: 0.55rem;
+  --kr-radius-round: 50%;
+  --kr-shadow-paper: 0 1px 0 rgba(60, 40, 20, 0.16), 0 14px 22px -18px rgba(40, 26, 12, 0.5);
+  --kr-shadow-card: 0 1px 0 rgba(60, 40, 20, 0.16), 0 16px 22px -16px rgba(40, 26, 12, 0.55);
+  --kr-shadow-menu: 0 1px 0 rgba(60, 40, 20, 0.18), 0 18px 28px -16px rgba(40, 26, 12, 0.6);
+  --kr-shadow-bubble: 0 1px 0 rgba(60, 40, 20, 0.2), 0 24px 44px -18px rgba(30, 18, 8, 0.7);
+  --kr-shadow-tag: 0 9px 14px -10px rgba(40, 26, 12, 0.65);
+  --kr-shadow-plate: 0 1px 0 rgba(60, 40, 20, 0.16), 0 12px 18px -14px rgba(40, 26, 12, 0.5);
+  --kr-shadow-seal: drop-shadow(0 3px 5px rgba(40, 26, 12, 0.28));
+  --kr-texture-paper:
+    linear-gradient(rgba(250, 246, 238, 0.5), rgba(250, 246, 238, 0.5)),
+    url("./assets/papyrus-A5JEAKXF.jpg") 0 0 / 28rem,
+    #faf6ee;
+  --kr-texture-note:
+    linear-gradient(rgba(247, 234, 208, 0.62), rgba(247, 234, 208, 0.62)),
+    url("./assets/papyrus-A5JEAKXF.jpg") 0 0 / 28rem,
+    #f7ead0;
+  --kr-texture-clay:
+    linear-gradient(rgba(146, 60, 30, 0.68), rgba(146, 60, 30, 0.68)),
+    url("./assets/clay-JMXAEFG5.jpg") 0 0 / 22rem,
+    #a94b29;
+  --kr-texture-clay-deep:
+    linear-gradient(rgba(112, 46, 24, 0.68), rgba(112, 46, 24, 0.68)),
+    url("./assets/clay-JMXAEFG5.jpg") 0 0 / 22rem,
+    #8a3d22;
+  --kr-texture-wax:
+    linear-gradient(rgba(47, 38, 32, 0.3), rgba(47, 38, 32, 0.3)),
+    url("./assets/wax-R4J5RV2V.jpg") 0 0 / 26rem,
+    #2f2620;
+  --kr-motion-quick: 0.14s;
+  --kr-motion-nudge: 0.15s;
+  --kr-motion-open: 0.22s;
+  --kr-motion-reach: 0.45s;
+  --kr-motion-arrive: 0.5s;
+  --kr-motion-ease: ease;
+  --kr-motion-ease-arrive: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --kr-motion-hover-delay: 120ms;
+  --kr-motion-leave-delay: 200ms;
+  --kr-motion-stagger: 50ms;
+}
+:root {
+  --kr-type-progress: tan(atan2(100vw - 400px, 560px));
+}
+
+/* src/tokens/surface.css.ts */
+.kr-17srmas0 {
+  background: var(--kr-surface-ground);
+  color: var(--kr-surface-ink);
+}
+.kr-stone-17srmas1 {
+  --kr-surface-ground:
+    linear-gradient(rgba(249, 245, 236, 0.42), rgba(249, 245, 236, 0.42)),
+    url("./assets/stone-FG4ZA5OV.jpg") 0 0 / 34rem,
+    #f3eee3;
+  --kr-surface-ground-color: #f3eee3;
+  --kr-surface-ink: #16242f;
+  --kr-surface-ink-soft: #44515a;
+  --kr-surface-link: #16242f;
+  --kr-surface-link-hover: #8a3d22;
+  --kr-surface-label: #8a3d22;
+  --kr-surface-accent: #a94b29;
+  --kr-surface-on-accent: #fff8ef;
+  --kr-surface-line: #b5522e;
+  --kr-surface-rule: rgba(22, 36, 47, 0.14);
+  --kr-surface-focus: #3d5a7a;
+}
+.kr-clay-17srmas2 {
+  --kr-surface-ground:
+    linear-gradient(rgba(122, 44, 20, 0.6), rgba(122, 44, 20, 0.6)),
+    url("./assets/clay-JMXAEFG5.jpg") 0 0 / 30rem,
+    #86361d;
+  --kr-surface-ground-color: #86361d;
+  --kr-surface-ink: #f8f2e4;
+  --kr-surface-ink-soft: #fbece0;
+  --kr-surface-link: #f8f2e4;
+  --kr-surface-link-hover: #fff8ef;
+  --kr-surface-label: #fbece0;
+  --kr-surface-accent: #fff3e6;
+  --kr-surface-on-accent: #8a3d22;
+  --kr-surface-line: #f3b793;
+  --kr-surface-rule: rgba(255, 236, 220, 0.36);
+  --kr-surface-focus: #f7f0e1;
+}
+.kr-forest-17srmas3 {
+  --kr-surface-ground:
+    linear-gradient(rgba(44, 58, 37, 0.74), rgba(44, 58, 37, 0.74)),
+    url("./assets/forest-WEYI5CCT.jpg") 0 0 / 20rem,
+    #2c3a25;
+  --kr-surface-ground-color: #2c3a25;
+  --kr-surface-ink: #f4efe1;
+  --kr-surface-ink-soft: #ece7d6;
+  --kr-surface-link: #f4efe1;
+  --kr-surface-link-hover: #f3b793;
+  --kr-surface-label: #c8d4a2;
+  --kr-surface-accent: #f3b793;
+  --kr-surface-on-accent: #2b170c;
+  --kr-surface-line: #f3b793;
+  --kr-surface-rule: rgba(200, 212, 162, 0.42);
+  --kr-surface-focus: #f3b793;
+}
+.kr-forestDark-17srmas4 {
+  --kr-surface-ground: #212c1c;
+  --kr-surface-ground-color: #212c1c;
+  --kr-surface-ink: #d9d6c6;
+  --kr-surface-ink-soft: #c9c6b6;
+  --kr-surface-link: #f1ecdd;
+  --kr-surface-link-hover: #f3b793;
+  --kr-surface-label: #c8d4a2;
+  --kr-surface-accent: #f3b793;
+  --kr-surface-on-accent: #2b170c;
+  --kr-surface-line: #f3b793;
+  --kr-surface-rule: rgba(241, 236, 221, 0.35);
+  --kr-surface-focus: #f3b793;
+}
+.kr-wax-17srmas5 {
+  --kr-surface-ground: #2f2620;
+  --kr-surface-ground-color: #2f2620;
+  --kr-surface-ink: #d8cdbb;
+  --kr-surface-ink-soft: #b9a68c;
+  --kr-surface-link: #efe5d3;
+  --kr-surface-link-hover: #f3b793;
+  --kr-surface-label: #b9a68c;
+  --kr-surface-accent: #f3b793;
+  --kr-surface-on-accent: #2b170c;
+  --kr-surface-line: #f3b793;
+  --kr-surface-rule: rgba(239, 229, 211, 0.3);
+  --kr-surface-focus: #f3b793;
+}
+
+/* src/tokens/fonts.css.ts */
+@font-face {
+  src: url("./assets/CinzelHellenic-Regular-4LJUUF2I.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  font-family: Cinzel Hellenic;
+}
+@font-face {
+  src: url(https://assets.sebastian-software.com/fonts/Elena/Elena-Regular-latin-0337305f52e6.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+20-7E,
+    U+A0-AC,
+    U+AE-17E,
+    U+192,
+    U+1FA-1FF,
+    U+218-21B,
+    U+312,
+    U+315,
+    U+326,
+    U+1E80-1E85,
+    U+1EF2-1EF3,
+    U+2013-2014,
+    U+2018-201A,
+    U+201C-201E,
+    U+2020-2022,
+    U+2026,
+    U+2030,
+    U+2039-203A,
+    U+2044,
+    U+20AC,
+    U+FB01-FB02;
+  font-family: Elena;
+}
+@font-face {
+  src: url(https://assets.sebastian-software.com/fonts/Elena/Elena-Regular-extended-444e482ffe25.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+2C6-2C7,
+    U+2D8-2DD,
+    U+3C0,
+    U+2113,
+    U+2116,
+    U+2122,
+    U+2126,
+    U+212E,
+    U+2153-2154,
+    U+215B-215E,
+    U+2202,
+    U+2206,
+    U+220F,
+    U+2211-2212,
+    U+221A,
+    U+221E,
+    U+222B,
+    U+2248,
+    U+2260,
+    U+2264-2265,
+    U+25CA;
+  font-family: Elena;
+}
+@font-face {
+  src: url(https://assets.sebastian-software.com/fonts/Elena/Elena-RegularItalic-latin-3fd5dd9d7958.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+20-7E,
+    U+A0-AC,
+    U+AE-17E,
+    U+192,
+    U+1FA-1FF,
+    U+218-21B,
+    U+312,
+    U+315,
+    U+326,
+    U+1E80-1E85,
+    U+1EF2-1EF3,
+    U+2013-2014,
+    U+2018-201A,
+    U+201C-201E,
+    U+2020-2022,
+    U+2026,
+    U+2030,
+    U+2039-203A,
+    U+2044,
+    U+20AC,
+    U+FB01-FB02;
+  font-family: Elena;
+}
+@font-face {
+  src: url(https://assets.sebastian-software.com/fonts/Elena/Elena-RegularItalic-extended-88f4d0f248fa.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+2C6-2C7,
+    U+2D8-2DD,
+    U+3C0,
+    U+2113,
+    U+2116,
+    U+2122,
+    U+2126,
+    U+212E,
+    U+2153-2154,
+    U+215B-215E,
+    U+2202,
+    U+2206,
+    U+220F,
+    U+2211-2212,
+    U+221A,
+    U+221E,
+    U+222B,
+    U+2248,
+    U+2260,
+    U+2264-2265,
+    U+25CA;
+  font-family: Elena;
+}
+@font-face {
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 83.5%;
+  ascent-override: 107.8%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+  font-family: Elena Fallback;
+}
+@font-face {
+  src:
+    local("Georgia"),
+    local("Noto Serif"),
+    local("Times New Roman");
+  font-style: normal;
+  font-weight: 400;
+  unicode-range: U+370-3FF, U+1F00-1FFF;
+  size-adjust: 83.5%;
+  ascent-override: 107.8%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+  font-family: Elena Greek;
+}
+@font-face {
+  src:
+    local("Georgia Italic"),
+    local("Georgia-Italic"),
+    local("Noto Serif Italic"),
+    local("NotoSerif-Italic"),
+    local("Times New Roman Italic"),
+    local("TimesNewRomanPS-ItalicMT");
+  font-style: italic;
+  font-weight: 400;
+  unicode-range: U+370-3FF, U+1F00-1FFF;
+  size-adjust: 83.5%;
+  ascent-override: 107.8%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+  font-family: Elena Greek;
+}

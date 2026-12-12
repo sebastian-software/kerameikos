@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+
+<Meta title="Introduction" />
+
+# Kerameikos components
+
+The building blocks of the family's product pages, ported from the approved Palamedes draft. They are
+React components styled with Vanilla Extract and take their content as props or children; nothing in
+them belongs to one product.
+
+- **Foundations** shows the tokens: palette, grounds, type roles and scale, space, radii, shadows,
+  textures, and motion.
+- **Frame** holds what every page has: the lockup, the header, the footer, and the sender band.
+- **Content** holds the pieces a page is told with: the station label, the paper card, and the info
+  bubble.
+
+Every component has stories for a phone and a wide window, long text (about a third longer, as German
+runs, with Greek in the language menu), and the still state. Switch **Motion** in the toolbar to
+**Still** to see what a reader with reduced motion sees.
+
+A product site installs the package by Git URL and imports `kerameikos/ui` and `kerameikos/ui.css`;
+the [README](https://github.com/sebastian-software/kerameikos#components) says how.

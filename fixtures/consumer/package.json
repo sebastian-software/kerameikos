@@ -1,0 +1,18 @@
+{
+  "name": "kerameikos-consumer-check",
+  "private": true,
+  "description": "A minimal Ardo site that installs kerameikos the way a product site does and builds a page from its components. Run by tools/check-consumer.mjs.",
+  "type": "module",
+  "scripts": {
+    "build": "ardo build"
+  },
+  "dependencies": {
+    "@vanilla-extract/css": "1.21.3",
+    "ardo": "6.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}
