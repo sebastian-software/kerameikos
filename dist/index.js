@@ -1,5 +1,5 @@
 // src/tokens/vars.css.ts
-var vars = { color: { stone: "var(--kr-color-stone)", stoneLight: "var(--kr-color-stone-light)", ink: "var(--kr-color-ink)", ink2: "var(--kr-color-ink2)", clay: "var(--kr-color-clay)", clayLine: "var(--kr-color-clay-line)", clayDeep: "var(--kr-color-clay-deep)", clayWash: "var(--kr-color-clay-wash)", clayLight: "var(--kr-color-clay-light)", green: "var(--kr-color-green)", greenText: "var(--kr-color-green-text)", greenDeep: "var(--kr-color-green-deep)", greenDarker: "var(--kr-color-green-darker)", greenLight: "var(--kr-color-green-light)", sage: "var(--kr-color-sage)", sageLight: "var(--kr-color-sage-light)", wax: "var(--kr-color-wax)", waxInk: "var(--kr-color-wax-ink)", waxDim: "var(--kr-color-wax-dim)", wood: "var(--kr-color-wood)", blue: "var(--kr-color-blue)", note: "var(--kr-color-note)", plate: "var(--kr-color-plate)" }, surface: { ground: "var(--kr-surface-ground)", groundColor: "var(--kr-surface-ground-color)", ink: "var(--kr-surface-ink)", inkSoft: "var(--kr-surface-ink-soft)", link: "var(--kr-surface-link)", linkHover: "var(--kr-surface-link-hover)", label: "var(--kr-surface-label)", accent: "var(--kr-surface-accent)", onAccent: "var(--kr-surface-on-accent)", line: "var(--kr-surface-line)", rule: "var(--kr-surface-rule)", focus: "var(--kr-surface-focus)", sign: "var(--kr-surface-sign)", signLine: "var(--kr-surface-sign-line)", signHover: "var(--kr-surface-sign-hover)" }, font: { inscription: "var(--kr-font-inscription)", voice: "var(--kr-font-voice)", information: "var(--kr-font-information)", code: "var(--kr-font-code)" }, weight: { regular: "var(--kr-weight-regular)", medium: "var(--kr-weight-medium)", semibold: "var(--kr-weight-semibold)" }, caps: { inscription: "var(--kr-caps-inscription)", stopName: "var(--kr-caps-stop-name)", wordmark: "var(--kr-caps-wordmark)", label: "var(--kr-caps-label)" }, lineHeight: { body: "var(--kr-line-height-body)", tight: "var(--kr-line-height-tight)", snug: "var(--kr-line-height-snug)", voice: "var(--kr-line-height-voice)" }, step: { "0": "var(--kr-step-0)", "1": "var(--kr-step-1)", "2": "var(--kr-step-2)", "3": "var(--kr-step-3)", "4": "var(--kr-step-4)", "5": "var(--kr-step-5)", "6": "var(--kr-step-6)", "7": "var(--kr-step-7)", "8": "var(--kr-step-8)", "9": "var(--kr-step-9)", "-2": "var(--kr-step--2)", "-1": "var(--kr-step--1)" }, space: { xs: "var(--kr-space-xs)", s: "var(--kr-space-s)", m: "var(--kr-space-m)", l: "var(--kr-space-l)", xl: "var(--kr-space-xl)", xxl: "var(--kr-space-xxl)" }, layout: { page: "var(--kr-layout-page)", inset: "var(--kr-layout-inset)", edge: "var(--kr-layout-edge)" }, radius: { hair: "var(--kr-radius-hair)", chip: "var(--kr-radius-chip)", plate: "var(--kr-radius-plate)", tag: "var(--kr-radius-tag)", round: "var(--kr-radius-round)" }, shadow: { paper: "var(--kr-shadow-paper)", card: "var(--kr-shadow-card)", menu: "var(--kr-shadow-menu)", bubble: "var(--kr-shadow-bubble)", tag: "var(--kr-shadow-tag)", plate: "var(--kr-shadow-plate)", seal: "var(--kr-shadow-seal)" }, texture: { paper: "var(--kr-texture-paper)", note: "var(--kr-texture-note)", clay: "var(--kr-texture-clay)", clayDeep: "var(--kr-texture-clay-deep)", wax: "var(--kr-texture-wax)" }, motion: { quick: "var(--kr-motion-quick)", nudge: "var(--kr-motion-nudge)", open: "var(--kr-motion-open)", reach: "var(--kr-motion-reach)", arrive: "var(--kr-motion-arrive)", ease: "var(--kr-motion-ease)", easeArrive: "var(--kr-motion-ease-arrive)", hoverDelay: "var(--kr-motion-hover-delay)", leaveDelay: "var(--kr-motion-leave-delay)", stagger: "var(--kr-motion-stagger)" } };
+var vars = { color: { stone: "var(--kr-color-stone)", stoneLight: "var(--kr-color-stone-light)", ink: "var(--kr-color-ink)", ink2: "var(--kr-color-ink2)", clay: "var(--kr-color-clay)", clayLine: "var(--kr-color-clay-line)", clayDeep: "var(--kr-color-clay-deep)", clayWash: "var(--kr-color-clay-wash)", clayLight: "var(--kr-color-clay-light)", green: "var(--kr-color-green)", greenText: "var(--kr-color-green-text)", greenDeep: "var(--kr-color-green-deep)", greenDarker: "var(--kr-color-green-darker)", greenLight: "var(--kr-color-green-light)", sage: "var(--kr-color-sage)", sageLight: "var(--kr-color-sage-light)", wax: "var(--kr-color-wax)", waxInk: "var(--kr-color-wax-ink)", waxDim: "var(--kr-color-wax-dim)", wood: "var(--kr-color-wood)", blue: "var(--kr-color-blue)", note: "var(--kr-color-note)", plate: "var(--kr-color-plate)" }, surface: { ground: "var(--kr-surface-ground)", groundColor: "var(--kr-surface-ground-color)", ink: "var(--kr-surface-ink)", inkSoft: "var(--kr-surface-ink-soft)", link: "var(--kr-surface-link)", linkHover: "var(--kr-surface-link-hover)", label: "var(--kr-surface-label)", accent: "var(--kr-surface-accent)", onAccent: "var(--kr-surface-on-accent)", accentHover: "var(--kr-surface-accent-hover)", line: "var(--kr-surface-line)", rule: "var(--kr-surface-rule)", focus: "var(--kr-surface-focus)", sign: "var(--kr-surface-sign)", signLine: "var(--kr-surface-sign-line)", signHover: "var(--kr-surface-sign-hover)" }, font: { inscription: "var(--kr-font-inscription)", voice: "var(--kr-font-voice)", information: "var(--kr-font-information)", code: "var(--kr-font-code)" }, weight: { regular: "var(--kr-weight-regular)", medium: "var(--kr-weight-medium)", semibold: "var(--kr-weight-semibold)" }, caps: { inscription: "var(--kr-caps-inscription)", stopName: "var(--kr-caps-stop-name)", wordmark: "var(--kr-caps-wordmark)", label: "var(--kr-caps-label)" }, lineHeight: { body: "var(--kr-line-height-body)", tight: "var(--kr-line-height-tight)", snug: "var(--kr-line-height-snug)", voice: "var(--kr-line-height-voice)" }, step: { "0": "var(--kr-step-0)", "1": "var(--kr-step-1)", "2": "var(--kr-step-2)", "3": "var(--kr-step-3)", "4": "var(--kr-step-4)", "5": "var(--kr-step-5)", "6": "var(--kr-step-6)", "7": "var(--kr-step-7)", "8": "var(--kr-step-8)", "9": "var(--kr-step-9)", "-2": "var(--kr-step--2)", "-1": "var(--kr-step--1)" }, space: { xs: "var(--kr-space-xs)", s: "var(--kr-space-s)", m: "var(--kr-space-m)", l: "var(--kr-space-l)", xl: "var(--kr-space-xl)", xxl: "var(--kr-space-xxl)" }, layout: { page: "var(--kr-layout-page)", inset: "var(--kr-layout-inset)", edge: "var(--kr-layout-edge)" }, radius: { hair: "var(--kr-radius-hair)", chip: "var(--kr-radius-chip)", plate: "var(--kr-radius-plate)", tag: "var(--kr-radius-tag)", round: "var(--kr-radius-round)" }, shadow: { paper: "var(--kr-shadow-paper)", card: "var(--kr-shadow-card)", menu: "var(--kr-shadow-menu)", bubble: "var(--kr-shadow-bubble)", tag: "var(--kr-shadow-tag)", plate: "var(--kr-shadow-plate)", seal: "var(--kr-shadow-seal)" }, texture: { paper: "var(--kr-texture-paper)", note: "var(--kr-texture-note)", clay: "var(--kr-texture-clay)", clayDeep: "var(--kr-texture-clay-deep)", wax: "var(--kr-texture-wax)" }, motion: { quick: "var(--kr-motion-quick)", nudge: "var(--kr-motion-nudge)", open: "var(--kr-motion-open)", reach: "var(--kr-motion-reach)", arrive: "var(--kr-motion-arrive)", ease: "var(--kr-motion-ease)", easeArrive: "var(--kr-motion-ease-arrive)", hoverDelay: "var(--kr-motion-hover-delay)", leaveDelay: "var(--kr-motion-leave-delay)", stagger: "var(--kr-motion-stagger)" } };
 
 // src/tokens/values.ts
 var stoneTile = 'url("../assets/surfaces/stone.jpg") 0 0 / 34rem';
@@ -39,6 +39,7 @@ var stoneSurface = {
   label: palette.clayDeep,
   accent: palette.clay,
   onAccent: "#fff8ef",
+  accentHover: palette.clayDeep,
   line: palette.clayLine,
   rule: "rgba(22, 36, 47, 0.14)",
   focus: palette.blue,
@@ -66,7 +67,7 @@ var media = {
 
 // src/tokens/surface.css.ts
 var surface = { stone: "kr-stone-17srmas1 kr-17srmas0", clay: "kr-clay-17srmas2 kr-17srmas0", forest: "kr-forest-17srmas3 kr-17srmas0", forestDark: "kr-forestDark-17srmas4 kr-17srmas0", wax: "kr-wax-17srmas5 kr-17srmas0" };
-var surfaceValues = { stone: { ground: 'linear-gradient(rgba(249, 245, 236, 0.42), rgba(249, 245, 236, 0.42)), url("../assets/surfaces/stone.jpg") 0 0 / 34rem, #f3eee3', groundColor: "#f3eee3", ink: "#16242f", inkSoft: "#44515a", link: "#16242f", linkHover: "#8a3d22", label: "#8a3d22", accent: "#a94b29", onAccent: "#fff8ef", line: "#b5522e", rule: "rgba(22, 36, 47, 0.14)", focus: "#3d5a7a", sign: "#8a3d22", signLine: "rgba(138, 61, 34, 0.38)", signHover: "#16242f" }, clay: { ground: 'linear-gradient(rgba(122, 44, 20, 0.6), rgba(122, 44, 20, 0.6)), url("../assets/surfaces/clay.jpg") 0 0 / 30rem, #86361d', groundColor: "#86361d", ink: "#f8f2e4", inkSoft: "#fbece0", link: "#f8f2e4", linkHover: "#fff8ef", label: "#fbece0", accent: "#fff3e6", onAccent: "#8a3d22", line: "#f3b793", rule: "rgba(255, 236, 220, 0.36)", focus: "#f7f0e1", sign: "#fff8ef", signLine: "rgba(255, 248, 239, 0.55)", signHover: "#ffffff" }, forest: { ground: 'linear-gradient(rgba(44, 58, 37, 0.74), rgba(44, 58, 37, 0.74)), url("../assets/surfaces/forest.jpg") 0 0 / 20rem, #2c3a25', groundColor: "#2c3a25", ink: "#f4efe1", inkSoft: "#ece7d6", link: "#f4efe1", linkHover: "#f3b793", label: "#c8d4a2", accent: "#f3b793", onAccent: "#2b170c", line: "#f3b793", rule: "rgba(200, 212, 162, 0.42)", focus: "#f3b793", sign: "#f9cbb0", signLine: "rgba(249, 203, 176, 0.5)", signHover: "#fff8ef" }, forestDark: { ground: "#212c1c", groundColor: "#212c1c", ink: "#d9d6c6", inkSoft: "#c9c6b6", link: "#f1ecdd", linkHover: "#f3b793", label: "#c8d4a2", accent: "#f3b793", onAccent: "#2b170c", line: "#f3b793", rule: "rgba(241, 236, 221, 0.35)", focus: "#f3b793", sign: "#f1ecdd", signLine: "rgba(241, 236, 221, 0.35)", signHover: "#f3b793" }, wax: { ground: "#2f2620", groundColor: "#2f2620", ink: "#d8cdbb", inkSoft: "#b9a68c", link: "#efe5d3", linkHover: "#f3b793", label: "#b9a68c", accent: "#f3b793", onAccent: "#2b170c", line: "#f3b793", rule: "rgba(239, 229, 211, 0.3)", focus: "#f3b793", sign: "#efe5d3", signLine: "rgba(239, 229, 211, 0.3)", signHover: "#f3b793" } };
+var surfaceValues = { stone: { ground: 'linear-gradient(rgba(249, 245, 236, 0.42), rgba(249, 245, 236, 0.42)), url("../assets/surfaces/stone.jpg") 0 0 / 34rem, #f3eee3', groundColor: "#f3eee3", ink: "#16242f", inkSoft: "#44515a", link: "#16242f", linkHover: "#8a3d22", label: "#8a3d22", accent: "#a94b29", onAccent: "#fff8ef", accentHover: "#8a3d22", line: "#b5522e", rule: "rgba(22, 36, 47, 0.14)", focus: "#3d5a7a", sign: "#8a3d22", signLine: "rgba(138, 61, 34, 0.38)", signHover: "#16242f" }, clay: { ground: 'linear-gradient(rgba(122, 44, 20, 0.6), rgba(122, 44, 20, 0.6)), url("../assets/surfaces/clay.jpg") 0 0 / 30rem, #86361d', groundColor: "#86361d", ink: "#f8f2e4", inkSoft: "#fbece0", link: "#f8f2e4", linkHover: "#fff8ef", label: "#fbece0", accent: "#fff3e6", onAccent: "#8a3d22", accentHover: "#ffffff", line: "#f3b793", rule: "rgba(255, 236, 220, 0.36)", focus: "#f7f0e1", sign: "#fff8ef", signLine: "rgba(255, 248, 239, 0.55)", signHover: "#ffffff" }, forest: { ground: 'linear-gradient(rgba(44, 58, 37, 0.74), rgba(44, 58, 37, 0.74)), url("../assets/surfaces/forest.jpg") 0 0 / 20rem, #2c3a25', groundColor: "#2c3a25", ink: "#f4efe1", inkSoft: "#ece7d6", link: "#f4efe1", linkHover: "#f3b793", label: "#c8d4a2", accent: "#f3b793", onAccent: "#2b170c", accentHover: "#fff3e6", line: "#f3b793", rule: "rgba(200, 212, 162, 0.42)", focus: "#f3b793", sign: "#f9cbb0", signLine: "rgba(249, 203, 176, 0.5)", signHover: "#fff8ef" }, forestDark: { ground: "#212c1c", groundColor: "#212c1c", ink: "#d9d6c6", inkSoft: "#c9c6b6", link: "#f1ecdd", linkHover: "#f3b793", label: "#c8d4a2", accent: "#f3b793", onAccent: "#2b170c", accentHover: "#fff3e6", line: "#f3b793", rule: "rgba(241, 236, 221, 0.35)", focus: "#f3b793", sign: "#f1ecdd", signLine: "rgba(241, 236, 221, 0.35)", signHover: "#f3b793" }, wax: { ground: "#2f2620", groundColor: "#2f2620", ink: "#d8cdbb", inkSoft: "#b9a68c", link: "#efe5d3", linkHover: "#f3b793", label: "#b9a68c", accent: "#f3b793", onAccent: "#2b170c", accentHover: "#fff3e6", line: "#f3b793", rule: "rgba(239, 229, 211, 0.3)", focus: "#f3b793", sign: "#efe5d3", signLine: "rgba(239, 229, 211, 0.3)", signHover: "#f3b793" } };
 
 // src/tokens/fonts.css.ts
 var FONT_HOST = "https://assets.sebastian-software.com";
@@ -92,18 +93,18 @@ var wordmarkImage = "kr-14fl5up8";
 var wordmarkText = "kr-14fl5up9";
 
 // src/components/Lockup/Lockup.tsx
-function Lockup({ name, emblem, wordmark, size: size2 = "header", href, linkAs, label: label2, className, ...rest }) {
+function Lockup({ name: name3, emblem, wordmark, size: size2 = "header", href, linkAs, label: label2, className, ...rest }) {
   const Element = href === void 0 ? "span" : linkAs ?? "a";
   const linked = href !== void 0;
   return /* @__PURE__ */ jsxs(
     Element,
     {
       ...rest,
-      ...linked ? { href, "aria-label": label2 ?? name } : {},
+      ...linked ? { href, "aria-label": label2 ?? name3 } : {},
       className: cx(root, size[size2], className),
       children: [
         /* @__PURE__ */ jsx("img", { className: cx(emblemImage, size2 === "header" && seal), src: emblem, alt: "", width: 240, height: 240, decoding: "async" }),
-        wordmark ? /* @__PURE__ */ jsx("img", { className: wordmarkImage, src: wordmark, alt: linked ? "" : name, decoding: "async" }) : /* @__PURE__ */ jsx("span", { className: wordmarkText, "aria-hidden": linked || void 0, children: name })
+        wordmark ? /* @__PURE__ */ jsx("img", { className: wordmarkImage, src: wordmark, alt: linked ? "" : name3, decoding: "async" }) : /* @__PURE__ */ jsx("span", { className: wordmarkText, "aria-hidden": linked || void 0, children: name3 })
       ]
     }
   );
@@ -153,13 +154,13 @@ function Globe() {
 import { useEffect } from "react";
 function useDropdowns(container) {
   useEffect(() => {
-    const root6 = container.current;
-    if (!root6) return;
-    const drops = () => [...root6.querySelectorAll("details")];
+    const root7 = container.current;
+    if (!root7) return;
+    const drops = () => [...root7.querySelectorAll("details")];
     const onClick = (event) => {
       for (const drop2 of drops()) if (drop2.open && !drop2.contains(event.target)) drop2.open = false;
     };
-    const onKey = (event) => {
+    const onKey2 = (event) => {
       if (event.key !== "Escape") return;
       for (const drop2 of drops()) {
         if (!drop2.open) continue;
@@ -174,12 +175,12 @@ function useDropdowns(container) {
       }
     };
     document.addEventListener("click", onClick);
-    document.addEventListener("keydown", onKey);
-    root6.addEventListener("toggle", onToggle, true);
+    document.addEventListener("keydown", onKey2);
+    root7.addEventListener("toggle", onToggle, true);
     return () => {
       document.removeEventListener("click", onClick);
-      document.removeEventListener("keydown", onKey);
-      root6.removeEventListener("toggle", onToggle, true);
+      document.removeEventListener("keydown", onKey2);
+      root7.removeEventListener("toggle", onToggle, true);
     };
   }, [container]);
 }
@@ -408,7 +409,296 @@ function SignUpForm({ heading, closedNote, onSignUp, labels = {}, messages = {},
     ] })
   ] });
 }
+
+// src/components/StationLabel/StationLabel.css.ts
+var dock = "var(--kr-h32hod0)";
+var name = "kr-h32hod6";
+var numeral = "kr-h32hod5";
+var root6 = "kr-h32hod2";
+var state = { clay: "kr-clay-h32hod7", clayHollow: "kr-clayHollow-h32hod8", light: "kr-light-h32hod9", lightHollow: "kr-lightHollow-h32hoda" };
+var tag = "kr-h32hod3";
+
+// src/components/StationLabel/StationLabel.tsx
+var dockProperty = dock.replace(/^var\((--[^,)]+).*$/, "$1");
+function StationLabel({ numeral: numeral2, name: name3, spoken, dock: dock2, tone = "clay", reached = true, className, style, ...rest }) {
+  const docked = dock2 === void 0 ? style : { ...style, [dockProperty]: dock2 };
+  return /* @__PURE__ */ jsx("p", { ...rest, className: cx(root6, className), style: docked, children: /* @__PURE__ */ jsxs("span", { className: cx(tag, state[reached ? tone : `${tone}Hollow`]), children: [
+    /* @__PURE__ */ jsx("span", { className: numeral, "aria-hidden": "true", children: numeral2 }),
+    /* @__PURE__ */ jsxs("span", { className: name, children: [
+      /* @__PURE__ */ jsx("span", { className: visuallyHidden, children: spoken }),
+      name3
+    ] })
+  ] }) });
+}
+
+// src/components/Card/Card.css.ts
+var card = "kr-10hlrj53";
+var frame = "kr-10hlrj50";
+var list3 = "kr-10hlrj51";
+var marker = "kr-10hlrj55";
+var name2 = "kr-10hlrj54";
+
+// src/components/Card/Card.tsx
+function Card({ title: title2, href, level = 3, children, marker: marker2, linkAs, className }) {
+  const Heading = `h${level}`;
+  const Link = linkAs ?? "a";
+  return /* @__PURE__ */ jsxs("li", { className: cx(card, className), children: [
+    /* @__PURE__ */ jsx(Heading, { className: name2, children: href ? /* @__PURE__ */ jsx(Link, { href, children: title2 }) : title2 }),
+    typeof children === "string" ? /* @__PURE__ */ jsx("p", { children }) : children,
+    marker2 && /* @__PURE__ */ jsx("p", { className: marker, children: /* @__PURE__ */ jsx(Link, { href: marker2.href, children: marker2.label }) })
+  ] });
+}
+function Cards({ children, className }) {
+  return /* @__PURE__ */ jsx("div", { className: cx(frame, className), children: /* @__PURE__ */ jsx("ul", { className: list3, children }) });
+}
+
+// src/components/Bubble/Bubble.tsx
+import { useEffect as useEffect3, useRef as useRef3 } from "react";
+
+// src/components/Bubble/Bubble.css.ts
+var body = "kr-tspsak3";
+var bubble = "kr-tspsak1";
+var close = "kr-tspsak5";
+var term = "kr-tspsak0";
+var title = "kr-tspsak4";
+var wide = "kr-tspsak2";
+
+// src/components/Bubble/tips.ts
+var HOVER_DELAY = 120;
+var LEAVE_DELAY = 200;
+var MARGIN = 10;
+var GAP = 9;
+var open = null;
+var pinned = false;
+var timerIn = 0;
+var timerOut = 0;
+var lastY = 0;
+var quiet = false;
+var attached = 0;
+var focusables = (bubble2) => Array.from(bubble2.querySelectorAll("a[href], button")).filter((element) => element.offsetParent !== null);
+function hide(refocus) {
+  if (!open) return;
+  const { trigger, bubble: bubble2 } = open;
+  open = null;
+  pinned = false;
+  bubble2.removeAttribute("data-kr-pinned");
+  trigger.setAttribute("aria-expanded", "false");
+  try {
+    bubble2.hidePopover();
+  } catch {
+  }
+  if (refocus && document.activeElement !== trigger) {
+    quiet = true;
+    trigger.focus();
+  }
+}
+function place({ trigger, bubble: bubble2 }) {
+  const rect = trigger.getBoundingClientRect();
+  const width = document.documentElement.clientWidth;
+  const height = window.innerHeight;
+  bubble2.style.setProperty("--kr-bh", `${Math.max(160, height - 2 * MARGIN)}px`);
+  const w = bubble2.offsetWidth;
+  const h = bubble2.offsetHeight;
+  const x = Math.min(Math.max(MARGIN, rect.left), width - w - MARGIN);
+  let y = rect.bottom + GAP;
+  if (y + h > height - MARGIN) {
+    const above = rect.top - GAP - h;
+    y = above >= MARGIN ? above : Math.max(MARGIN, height - h - MARGIN);
+  }
+  bubble2.style.setProperty("--kr-bx", `${Math.round(x)}px`);
+  bubble2.style.setProperty("--kr-by", `${Math.round(y)}px`);
+}
+function show(pair, pin) {
+  if (open && open.trigger !== pair.trigger) hide(false);
+  pinned = pin;
+  pair.bubble.toggleAttribute("data-kr-pinned", pin);
+  open = pair;
+  pair.trigger.setAttribute("aria-expanded", "true");
+  try {
+    if (!pair.bubble.matches(":popover-open")) pair.bubble.showPopover();
+  } catch {
+  }
+  place(pair);
+  lastY = window.scrollY;
+}
+function later() {
+  window.clearTimeout(timerOut);
+  timerOut = window.setTimeout(() => {
+    if (!open || pinned) return;
+    const { trigger, bubble: bubble2 } = open;
+    const active = document.activeElement;
+    if (bubble2.matches(":hover") || trigger.matches(":hover") || bubble2.contains(active) || active === trigger && trigger.matches(":focus-visible"))
+      return;
+    hide(false);
+  }, LEAVE_DELAY);
+}
+var onKey = (event) => {
+  if (event.key === "Escape" && open) hide(true);
+};
+var onPointer = (event) => {
+  const target = event.target;
+  if (open && !open.trigger.contains(target) && !open.bubble.contains(target)) hide(false);
+};
+var onScroll = () => {
+  if (open && Math.abs(window.scrollY - lastY) > 24) hide(false);
+};
+var onResize = () => {
+  if (open) hide(false);
+};
+function listen(on) {
+  const method = on ? "addEventListener" : "removeEventListener";
+  document[method]("keydown", onKey);
+  document[method]("pointerdown", onPointer, { passive: true });
+  document[method]("touchstart", onPointer, { passive: true });
+  window[method]("scroll", onScroll, { passive: true });
+  window[method]("resize", onResize);
+}
+function tips(trigger, bubble2) {
+  if (!("showPopover" in HTMLElement.prototype)) return () => {
+  };
+  const pair = { trigger, bubble: bubble2 };
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const close2 = bubble2.querySelector("[data-kr-close]");
+  bubble2.setAttribute("popover", "manual");
+  bubble2.setAttribute("data-kr-tips", "");
+  trigger.removeAttribute("popovertarget");
+  trigger.setAttribute("aria-controls", bubble2.id);
+  trigger.setAttribute("aria-expanded", "false");
+  close2?.removeAttribute("autofocus");
+  close2?.removeAttribute("popovertarget");
+  const listeners = [
+    [
+      trigger,
+      "click",
+      (event) => {
+        event.preventDefault();
+        if (open?.trigger === trigger && pinned) hide(true);
+        else show(pair, true);
+      }
+    ],
+    [
+      trigger,
+      "focus",
+      () => {
+        if (quiet) {
+          quiet = false;
+          return;
+        }
+        if (trigger.matches(":focus-visible")) show(pair, false);
+      }
+    ],
+    [trigger, "blur", later],
+    [
+      trigger,
+      "keydown",
+      (event) => {
+        if (event.key !== "Tab" || event.shiftKey || open?.trigger !== trigger) return;
+        const first = focusables(bubble2)[0];
+        if (first) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    ],
+    [bubble2, "pointerenter", () => window.clearTimeout(timerOut)],
+    [bubble2, "pointerleave", later],
+    [bubble2, "focusin", () => window.clearTimeout(timerOut)],
+    [bubble2, "focusout", later],
+    [
+      bubble2,
+      "keydown",
+      (event) => {
+        const key = event;
+        if (key.key !== "Tab") return;
+        const all = focusables(bubble2);
+        const active = document.activeElement;
+        if (!key.shiftKey && active === all[all.length - 1] || key.shiftKey && active === all[0]) {
+          event.preventDefault();
+          trigger.focus();
+        }
+      }
+    ],
+    [
+      bubble2,
+      "click",
+      (event) => {
+        if (event.target.closest("a")) hide(false);
+      }
+    ]
+  ];
+  if (close2) listeners.push([close2, "click", () => hide(true)]);
+  if (canHover) {
+    listeners.push(
+      [
+        trigger,
+        "pointerenter",
+        () => {
+          window.clearTimeout(timerOut);
+          window.clearTimeout(timerIn);
+          timerIn = window.setTimeout(() => {
+            if (open?.trigger !== trigger) show(pair, false);
+          }, HOVER_DELAY);
+        }
+      ],
+      [
+        trigger,
+        "pointerleave",
+        () => {
+          window.clearTimeout(timerIn);
+          later();
+        }
+      ]
+    );
+  }
+  for (const [target, type, listener] of listeners) target.addEventListener(type, listener);
+  if (attached++ === 0) listen(true);
+  return () => {
+    if (open?.trigger === trigger) hide(false);
+    for (const [target, type, listener] of listeners) target.removeEventListener(type, listener);
+    if (--attached === 0) listen(false);
+    bubble2.setAttribute("popover", "auto");
+    bubble2.removeAttribute("data-kr-tips");
+    trigger.setAttribute("popovertarget", bubble2.id);
+    trigger.removeAttribute("aria-expanded");
+    close2?.setAttribute("popovertarget", bubble2.id);
+    close2?.setAttribute("autofocus", "");
+  };
+}
+
+// src/components/Bubble/Bubble.tsx
+function Term({ bubble: bubble2, children, className, ...rest }) {
+  const ref = useRef3(null);
+  useEffect3(() => {
+    const trigger = ref.current;
+    const target = document.getElementById(bubble2);
+    if (!trigger || !target) return;
+    return tips(trigger, target);
+  }, [bubble2]);
+  return /* @__PURE__ */ jsx("button", { ...rest, ref, type: "button", className: cx(term, className), popoverTarget: bubble2, children });
+}
+function Bubble({ id, title: title2, children, wide: wide2, closeLabel = "Close", className }) {
+  const titleId = `${id}-title`;
+  return /* @__PURE__ */ jsxs("div", { id, popover: "auto", role: "note", "aria-labelledby": titleId, className: cx(bubble, wide2 && wide, className), children: [
+    /* @__PURE__ */ jsx("p", { className: title, id: titleId, children: title2 }),
+    /* @__PURE__ */ jsx("div", { className: body, children }),
+    /* @__PURE__ */ jsx(
+      "button",
+      {
+        type: "button",
+        className: close,
+        popoverTarget: id,
+        popoverTargetAction: "hide",
+        autoFocus: true,
+        "data-kr-close": "",
+        children: closeLabel
+      }
+    )
+  ] });
+}
 export {
+  Bubble,
+  Card,
+  Cards,
   FONT_HOST,
   Footer,
   GitHubMark,
@@ -418,7 +708,9 @@ export {
   Sign,
   SignUpForm,
   Signs,
+  StationLabel,
   Surface,
+  Term,
   media,
   palette,
   surface,

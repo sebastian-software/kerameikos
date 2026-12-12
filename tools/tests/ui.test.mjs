@@ -78,6 +78,25 @@ test("the footer, the sender band, and the sign-up form render their parts on th
   for (const name of classes(markup)) assert.ok(css.includes(`.${name}`), `.${name} is not in dist/index.css`)
 })
 
+test("the station label, the cards, and the bubble render their parts on the server", () => {
+  const markup = renderToStaticMarkup(
+    h("div", null, [
+      h(ui.StationLabel, { key: "label", numeral: "IV", name: "Translated", spoken: "Stop 4: ", dock: "-2rem", reached: false }),
+      h(ui.Cards, { key: "cards" }, h(ui.Card, { title: "Lingui", href: "/lingui", marker: { label: "timed", href: "#ii" } }, "The closest relative.")),
+      h("p", { key: "text" }, ["A ", h(ui.Term, { key: "t", bubble: "macro" }, "macro"), "."]),
+      h(ui.Bubble, { key: "bubble", id: "macro", title: "Macro" }, "Code that is rewritten."),
+    ]),
+  )
+  assert.match(markup, /<p class="[^"]+" style="--[^:]+:-2rem">/)
+  assert.match(markup, /<span class="[^"]+" aria-hidden="true">IV<\/span><span class="[^"]+"><span class="[^"]+">Stop 4: <\/span>Translated<\/span>/)
+  assert.match(markup, /<ul class="[^"]+"><li class="[^"]+"><h3 class="[^"]+"><a href="\/lingui">Lingui<\/a><\/h3><p>The closest relative\.<\/p>/)
+  // Before the script runs, the term opens its bubble as a native popover.
+  assert.match(markup, /<button type="button" class="[^"]+" popoverTarget="macro">macro<\/button>/)
+  assert.match(markup, /<div id="macro" popover="auto" role="note" aria-labelledby="macro-title"/)
+  assert.match(markup, /<button type="button" class="[^"]+" popoverTarget="macro" popoverTargetAction="hide" autofocus="" data-kr-close="">Close<\/button>/)
+  for (const name of classes(markup)) assert.ok(css.includes(`.${name}`), `.${name} is not in dist/index.css`)
+})
+
 test("the tokens are custom properties with stable names", () => {
   assert.equal(ui.vars.color.clay, "var(--kr-color-clay)")
   assert.equal(ui.vars.surface.ground, "var(--kr-surface-ground)")

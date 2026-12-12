@@ -1,4 +1,4 @@
-import { Footer, Header, Lockup, Sender, Surface } from "kerameikos/ui"
+import { Bubble, Footer, Header, Lockup, Sender, Surface, Term } from "kerameikos/ui"
 import emblem from "kerameikos/marks/palamedes/mark-on-dark.svg"
 import { inscription } from "../consumer.css"
 
@@ -19,7 +19,13 @@ export default function Home() {
       />
       <Surface tone="forest" as="main" data-consumer-check="surface">
         <h1 className={inscription}>Consumer check</h1>
-        <p>This page is built from kerameikos components installed like a product site installs them.</p>
+        <p>
+          This page is built from kerameikos components installed like a product site installs them, by its{" "}
+          <Term bubble="consumer">consumer check</Term>.
+        </p>
+        <Bubble id="consumer" title="Consumer check">
+          A build of this page in CI, from the package as a product site installs it.
+        </Bubble>
       </Surface>
       <Sender statement="Palamedes is built and maintained by Sebastian Software GmbH." />
       <Footer
