@@ -61,7 +61,7 @@
     "build": "npm run assets && ardo build",
     "preview": "ardo preview",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.stories.json",
-    "test": "node --test tools/tests/*.test.mjs",
+    "test": "node --import ./tools/tests/svg-register.mjs --test tools/tests/*.test.mjs",
     "build:ui": "node tools/build-ui.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o site/build/client/storybook"

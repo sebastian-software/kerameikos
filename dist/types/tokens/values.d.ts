@@ -31,7 +31,7 @@ export declare const palette: {
     readonly plate: "#ffffff";
 };
 /** The roles of a ground; `surface.css.ts` has the other grounds. */
-export type SurfaceValues = Record<"ground" | "groundColor" | "ink" | "inkSoft" | "link" | "linkHover" | "label" | "accent" | "onAccent" | "line" | "rule" | "focus", string>;
+export type SurfaceValues = Record<"ground" | "groundColor" | "ink" | "inkSoft" | "link" | "linkHover" | "label" | "accent" | "onAccent" | "line" | "rule" | "focus" | "sign" | "signLine" | "signHover", string>;
 export declare const stoneSurface: SurfaceValues;
 /**
  * The breakpoints of the draft, in em so they follow the reader's font size. Media queries cannot

@@ -1,4 +1,4 @@
-import { Header, Lockup, Surface } from "kerameikos/ui"
+import { Footer, Header, Lockup, Sender, Surface } from "kerameikos/ui"
 import emblem from "kerameikos/marks/palamedes/mark-on-dark.svg"
 import { inscription } from "../consumer.css"
 
@@ -21,6 +21,13 @@ export default function Home() {
         <h1 className={inscription}>Consumer check</h1>
         <p>This page is built from kerameikos components installed like a product site installs them.</p>
       </Surface>
+      <Sender statement="Palamedes is built and maintained by Sebastian Software GmbH." />
+      <Footer
+        lockup={<Lockup name="Palamedes" emblem={emblem} size="footer" href="#top" />}
+        line="Open-source i18n tooling for TypeScript and Rust applications."
+        columns={[{ title: "Project", links: [{ label: "Docs", href: "/docs/" }] }]}
+        copyright="© 2025–2026 Sebastian Software GmbH"
+      />
     </>
   )
 }

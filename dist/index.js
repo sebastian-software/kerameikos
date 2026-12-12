@@ -1,5 +1,5 @@
 // src/tokens/vars.css.ts
-var vars = { color: { stone: "var(--kr-color-stone)", stoneLight: "var(--kr-color-stone-light)", ink: "var(--kr-color-ink)", ink2: "var(--kr-color-ink2)", clay: "var(--kr-color-clay)", clayLine: "var(--kr-color-clay-line)", clayDeep: "var(--kr-color-clay-deep)", clayWash: "var(--kr-color-clay-wash)", clayLight: "var(--kr-color-clay-light)", green: "var(--kr-color-green)", greenText: "var(--kr-color-green-text)", greenDeep: "var(--kr-color-green-deep)", greenDarker: "var(--kr-color-green-darker)", greenLight: "var(--kr-color-green-light)", sage: "var(--kr-color-sage)", sageLight: "var(--kr-color-sage-light)", wax: "var(--kr-color-wax)", waxInk: "var(--kr-color-wax-ink)", waxDim: "var(--kr-color-wax-dim)", wood: "var(--kr-color-wood)", blue: "var(--kr-color-blue)", note: "var(--kr-color-note)", plate: "var(--kr-color-plate)" }, surface: { ground: "var(--kr-surface-ground)", groundColor: "var(--kr-surface-ground-color)", ink: "var(--kr-surface-ink)", inkSoft: "var(--kr-surface-ink-soft)", link: "var(--kr-surface-link)", linkHover: "var(--kr-surface-link-hover)", label: "var(--kr-surface-label)", accent: "var(--kr-surface-accent)", onAccent: "var(--kr-surface-on-accent)", line: "var(--kr-surface-line)", rule: "var(--kr-surface-rule)", focus: "var(--kr-surface-focus)" }, font: { inscription: "var(--kr-font-inscription)", voice: "var(--kr-font-voice)", information: "var(--kr-font-information)", code: "var(--kr-font-code)" }, weight: { regular: "var(--kr-weight-regular)", medium: "var(--kr-weight-medium)", semibold: "var(--kr-weight-semibold)" }, caps: { inscription: "var(--kr-caps-inscription)", stopName: "var(--kr-caps-stop-name)", wordmark: "var(--kr-caps-wordmark)", label: "var(--kr-caps-label)" }, lineHeight: { body: "var(--kr-line-height-body)", tight: "var(--kr-line-height-tight)", snug: "var(--kr-line-height-snug)", voice: "var(--kr-line-height-voice)" }, step: { "0": "var(--kr-step-0)", "1": "var(--kr-step-1)", "2": "var(--kr-step-2)", "3": "var(--kr-step-3)", "4": "var(--kr-step-4)", "5": "var(--kr-step-5)", "6": "var(--kr-step-6)", "7": "var(--kr-step-7)", "8": "var(--kr-step-8)", "9": "var(--kr-step-9)", "-2": "var(--kr-step--2)", "-1": "var(--kr-step--1)" }, space: { xs: "var(--kr-space-xs)", s: "var(--kr-space-s)", m: "var(--kr-space-m)", l: "var(--kr-space-l)", xl: "var(--kr-space-xl)", xxl: "var(--kr-space-xxl)" }, layout: { page: "var(--kr-layout-page)", inset: "var(--kr-layout-inset)", edge: "var(--kr-layout-edge)" }, radius: { hair: "var(--kr-radius-hair)", chip: "var(--kr-radius-chip)", plate: "var(--kr-radius-plate)", tag: "var(--kr-radius-tag)", round: "var(--kr-radius-round)" }, shadow: { paper: "var(--kr-shadow-paper)", card: "var(--kr-shadow-card)", menu: "var(--kr-shadow-menu)", bubble: "var(--kr-shadow-bubble)", tag: "var(--kr-shadow-tag)", plate: "var(--kr-shadow-plate)", seal: "var(--kr-shadow-seal)" }, texture: { paper: "var(--kr-texture-paper)", note: "var(--kr-texture-note)", clay: "var(--kr-texture-clay)", clayDeep: "var(--kr-texture-clay-deep)", wax: "var(--kr-texture-wax)" }, motion: { quick: "var(--kr-motion-quick)", nudge: "var(--kr-motion-nudge)", open: "var(--kr-motion-open)", reach: "var(--kr-motion-reach)", arrive: "var(--kr-motion-arrive)", ease: "var(--kr-motion-ease)", easeArrive: "var(--kr-motion-ease-arrive)", hoverDelay: "var(--kr-motion-hover-delay)", leaveDelay: "var(--kr-motion-leave-delay)", stagger: "var(--kr-motion-stagger)" } };
+var vars = { color: { stone: "var(--kr-color-stone)", stoneLight: "var(--kr-color-stone-light)", ink: "var(--kr-color-ink)", ink2: "var(--kr-color-ink2)", clay: "var(--kr-color-clay)", clayLine: "var(--kr-color-clay-line)", clayDeep: "var(--kr-color-clay-deep)", clayWash: "var(--kr-color-clay-wash)", clayLight: "var(--kr-color-clay-light)", green: "var(--kr-color-green)", greenText: "var(--kr-color-green-text)", greenDeep: "var(--kr-color-green-deep)", greenDarker: "var(--kr-color-green-darker)", greenLight: "var(--kr-color-green-light)", sage: "var(--kr-color-sage)", sageLight: "var(--kr-color-sage-light)", wax: "var(--kr-color-wax)", waxInk: "var(--kr-color-wax-ink)", waxDim: "var(--kr-color-wax-dim)", wood: "var(--kr-color-wood)", blue: "var(--kr-color-blue)", note: "var(--kr-color-note)", plate: "var(--kr-color-plate)" }, surface: { ground: "var(--kr-surface-ground)", groundColor: "var(--kr-surface-ground-color)", ink: "var(--kr-surface-ink)", inkSoft: "var(--kr-surface-ink-soft)", link: "var(--kr-surface-link)", linkHover: "var(--kr-surface-link-hover)", label: "var(--kr-surface-label)", accent: "var(--kr-surface-accent)", onAccent: "var(--kr-surface-on-accent)", line: "var(--kr-surface-line)", rule: "var(--kr-surface-rule)", focus: "var(--kr-surface-focus)", sign: "var(--kr-surface-sign)", signLine: "var(--kr-surface-sign-line)", signHover: "var(--kr-surface-sign-hover)" }, font: { inscription: "var(--kr-font-inscription)", voice: "var(--kr-font-voice)", information: "var(--kr-font-information)", code: "var(--kr-font-code)" }, weight: { regular: "var(--kr-weight-regular)", medium: "var(--kr-weight-medium)", semibold: "var(--kr-weight-semibold)" }, caps: { inscription: "var(--kr-caps-inscription)", stopName: "var(--kr-caps-stop-name)", wordmark: "var(--kr-caps-wordmark)", label: "var(--kr-caps-label)" }, lineHeight: { body: "var(--kr-line-height-body)", tight: "var(--kr-line-height-tight)", snug: "var(--kr-line-height-snug)", voice: "var(--kr-line-height-voice)" }, step: { "0": "var(--kr-step-0)", "1": "var(--kr-step-1)", "2": "var(--kr-step-2)", "3": "var(--kr-step-3)", "4": "var(--kr-step-4)", "5": "var(--kr-step-5)", "6": "var(--kr-step-6)", "7": "var(--kr-step-7)", "8": "var(--kr-step-8)", "9": "var(--kr-step-9)", "-2": "var(--kr-step--2)", "-1": "var(--kr-step--1)" }, space: { xs: "var(--kr-space-xs)", s: "var(--kr-space-s)", m: "var(--kr-space-m)", l: "var(--kr-space-l)", xl: "var(--kr-space-xl)", xxl: "var(--kr-space-xxl)" }, layout: { page: "var(--kr-layout-page)", inset: "var(--kr-layout-inset)", edge: "var(--kr-layout-edge)" }, radius: { hair: "var(--kr-radius-hair)", chip: "var(--kr-radius-chip)", plate: "var(--kr-radius-plate)", tag: "var(--kr-radius-tag)", round: "var(--kr-radius-round)" }, shadow: { paper: "var(--kr-shadow-paper)", card: "var(--kr-shadow-card)", menu: "var(--kr-shadow-menu)", bubble: "var(--kr-shadow-bubble)", tag: "var(--kr-shadow-tag)", plate: "var(--kr-shadow-plate)", seal: "var(--kr-shadow-seal)" }, texture: { paper: "var(--kr-texture-paper)", note: "var(--kr-texture-note)", clay: "var(--kr-texture-clay)", clayDeep: "var(--kr-texture-clay-deep)", wax: "var(--kr-texture-wax)" }, motion: { quick: "var(--kr-motion-quick)", nudge: "var(--kr-motion-nudge)", open: "var(--kr-motion-open)", reach: "var(--kr-motion-reach)", arrive: "var(--kr-motion-arrive)", ease: "var(--kr-motion-ease)", easeArrive: "var(--kr-motion-ease-arrive)", hoverDelay: "var(--kr-motion-hover-delay)", leaveDelay: "var(--kr-motion-leave-delay)", stagger: "var(--kr-motion-stagger)" } };
 
 // src/tokens/values.ts
 var stoneTile = 'url("../assets/surfaces/stone.jpg") 0 0 / 34rem';
@@ -41,7 +41,10 @@ var stoneSurface = {
   onAccent: "#fff8ef",
   line: palette.clayLine,
   rule: "rgba(22, 36, 47, 0.14)",
-  focus: palette.blue
+  focus: palette.blue,
+  sign: palette.clayDeep,
+  signLine: "rgba(138, 61, 34, 0.38)",
+  signHover: palette.ink
 };
 var media = {
   /** Phones and small tablets: one column. */
@@ -63,7 +66,7 @@ var media = {
 
 // src/tokens/surface.css.ts
 var surface = { stone: "kr-stone-17srmas1 kr-17srmas0", clay: "kr-clay-17srmas2 kr-17srmas0", forest: "kr-forest-17srmas3 kr-17srmas0", forestDark: "kr-forestDark-17srmas4 kr-17srmas0", wax: "kr-wax-17srmas5 kr-17srmas0" };
-var surfaceValues = { stone: { ground: 'linear-gradient(rgba(249, 245, 236, 0.42), rgba(249, 245, 236, 0.42)), url("../assets/surfaces/stone.jpg") 0 0 / 34rem, #f3eee3', groundColor: "#f3eee3", ink: "#16242f", inkSoft: "#44515a", link: "#16242f", linkHover: "#8a3d22", label: "#8a3d22", accent: "#a94b29", onAccent: "#fff8ef", line: "#b5522e", rule: "rgba(22, 36, 47, 0.14)", focus: "#3d5a7a" }, clay: { ground: 'linear-gradient(rgba(122, 44, 20, 0.6), rgba(122, 44, 20, 0.6)), url("../assets/surfaces/clay.jpg") 0 0 / 30rem, #86361d', groundColor: "#86361d", ink: "#f8f2e4", inkSoft: "#fbece0", link: "#f8f2e4", linkHover: "#fff8ef", label: "#fbece0", accent: "#fff3e6", onAccent: "#8a3d22", line: "#f3b793", rule: "rgba(255, 236, 220, 0.36)", focus: "#f7f0e1" }, forest: { ground: 'linear-gradient(rgba(44, 58, 37, 0.74), rgba(44, 58, 37, 0.74)), url("../assets/surfaces/forest.jpg") 0 0 / 20rem, #2c3a25', groundColor: "#2c3a25", ink: "#f4efe1", inkSoft: "#ece7d6", link: "#f4efe1", linkHover: "#f3b793", label: "#c8d4a2", accent: "#f3b793", onAccent: "#2b170c", line: "#f3b793", rule: "rgba(200, 212, 162, 0.42)", focus: "#f3b793" }, forestDark: { ground: "#212c1c", groundColor: "#212c1c", ink: "#d9d6c6", inkSoft: "#c9c6b6", link: "#f1ecdd", linkHover: "#f3b793", label: "#c8d4a2", accent: "#f3b793", onAccent: "#2b170c", line: "#f3b793", rule: "rgba(241, 236, 221, 0.35)", focus: "#f3b793" }, wax: { ground: "#2f2620", groundColor: "#2f2620", ink: "#d8cdbb", inkSoft: "#b9a68c", link: "#efe5d3", linkHover: "#f3b793", label: "#b9a68c", accent: "#f3b793", onAccent: "#2b170c", line: "#f3b793", rule: "rgba(239, 229, 211, 0.3)", focus: "#f3b793" } };
+var surfaceValues = { stone: { ground: 'linear-gradient(rgba(249, 245, 236, 0.42), rgba(249, 245, 236, 0.42)), url("../assets/surfaces/stone.jpg") 0 0 / 34rem, #f3eee3', groundColor: "#f3eee3", ink: "#16242f", inkSoft: "#44515a", link: "#16242f", linkHover: "#8a3d22", label: "#8a3d22", accent: "#a94b29", onAccent: "#fff8ef", line: "#b5522e", rule: "rgba(22, 36, 47, 0.14)", focus: "#3d5a7a", sign: "#8a3d22", signLine: "rgba(138, 61, 34, 0.38)", signHover: "#16242f" }, clay: { ground: 'linear-gradient(rgba(122, 44, 20, 0.6), rgba(122, 44, 20, 0.6)), url("../assets/surfaces/clay.jpg") 0 0 / 30rem, #86361d', groundColor: "#86361d", ink: "#f8f2e4", inkSoft: "#fbece0", link: "#f8f2e4", linkHover: "#fff8ef", label: "#fbece0", accent: "#fff3e6", onAccent: "#8a3d22", line: "#f3b793", rule: "rgba(255, 236, 220, 0.36)", focus: "#f7f0e1", sign: "#fff8ef", signLine: "rgba(255, 248, 239, 0.55)", signHover: "#ffffff" }, forest: { ground: 'linear-gradient(rgba(44, 58, 37, 0.74), rgba(44, 58, 37, 0.74)), url("../assets/surfaces/forest.jpg") 0 0 / 20rem, #2c3a25', groundColor: "#2c3a25", ink: "#f4efe1", inkSoft: "#ece7d6", link: "#f4efe1", linkHover: "#f3b793", label: "#c8d4a2", accent: "#f3b793", onAccent: "#2b170c", line: "#f3b793", rule: "rgba(200, 212, 162, 0.42)", focus: "#f3b793", sign: "#f9cbb0", signLine: "rgba(249, 203, 176, 0.5)", signHover: "#fff8ef" }, forestDark: { ground: "#212c1c", groundColor: "#212c1c", ink: "#d9d6c6", inkSoft: "#c9c6b6", link: "#f1ecdd", linkHover: "#f3b793", label: "#c8d4a2", accent: "#f3b793", onAccent: "#2b170c", line: "#f3b793", rule: "rgba(241, 236, 221, 0.35)", focus: "#f3b793", sign: "#f1ecdd", signLine: "rgba(241, 236, 221, 0.35)", signHover: "#f3b793" }, wax: { ground: "#2f2620", groundColor: "#2f2620", ink: "#d8cdbb", inkSoft: "#b9a68c", link: "#efe5d3", linkHover: "#f3b793", label: "#b9a68c", accent: "#f3b793", onAccent: "#2b170c", line: "#f3b793", rule: "rgba(239, 229, 211, 0.3)", focus: "#f3b793", sign: "#efe5d3", signLine: "rgba(239, 229, 211, 0.3)", signHover: "#f3b793" } };
 
 // src/tokens/fonts.css.ts
 var FONT_HOST = "https://assets.sebastian-software.com";
@@ -83,22 +86,23 @@ function Surface({ tone, as, className, ...rest }) {
 // src/components/Lockup/Lockup.css.ts
 var emblemImage = "kr-14fl5up6";
 var root = "kr-14fl5up3";
+var seal = "kr-14fl5up7";
 var size = { header: "kr-header-14fl5up4", footer: "kr-footer-14fl5up5" };
-var wordmarkImage = "kr-14fl5up7";
-var wordmarkText = "kr-14fl5up8";
+var wordmarkImage = "kr-14fl5up8";
+var wordmarkText = "kr-14fl5up9";
 
 // src/components/Lockup/Lockup.tsx
-function Lockup({ name, emblem, wordmark, size: size2 = "header", href, linkAs, label, className, ...rest }) {
+function Lockup({ name, emblem, wordmark, size: size2 = "header", href, linkAs, label: label2, className, ...rest }) {
   const Element = href === void 0 ? "span" : linkAs ?? "a";
   const linked = href !== void 0;
   return /* @__PURE__ */ jsxs(
     Element,
     {
       ...rest,
-      ...linked ? { href, "aria-label": label ?? name } : {},
+      ...linked ? { href, "aria-label": label2 ?? name } : {},
       className: cx(root, size[size2], className),
       children: [
-        /* @__PURE__ */ jsx("img", { className: emblemImage, src: emblem, alt: "", width: 240, height: 240, decoding: "async" }),
+        /* @__PURE__ */ jsx("img", { className: cx(emblemImage, size2 === "header" && seal), src: emblem, alt: "", width: 240, height: 240, decoding: "async" }),
         wordmark ? /* @__PURE__ */ jsx("img", { className: wordmarkImage, src: wordmark, alt: linked ? "" : name, decoding: "async" }) : /* @__PURE__ */ jsx("span", { className: wordmarkText, "aria-hidden": linked || void 0, children: name })
       ]
     }
@@ -149,9 +153,9 @@ function Globe() {
 import { useEffect } from "react";
 function useDropdowns(container) {
   useEffect(() => {
-    const root3 = container.current;
-    if (!root3) return;
-    const drops = () => [...root3.querySelectorAll("details")];
+    const root6 = container.current;
+    if (!root6) return;
+    const drops = () => [...root6.querySelectorAll("details")];
     const onClick = (event) => {
       for (const drop2 of drops()) if (drop2.open && !drop2.contains(event.target)) drop2.open = false;
     };
@@ -171,17 +175,17 @@ function useDropdowns(container) {
     };
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
-    root3.addEventListener("toggle", onToggle, true);
+    root6.addEventListener("toggle", onToggle, true);
     return () => {
       document.removeEventListener("click", onClick);
       document.removeEventListener("keydown", onKey);
-      root3.removeEventListener("toggle", onToggle, true);
+      root6.removeEventListener("toggle", onToggle, true);
     };
   }, [container]);
 }
 
 // src/components/Header/Header.tsx
-function Header({ lockup, links, github, languages = [], navLabel, labels = {}, linkAs, className }) {
+function Header({ lockup: lockup2, links, github, languages = [], navLabel, labels = {}, linkAs, className }) {
   const ref = useRef(null);
   useDropdowns(ref);
   const group = useId();
@@ -190,9 +194,9 @@ function Header({ lockup, links, github, languages = [], navLabel, labels = {}, 
   const current2 = languages.find((language2) => language2.current) ?? languages[0];
   const githubLabel = github?.label ?? "GitHub";
   return /* @__PURE__ */ jsx("header", { ref, className: cx(root2, className), children: /* @__PURE__ */ jsxs("div", { className: inner, children: [
-    lockup,
+    lockup2,
     /* @__PURE__ */ jsxs("nav", { className: nav, "aria-label": navLabel, children: [
-      links.map((link) => /* @__PURE__ */ jsx(Link, { className: navLink, href: link.href, children: link.label }, link.href)),
+      links.map((link2) => /* @__PURE__ */ jsx(Link, { className: navLink, href: link2.href, children: link2.label }, link2.href)),
       github && /* @__PURE__ */ jsxs("a", { className: navLink, href: github.href, rel: "noopener", children: [
         /* @__PURE__ */ jsx(GitHubMark, {}),
         /* @__PURE__ */ jsx("span", { children: githubLabel })
@@ -213,7 +217,7 @@ function Header({ lockup, links, github, languages = [], navLabel, labels = {}, 
     /* @__PURE__ */ jsxs("details", { className: cx(drop, menu), name: group, children: [
       /* @__PURE__ */ jsx("summary", { className: cx(summary, menuSummary), children: /* @__PURE__ */ jsx("span", { className: menuWord, children: menu2 }) }),
       /* @__PURE__ */ jsxs("ul", { className: list, children: [
-        links.map((link) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, { className: item, href: link.href, children: link.label }) }, link.href)),
+        links.map((link2) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, { className: item, href: link2.href, children: link2.label }) }, link2.href)),
         github && /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("a", { className: item, href: github.href, rel: "noopener", children: [
           /* @__PURE__ */ jsx(GitHubMark, {}),
           githubLabel
@@ -222,10 +226,198 @@ function Header({ lockup, links, github, languages = [], navLabel, labels = {}, 
     ] })
   ] }) });
 }
+
+// src/components/Sign/Sign.css.ts
+var direction = { on: "kr-on-9g0faf1", out: "kr-out-9g0faf2", back: "kr-back-9g0faf3" };
+var root3 = "kr-9g0faf0";
+var row = "kr-9g0faf4";
+
+// src/components/Sign/Sign.tsx
+function Sign({ href, children, direction: direction2 = "on", linkAs, className, ...rest }) {
+  const Link = linkAs ?? "a";
+  return /* @__PURE__ */ jsx(Link, { ...rest, href, className: cx(root3, direction[direction2], className), children });
+}
+function Signs({ children, className }) {
+  return /* @__PURE__ */ jsx("p", { className: cx(row, className), children });
+}
+
+// src/components/Sender/Sender.tsx
+import { useId as useId2 } from "react";
+
+// src/components/Sender/Sender.css.ts
+var inner2 = "kr-d89hyt1";
+var logo = "kr-d89hyt5";
+var plate = "kr-d89hyt4";
+var root4 = "kr-d89hyt0";
+var statement = "kr-d89hyt2";
+var who = "kr-d89hyt3";
+
+// src/components/Sender/Sender.tsx
+import softwareLogo from "kerameikos/brands/sebastian-software.svg";
+import consultingLogo from "kerameikos/brands/sebastian-consulting.svg";
+var companies = [
+  { key: "software", name: "Sebastian Software GmbH", logo: softwareLogo, height: 41, href: "https://sebastian-software.com" },
+  { key: "consulting", name: "Sebastian Consulting", logo: consultingLogo, height: 40, href: "https://sebastian-consulting.com/" }
+];
+function Sender({ statement: statement2, software = {}, consulting = {}, className }) {
+  const id = useId2();
+  const given = { software, consulting };
+  return /* @__PURE__ */ jsx("section", { className: cx(root4, className), "aria-labelledby": id, children: /* @__PURE__ */ jsxs("div", { className: inner2, children: [
+    /* @__PURE__ */ jsx("p", { className: statement, id, children: statement2 }),
+    /* @__PURE__ */ jsx("div", { className: who, children: companies.map((company) => {
+      const { href = company.href, note: note2, link: link2 } = given[company.key];
+      return /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsx("a", { className: plate, href, rel: "noopener", children: /* @__PURE__ */ jsx(
+          "img",
+          {
+            className: logo,
+            src: company.logo,
+            width: 212,
+            height: company.height,
+            alt: company.name,
+            loading: "lazy"
+          }
+        ) }),
+        note2 && /* @__PURE__ */ jsx("p", { children: note2 }),
+        link2 && /* @__PURE__ */ jsx("p", { children: /* @__PURE__ */ jsx(Sign, { href: link2.href, direction: "out", rel: "noopener", children: link2.label }) })
+      ] }, company.key);
+    }) })
+  ] }) });
+}
+
+// src/components/Footer/Footer.css.ts
+var base = "kr-1ko6vbic";
+var baseInner = "kr-1ko6vbid";
+var brand = "kr-1ko6vbi2";
+var built = "kr-1ko6vbif";
+var column = "kr-1ko6vbi6";
+var family = "kr-1ko6vbi4";
+var head = "kr-1ko6vbi5";
+var item2 = "kr-1ko6vbi8";
+var legal = "kr-1ko6vbie";
+var link = "kr-1ko6vbi9";
+var list2 = "kr-1ko6vbi7";
+var lockup = "kr-1ko6vbi3";
+var main = "kr-1ko6vbi1";
+var note = "kr-1ko6vbia";
+var root5 = "kr-1ko6vbi0";
+var slot = "kr-1ko6vbib";
+
+// src/components/Footer/Footer.tsx
+function Footer({ lockup: lockup2, line, family: family2, signUp, columns, copyright, legal: legal2 = [], built: built2, linkAs, className }) {
+  const Link = linkAs ?? "a";
+  const grid = {
+    gridTemplateColumns: ["minmax(0, 46fr)", ...columns.map((_, index) => `minmax(0, ${index === columns.length - 1 ? 24 : 20}fr)`)].join(" ")
+  };
+  return /* @__PURE__ */ jsxs("footer", { className: cx(root5, className), children: [
+    /* @__PURE__ */ jsx("div", { className: surface.forestDark, children: /* @__PURE__ */ jsxs("div", { className: main, style: grid, children: [
+      /* @__PURE__ */ jsxs("div", { className: brand, children: [
+        /* @__PURE__ */ jsx("div", { className: lockup, children: lockup2 }),
+        /* @__PURE__ */ jsx("p", { children: line }),
+        family2 && /* @__PURE__ */ jsx("p", { className: family, children: family2 }),
+        signUp && /* @__PURE__ */ jsx("div", { className: slot, children: signUp })
+      ] }),
+      columns.map((column2) => /* @__PURE__ */ jsxs("nav", { className: column, "aria-label": column2.title, children: [
+        /* @__PURE__ */ jsx("p", { className: head, children: column2.title }),
+        /* @__PURE__ */ jsx("ul", { className: list2, children: column2.links.map((link2) => /* @__PURE__ */ jsx("li", { className: item2, children: /* @__PURE__ */ jsxs(Link, { className: link, href: link2.href, rel: link2.external ? "noopener" : void 0, children: [
+          link2.icon,
+          link2.icon ? /* @__PURE__ */ jsx("span", { children: link2.label }) : link2.label,
+          link2.note && /* @__PURE__ */ jsx("small", { className: note, children: link2.note })
+        ] }) }, link2.href)) })
+      ] }, column2.title))
+    ] }) }),
+    /* @__PURE__ */ jsx("div", { className: cx(surface.wax, base), children: /* @__PURE__ */ jsxs("div", { className: baseInner, children: [
+      /* @__PURE__ */ jsx("p", { children: copyright }),
+      legal2.length > 0 && /* @__PURE__ */ jsx("p", { className: legal, children: legal2.map((link2) => /* @__PURE__ */ jsx(Link, { href: link2.href, children: link2.label }, link2.href)) }),
+      built2 && /* @__PURE__ */ jsx("p", { className: built, children: built2 })
+    ] }) })
+  ] });
+}
+
+// src/components/Footer/SignUpForm.tsx
+import { useEffect as useEffect2, useId as useId3, useRef as useRef2, useState } from "react";
+
+// src/components/Footer/SignUpForm.css.ts
+var button = "kr-g2z7l85";
+var closed = "kr-g2z7l81";
+var error = "kr-g2z7l87";
+var field = "kr-g2z7l84";
+var head2 = "kr-g2z7l80";
+var label = "kr-g2z7l82";
+var message = "kr-g2z7l86";
+var row2 = "kr-g2z7l83";
+
+// src/components/Footer/SignUpForm.tsx
+function SignUpForm({ heading, closedNote, onSignUp, labels = {}, messages = {}, className }) {
+  const id = useId3();
+  const field2 = useRef2(null);
+  const [ready, setReady] = useState(false);
+  const [message2, setMessage] = useState({ text: "", error: false });
+  useEffect2(() => setReady(true), []);
+  const {
+    empty = "Enter an email address first.",
+    invalid = "That does not look like an email address.",
+    placeholder = "Thanks for your interest. The list is not open yet, so nothing was saved."
+  } = messages;
+  const say = (text, error2) => {
+    setMessage({ text: "", error: error2 });
+    setTimeout(() => setMessage({ text, error: error2 }), 30);
+  };
+  const submit = async (event) => {
+    event.preventDefault();
+    const input = field2.current;
+    if (!input) return;
+    const value = input.value.trim();
+    const problem = !value ? empty : !input.checkValidity() ? invalid : "";
+    if (problem) {
+      say(problem, true);
+      input.focus();
+      return;
+    }
+    input.value = "";
+    say(onSignUp ? await onSignUp(value) : placeholder, false);
+  };
+  const clear = () => message2.error && setMessage({ text: "", error: false });
+  return /* @__PURE__ */ jsxs("div", { className, children: [
+    /* @__PURE__ */ jsx("p", { className: head2, id: `${id}-head`, children: heading }),
+    closedNote && !ready && /* @__PURE__ */ jsx("p", { className: closed, children: closedNote }),
+    /* @__PURE__ */ jsxs("form", { "aria-labelledby": `${id}-head`, noValidate: true, hidden: !ready, onSubmit: submit, children: [
+      /* @__PURE__ */ jsx("label", { className: label, htmlFor: `${id}-email`, children: labels.field ?? "Email address" }),
+      /* @__PURE__ */ jsxs("div", { className: row2, children: [
+        /* @__PURE__ */ jsx(
+          "input",
+          {
+            ref: field2,
+            className: field,
+            type: "email",
+            id: `${id}-email`,
+            name: "email",
+            autoComplete: "email",
+            inputMode: "email",
+            autoCapitalize: "off",
+            spellCheck: false,
+            required: true,
+            "aria-describedby": `${id}-msg`,
+            "aria-invalid": message2.error || void 0,
+            onInput: clear
+          }
+        ),
+        /* @__PURE__ */ jsx("button", { className: button, type: "submit", children: labels.button ?? "Sign up" })
+      ] }),
+      /* @__PURE__ */ jsx("p", { className: cx(message, message2.error && error), id: `${id}-msg`, role: "status", children: message2.text })
+    ] })
+  ] });
+}
 export {
   FONT_HOST,
+  Footer,
+  GitHubMark,
   Header,
   Lockup,
+  Sender,
+  Sign,
+  SignUpForm,
+  Signs,
   Surface,
   media,
   palette,

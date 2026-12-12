@@ -16,6 +16,9 @@ export declare const surfaceValues: {
         line: "#f3b793";
         rule: string;
         focus: string;
+        sign: string;
+        signLine: string;
+        signHover: string;
     };
     /** Forest green with its cloth: the arrival and the close. */
     forest: {
@@ -31,6 +34,9 @@ export declare const surfaceValues: {
         line: "#f3b793";
         rule: string;
         focus: "#f3b793";
+        sign: string;
+        signLine: string;
+        signHover: string;
     };
     /** The darker, untextured green of the footer's upper zone. */
     forestDark: {
@@ -46,6 +52,9 @@ export declare const surfaceValues: {
         line: "#f3b793";
         rule: string;
         focus: "#f3b793";
+        sign: string;
+        signLine: string;
+        signHover: "#f3b793";
     };
     /** Wax brown: the footer's base line. */
     wax: {
@@ -61,6 +70,9 @@ export declare const surfaceValues: {
         line: "#f3b793";
         rule: string;
         focus: "#f3b793";
+        sign: string;
+        signLine: string;
+        signHover: "#f3b793";
     };
 };
 export type SurfaceTone = keyof typeof surfaceValues;

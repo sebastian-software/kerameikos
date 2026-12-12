@@ -168,6 +168,15 @@ https://kerameikos.design/storybook/ shows each one with its states, on a phone 
 with long text, and in the still state of reduced motion. They take their content as props or
 children; nothing in them belongs to one product.
 
+| Component                     | What it is                                                                       |
+| ----------------------------- | -------------------------------------------------------------------------------- |
+| `Surface`                     | A part of the page on its own ground: stone, clay, forest, and the footer's two  |
+| `Lockup`                      | Emblem and name as one unit, sized for the header or the footer                  |
+| `Header`                      | Lockup, pages, GitHub, and a language menu; a menu below 1024 px                 |
+| `Sender`                      | Who makes the product: Sebastian Software and Sebastian Consulting with logos    |
+| `Footer`, `SignUpForm`        | Two zones: lockup, line, link columns, and a form slot; then copyright and stamp |
+| `Sign`, `Signs`, `GitHubMark` | An arrow link at the spot where the question comes up; GitHub's mark             |
+
 ### Using them on a product site
 
 A product site installs the package from GitHub, pinned to a commit or tag:
@@ -200,6 +209,9 @@ import { Surface } from "kerameikos/ui";
   `@font-face` rules, and the classes of every component; the textures and Cinzel Hellenic sit beside it
   in `dist/assets/`, and the site's bundler copies them. The components import no CSS, so they render on
   the server as they are. A site needs no Vanilla Extract plugin to use them.
+- **Images go through the site's bundler.** The company logos in `Sender` stay imports of
+  `kerameikos/brands/…`, which the site's bundler turns into URLs of its own, as it does for an emblem
+  the site imports. So `kerameikos/ui` is for a bundler (Vite, under Ardo), not for plain Node.
 - **Tokens for the site's own styles.** `vars` from `kerameikos/ui` names every token for a site's own
   `.css.ts` files (`vars.surface.ink`, `vars.step["3"]`); plain CSS reads the same custom properties
   (`var(--kr-surface-ink)`, `var(--kr-step-3)`). They do not overlap with the older `--kr-*` tokens of

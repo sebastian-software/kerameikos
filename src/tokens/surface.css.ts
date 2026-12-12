@@ -27,6 +27,9 @@ export const surfaceValues = {
     line: palette.clayLight,
     rule: "rgba(255, 236, 220, 0.36)",
     focus: "#f7f0e1",
+    sign: "#fff8ef",
+    signLine: "rgba(255, 248, 239, 0.55)",
+    signHover: "#ffffff",
   },
   /** Forest green with its cloth: the arrival and the close. */
   forest: {
@@ -42,6 +45,9 @@ export const surfaceValues = {
     line: palette.clayLight,
     rule: "rgba(200, 212, 162, 0.42)",
     focus: palette.clayLight,
+    sign: "#f9cbb0",
+    signLine: "rgba(249, 203, 176, 0.5)",
+    signHover: "#fff8ef",
   },
   /** The darker, untextured green of the footer's upper zone. */
   forestDark: {
@@ -57,6 +63,9 @@ export const surfaceValues = {
     line: palette.clayLight,
     rule: "rgba(241, 236, 221, 0.35)",
     focus: palette.clayLight,
+    sign: "#f1ecdd",
+    signLine: "rgba(241, 236, 221, 0.35)",
+    signHover: palette.clayLight,
   },
   /** Wax brown: the footer's base line. */
   wax: {
@@ -72,6 +81,9 @@ export const surfaceValues = {
     line: palette.clayLight,
     rule: "rgba(239, 229, 211, 0.3)",
     focus: palette.clayLight,
+    sign: "#efe5d3",
+    signLine: "rgba(239, 229, 211, 0.3)",
+    signHover: palette.clayLight,
   },
 } satisfies Record<string, SurfaceValues>
 

@@ -45,6 +45,8 @@ try {
   assert.match(html, /class="kr-[^"]*forest[^"]*"/, "the component carries its Vanilla Extract class")
   assert.match(html, /<header class="kr-[a-z0-9]+">/, "the header renders on the server")
   assert.match(html, /<img class="kr-[a-z0-9]+" src="\/assets\/mark-on-dark-[^"]+\.svg"/, "the emblem comes from the package")
+  assert.match(html, /src="\/assets\/sebastian-software-[^"]+\.svg"[^>]*alt="Sebastian Software GmbH"/, "the sender band brings its logos")
+  assert.match(html, /<footer class="kr-[a-z0-9]+">/, "the footer renders on the server")
 
   const assets = join(client, "assets")
   const sheets = readdirSync(assets).filter((file) => file.endsWith(".css"))

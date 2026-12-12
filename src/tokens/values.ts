@@ -36,7 +36,7 @@ export const palette = {
 
 /** The roles of a ground; `surface.css.ts` has the other grounds. */
 export type SurfaceValues = Record<
-  "ground" | "groundColor" | "ink" | "inkSoft" | "link" | "linkHover" | "label" | "accent" | "onAccent" | "line" | "rule" | "focus",
+  "ground" | "groundColor" | "ink" | "inkSoft" | "link" | "linkHover" | "label" | "accent" | "onAccent" | "line" | "rule" | "focus" | "sign" | "signLine" | "signHover",
   string
 >
 
@@ -53,6 +53,9 @@ export const stoneSurface: SurfaceValues = {
   line: palette.clayLine,
   rule: "rgba(22, 36, 47, 0.14)",
   focus: palette.blue,
+  sign: palette.clayDeep,
+  signLine: "rgba(138, 61, 34, 0.38)",
+  signHover: palette.ink,
 }
 
 
