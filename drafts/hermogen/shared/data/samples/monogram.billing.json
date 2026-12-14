@@ -1,0 +1,22 @@
+{
+ "billing": {
+  "billable_nodes": 25,
+  "breakdown": {
+   "CompoundFill": 22
+  },
+  "element_count": 1,
+  "min_billable_nodes": 25,
+  "minimum_applied": true,
+  "primitive_count": 0,
+  "raw_nodes": 22,
+  "stroke_count": 0
+ },
+ "elements": [
+  {
+   "billing_nodes": 22,
+   "ir_nodes": 18,
+   "kind": "CompoundFill"
+  }
+ ],
+ "stats_total_nodes": 18
+}

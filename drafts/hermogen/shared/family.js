@@ -59,6 +59,16 @@
     window.addEventListener("resize", function () { if (open) hide(false); });
   })();
 
+  // Draft notes (yellow, dashed) can be hidden from the draft bar, to see the page as a visitor would.
+  (function () {
+    var bar = document.querySelector(".draftbar");
+    if (!bar || !document.querySelector(".slot")) return;
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "true"); b.textContent = "Notes: on";
+    b.addEventListener("click", function () { var off = root.classList.toggle("no-slots"); b.setAttribute("aria-pressed", off ? "false" : "true"); b.textContent = off ? "Notes: off" : "Notes: on"; });
+    bar.appendChild(b);
+    if (/[?&]clean\b/.test(location.search)) b.click();
+  })();
+
   // The sign-up forms are placeholders: there is no list yet. They send nothing and store nothing
   // (no request, no localStorage, no cookie); submitting only says so, in place.
   [].forEach.call(document.querySelectorAll("form.news"), function (form) {

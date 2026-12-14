@@ -3,7 +3,7 @@
 // states. Colours and positions of the stones are the pixels of the file; the gaps between them and
 // the way they fly off are the staging.
 (function () {
-  var D = window.HERMOGEN_DATA, P = window.HERMOGEN_PAGE || {}, root = document.documentElement;
+  var D = window.HERMOGEN_SAMPLES, P = window.HERMOGEN_PAGE || {}, root = document.documentElement;
   var scene = document.querySelector(".scene");
   if (!scene || !D || P.still) return;
   var mark = D.marks[0], N = mark.size;
@@ -28,15 +28,17 @@
   img.onload = function () {
     var c = document.createElement("canvas"); c.width = c.height = N;
     var g = c.getContext("2d"); g.drawImage(img, 0, 0);
-    var px = g.getImageData(0, 0, N, N).data, pure = [[], [], []], mix = [];
+    // The colours that were meant are the ones the result uses, plus the paper (data.js, "palette").
+    var pal = mark.palette.map(function (h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; });
+    var px = g.getImageData(0, 0, N, N).data, pure = pal.map(function () { return []; }), mix = [];
     for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
-      var i = (y * N + x) * 4, r = px[i], gg = px[i + 1], b = px[i + 2];
-      var k = r === 255 && gg === 255 && b === 255 ? 0 : r === 14 && gg === 42 && b === 77 ? 1 : r === 188 && gg === 138 && b === 69 ? 2 : 3;
+      var i = (y * N + x) * 4, r = px[i], gg = px[i + 1], b = px[i + 2], k = -1;
+      for (var q = 0; q < pal.length; q++) if (pal[q][0] === r && pal[q][1] === gg && pal[q][2] === b) { k = q; break; }
       var dx = x - N / 2, dy = y - N / 2, rad = Math.hypot(dx, dy) / (N * 0.71), h1 = hash(i + 1), h2 = hash(i + 7), h3 = hash(i + 13);
       var s = { x: x, y: y, col: "rgb(" + r + "," + gg + "," + b + ")", thr: 0.04 + 0.6 * (0.6 * rad + 0.4 * h1), ang: Math.atan2(dy, dx) + (h2 - 0.5) * 1.6, far: 0.25 + 0.75 * h3, spin: (h2 - 0.5) * 5 };
-      (k === 3 ? mix : pure[k]).push(s);
+      (k < 0 ? mix : pure[k]).push(s);
     }
-    stones = { pure: pure, mix: mix, cols: ["rgb(255,255,255)", "rgb(14,42,77)", "rgb(188,138,69)"] };
+    stones = { pure: pure, mix: mix, cols: pal.map(function (c) { return "rgb(" + c.join(",") + ")"; }) };
     size(); update();
   };
   img.src = mark.png;
@@ -74,9 +76,8 @@
         }
       };
       var dim = 1 - 0.66 * a * (1 - wake);
-      group(stones.pure[0], stones.cols[0], 1 - 0.5 * a * (1 - wake), 0, 0.2);
-      group(stones.pure[1], stones.cols[1], dim, 0, 0.5);
-      group(stones.pure[2], stones.cols[2], dim, 0, 0.5);
+      group(stones.pure[0], stones.cols[0], 1 - 0.5 * a * (1 - wake), 0, 0.2);   // the paper
+      for (var c2 = 1; c2 < stones.pure.length; c2++) group(stones.pure[c2], stones.cols[c2], dim, 0, 0.5);
       group(stones.mix, null, 1, 0.55 * a * (1 - wake), 0.5);
       ctx.globalAlpha = 1;
     }
@@ -115,7 +116,7 @@
   window.addEventListener("resize", function () { size(); ask(); });
   if ("ResizeObserver" in window) new ResizeObserver(function () { if (bed.clientWidth !== S) { size(); ask(); } }).observe(bed);
 
-  // The ten marks: each turns from pixels into its drawing when it comes into view; pointing at one shows the pixels again.
+  // The ten files: each turns from pixels into its drawing when it comes into view; pointing at one shows the pixels again.
   var floors = [].slice.call(document.querySelectorAll(".floor"));
   if (floors.length && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -124,3 +125,33 @@
     floors.forEach(function (f, i) { f.style.setProperty("--fd", (i % 5) * 110 + "ms"); io.observe(f); f.addEventListener("click", function () { f.classList.toggle("is-peek"); }); });
   } else floors.forEach(function (f) { f.classList.add("is-drawn"); });
 })();
+
+// V: the file from the stage again, untouched, with three of its numbers and one of its colours to change.
+(function () {
+    var D = window.HERMOGEN_SAMPLES, mark = D && D.marks[0];
+    var holder = document.getElementById("work-svg"), tune = document.getElementById("tune");
+    if (!holder || !tune || !mark) return;
+    var wsvg = holder.querySelector("svg"), line = document.getElementById("work-src").querySelector("code");
+    wsvg.removeAttribute("width"); wsvg.removeAttribute("height");
+    var wp = window.HermogenParts.read(wsvg, mark).parts;
+    var keep = wp.map(function (p) { return { "stroke-width": p.el.getAttribute("stroke-width"), r: p.el.getAttribute("r"), stroke: p.el.getAttribute("stroke") }; });
+    function show(i) { line.textContent = wp[i - 1].el.outerHTML.replace(/ xmlns="[^"]*"/, "").replace(/(d=")([^"]{60})[^"]{12,}(")/, "$1$2 …$3"); }
+    var sliders = [].slice.call(tune.querySelectorAll('input[type="range"]')), swatches = [].slice.call(tune.querySelectorAll(".swatch"));
+    sliders.forEach(function (sl) {
+      var out = document.getElementById(sl.id + "-o"), ids = sl.dataset.parts.split(",").map(Number);
+      sl.addEventListener("input", function () {
+        var v = (+sl.value).toFixed(2).replace(/\.?0+$/, "");
+        ids.forEach(function (i) { wp[i - 1].el.setAttribute(sl.dataset.attr, v); });
+        out.textContent = v; show(ids[0]);
+      });
+    });
+    function sea(c) { [3, 4].forEach(function (i) { wp[i - 1].el.setAttribute("stroke", c); }); swatches.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.colour === c ? "true" : "false"); }); }
+    swatches.forEach(function (b) { b.addEventListener("click", function () { sea(b.dataset.colour); show(3); }); });
+    document.getElementById("tune-reset").addEventListener("click", function () {
+      wp.forEach(function (p, n) { Object.keys(keep[n]).forEach(function (a) { if (keep[n][a] !== null) p.el.setAttribute(a, keep[n][a]); }); });
+      sliders.forEach(function (sl) { sl.value = sl.defaultValue; document.getElementById(sl.id + "-o").textContent = sl.defaultValue; });
+      swatches.forEach(function (b) { b.setAttribute("aria-pressed", b === swatches[0] ? "true" : "false"); });
+      show(1);
+    });
+    tune.hidden = false;
+  })();

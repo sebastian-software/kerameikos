@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#ffffff"/>
+  <line x1="86.33" y1="100.02" x2="87.95" y2="105.98" fill="none" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 67.02 19.47 A 10.02 10.02 0 0 1 71.34 35.79 L 87.34 92.63 L 82.07 96.06 L 66.58 40.99 A 2.61 2.61 0 0 0 63.93 38.69 A 2.61 2.61 0 0 0 61.39 41.11 L 45.95 95.98 A 6.85 6.85 0 0 1 40.73 92.35 L 56.66 35.79 A 10.01 10.01 0 0 1 60.87 19.54 C 61.58 15.88 59.71 10.01 62.88 9.22 A 3.15 3.15 0 0 1 66.96 11.19 Z M 60.01 28.99 A 3.98 3.98 0 0 0 64 32.97 A 3.98 3.98 0 0 0 67.98 28.99 A 3.98 3.98 0 0 0 64 25 A 3.98 3.98 0 0 0 60.01 28.99 Z" fill="#1d2b3a" fill-rule="evenodd"/>
+  <line x1="40.03" y1="105.98" x2="41.63" y2="100.02" fill="none" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 97.96 83.98 A 39.92 39.92 0 0 1 30.03 83.99" fill="none" stroke="#d39a2c" stroke-width="5" stroke-linecap="round"/>
+</svg>

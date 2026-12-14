@@ -396,6 +396,20 @@ html.has-motion .mv.is-in { opacity: 1; translate: 0px 0px; }
   .foot .foot__built { margin-left: 0; }
 }
 
+/* ── Draft notes: places where the page waits for a fact, a file or a decision. Yellow and dashed like
+   the draft bar, so nobody takes them for design. The draft bar can hide them. ── */
+.slot { margin: 1.6rem 0 0; padding: 0.75rem 0.95rem 0.8rem; max-width: 30rem; background: #fff6c9; color: #3d3406; border: 1.5px dashed #b89a1c; border-radius: 4px; font: 400 var(--step--1)/1.5 var(--sans); }
+.slot p { margin: 0; }
+.slot__head { margin: 0 0 0.25rem !important; font: 600 var(--step--2)/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: #6b5a08; }
+.slot dl { margin: 0.5rem 0 0; }
+.slot dl div { padding: 0.45rem 0; border-top: 1px dashed rgba(107, 90, 8, 0.45); }
+.slot dt { font-weight: 600; }
+.slot dd { margin: 0; }
+html.no-slots .slot { display: none; }
+.draftbar button { padding: 0.35rem 0.5rem; border: 0; border-left: 1.5px dashed #b89a1c; background: none; color: #4d4108; font: inherit; cursor: pointer; }
+.draftbar button:hover { background: #f1e08a; }
+@media print { .slot { display: none; } }
+
 /* A small note that this is one of three drafts, fixed to the corner; not part of the design. */
 .draftbar { position: fixed; z-index: 30; left: 0.6rem; bottom: 0.6rem; display: flex; gap: 0.15rem; padding: 0.25rem; font: 500 12px/1 var(--sans); background: #fff6c9; border: 1.5px dashed #b89a1c; border-radius: 4px; }
 .draftbar a, .draftbar span { padding: 0.35rem 0.5rem; color: #4d4108; text-decoration: none; border-radius: 2px; }

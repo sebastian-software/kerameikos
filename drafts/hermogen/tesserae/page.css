@@ -88,7 +88,46 @@ html:not(.js) .step, html.is-still .step { min-height: 0; padding-bottom: 3rem; 
   .get__wax { width: 100%; margin-top: -1.6rem; }
 }
 
-/* ── Ten marks ── */
+/* ── V: what you do with it afterwards. The real file, three numbers, one colour. ── */
+.work { padding: clamp(3.2rem, 7vw, 5.6rem) 0; background: linear-gradient(rgba(236, 238, 224, 0.82), rgba(236, 238, 224, 0.82)), url("../shared/assets/kalkstein.jpg") 0 0 / 34rem, var(--sage-light); }
+.work__inner { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 44fr); column-gap: 10%; row-gap: 3rem; align-items: start; }
+.work__text h2 { margin-bottom: 1rem; max-width: 26rem; }
+.work__text > p { max-width: 27rem; }
+html.js .work__nojs { display: none; }
+.work__nojs { font-size: var(--step--1); color: var(--ink-2); }
+.tune { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.45rem 1.2rem; align-items: center; max-width: 27rem; margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1.5px solid var(--bronze-deep); }
+.tune label { display: flex; justify-content: space-between; gap: 0.8rem; font-weight: 500; }
+.tune output { font: 400 var(--step--1)/1.6 var(--mono); color: var(--clay-deep); }
+.tune__row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 0.7rem; font-weight: 500; }
+.tune__row > span { width: 8.5rem; margin-right: 0.5rem; }
+.swatch { width: 2rem; height: 2rem; border-radius: 50%; border: 3px solid #f9f5ec; background: var(--c); box-shadow: 0 0 0 1px rgba(22, 36, 47, 0.4); cursor: pointer; }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+.tune__reset { margin-left: auto; padding: 0.3rem 0; border: 0; background: none; color: var(--clay-deep); font: 500 var(--step--1)/1.3 var(--sans); text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 1.6rem; margin: 0; background: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: var(--bronze-deep); }
+input[type="range"]::-moz-range-track { height: 2px; background: var(--bronze-deep); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.1rem; height: 1.1rem; margin-top: calc(-0.55rem + 1px); border-radius: 50%; background: var(--clay); border: 3px solid #f9f5ec; box-shadow: 0 0 0 1px var(--clay-deep); }
+input[type="range"]::-moz-range-thumb { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--clay); border: 3px solid #f9f5ec; box-shadow: 0 0 0 1px var(--clay-deep); }
+.work__draw { margin: 0; padding: 0; background: #fff; transform: rotate(0.6deg); }
+.work__svg { aspect-ratio: 1; }
+.work__svg svg { display: block; width: 100%; height: 100%; }
+.work__src { padding: 0.7rem 0.9rem 0.75rem; min-height: 4.4em; background: var(--wax); color: var(--wax-ink); }
+.work__src code { padding: 0; border: 0; background: none; color: inherit; font-size: var(--step--2); line-height: 1.5; overflow-wrap: anywhere; }
+.sizes { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 44fr); column-gap: 10%; align-items: end; padding-top: 2.2rem; border-top: 1.5px solid var(--bronze-deep); }
+.sizes__say { margin: 0; max-width: 22rem; color: var(--green-text); }
+.sizes__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.sizes__row img { width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 12px 18px -12px rgba(40, 26, 12, 0.6); }
+@media (max-width: 59.9375em) {
+  .work__inner, .sizes { display: block; }
+  .work__draw { margin-top: 2.4rem; transform: none; }
+  .tune { grid-template-columns: minmax(0, 1fr); }
+  .tune__row > span { width: 100%; }
+  .sizes { margin-top: 2.4rem; }
+  .sizes__row { margin-top: 1.4rem; }
+  .sizes__row img { width: calc(var(--s) * 0.58); height: calc(var(--s) * 0.58); }
+}
+
+/* ── Ten files ── */
 .floors { padding: 0 0 clamp(3.6rem, 8vw, 6rem); }
 .floors__head { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 52fr); column-gap: 8%; align-items: end; margin-bottom: 2.2rem; }
 .floors__head p { margin: 0; max-width: 31rem; }
@@ -96,7 +135,7 @@ html:not(.js) .step, html.is-still .step { min-height: 0; padding-bottom: 3rem; 
 html:not(.js) .floors__hint, html.is-still .floors__hint { display: none; }
 .floors__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.6rem; }
 .floor { display: grid; justify-items: center; text-align: center; }
-.floor__pic { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 16px 24px -18px rgba(40, 26, 12, 0.7); }
+.floor__pic { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 0.6rem; overflow: hidden; background: #fff; box-shadow: 0 16px 24px -18px rgba(40, 26, 12, 0.7); }
 .floor__pic img { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Without the script each tile is split down the middle: pixels left, drawing right. */
 .floor__pic .vec { clip-path: inset(0 0 0 50%); }
@@ -110,6 +149,10 @@ html.js:not(.is-still) .floor.is-drawn:is(:hover, .is-peek) .floor__pic .vec { c
   .floors__head h2 { margin-bottom: 0.8rem; }
   .floors__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; }
 }
+
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem 1.6rem; margin-top: 2.6rem; }
+.slots .slot { margin: 0; max-width: none; }
+@media (max-width: 59.9375em) { .slots { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── Price: a fired-clay chapter ── */
 .price { padding: clamp(3.4rem, 8vw, 6rem) 0 clamp(3.2rem, 7vw, 5.2rem); }
@@ -146,10 +189,29 @@ html.js:not(.is-still) .floor.is-drawn:is(:hover, .is-peek) .floor__pic .vec { c
   .packs__p { grid-column: 2; grid-row: 2 / 4; align-self: center; margin: 0 !important; }
 }
 
+.slot--on-clay { max-width: 34rem; }
+
+/* ── Short questions, and the board of what is still open. Stone lies between the clay and the green. ── */
+.asks { padding: clamp(3.4rem, 8vw, 6rem) 0; }
+.asks__inner { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 40fr); column-gap: 10%; align-items: start; }
+.askqs { list-style: none; margin: 1.6rem 0 0; padding: 0; border-top: 1.5px solid var(--bronze-deep); }
+.askqs li { border-bottom: 1px solid rgba(22, 36, 47, 0.18); }
+.askq { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; width: 100%; padding: 0.8rem 0.2rem 0.85rem; border: 0; background: none; color: var(--ink); font: 400 var(--step-2)/1.25 var(--voice); text-align: left; cursor: pointer; }
+.askq::after { content: "?"; content: "?" / ""; flex: none; display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--clay); color: #fff8ef; font: 600 var(--step--2)/1 var(--sans); transition: background-color 0.15s ease, scale 0.15s ease; }
+.askq:hover, .askq[aria-expanded="true"] { color: var(--clay-deep); }
+.askq:hover::after, .askq[aria-expanded="true"]::after { background: var(--clay-deep); scale: 1.12; }
+.slot--board { margin: 0.4rem 0 0; max-width: none; transform: rotate(0.5deg); }
+@media (max-width: 59.9375em) {
+  .asks__inner { display: block; }
+  .slot--board { margin-top: 2.4rem; transform: none; }
+  .askq { font-size: var(--step-1); }
+}
+.price__more { display: none; }
+
 /* ── The close: the main action on forest green ── */
 .close { padding: clamp(3.8rem, 9vw, 6.6rem) 0 clamp(3.6rem, 8vw, 5.6rem); }
 .close__inner { display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 58fr); column-gap: 8%; align-items: center; }
-.close__mark { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 0 0 0.45rem rgba(244, 239, 225, 0.16), 0 26px 40px -20px rgba(0, 0, 0, 0.8); }
+.close__mark { position: relative; aspect-ratio: 1; border-radius: 0.8rem; overflow: hidden; background: #fff; box-shadow: 0 0 0 0.45rem rgba(244, 239, 225, 0.16), 0 26px 40px -20px rgba(0, 0, 0, 0.8); }
 .close__mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .close__mark .vec { clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%); }
 .close h2 { font-size: min(var(--step-5), 3.6vw); }

@@ -54,7 +54,8 @@ window.HermogenParts = (function () {
   }
   // svg: the root element of a Hermogen result in the DOM. meta: the mark's entry from data.js.
   function read(svg, meta) {
-    var els = [].slice.call(svg.children).filter(function (e) { return /^(circle|ellipse|rect|line|polygon|polyline|path)$/i.test(e.tagName); });
+    // The exporter groups neighbours of one colour in a <g>; the parts are the shapes inside, in file order.
+    var els = [].slice.call(svg.querySelectorAll("circle, ellipse, rect, line, polygon, polyline, path"));
     var bg = els.shift();   // the first rect is the canvas background, not a part
     return {
       background: bg,

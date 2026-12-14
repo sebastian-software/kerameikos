@@ -1,4 +1,68 @@
-# Hermogen home page — three directions (first round, 12 December 2026)
+# Hermogen home page — notes
+
+## Round 2 (14 December 2026): Tesserae built out
+
+Sebastian after round 1: the first draft is the most beautiful; separately made icons and logos
+instead of the family's emblems; a green ground must not directly follow an orange one; the page is
+very thin next to Palamedes, though the engine is being worked on again and it may be early for
+much content. So this round continues **Tesserae** only. Closer and Apart rest as they were.
+
+**What changed**
+
+- *Examples.* Ten sample marks drawn for the page (`samples/src`), rasterised and run through the
+  CLI (`build/make-samples.sh`). The stage now shows a signet, sun over sea in a ring: 16,384
+  pixels, 348 colours of which four were meant, nine shapes, 35 anchor points, 1.6 kB. Every figure
+  in the copy is filled in from the generated data (`shared/data/samples.json`), so the page
+  follows the engine when it is rebuilt. Proposal for the real set and prompts: `samples/README.md`.
+- *A fifth step, "Changed".* What you do with the file afterwards: three sliders write
+  `stroke-width` and `r` on the real elements, a swatch replaces one colour, the source line
+  follows, "Put it back" restores the file; below it the same file at four sizes.
+- *Short questions.* Seven, answered from the fact sheet, in bubbles at their question.
+- *Order of grounds.* Stone (opening, checks), sage (Changed), stone (ten files), clay (price),
+  stone (questions), green (sign-up), stone (name, sender), footer. Clay and green no longer touch.
+- *Draft notes.* Yellow dashed notes stand where the page waits for a fact, a file or a decision,
+  and one board next to the questions lists them all. The draft bar can hide them (`?clean` in the
+  address does the same). They are the skeleton of what the page could still carry.
+
+**What the page waits for** (the list Sebastian asked for)
+
+| Slot | Waits for | State today |
+| --- | --- | --- |
+| Line icons as true strokes | engine | Where strokes of one colour touch (key, anchor, the letter K), the result is one filled outline, at 64 to 512 px. Isolated strokes (ring, waves, the dividers' legs) come back as strokes. |
+| A bad file as input | engine | JPEG at quality 30: 17 elements with stray pieces; quality 12: 68 elements; blurred 4× enlargement: the sun becomes a polygon. Not shown. |
+| Small curved silhouettes | engine | The amphora is clean from 256 px; at 128 px its belly comes back faceted. Shown at 256 px, and the page says so in the data table, not in the copy. |
+| A sketch | material | No photographed or scanned hand drawing exists. |
+| Lettering, wordmarks | decision | Sample names would have to be invented; letters come back as shapes. |
+| How fast | a measured figure | None quoted. The old site figure (about a second per logo at 512 px) predates the current engine work. |
+| What happens to the file | legal review | Storage, deletion, training and server location are in drafts. |
+| Next to a tracer | decision | The page says "a tracer" once and shows none. |
+| Try it | the app | No address, no app. |
+| Prices | decision | Price list and ADR disagree on pack sizes; net or gross is open. |
+
+**Real, staging, placeholder** as in round 1 (see below), with two additions: the sample marks are
+my drawings, which makes them friendly inputs (said in `samples/README.md` and, shortly, on the
+page: "drawn for this page"); and the amphora is shown at the size at which it holds up.
+
+**Checked this round** (Tesserae only, headless Chromium): looked at 1400 and 390 px with motion;
+by script at 360, 390, 768, 1024, 1180, 1400, 1920 px with motion and at 390 and 1400 px still,
+without JavaScript and with reduced motion: no overflow, no page errors, no heading over three
+lines; the 35 anchor squares on the stage equal the billing count; sliders, swatch and "Put it
+back" change and restore the real attributes; a question opens its bubble at the question; the
+sign-up answers "nothing was saved". Not checked: Safari, Firefox, a real phone, longer languages.
+
+**Questions for the next round**
+
+1. The sample set: generated rasters (route A), drawn here (B), found in the house (C), or a mix?
+   And is the range right: signets, pictorial marks, icons, one app icon?
+2. May the hero stay a mark that I drew, since every one of its shapes should be nameable?
+3. Lettering: leave out for now, or agree on sample names?
+4. Do the yellow notes help, or should the open points live only in this file?
+5. Is the length right for now, given the engine work, or should one more provable piece go in
+   (for example the zoom on one edge from Closer, between steps II and III)?
+
+---
+
+## Round 1 (12 December 2026): three directions
 
 Three drafts to choose from, not three versions of one page. Each answers the same question in its
 own way: Hermogen turns a cloud of pixels into a few true shapes, so how does the page itself make

@@ -1,0 +1,54 @@
+{
+ "billing": {
+  "billable_nodes": 27,
+  "breakdown": {
+   "CompoundFill": 7,
+   "Line": 4,
+   "Rect": 16
+  },
+  "element_count": 7,
+  "min_billable_nodes": 25,
+  "minimum_applied": false,
+  "primitive_count": 6,
+  "raw_nodes": 27,
+  "stroke_count": 2
+ },
+ "elements": [
+  {
+   "billing_nodes": 7,
+   "ir_nodes": 4,
+   "kind": "CompoundFill"
+  },
+  {
+   "billing_nodes": 2,
+   "ir_nodes": 2,
+   "kind": "Line"
+  },
+  {
+   "billing_nodes": 2,
+   "ir_nodes": 2,
+   "kind": "Line"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 4,
+   "kind": "Rect"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 4,
+   "kind": "Rect"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 4,
+   "kind": "Rect"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 4,
+   "kind": "Rect"
+  }
+ ],
+ "stats_total_nodes": 24
+}

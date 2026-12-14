@@ -1,0 +1,478 @@
+{
+ "sun-sea": {
+  "id": "sun-sea",
+  "name": "Sun and sea",
+  "kind": "Signet",
+  "drawn": "a ring, a disc, five short strokes, two wavy strokes",
+  "size": 128,
+  "pixels": 16384,
+  "colours": 348,
+  "palette": [
+   "#ffffff",
+   "#1d2b3a",
+   "#2f6f8f",
+   "#d39a2c"
+  ],
+  "pure": 14787,
+  "soft": 1597,
+  "bytes": 1620,
+  "elements": 9,
+  "points": 35,
+  "nodes": 35,
+  "strokes": 3,
+  "kinds": {
+   "Circle": 2,
+   "SmoothCurve": 2,
+   "Capsule": 5
+  },
+  "parts": [
+   {
+    "kind": "Circle",
+    "nodes": 4
+   },
+   {
+    "kind": "Circle",
+    "nodes": 4
+   },
+   {
+    "kind": "SmoothCurve",
+    "nodes": 4
+   },
+   {
+    "kind": "SmoothCurve",
+    "nodes": 3
+   },
+   {
+    "kind": "Capsule",
+    "nodes": 4
+   },
+   {
+    "kind": "Capsule",
+    "nodes": 4
+   },
+   {
+    "kind": "Capsule",
+    "nodes": 4
+   },
+   {
+    "kind": "Capsule",
+    "nodes": 4
+   },
+   {
+    "kind": "Capsule",
+    "nodes": 4
+   }
+  ]
+ },
+ "temple": {
+  "id": "temple",
+  "name": "Temple",
+  "kind": "Mark",
+  "drawn": "a triangle with a hole, two bars, four rectangles",
+  "size": 128,
+  "pixels": 16384,
+  "colours": 71,
+  "palette": [
+   "#ffffff",
+   "#1d2b3a",
+   "#b5522e"
+  ],
+  "pure": 16216,
+  "soft": 168,
+  "bytes": 763,
+  "elements": 7,
+  "points": 27,
+  "nodes": 27,
+  "strokes": 2,
+  "kinds": {
+   "CompoundFill": 1,
+   "Line": 2,
+   "Rect": 4
+  },
+  "parts": [
+   {
+    "kind": "CompoundFill",
+    "nodes": 7
+   },
+   {
+    "kind": "Line",
+    "nodes": 2
+   },
+   {
+    "kind": "Line",
+    "nodes": 2
+   },
+   {
+    "kind": "Rect",
+    "nodes": 4
+   },
+   {
+    "kind": "Rect",
+    "nodes": 4
+   },
+   {
+    "kind": "Rect",
+    "nodes": 4
+   },
+   {
+    "kind": "Rect",
+    "nodes": 4
+   }
+  ]
+ },
+ "owl": {
+  "id": "owl",
+  "name": "Owl",
+  "kind": "Mark",
+  "drawn": "an ellipse, circles, triangles, three small strokes",
+  "size": 128,
+  "pixels": 16384,
+  "colours": 323,
+  "palette": [
+   "#ffffff",
+   "#1d2b3a",
+   "#4f5d2a",
+   "#6b7a3a",
+   "#d39a2c",
+   "#f6efe0"
+  ],
+  "pure": 15554,
+  "soft": 830,
+  "bytes": 1324,
+  "elements": 8,
+  "points": 37,
+  "nodes": 37,
+  "strokes": 2,
+  "kinds": {
+   "CompoundFill": 1,
+   "Polygon": 3,
+   "SmoothCurve": 2,
+   "Circle": 2
+  },
+  "parts": [
+   {
+    "kind": "CompoundFill",
+    "nodes": 12
+   },
+   {
+    "kind": "Polygon",
+    "nodes": 4
+   },
+   {
+    "kind": "Polygon",
+    "nodes": 4
+   },
+   {
+    "kind": "SmoothCurve",
+    "nodes": 4
+   },
+   {
+    "kind": "SmoothCurve",
+    "nodes": 2
+   },
+   {
+    "kind": "Polygon",
+    "nodes": 3
+   },
+   {
+    "kind": "Circle",
+    "nodes": 4
+   },
+   {
+    "kind": "Circle",
+    "nodes": 4
+   }
+  ]
+ },
+ "olive": {
+  "id": "olive",
+  "name": "Olive branch",
+  "kind": "Mark",
+  "drawn": "one stroke, six ellipses, two circles",
+  "size": 128,
+  "pixels": 16384,
+  "colours": 403,
+  "palette": [
+   "#ffffff",
+   "#1d2b3a",
+   "#4f5d2a",
+   "#6b7a3a"
+  ],
+  "pure": 15611,
+  "soft": 773,
+  "bytes": 1196,
+  "elements": 9,
+  "points": 45,
+  "nodes": 45,
+  "strokes": 0,
+  "kinds": {
+   "CompositePath": 1,
+   "Ellipse": 6,
+   "Circle": 2
+  },
+  "parts": [
+   {
+    "kind": "CompositePath",
+    "nodes": 13
+   },
+   {
+    "kind": "Ellipse",
+    "nodes": 4
+   },
+   {
+    "kind": "Ellipse",
+    "nodes": 4
+   },
+   {
+    "kind": "Ellipse",
+    "nodes": 4
+   },
+   {
+    "kind": "Ellipse",
+    "nodes": 4
+   },
+   {
+    "kind": "Ellipse",
+    "nodes": 4
+   },
+   {
+    "kind": "Ellipse",
+    "nodes": 4
+   },
+   {
+    "kind": "Circle",
+    "nodes": 4
+   },
+   {
+    "kind": "Circle",
+    "nodes": 4
+   }
+  ]
+ },
+ "ship": {
+  "id": "ship",
+  "name": "Boat",
+  "kind": "Mark",
+  "drawn": "two curved shapes, a triangle, a stroke, one wavy stroke",
+  "size": 128,
+  "pixels": 16384,
+  "colours": 225,
+  "palette": [
+   "#ffffff",
+   "#1d2b3a",
+   "#2f6f8f",
+   "#b5522e",
+   "#d39a2c"
+  ],
+  "pure": 15771,
+  "soft": 613,
+  "bytes": 738,
+  "elements": 4,
+  "points": 20,
+  "nodes": 25,
+  "strokes": 1,
+  "kinds": {
+   "CompositePath": 2,
+   "Polygon": 1,
+   "SmoothCurve": 1
+  },
+  "parts": [
+   {
+    "kind": "CompositePath",
+    "nodes": 10
+   },
+   {
+    "kind": "CompositePath",
+    "nodes": 3
+   },
+   {
+    "kind": "Polygon",
+    "nodes": 3
+   },
+   {
+    "kind": "SmoothCurve",
+    "nodes": 4
+   }
+  ]
+ },
+ "amphora": {
+  "id": "amphora",
+  "name": "Amphora",
+  "kind": "Mark",
+  "drawn": "a curved silhouette, two stroked handles, two bands",
+  "size": 256,
+  "pixels": 65536,
+  "colours": 370,
+  "palette": [
+   "#ffffff",
+   "#8a3d22",
+   "#b5522e"
+  ],
+  "pure": 64736,
+  "soft": 800,
+  "bytes": 1038,
+  "elements": 5,
+  "points": 32,
+  "nodes": 32,
+  "strokes": 1,
+  "kinds": {
+   "SmoothCurve": 1,
+   "CompositePath": 2,
+   "RoundedRect": 1,
+   "Rect": 1
+  },
+  "parts": [
+   {
+    "kind": "SmoothCurve",
+    "nodes": 4
+   },
+   {
+    "kind": "CompositePath",
+    "nodes": 10
+   },
+   {
+    "kind": "CompositePath",
+    "nodes": 6
+   },
+   {
+    "kind": "RoundedRect",
+    "nodes": 8
+   },
+   {
+    "kind": "Rect",
+    "nodes": 4
+   }
+  ]
+ },
+ "dividers": {
+  "id": "dividers",
+  "name": "Dividers",
+  "kind": "Icon",
+  "drawn": "three strokes, a stroked circle, a stroked arc",
+  "size": 128,
+  "pixels": 16384,
+  "colours": 316,
+  "palette": [
+   "#ffffff",
+   "#1d2b3a",
+   "#d39a2c"
+  ],
+  "pure": 15764,
+  "soft": 620,
+  "bytes": 1007,
+  "elements": 4,
+  "points": 22,
+  "nodes": 25,
+  "strokes": 3,
+  "kinds": {
+   "Line": 2,
+   "CompoundFill": 1,
+   "CircularArc": 1
+  },
+  "parts": [
+   {
+    "kind": "Line",
+    "nodes": 2
+   },
+   {
+    "kind": "CompoundFill",
+    "nodes": 16
+   },
+   {
+    "kind": "Line",
+    "nodes": 2
+   },
+   {
+    "kind": "CircularArc",
+    "nodes": 2
+   }
+  ]
+ },
+ "key": {
+  "id": "key",
+  "name": "Key",
+  "kind": "Icon",
+  "drawn": "a stroked circle and three strokes that touch",
+  "size": 128,
+  "pixels": 16384,
+  "colours": 119,
+  "palette": [
+   "#ffffff",
+   "#1d2b3a"
+  ],
+  "pure": 15835,
+  "soft": 549,
+  "bytes": 652,
+  "elements": 1,
+  "points": 20,
+  "nodes": 25,
+  "strokes": 0,
+  "kinds": {
+   "CompoundFill": 1
+  },
+  "parts": [
+   {
+    "kind": "CompoundFill",
+    "nodes": 20
+   }
+  ]
+ },
+ "anchor": {
+  "id": "anchor",
+  "name": "Anchor",
+  "kind": "Icon",
+  "drawn": "a stroked circle, two strokes and an arc that touch",
+  "size": 128,
+  "pixels": 16384,
+  "colours": 166,
+  "palette": [
+   "#ffffff",
+   "#2f6f8f"
+  ],
+  "pure": 15911,
+  "soft": 473,
+  "bytes": 816,
+  "elements": 1,
+  "points": 26,
+  "nodes": 26,
+  "strokes": 0,
+  "kinds": {
+   "CompoundFill": 1
+  },
+  "parts": [
+   {
+    "kind": "CompoundFill",
+    "nodes": 26
+   }
+  ]
+ },
+ "monogram": {
+  "id": "monogram",
+  "name": "Monogram",
+  "kind": "App icon",
+  "drawn": "a rounded square with three white strokes",
+  "size": 128,
+  "pixels": 16384,
+  "colours": 131,
+  "palette": [
+   "#ffffff",
+   "#b5522e"
+  ],
+  "pure": 15936,
+  "soft": 448,
+  "bytes": 751,
+  "elements": 1,
+  "points": 22,
+  "nodes": 25,
+  "strokes": 0,
+  "kinds": {
+   "CompoundFill": 1
+  },
+  "parts": [
+   {
+    "kind": "CompoundFill",
+    "nodes": 22
+   }
+  ]
+ }
+}

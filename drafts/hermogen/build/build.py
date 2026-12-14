@@ -14,7 +14,7 @@ import html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = {
-    "tesserae": ("Hermogen — 16,384 pixels in, eleven shapes out",
+    "tesserae": ("Hermogen — pixels in, a drawing out",
                  "Hermogen rebuilds a logo that only exists as pixels: real circles, real strokes, a handful of anchor points. Leave your address to hear when the web app opens."),
     "closer": ("Hermogen — come closer, it holds",
                "Enlarge a PNG and it turns into squares. Hermogen rebuilds the logo as real shapes that stay sharp and editable. Leave your address to hear when the web app opens."),
@@ -155,7 +155,7 @@ FOOT = """
   <a href="../index.html">Drafts</a>{bar}
 </nav>
 
-<script src="../shared/data/data.js"></script>
+<script src="../shared/data/{data}"></script>
 <script src="../shared/parts.js"></script>
 <script src="../shared/family.js" defer></script>
 <script src="page.js" defer></script>
@@ -231,10 +231,44 @@ def kits():
     return "\n        ".join(out)
 
 
+WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+
+
+def sample_values():
+    """Figures of the sample marks that the copy quotes, so the page follows the engine when it changes."""
+    data = json.loads((ROOT / "shared" / "data" / "samples.json").read_text())
+    vals = {}
+    for sid, m in data.items():
+        key = "hero" if sid == "sun-sea" else sid
+        vals.update({
+            key + ".pixels": "{:,}".format(m["pixels"]), key + ".size": str(m["size"]), key + ".colours": "{:,}".format(m["colours"]),
+            key + ".meant": WORDS[len(m["palette"])], key + ".Meant": WORDS[len(m["palette"])].capitalize(),
+            key + ".soft": "{:,}".format(round(m["soft"], -2)), key + ".shapes": WORDS[m["elements"]] if m["elements"] < len(WORDS) else str(m["elements"]),
+            key + ".Shapes": (WORDS[m["elements"]] if m["elements"] < len(WORDS) else str(m["elements"])).capitalize(), key + ".shapesN": str(m["elements"]),
+            key + ".points": str(m["points"]), key + ".nodes": str(m["nodes"]), key + ".kb": "%.1f" % (m["bytes"] / 1000),
+            key + ".cents": str(round(m["nodes"] * 9 / 1000 * 100)),
+        })
+    return data, vals
+
+
+def floors(data):
+    out = []
+    for sid, m in data.items():
+        out.append('<li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/samples/%s.png" width="%d" height="%d" alt="" loading="lazy">'
+                   '<img class="vec" src="../shared/data/samples/%s.svg" width="%d" height="%d" alt="%s, vector result" loading="lazy"></span>'
+                   '<span class="floor__name">%s</span><span class="floor__num num">%s · %d %s · %d points</span></li>'
+                   % (sid, m["size"], m["size"], sid, m["size"], m["size"], m["name"], m["name"], m["kind"], m["elements"], "shape" if m["elements"] == 1 else "shapes", m["points"]))
+    return "\n        ".join(out)
+
+
 def build(name):
     title, description = PAGES[name]
     src = (ROOT / "build" / "src" / (name + ".html")).read_text()
     src = src.replace("{{why}}", WHY).replace("{{sender}}", SENDER)
+    if name == "tesserae":
+        data, vals = sample_values()
+        src = src.replace("{{floors}}", floors(data))
+        src = re.sub(r"\{\{((?:hero|[a-z-]+)\.[A-Za-z]+)\}\}", lambda m: vals[m.group(1)], src)
     src = re.sub(r"\{\{file:([^}]+)\}\}", lambda m: (ROOT / m.group(1)).read_text().strip(), src)
     src = re.sub(r"\{\{lines:([^}]+)\}\}", lambda m: lines(m.group(1)), src)
     src = re.sub(r"\{\{sheets:([^}]+)\}\}", lambda m: sheets(m.group(1)), src)
@@ -246,7 +280,7 @@ def build(name):
     labels = {"tesserae": "1 Tesserae", "closer": "2 Closer", "apart": "3 Apart"}
     bar = "".join('<a href="../%s/index.html"%s>%s</a>' % (k, ' aria-current="page"' if k == name else "", v) for k, v in labels.items())
     page = (HEAD.format(title=title, description=description, name=name, nav=nav, menu=menu, globe=GLOBE)
-            + src + FOOT.format(footnav=footnav, bar=bar))
+            + src + FOOT.format(footnav=footnav, bar=bar, data="samples.js" if name == "tesserae" else "data.js"))
     (ROOT / name / "index.html").write_text(page)
     print(name, len(page))
 

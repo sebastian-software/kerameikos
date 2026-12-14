@@ -86,6 +86,24 @@ Not on the pages: annual plans, promotions, VAT, upload retention, server locati
 training" (all in drafts awaiting legal review, `docs/legal/README.md`), operating systems of the
 enterprise engine (not found in the repository), run time per image.
 
+## Round 2 (14 December 2026): the sample marks in Tesserae
+
+Engine unchanged (`3db24df` in the local checkout). Inputs: `samples/src/*.svg`, drawn for the page,
+rasterised with `rsvg-convert` at 128 px (the amphora at 256 px). Table: `shared/data/SAMPLES.md`.
+
+- The signet on the stage: 128 × 128 = 16,384 pixels; 348 distinct colours; the result uses three
+  colours plus the white ground ("four were meant"); 14,787 pixels have exactly one of those four,
+  1,597 do not ("about 1,600"); 9 elements, 35 anchor points (billing count, equal to the squares
+  drawn), 1,620 bytes; 35 × €9 ÷ 1,000 = 31.5 cents ("about 32 cents").
+- In its file: the ring is `<circle … r="54.97" stroke-width="6">`, the sun `<circle … r="14.97">`,
+  each wave one `<path>` with `stroke-width="6"` and round caps, the five rays closed paths
+  (capsules). Ring and both waves have the same width, 6, as drawn.
+- "A dashed line comes back as single dashes": `docs/ARCHITECTURE.md`, non-goals.
+- Tried and not shown: see the table "What the page waits for" in `NOTES.md`. The JPEG and blur
+  results contradict nothing on the page, because the page makes no claim about bad files; the
+  repository's own scope line ("robust against light JPEG noise") was not reproduced with a
+  multi-colour signet at quality 30.
+
 ## Not verified
 
 - Whether these prices are the ones the app will charge, and which node count its preview shows.

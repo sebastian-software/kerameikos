@@ -6,7 +6,7 @@
 
     <section class="scene__hero" aria-labelledby="opening-title">
       <p class="eyebrow">Pixel-to-vector for logos, marks and icons</p>
-      <h1 id="opening-title">16,384 pixels in. <em>Eleven shapes out.</em></h1>
+      <h1 id="opening-title">{{hero.pixels}} pixels in. <em>{{hero.Shapes}} shapes out.</em></h1>
       <p class="lede">Hermogen takes a logo that only exists as a PNG and gives you back the drawing: real circles, real strokes, a handful of anchor points. Not a tracing of its outline.</p>
       <p class="actions">
         <a class="btn" href="#signup">Get the launch email</a>
@@ -19,17 +19,17 @@
       <div class="stage" data-no-arrive>
         <div class="stage__bed">
           <canvas class="stage__stones" width="1" height="1" aria-hidden="true"></canvas>
-          <div class="stage__vector" aria-hidden="true">{{file:shared/data/hermogen-128.svg}}</div>
+          <div class="stage__vector" aria-hidden="true">{{file:shared/data/samples/sun-sea.svg}}</div>
           <figure class="stage__fallback">
-            <img class="px" src="../shared/data/hermogen-128.png" width="128" height="128" alt="The Hermogen emblem as a 128 by 128 pixel image, enlarged so that the single pixels show.">
-            <img src="../shared/data/hermogen-128.svg" width="128" height="128" alt="The same emblem as Hermogen returned it: a clean vector drawing.">
+            <img class="px" src="../shared/data/samples/sun-sea.png" width="128" height="128" alt="A small signet, a sun over two waves inside a ring, as a 128 by 128 pixel image, enlarged so that the single pixels show.">
+            <img src="../shared/data/samples/sun-sea.svg" width="128" height="128" alt="The same signet as Hermogen returned it: a clean vector drawing.">
           </figure>
         </div>
         <p class="olabel stage__hud" aria-hidden="true">
-          <span class="is-on"><b>The file you were sent</b>128 × 128 pixels · 16,384 squares</span>
-          <span><b>What is in it</b>699 colours · 3 were meant</span>
-          <span><b>What was drawn</b><i class="num" id="hud-shapes">0</i> of 11 shapes</span>
-          <span><b>What you get back</b>11 shapes · 209 anchor points · 5.6 kB</span>
+          <span class="is-on"><b>The file you were sent</b>{{hero.size}} × {{hero.size}} pixels · {{hero.pixels}} squares</span>
+          <span><b>What is in it</b>{{hero.colours}} colours · {{hero.meant}} were meant</span>
+          <span><b>What was drawn</b><i class="num" id="hud-shapes">0</i> of {{hero.shapesN}} shapes</span>
+          <span><b>What you get back</b>{{hero.shapesN}} shapes · {{hero.points}} anchor points · {{hero.kb}} kB</span>
         </p>
       </div>
     </div>
@@ -38,28 +38,28 @@
       <section class="step" id="given" data-phase="0" aria-labelledby="given-title">
         <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">I</span><span class="stop__name"><span class="sr">Step 1: </span>Given</span></span></p>
         <h2 id="given-title">Someone sent you the logo as a picture.</h2>
-        <p>128 by 128 pixels. That is 16,384 small squares laid side by side like the stones of a mosaic, and each one knows its colour and nothing else. There is no circle in this file, no line and no edge.</p>
-        <p class="step__real">The picture on the stage is that file, pixel for pixel: the Hermogen emblem, exported at 128 pixels.</p>
+        <p>{{hero.size}} by {{hero.size}} pixels. That is {{hero.pixels}} small squares laid side by side like the stones of a mosaic, and each one knows its colour and nothing else. There is no circle in this file, no line and no edge.</p>
+        <p class="step__real">The picture on the stage is that file, pixel for pixel: a sample signet drawn for this page and saved at {{hero.size}} pixels.</p>
       </section>
 
       <section class="step" data-phase="1" aria-labelledby="read-title">
         <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">II</span><span class="stop__name"><span class="sr">Step 2: </span>Read</span></span></p>
-        <h2 id="read-title">The file holds 699 colours. Three were meant.</h2>
-        <p>Navy, bronze and the paper. Every other colour belongs to one of the <button type="button" class="term" popovertarget="term-soft">soft pixels</button> where two of them meet, about 3,200 stones in this picture.</p>
+        <h2 id="read-title">The file holds {{hero.colours}} colours. {{hero.Meant}} were meant.</h2>
+        <p>Navy, ochre, sea blue and the paper. Every other colour belongs to one of the <button type="button" class="term" popovertarget="term-soft">soft pixels</button> where two of them meet, about {{hero.soft}} stones in this picture.</p>
         <p>A tracer draws around them. Hermogen reads them as a measurement: how much of each square a shape covers tells it where the edge runs, finer than a pixel.</p>
       </section>
 
       <section class="step" data-phase="2" aria-labelledby="struck-title">
         <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">III</span><span class="stop__name"><span class="sr">Step 3: </span>Struck</span></span></p>
         <h2 id="struck-title">Then it asks what was drawn.</h2>
-        <p>A ring is one circle with a stroke. A straightedge is one line with a width. Whatever is no simple shape becomes a path with as few points as will do.</p>
+        <p>The ring is one circle with a stroke. Each wave is one line with a width. The sun is a disc with a centre and a radius.</p>
         <p>Nothing is guessed. There is no generative model in it, and the same file gives the same drawing every time.</p>
       </section>
 
       <section class="step" data-phase="3" aria-labelledby="yours-title">
         <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">IV</span><span class="stop__name"><span class="sr">Step 4: </span>Yours</span></span></p>
-        <h2 id="yours-title">Eleven shapes, 209 anchor points.</h2>
-        <p>The stones are gone. What is left is an SVG of 5.6 kB that opens in your vector editor as a drawing: select the ring, change its width, done. The <button type="button" class="term" popovertarget="term-anchor">anchor points</button> are the small squares on the stage.</p>
+        <h2 id="yours-title">{{hero.Shapes}} shapes, {{hero.points}} anchor points.</h2>
+        <p>The stones are gone. What is left is an SVG of {{hero.kb}} kB that opens in your vector editor as a drawing. The <button type="button" class="term" popovertarget="term-anchor">anchor points</button> are the small squares on the stage.</p>
         <p class="signs"><a class="sign sign--down" href="#get">Look into the file</a></p>
       </section>
     </div>
@@ -73,42 +73,79 @@
         <p class="voice get__say">A row of stones only looks like a line. A line cut along a straightedge is one.</p>
         <h2 id="get-title">Three things you can check in the file.</h2>
         <ol class="checks">
-          <li><h3>A circle is a circle.</h3><p>The bronze ring came back as <code>&lt;circle&gt;</code> with a radius and a stroke width, not as two outlines with a gap between them.</p></li>
-          <li><h3>A line has a width.</h3><p>The straightedge on the lectern is one <code>&lt;line&gt;</code>, 7.83 wide. Make it thinner by changing one number.</p></li>
-          <li><h3>Related things agree.</h3><p>Two strokes of the lectern both came back 1.59 wide, because Hermogen aligns widths, radii and angles that were clearly meant to match.</p></li>
+          <li><h3>A circle is a circle.</h3><p>The ring came back as <code>&lt;circle&gt;</code> with a radius and a stroke width, not as two outlines with a gap between them.</p></li>
+          <li><h3>A line has a width.</h3><p>Each wave is one path, 6 wide, with round ends. Make it thinner by changing one number.</p></li>
+          <li><h3>Related things agree.</h3><p>The ring and both waves came back at the same width. Hermogen aligns widths, radii and angles that were clearly meant to match.</p></li>
         </ol>
+        <aside class="slot"><p class="slot__head">Open · waits for the engine</p><p>Where strokes of one colour touch, as in the key and the anchor further down, today’s engine returns one filled outline instead of strokes. Until that changes, “a line has a width” is only shown where it holds.</p></aside>
       </div>
       <div class="get__show">
         <figure class="photo get__photo">
           <img decoding="async" loading="lazy" src="../shared/assets/detail-1100.jpg" width="1100" height="733" alt="A hand draws a bronze scriber along a straightedge and cuts one clean line into a limestone slab.">
         </figure>
         <figure class="wax get__wax">
-          <figcaption><code>hermogen-128.svg</code> — what Hermogen wrote, paths shortened here</figcaption>
-<pre tabindex="0"><code>{{lines:shared/data/hermogen-128.svg}}</code></pre>
+          <figcaption><code>signet.svg</code> — what Hermogen wrote, long paths shortened here</figcaption>
+<pre tabindex="0"><code>{{lines:shared/data/samples/sun-sea.svg}}</code></pre>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- ───────────── Ten more ───────────── -->
+  <!-- ───────────── What you do with it afterwards ───────────── -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap work__inner">
+      <div class="work__text">
+        <p class="stop"><span class="stop__tag"><span class="stop__no" aria-hidden="true">V</span><span class="stop__name">Changed</span></span></p>
+        <h2 id="work-title">A mosaic can only be laid again. A drawing can be changed.</h2>
+        <p>This is the file from the stage, untouched. Because the ring is a circle with a stroke, its weight is a single number. The same goes for the waves and for the size of the sun.</p>
+        <div class="tune" id="tune" hidden>
+          <label for="tune-ring">Ring <output id="tune-ring-o" class="num">6</output></label>
+          <input type="range" id="tune-ring" min="1" max="14" step="0.1" value="6" data-attr="stroke-width" data-parts="1">
+          <label for="tune-wave">Waves <output id="tune-wave-o" class="num">6</output></label>
+          <input type="range" id="tune-wave" min="1" max="12" step="0.1" value="6" data-attr="stroke-width" data-parts="3,4">
+          <label for="tune-sun">Sun <output id="tune-sun-o" class="num">14.97</output></label>
+          <input type="range" id="tune-sun" min="5" max="21" step="0.01" value="14.97" data-attr="r" data-parts="2">
+          <div class="tune__row" role="group" aria-label="Colour of the sea">
+            <span>Sea</span>
+            <button type="button" class="swatch" data-colour="#2f6f8f" aria-pressed="true" style="--c:#2f6f8f"><span class="sr">Sea blue, as found</span></button>
+            <button type="button" class="swatch" data-colour="#a94b29" aria-pressed="false" style="--c:#a94b29"><span class="sr">Terracotta</span></button>
+            <button type="button" class="swatch" data-colour="#5f6d3a" aria-pressed="false" style="--c:#5f6d3a"><span class="sr">Green</span></button>
+            <button type="button" class="tune__reset" id="tune-reset">Put it back</button>
+          </div>
+        </div>
+        <p class="work__nojs">With JavaScript, three sliders here change the ring, the waves and the sun in the real file.</p>
+      </div>
+      <figure class="work__draw card" data-no-arrive>
+        <div class="work__svg" id="work-svg">{{file:shared/data/samples/sun-sea.svg}}</div>
+        <figcaption class="work__src" id="work-src" aria-live="polite"><code>&lt;circle cx="64" cy="64" r="54.97" fill="none" stroke="#1d2b3a" stroke-width="6"/&gt;</code></figcaption>
+      </figure>
+      <div class="sizes">
+        <p class="voice sizes__say">And it has no size of its own. The same file, from a favicon to a shop sign:</p>
+        <div class="sizes__row">
+          <img src="../shared/data/samples/sun-sea.svg" width="128" height="128" style="--s:1.4rem" alt="The signet at favicon size.">
+          <img src="../shared/data/samples/sun-sea.svg" width="128" height="128" style="--s:3.2rem" alt="The signet at the size of an app icon.">
+          <img src="../shared/data/samples/sun-sea.svg" width="128" height="128" style="--s:7rem" alt="The signet at letterhead size.">
+          <img src="../shared/data/samples/sun-sea.svg" width="128" height="128" style="--s:15rem" alt="The signet large, still sharp.">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Ten files ───────────── -->
   <section class="floors" aria-labelledby="floors-title">
     <div class="wrap">
       <div class="floors__head">
-        <h2 id="floors-title">Ten marks, ten drawings.</h2>
-        <p>The emblems of our own product family, each handed to Hermogen as a 128-pixel PNG. Nothing was touched up afterwards. <span class="floors__hint">Point at one to see its pixels again.</span></p>
+        <h2 id="floors-title">Ten files, ten drawings.</h2>
+        <p>Sample marks and icons drawn for this page, saved as small PNGs and handed to Hermogen. Nothing was touched up afterwards. <span class="floors__hint">Point at one to see its pixels again.</span></p>
       </div>
       <ul class="floors__grid" id="floors">
-        <li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/hermogen-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/hermogen-128.svg" width="128" height="128" alt="Hermogen emblem, vector result" loading="lazy"></span><span class="floor__name">Hermogen</span><span class="floor__num num">11 shapes · 209 points</span></li>
-        <li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/palamedes-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/palamedes-128.svg" width="128" height="128" alt="Palamedes emblem, vector result" loading="lazy"></span><span class="floor__name">Palamedes</span><span class="floor__num num">11 shapes · 152 points</span></li>
-        <li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/naos-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/naos-128.svg" width="128" height="128" alt="Naos emblem, vector result" loading="lazy"></span><span class="floor__name">Naos</span><span class="floor__num num">9 shapes · 109 points</span></li>
-        <li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/stentaro-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/stentaro-128.svg" width="128" height="128" alt="Stentaro emblem, vector result" loading="lazy"></span><span class="floor__name">Stentaro</span><span class="floor__num num">6 shapes · 85 points</span></li>
-        <li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/tereon-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/tereon-128.svg" width="128" height="128" alt="Tereon emblem, vector result" loading="lazy"></span><span class="floor__name">Tereon</span><span class="floor__num num">7 shapes · 142 points</span></li>
-        <li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/terminaro-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/terminaro-128.svg" width="128" height="128" alt="Terminaro emblem, vector result" loading="lazy"></span><span class="floor__name">Terminaro</span><span class="floor__num num">7 shapes · 132 points</span></li>
-        <li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/gramano-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/gramano-128.svg" width="128" height="128" alt="Gramano emblem, vector result" loading="lazy"></span><span class="floor__name">Gramano</span><span class="floor__num num">9 shapes · 128 points</span></li>
-        <li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/curano-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/curano-128.svg" width="128" height="128" alt="Curano emblem, vector result" loading="lazy"></span><span class="floor__name">Curano</span><span class="floor__num num">6 shapes · 107 points</span></li>
-        <li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/agoros-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/agoros-128.svg" width="128" height="128" alt="Agoros emblem, vector result" loading="lazy"></span><span class="floor__name">Agoros</span><span class="floor__num num">8 shapes · 144 points</span></li>
-        <li class="floor"><span class="floor__pic"><img class="px" src="../shared/data/talros-128.png" width="128" height="128" alt="" loading="lazy"><img class="vec" src="../shared/data/talros-128.svg" width="128" height="128" alt="Talros emblem, vector result" loading="lazy"></span><span class="floor__name">Talros</span><span class="floor__num num">16 shapes · 202 points</span></li>
+        {{floors}}
       </ul>
+      <div class="slots">
+        <aside class="slot"><p class="slot__head">Open · waits for the engine</p><p><b>A bad file.</b> A heavily compressed JPEG and a blurred enlargement of the signet were tried on 14 December. Both came back with stray pieces, so neither is shown.</p></aside>
+        <aside class="slot"><p class="slot__head">Open · waits for material</p><p><b>A sketch.</b> “Simple sketches” are in scope, but there is no photographed hand drawing to show yet.</p></aside>
+        <aside class="slot"><p class="slot__head">Open · waits for a decision</p><p><b>Lettering.</b> No wordmark is shown: sample names would have to be invented, and letters come back as shapes, which needs its own honest example.</p></aside>
+      </div>
     </div>
   </section>
 
@@ -127,9 +164,9 @@
       </div>
       <div class="price__show">
         <div class="note price__slip">
-          <p class="note__head">The emblem from the stage</p>
-          <p class="price__big"><span class="num">209</span> <i>nodes</i></p>
-          <p>11 shapes, counted the way your vector editor shows them.</p>
+          <p class="note__head">The signet from the stage</p>
+          <p class="price__big"><span class="num">{{hero.nodes}}</span> <i>nodes</i></p>
+          <p>{{hero.Shapes}} shapes, counted the way your vector editor shows them. From a Starter pack that is about {{hero.cents}} cents.</p>
         </div>
         <ul class="packs" aria-label="Packs of nodes">
           <li class="card"><p class="label">Starter</p><p class="packs__n"><span class="num">1,000</span> nodes</p><p class="packs__p">€9</p><p class="packs__t">about 15 typical logos</p></li>
@@ -137,18 +174,38 @@
           <li class="card"><p class="label">Agency</p><p class="packs__n"><span class="num">25,000</span> nodes</p><p class="packs__p">€119</p><p class="packs__t">about 400 typical logos</p></li>
         </ul>
         <p class="price__small">Launch prices in euros; a pack is valid for twelve months. Monthly plans start at €9 for 2,500 nodes. “Typical” is the median of 61 brand logos at 512 pixels.</p>
+        <aside class="slot slot--on-clay"><p class="slot__head">Open · waits for a decision</p><p>The price list and the decision record name different pack sizes, and net or gross is not settled. These figures are the price list’s.</p></aside>
       </div>
-      <div class="price__more">
-        <div>
-          <h3>On your own machines</h3>
-          <p>Hermogen is also licensed as a local command-line tool and library for companies that cannot upload their files: per year, with updates and support, for internal use. The price is on request.</p>
-          <p class="signs"><a class="sign" href="mailto:info@sebastian-software.de?subject=Hermogen%20Enterprise%20License%20Inquiry">Ask about the enterprise licence</a></p>
-        </div>
-        <div>
-          <h3>What it is not for</h3>
-          <p>Photographs, textures, gradients and shadows. Hermogen is built for flat colour: logos, brand marks, icons and simple sketches, as PNG or JPEG from 16 by 16 pixels up. Lettering comes back as shapes, not as text.</p>
-        </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Short questions, and what the page still waits for ───────────── -->
+  <section class="asks" id="questions" aria-labelledby="asks-title">
+    <div class="wrap asks__inner">
+      <div class="asks__list">
+        <h2 id="asks-title">Short questions.</h2>
+        <ul class="askqs">
+          <li><button type="button" class="askq" popovertarget="ask-1">Can I use it today?</button></li>
+          <li><button type="button" class="askq" popovertarget="ask-2">What can I give it?</button></li>
+          <li><button type="button" class="askq" popovertarget="ask-3">What do I get back?</button></li>
+          <li><button type="button" class="askq" popovertarget="ask-4">Is there AI in it?</button></li>
+          <li><button type="button" class="askq" popovertarget="ask-5">What is it not for?</button></li>
+          <li><button type="button" class="askq" popovertarget="ask-6">Can it run on our own machines?</button></li>
+          <li><button type="button" class="askq" popovertarget="ask-7">Who makes it?</button></li>
+        </ul>
       </div>
+      <aside class="slot slot--board" aria-labelledby="board-title">
+        <p class="slot__head" id="board-title">Draft note · what this page still waits for</p>
+        <dl>
+          <div><dt>How fast it is</dt><dd>A figure measured on the current engine.</dd></div>
+          <div><dt>What happens to your file</dt><dd>Storage, deletion and training are in drafts for legal review.</dd></div>
+          <div><dt>Next to a tracer</dt><dd>A fair way to show the difference without naming a tool.</dd></div>
+          <div><dt>Line icons as strokes</dt><dd>Engine work: touching strokes come back as one filled shape.</dd></div>
+          <div><dt>A bad file, a sketch, a wordmark</dt><dd>Examples that hold up, see above.</dd></div>
+          <div><dt>Try it</dt><dd>The web app and its address.</dd></div>
+          <div><dt>Prices</dt><dd>One confirmed list, net or gross.</dd></div>
+        </dl>
+      </aside>
     </div>
   </section>
 
@@ -156,8 +213,8 @@
   <section class="close chapter--green on-dark" id="signup" aria-labelledby="signup-title">
     <div class="wrap close__inner">
       <div class="close__mark" aria-hidden="true">
-        <img class="px" src="../shared/data/hermogen-128.png" width="128" height="128" alt="">
-        <img class="vec" src="../shared/data/hermogen-128.svg" width="128" height="128" alt="">
+        <img class="px" src="../shared/data/samples/sun-sea.png" width="128" height="128" alt="">
+        <img class="vec" src="../shared/data/samples/sun-sea.svg" width="128" height="128" alt="">
       </div>
       <div class="close__text">
         <h2 class="inscription" id="signup-title">Bring your own stones. <em>Be there when it opens.</em></h2>
@@ -191,6 +248,43 @@
   <p class="bubble__term" id="term-node-t">Node</p>
   <p>The billing word for an anchor point. An export costs as many nodes as the drawing has anchor points.</p>
   <button class="bubble__close" type="button" popovertarget="term-node" popovertargetaction="hide">Close</button>
+</div>
+<div class="bubble" id="ask-1" popover role="note" aria-labelledby="ask-1-t">
+  <p class="bubble__term" id="ask-1-t">Can I use it today?</p>
+  <p>Not yet. The web app is being finished. Leave your address and we will write when it opens.</p>
+  <p><a class="sign sign--down" href="#signup">Get the launch email</a></p>
+  <button class="bubble__close" type="button" popovertarget="ask-1" popovertargetaction="hide">Close</button>
+</div>
+<div class="bubble" id="ask-2" popover role="note" aria-labelledby="ask-2-t">
+  <p class="bubble__term" id="ask-2-t">What can I give it?</p>
+  <p>A PNG or JPEG from 16 by 16 pixels up, in flat colours: a logo, a brand mark, an icon or a simple sketch.</p>
+  <button class="bubble__close" type="button" popovertarget="ask-2" popovertargetaction="hide">Close</button>
+</div>
+<div class="bubble" id="ask-3" popover role="note" aria-labelledby="ask-3-t">
+  <p class="bubble__term" id="ask-3-t">What do I get back?</p>
+  <p>One SVG file made of real shapes: circles, ellipses, rectangles and lines where the picture has them, strokes with a width, and paths with as few points as will do for the rest.</p>
+  <button class="bubble__close" type="button" popovertarget="ask-3" popovertargetaction="hide">Close</button>
+</div>
+<div class="bubble" id="ask-4" popover role="note" aria-labelledby="ask-4-t">
+  <p class="bubble__term" id="ask-4-t">Is there AI in it?</p>
+  <p>No generative model. Hermogen measures the picture and fits shapes to it, so the same file gives the same drawing every time. It runs on an ordinary processor.</p>
+  <button class="bubble__close" type="button" popovertarget="ask-4" popovertargetaction="hide">Close</button>
+</div>
+<div class="bubble" id="ask-5" popover role="note" aria-labelledby="ask-5-t">
+  <p class="bubble__term" id="ask-5-t">What is it not for?</p>
+  <p>Photographs, textures, gradients and shadows. Lettering comes back as shapes, not as text, and a dashed line comes back as single dashes.</p>
+  <button class="bubble__close" type="button" popovertarget="ask-5" popovertargetaction="hide">Close</button>
+</div>
+<div class="bubble" id="ask-6" popover role="note" aria-labelledby="ask-6-t">
+  <p class="bubble__term" id="ask-6-t">Can it run on our own machines?</p>
+  <p>Yes, for companies that cannot upload their files: Hermogen is also licensed as a local command-line tool and library, per year, with updates and support, for internal use. The price is on request.</p>
+  <p><a class="sign" href="mailto:info@sebastian-software.de?subject=Hermogen%20Enterprise%20License%20Inquiry">Ask about the enterprise licence</a></p>
+  <button class="bubble__close" type="button" popovertarget="ask-6" popovertargetaction="hide">Close</button>
+</div>
+<div class="bubble" id="ask-7" popover role="note" aria-labelledby="ask-7-t">
+  <p class="bubble__term" id="ask-7-t">Who makes it?</p>
+  <p>Sebastian Software GmbH. Hermogen is a commercial product, not an open-source project.</p>
+  <button class="bubble__close" type="button" popovertarget="ask-7" popovertargetaction="hide">Close</button>
 </div>
 
 {{why}}

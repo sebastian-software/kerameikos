@@ -1,0 +1,60 @@
+{
+ "billing": {
+  "billable_nodes": 37,
+  "breakdown": {
+   "Circle": 8,
+   "CompoundFill": 12,
+   "Polygon": 11,
+   "SmoothCurve": 6
+  },
+  "element_count": 8,
+  "min_billable_nodes": 25,
+  "minimum_applied": false,
+  "primitive_count": 5,
+  "raw_nodes": 37,
+  "stroke_count": 2
+ },
+ "elements": [
+  {
+   "billing_nodes": 12,
+   "ir_nodes": 3,
+   "kind": "CompoundFill"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 4,
+   "kind": "Polygon"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 4,
+   "kind": "Polygon"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 4,
+   "kind": "SmoothCurve"
+  },
+  {
+   "billing_nodes": 2,
+   "ir_nodes": 2,
+   "kind": "SmoothCurve"
+  },
+  {
+   "billing_nodes": 3,
+   "ir_nodes": 3,
+   "kind": "Polygon"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 1,
+   "kind": "Circle"
+  },
+  {
+   "billing_nodes": 4,
+   "ir_nodes": 1,
+   "kind": "Circle"
+  }
+ ],
+ "stats_total_nodes": 22
+}
