@@ -172,7 +172,7 @@ children; nothing in them belongs to one product.
 | ----------------------------- | --------------------------------------------------------------------------------- |
 | `Surface`                     | A part of the page on its own ground: stone, clay, forest, and the footer's two   |
 | `Lockup`                      | Emblem and name as one unit, sized for the header or the footer                   |
-| `Header`                      | Lockup, pages, GitHub, and a language menu; a menu below 1024 px                  |
+| `Header`                      | Lockup, pages, GitHub, a language menu; floats as a paper island with `island`    |
 | `Sender`                      | Who makes the product: Sebastian Software and Sebastian Consulting with logos     |
 | `Footer`, `SignUpForm`        | Two zones: lockup, line, link columns, and a form slot; then copyright and stamp  |
 | `Sign`, `Signs`, `GitHubMark` | An arrow link at the spot where the question comes up; GitHub's mark              |

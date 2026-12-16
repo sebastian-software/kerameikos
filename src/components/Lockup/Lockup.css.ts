@@ -2,10 +2,13 @@ import { createVar, style, styleVariants } from "@vanilla-extract/css"
 import { media } from "../../tokens/values"
 import { vars } from "../../tokens/vars.css"
 
-/** The emblem's size and the wordmark's cap height; the sizes below set them. */
-const emblem = createVar()
-const cap = createVar()
-const gap = createVar()
+/**
+ * The emblem's size, the wordmark's cap height, and the gap between them; the sizes below set
+ * them, and the header's island sets them again for the lockup it holds.
+ */
+export const emblem = createVar()
+export const cap = createVar()
+export const gap = createVar()
 
 export const root = style({
   display: "inline-flex",

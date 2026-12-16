@@ -1,5 +1,5 @@
 // src/tokens/vars.css.ts
-var vars = { color: { stone: "var(--kr-color-stone)", stoneLight: "var(--kr-color-stone-light)", ink: "var(--kr-color-ink)", ink2: "var(--kr-color-ink2)", clay: "var(--kr-color-clay)", clayLine: "var(--kr-color-clay-line)", clayDeep: "var(--kr-color-clay-deep)", clayWash: "var(--kr-color-clay-wash)", clayLight: "var(--kr-color-clay-light)", green: "var(--kr-color-green)", greenText: "var(--kr-color-green-text)", greenDeep: "var(--kr-color-green-deep)", greenDarker: "var(--kr-color-green-darker)", greenLight: "var(--kr-color-green-light)", sage: "var(--kr-color-sage)", sageLight: "var(--kr-color-sage-light)", wax: "var(--kr-color-wax)", waxInk: "var(--kr-color-wax-ink)", waxDim: "var(--kr-color-wax-dim)", wood: "var(--kr-color-wood)", blue: "var(--kr-color-blue)", note: "var(--kr-color-note)", plate: "var(--kr-color-plate)" }, surface: { ground: "var(--kr-surface-ground)", groundColor: "var(--kr-surface-ground-color)", ink: "var(--kr-surface-ink)", inkSoft: "var(--kr-surface-ink-soft)", link: "var(--kr-surface-link)", linkHover: "var(--kr-surface-link-hover)", label: "var(--kr-surface-label)", accent: "var(--kr-surface-accent)", onAccent: "var(--kr-surface-on-accent)", accentHover: "var(--kr-surface-accent-hover)", line: "var(--kr-surface-line)", rule: "var(--kr-surface-rule)", focus: "var(--kr-surface-focus)", sign: "var(--kr-surface-sign)", signLine: "var(--kr-surface-sign-line)", signHover: "var(--kr-surface-sign-hover)" }, font: { inscription: "var(--kr-font-inscription)", voice: "var(--kr-font-voice)", information: "var(--kr-font-information)", code: "var(--kr-font-code)" }, weight: { regular: "var(--kr-weight-regular)", medium: "var(--kr-weight-medium)", semibold: "var(--kr-weight-semibold)" }, caps: { inscription: "var(--kr-caps-inscription)", stopName: "var(--kr-caps-stop-name)", wordmark: "var(--kr-caps-wordmark)", label: "var(--kr-caps-label)" }, lineHeight: { body: "var(--kr-line-height-body)", tight: "var(--kr-line-height-tight)", snug: "var(--kr-line-height-snug)", voice: "var(--kr-line-height-voice)" }, step: { "0": "var(--kr-step-0)", "1": "var(--kr-step-1)", "2": "var(--kr-step-2)", "3": "var(--kr-step-3)", "4": "var(--kr-step-4)", "5": "var(--kr-step-5)", "6": "var(--kr-step-6)", "7": "var(--kr-step-7)", "8": "var(--kr-step-8)", "9": "var(--kr-step-9)", "-2": "var(--kr-step--2)", "-1": "var(--kr-step--1)" }, space: { xs: "var(--kr-space-xs)", s: "var(--kr-space-s)", m: "var(--kr-space-m)", l: "var(--kr-space-l)", xl: "var(--kr-space-xl)", xxl: "var(--kr-space-xxl)" }, layout: { page: "var(--kr-layout-page)", inset: "var(--kr-layout-inset)", edge: "var(--kr-layout-edge)" }, radius: { hair: "var(--kr-radius-hair)", chip: "var(--kr-radius-chip)", plate: "var(--kr-radius-plate)", tag: "var(--kr-radius-tag)", round: "var(--kr-radius-round)" }, shadow: { paper: "var(--kr-shadow-paper)", card: "var(--kr-shadow-card)", menu: "var(--kr-shadow-menu)", bubble: "var(--kr-shadow-bubble)", tag: "var(--kr-shadow-tag)", plate: "var(--kr-shadow-plate)", seal: "var(--kr-shadow-seal)" }, texture: { paper: "var(--kr-texture-paper)", note: "var(--kr-texture-note)", clay: "var(--kr-texture-clay)", clayDeep: "var(--kr-texture-clay-deep)", wax: "var(--kr-texture-wax)" }, motion: { quick: "var(--kr-motion-quick)", nudge: "var(--kr-motion-nudge)", open: "var(--kr-motion-open)", reach: "var(--kr-motion-reach)", arrive: "var(--kr-motion-arrive)", ease: "var(--kr-motion-ease)", easeArrive: "var(--kr-motion-ease-arrive)", hoverDelay: "var(--kr-motion-hover-delay)", leaveDelay: "var(--kr-motion-leave-delay)", stagger: "var(--kr-motion-stagger)" } };
+var vars = { color: { stone: "var(--kr-color-stone)", stoneLight: "var(--kr-color-stone-light)", ink: "var(--kr-color-ink)", ink2: "var(--kr-color-ink2)", clay: "var(--kr-color-clay)", clayLine: "var(--kr-color-clay-line)", clayDeep: "var(--kr-color-clay-deep)", clayWash: "var(--kr-color-clay-wash)", clayLight: "var(--kr-color-clay-light)", green: "var(--kr-color-green)", greenText: "var(--kr-color-green-text)", greenDeep: "var(--kr-color-green-deep)", greenDarker: "var(--kr-color-green-darker)", greenLight: "var(--kr-color-green-light)", sage: "var(--kr-color-sage)", sageLight: "var(--kr-color-sage-light)", wax: "var(--kr-color-wax)", waxInk: "var(--kr-color-wax-ink)", waxDim: "var(--kr-color-wax-dim)", wood: "var(--kr-color-wood)", blue: "var(--kr-color-blue)", note: "var(--kr-color-note)", plate: "var(--kr-color-plate)" }, surface: { ground: "var(--kr-surface-ground)", groundColor: "var(--kr-surface-ground-color)", ink: "var(--kr-surface-ink)", inkSoft: "var(--kr-surface-ink-soft)", link: "var(--kr-surface-link)", linkHover: "var(--kr-surface-link-hover)", label: "var(--kr-surface-label)", accent: "var(--kr-surface-accent)", onAccent: "var(--kr-surface-on-accent)", accentHover: "var(--kr-surface-accent-hover)", line: "var(--kr-surface-line)", rule: "var(--kr-surface-rule)", focus: "var(--kr-surface-focus)", sign: "var(--kr-surface-sign)", signLine: "var(--kr-surface-sign-line)", signHover: "var(--kr-surface-sign-hover)" }, font: { inscription: "var(--kr-font-inscription)", voice: "var(--kr-font-voice)", information: "var(--kr-font-information)", code: "var(--kr-font-code)" }, weight: { regular: "var(--kr-weight-regular)", medium: "var(--kr-weight-medium)", semibold: "var(--kr-weight-semibold)" }, caps: { inscription: "var(--kr-caps-inscription)", stopName: "var(--kr-caps-stop-name)", wordmark: "var(--kr-caps-wordmark)", label: "var(--kr-caps-label)" }, lineHeight: { body: "var(--kr-line-height-body)", tight: "var(--kr-line-height-tight)", snug: "var(--kr-line-height-snug)", voice: "var(--kr-line-height-voice)" }, step: { "0": "var(--kr-step-0)", "1": "var(--kr-step-1)", "2": "var(--kr-step-2)", "3": "var(--kr-step-3)", "4": "var(--kr-step-4)", "5": "var(--kr-step-5)", "6": "var(--kr-step-6)", "7": "var(--kr-step-7)", "8": "var(--kr-step-8)", "9": "var(--kr-step-9)", "-2": "var(--kr-step--2)", "-1": "var(--kr-step--1)" }, space: { xs: "var(--kr-space-xs)", s: "var(--kr-space-s)", m: "var(--kr-space-m)", l: "var(--kr-space-l)", xl: "var(--kr-space-xl)", xxl: "var(--kr-space-xxl)" }, layout: { page: "var(--kr-layout-page)", inset: "var(--kr-layout-inset)", edge: "var(--kr-layout-edge)", islandRoom: "var(--kr-layout-island-room)", islandRoomBold: "var(--kr-layout-island-room-bold)" }, radius: { hair: "var(--kr-radius-hair)", chip: "var(--kr-radius-chip)", plate: "var(--kr-radius-plate)", tag: "var(--kr-radius-tag)", round: "var(--kr-radius-round)" }, shadow: { paper: "var(--kr-shadow-paper)", card: "var(--kr-shadow-card)", menu: "var(--kr-shadow-menu)", bubble: "var(--kr-shadow-bubble)", tag: "var(--kr-shadow-tag)", plate: "var(--kr-shadow-plate)", seal: "var(--kr-shadow-seal)" }, texture: { paper: "var(--kr-texture-paper)", note: "var(--kr-texture-note)", clay: "var(--kr-texture-clay)", clayDeep: "var(--kr-texture-clay-deep)", wax: "var(--kr-texture-wax)" }, motion: { quick: "var(--kr-motion-quick)", nudge: "var(--kr-motion-nudge)", open: "var(--kr-motion-open)", reach: "var(--kr-motion-reach)", arrive: "var(--kr-motion-arrive)", ease: "var(--kr-motion-ease)", easeArrive: "var(--kr-motion-ease-arrive)", hoverDelay: "var(--kr-motion-hover-delay)", leaveDelay: "var(--kr-motion-leave-delay)", stagger: "var(--kr-motion-stagger)" } };
 
 // src/tokens/values.ts
 var stoneTile = 'url("../assets/surfaces/stone.jpg") 0 0 / 34rem';
@@ -117,10 +117,12 @@ import { useId, useRef } from "react";
 var visuallyHidden = "kr-19wc5ep0";
 
 // src/components/Header/Header.css.ts
+var bold = "kr-ny0k0uh";
 var current = "kr-ny0k0ud";
 var drop = "kr-ny0k0u5";
 var icon = "kr-ny0k0u4";
 var inner = "kr-ny0k0u1";
+var island = "kr-ny0k0ug";
 var item = "kr-ny0k0uc";
 var language = "kr-ny0k0u6";
 var list = "kr-ny0k0ub";
@@ -129,7 +131,9 @@ var menuSummary = "kr-ny0k0u9";
 var menuWord = "kr-ny0k0ua";
 var nav = "kr-ny0k0u2";
 var navLink = "kr-ny0k0u3";
+var openProperty = "--kr-ny0k0uf";
 var root2 = "kr-ny0k0u0";
+var sheet = "kr-ny0k0ui";
 var summary = "kr-ny0k0u8";
 var unavailable = "kr-ny0k0ue";
 
@@ -185,47 +189,87 @@ function useDropdowns(container) {
   }, [container]);
 }
 
+// src/components/Header/useIsland.ts
+import { useEffect as useEffect2 } from "react";
+var ISLAND_SHRINK = 80;
+function islandOpen(scrollY, still = false) {
+  const share = Math.min(Math.max(1 - scrollY / ISLAND_SHRINK, 0), 1);
+  return Math.round((still ? Math.round(share) : share) * 1e3) / 1e3;
+}
+function useIsland(ref, bold2, property) {
+  useEffect2(() => {
+    const element = ref.current;
+    if (!bold2 || !element) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame2 = 0;
+    const update = () => {
+      frame2 = 0;
+      const still = reduced.matches || element.closest('[data-kr-motion="still"]') !== null;
+      element.style.setProperty(property, String(islandOpen(window.scrollY, still)));
+    };
+    const schedule = () => {
+      if (!frame2) frame2 = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    reduced.addEventListener("change", update);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      reduced.removeEventListener("change", update);
+      if (frame2) window.cancelAnimationFrame(frame2);
+      element.style.removeProperty(property);
+    };
+  }, [ref, bold2, property]);
+}
+
 // src/components/Header/Header.tsx
-function Header({ lockup: lockup2, links, github, languages = [], navLabel, labels = {}, linkAs, className }) {
+function Header({ lockup: lockup2, links, github, languages = [], navLabel, labels = {}, linkAs, island: island2, children, className }) {
   const ref = useRef(null);
   useDropdowns(ref);
+  useIsland(ref, island2 === "bold", openProperty);
   const group = useId();
   const Link = linkAs ?? "a";
   const { language: languageWord = "Language", unavailable: unavailable2 = "not available yet", menu: menu2 = "Menu" } = labels;
   const current2 = languages.find((language2) => language2.current) ?? languages[0];
   const githubLabel = github?.label ?? "GitHub";
-  return /* @__PURE__ */ jsx("header", { ref, className: cx(root2, className), children: /* @__PURE__ */ jsxs("div", { className: inner, children: [
-    lockup2,
-    /* @__PURE__ */ jsxs("nav", { className: nav, "aria-label": navLabel, children: [
-      links.map((link2) => /* @__PURE__ */ jsx(Link, { className: navLink, href: link2.href, children: link2.label }, link2.href)),
-      github && /* @__PURE__ */ jsxs("a", { className: navLink, href: github.href, rel: "noopener", children: [
-        /* @__PURE__ */ jsx(GitHubMark, {}),
-        /* @__PURE__ */ jsx("span", { children: githubLabel })
-      ] })
-    ] }),
-    languages.length > 1 && current2 && /* @__PURE__ */ jsxs("details", { className: cx(drop, language), name: group, children: [
-      /* @__PURE__ */ jsxs("summary", { className: summary, children: [
-        /* @__PURE__ */ jsx(Globe, {}),
-        /* @__PURE__ */ jsx("span", { children: current2.code.toUpperCase() }),
-        /* @__PURE__ */ jsx("span", { className: visuallyHidden, children: `, ${languageWord}: ${current2.label}` })
-      ] }),
-      /* @__PURE__ */ jsx("ul", { className: list, children: languages.map((language2) => /* @__PURE__ */ jsx("li", { children: language2 === current2 ? /* @__PURE__ */ jsx("span", { className: cx(item, current), "aria-current": "true", lang: language2.code, children: language2.label }) : language2.href ? /* @__PURE__ */ jsx("a", { className: item, href: language2.href, hrefLang: language2.code, lang: language2.code, children: language2.label }) : /* @__PURE__ */ jsxs("span", { className: cx(item, unavailable), "aria-disabled": "true", children: [
-        /* @__PURE__ */ jsx("span", { lang: language2.code, children: language2.label }),
-        " ",
-        /* @__PURE__ */ jsx("small", { children: unavailable2 })
-      ] }) }, language2.code)) })
-    ] }),
-    /* @__PURE__ */ jsxs("details", { className: cx(drop, menu), name: group, children: [
-      /* @__PURE__ */ jsx("summary", { className: cx(summary, menuSummary), children: /* @__PURE__ */ jsx("span", { className: menuWord, children: menu2 }) }),
-      /* @__PURE__ */ jsxs("ul", { className: list, children: [
-        links.map((link2) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, { className: item, href: link2.href, children: link2.label }) }, link2.href)),
-        github && /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("a", { className: item, href: github.href, rel: "noopener", children: [
+  return /* @__PURE__ */ jsx("header", { ref, className: cx(root2, island2 && island, island2 === "bold" && bold, className), children: /* @__PURE__ */ jsxs(Sheet, { floating: island2 !== void 0, children: [
+    /* @__PURE__ */ jsxs("div", { className: inner, children: [
+      lockup2,
+      /* @__PURE__ */ jsxs("nav", { className: nav, "aria-label": navLabel, children: [
+        links.map((link2) => /* @__PURE__ */ jsx(Link, { className: navLink, href: link2.href, children: link2.label }, link2.href)),
+        github && /* @__PURE__ */ jsxs("a", { className: navLink, href: github.href, rel: "noopener", children: [
           /* @__PURE__ */ jsx(GitHubMark, {}),
-          githubLabel
-        ] }) })
+          /* @__PURE__ */ jsx("span", { children: githubLabel })
+        ] })
+      ] }),
+      languages.length > 1 && current2 && /* @__PURE__ */ jsxs("details", { className: cx(drop, language), name: group, children: [
+        /* @__PURE__ */ jsxs("summary", { className: summary, children: [
+          /* @__PURE__ */ jsx(Globe, {}),
+          /* @__PURE__ */ jsx("span", { children: current2.code.toUpperCase() }),
+          /* @__PURE__ */ jsx("span", { className: visuallyHidden, children: `, ${languageWord}: ${current2.label}` })
+        ] }),
+        /* @__PURE__ */ jsx("ul", { className: list, children: languages.map((language2) => /* @__PURE__ */ jsx("li", { children: language2 === current2 ? /* @__PURE__ */ jsx("span", { className: cx(item, current), "aria-current": "true", lang: language2.code, children: language2.label }) : language2.href ? /* @__PURE__ */ jsx("a", { className: item, href: language2.href, hrefLang: language2.code, lang: language2.code, children: language2.label }) : /* @__PURE__ */ jsxs("span", { className: cx(item, unavailable), "aria-disabled": "true", children: [
+          /* @__PURE__ */ jsx("span", { lang: language2.code, children: language2.label }),
+          " ",
+          /* @__PURE__ */ jsx("small", { children: unavailable2 })
+        ] }) }, language2.code)) })
+      ] }),
+      /* @__PURE__ */ jsxs("details", { className: cx(drop, menu), name: group, children: [
+        /* @__PURE__ */ jsx("summary", { className: cx(summary, menuSummary), children: /* @__PURE__ */ jsx("span", { className: menuWord, children: menu2 }) }),
+        /* @__PURE__ */ jsxs("ul", { className: list, children: [
+          links.map((link2) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, { className: item, href: link2.href, children: link2.label }) }, link2.href)),
+          github && /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("a", { className: item, href: github.href, rel: "noopener", children: [
+            /* @__PURE__ */ jsx(GitHubMark, {}),
+            githubLabel
+          ] }) })
+        ] })
       ] })
-    ] })
+    ] }),
+    children
   ] }) });
+}
+function Sheet({ floating, children }) {
+  return floating ? /* @__PURE__ */ jsx("div", { className: sheet, children }) : /* @__PURE__ */ jsx(Fragment, { children });
 }
 
 // src/components/Sign/Sign.css.ts
@@ -336,7 +380,7 @@ function Footer({ lockup: lockup2, line, family: family2, signUp, columns, copyr
 }
 
 // src/components/Footer/SignUpForm.tsx
-import { useEffect as useEffect2, useId as useId3, useRef as useRef2, useState } from "react";
+import { useEffect as useEffect3, useId as useId3, useRef as useRef2, useState } from "react";
 
 // src/components/Footer/SignUpForm.css.ts
 var button = "kr-g2z7l85";
@@ -354,7 +398,7 @@ function SignUpForm({ heading, closedNote, onSignUp, labels = {}, messages = {},
   const field2 = useRef2(null);
   const [ready, setReady] = useState(false);
   const [message2, setMessage] = useState({ text: "", error: false });
-  useEffect2(() => setReady(true), []);
+  useEffect3(() => setReady(true), []);
   const {
     empty = "Enter an email address first.",
     invalid = "That does not look like an email address.",
@@ -453,7 +497,7 @@ function Cards({ children, className }) {
 }
 
 // src/components/Bubble/Bubble.tsx
-import { useEffect as useEffect3, useRef as useRef3 } from "react";
+import { useEffect as useEffect4, useRef as useRef3 } from "react";
 
 // src/components/Bubble/Bubble.css.ts
 var body = "kr-tspsak3";
@@ -668,7 +712,7 @@ function tips(trigger, bubble2) {
 // src/components/Bubble/Bubble.tsx
 function Term({ bubble: bubble2, children, className, ...rest }) {
   const ref = useRef3(null);
-  useEffect3(() => {
+  useEffect4(() => {
     const trigger = ref.current;
     const target = document.getElementById(bubble2);
     if (!trigger || !target) return;
@@ -703,6 +747,7 @@ export {
   Footer,
   GitHubMark,
   Header,
+  ISLAND_SHRINK,
   Lockup,
   Sender,
   Sign,
@@ -711,6 +756,7 @@ export {
   StationLabel,
   Surface,
   Term,
+  islandOpen,
   media,
   palette,
   surface,

@@ -1,6 +1,7 @@
-import { globalStyle, style } from "@vanilla-extract/css"
+import { createVar, globalStyle, style } from "@vanilla-extract/css"
 import { media } from "../../tokens/values"
 import { vars } from "../../tokens/vars.css"
+import * as lockup from "../Lockup/Lockup.css"
 
 // The header of the draft's round 10: it stands free on the page ground, without a bar or a
 // shadow, with air above; emblem and wordmark on one axis on the left, the pages, GitHub and the
@@ -164,3 +165,110 @@ export const current = style({
 export const unavailable = style({ color: vars.color.ink2 })
 
 globalStyle(`${unavailable} small`, { fontSize: vars.step["-2"], fontWeight: vars.weight.regular })
+
+/* ------------------------------------------------------------------------------------ island */
+
+// The floating header of palamedes.dev (December 2026): an island of lightened paper over the
+// page, held at the top while the reader scrolls. It is as wide as the page column; the paper
+// starts 1.1 rem before the text line, so the logo inside starts on it. Every page but a
+// product's home page shows the compact island; the home page opens with the bold one, which
+// shrinks to the compact one with the scroll position (`useIsland.ts`).
+
+/** How open the island is: 0 compact, 1 bold, and every share between while the page scrolls. */
+const open = createVar()
+/** The custom property behind `open`, without its `var()`, for the script that sets it. */
+export const openProperty = open.slice("var(".length, -1)
+/** A length `open` of the way from the compact size to the bold one. */
+const by = (compact: string, bold: string) => `calc(${compact} + (${bold} - ${compact}) * ${open})`
+
+/** From the paper's edge to the logo: the text line lies this far inside the paper. */
+const lead = "1.1rem"
+const tiny = "screen and (max-width: 22em)"
+
+export const island = style({
+  vars: { [open]: "0" },
+  position: "fixed",
+  zIndex: 100,
+  insetInline: 0,
+  top: 0,
+  width: `min(${vars.layout.page}, 100%)`,
+  marginInline: "auto",
+  // The island is the container the text line is measured in, as wide as the page column.
+  containerType: "inline-size",
+  paddingTop: by("0.7rem", "1rem"),
+  paddingBottom: 0,
+  pointerEvents: "none",
+  "@media": { [media.wide]: { paddingTop: by("0.7rem", "1rem"), paddingBottom: 0, containerType: "inline-size" } },
+})
+
+export const bold = style({ vars: { [open]: "1" } })
+
+/** The island's paper: lightened, translucent over what scrolls beneath, with a light inner edge. */
+export const sheet = style({
+  position: "relative",
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  marginInline: vars.layout.edge,
+  pointerEvents: "auto",
+  "::before": {
+    content: '""',
+    position: "absolute",
+    inset: 0,
+    zIndex: -1,
+    borderRadius: vars.radius.plate,
+    background: "rgba(251, 248, 241, 0.7)",
+    backdropFilter: "blur(18px) saturate(1.3)",
+    WebkitBackdropFilter: "blur(18px) saturate(1.3)",
+    boxShadow: [
+      "inset 0 0 0 1px rgba(255, 255, 255, 0.55)",
+      "0 0 0 1px rgba(68, 81, 90, 0.12)",
+      "0 16px 30px -22px rgba(40, 26, 12, 0.55)",
+    ].join(", "),
+  },
+  "@media": {
+    [media.wide]: { marginInline: `calc(${vars.layout.inset} - ${lead})` },
+    [tiny]: { marginInline: "0.5rem" },
+    // Where the reader asks for less transparency, the paper is solid.
+    "(prefers-reduced-transparency: reduce)": {
+      "::before": { background: "rgb(250, 246, 239)", backdropFilter: "none", WebkitBackdropFilter: "none" },
+    },
+  },
+})
+
+globalStyle(`${island} ${inner}`, {
+  flex: "1 1 auto",
+  minWidth: 0,
+  maxWidth: "none",
+  marginInline: 0,
+  height: by("3.5rem", "5rem"),
+  paddingInline: `${by(lead, "1.4rem")} ${by("1rem", "1.3rem")}`,
+  gap: "0.9rem",
+  "@media": {
+    [media.narrow]: {
+      height: by("3.5rem", "4.2rem"),
+      paddingInline: `${by(lead, "1rem")} ${by("1rem", "0.9rem")}`,
+    },
+    [tiny]: { paddingInline: "0.7rem 0.6rem", gap: "0.5rem" },
+  },
+})
+
+// The lockup in the island lies flat: the small mark and a name the bar holds, or, in the bold
+// island, the medallion and a larger name, by the same share `open`.
+globalStyle(`${island} ${lockup.root}`, {
+  vars: {
+    [lockup.emblem]: by("2.55rem", "3.6rem"),
+    [lockup.cap]: by("0.95rem", "1.2rem"),
+    [lockup.gap]: by("0.75rem", "1rem"),
+  },
+  "@media": {
+    [media.narrow]: {
+      vars: {
+        [lockup.emblem]: by("2.3rem", "3rem"),
+        [lockup.cap]: by("0.8rem", "0.95rem"),
+        [lockup.gap]: by("0.6rem", "0.75rem"),
+      },
+    },
+  },
+})
+globalStyle(`${island} ${lockup.seal}`, { filter: "none", translate: "none" })

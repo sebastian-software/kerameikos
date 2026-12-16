@@ -93,6 +93,8 @@ export declare const vars: {
         page: `var(--${string})`;
         inset: `var(--${string})`;
         edge: `var(--${string})`;
+        islandRoom: `var(--${string})`;
+        islandRoomBold: `var(--${string})`;
     };
     radius: {
         hair: `var(--${string})`;

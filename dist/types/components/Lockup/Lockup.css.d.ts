@@ -1,3 +1,10 @@
+/**
+ * The emblem's size, the wordmark's cap height, and the gap between them; the sizes below set
+ * them, and the header's island sets them again for the lockup it holds.
+ */
+export declare const emblem: `var(--${string})`;
+export declare const cap: `var(--${string})`;
+export declare const gap: `var(--${string})`;
 export declare const root: string;
 export declare const size: Record<"footer" | "header", string>;
 export declare const emblemImage: string;
