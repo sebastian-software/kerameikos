@@ -38,11 +38,27 @@ export type HeaderProps = {
     };
     /** The link element, for a router's own link; it receives `href`, `className` and the text. */
     linkAs?: ElementType;
+    /**
+     * Floats the header as an island of lightened paper over the page, held at the top while the
+     * reader scrolls. `compact` is for every page but a product's home page: give it the lockup
+     * with the small mark (`mark-small-on-dark.svg`). `bold` is for the home page alone: give it
+     * the medallion (`mark-on-dark.svg`); it opens taller and shrinks to the compact island over
+     * the first 80 px of scrolling. Without it the header stands on the page's ground.
+     *
+     * The island takes no room of its own: the page keeps `vars.layout.islandRoom` clear above
+     * itself, or `vars.layout.islandRoomBold` under the bold island.
+     */
+    island?: "compact" | "bold";
+    /**
+     * More controls after the header's own, such as a documentation search. In the island they
+     * share its paper and wrap to a second row where the first is full.
+     */
+    children?: ReactNode;
     className?: string;
 };
 /**
  * The page header: lockup on the left; the site's pages, GitHub with its mark, and a language menu
- * with a globe on the right. Below 1024 px the pages and GitHub move into a menu. No bar, no shadow:
- * it stands on the page's ground.
+ * with a globe on the right. Below 1024 px the pages and GitHub move into a menu. Without `island`
+ * it stands on the page's ground, with no bar and no shadow; with it, it floats over the page.
  */
-export declare function Header({ lockup, links, github, languages, navLabel, labels, linkAs, className }: HeaderProps): import("react").JSX.Element;
+export declare function Header({ lockup, links, github, languages, navLabel, labels, linkAs, island, children, className }: HeaderProps): import("react").JSX.Element;

@@ -236,13 +236,55 @@ measure of 42 rem.
   separated by one-pixel rules. Content inside a band is centered at a readable measure.
 - **Hairlines, not boxes:** structure comes from rules and a framed grid with one-pixel gaps.
   Cards with shadows are not part of the style.
-- The documentation framework (Ardo) owns the shell: header, sidebar, outline, gutters,
-  breakpoints, and focus. Products theme it through its public options and do not restyle its
-  internals.
+- The documentation framework (Ardo) owns the shell: sidebar, outline, gutters, breakpoints,
+  and focus. Products theme it through its public options and do not restyle its internals. The
+  header is the family's floating island (below); Ardo keeps the room for it through its
+  `layout.headerHeight` option.
 - A site links to the family once, in its header, rather than listing sibling products.
 - These blocks exist as classes in `theme/components.css` (`kr-band`, `kr-band-header`,
   `kr-grid`, `kr-rail`, `kr-action`, and the rest) and as React components in `react/`. A
   product's site uses them instead of writing its own; a block that is missing is added there.
+
+## The header and the page edge
+
+These rules hold for every product site on this theme. palamedes.dev set them in December 2026;
+`Header` in `kerameikos/ui` implements the island, so a site does not rebuild it.
+
+**A floating island.** The header floats over the page as one island of lightened paper, fixed
+at the top while the reader scrolls (`<Header island="compact" />`).
+
+- It is as wide as the page column, sits 0.7 rem below the top edge, and has `radius.plate`
+  corners. Its paper starts 1.1 rem before the text line, so the logo inside starts on it.
+- The paper is translucent: `rgba(251, 248, 241, 0.7)` under `backdrop-filter: blur(18px)
+saturate(1.3)`, with a light inner edge, a hairline outline, and a soft drop shadow.
+- Under `prefers-reduced-transparency` the paper is solid (`rgb(250, 246, 239)`), without blur.
+
+**Compact and bold.** Every page except a product's home page shows the compact island from the
+start: the small mark (`mark-small-on-dark.svg`) in a 3.5 rem bar. The home page opens with the
+bold island (`island="bold"`): the medallion (`mark-on-dark.svg`) in a 5 rem bar, 4.2 rem on
+phones.
+
+- The bold island shrinks to the compact one over the first 80 pixels of scrolling, tied to the
+  scroll position, with no timed transition, so it grows back along the same path.
+- Under `prefers-reduced-motion` it switches between the two sizes at the halfway point.
+
+**Room below the header.** The island takes no room of its own. A page keeps
+`layout.islandRoom` (5.3 rem) clear above itself, or `layout.islandRoomBold` under the bold
+island; with Ardo, that length is `layout.headerHeight`. The page's first line of ink, an
+eyebrow or a carved title, then starts at least one display line further down: about 95 to
+135 pixels below the island's bottom edge on wide screens. It never sits flush under the
+island.
+
+**One left edge.** Text, section and stop labels, and titles start on the line where the
+header's logo starts: `layout.inset`, measured in a size container as wide as the page column.
+Nothing hangs further left than the island. A margin column with labels hanging into it exists
+only where something runs in it, such as the animated thread on a home page. On phones the text
+keeps `layout.edge` on both sides, with no extra indent.
+
+**Glass, and only this glass.** The island is the one translucent surface of the family: a
+restrained, paper-toned sheet that keeps the page readable beneath the header. Glass stays out
+of everything else: no decorative glass panels, no glass cards, no colored glows or tinted
+blur, and no second floating bar.
 
 ## Shape, elevation, and motion
 
@@ -250,7 +292,8 @@ measure of 42 rem.
 - Elevation is reserved for small badges, such as integration logos, with a fine border and a
   subtle shadow.
 - Motion is optional and small; under `prefers-reduced-motion` it is off. Scroll reveals and
-  ornamental meanders are not part of the style.
+  ornamental meanders are not part of the style. Motion tied to the scroll position, such as
+  the bold island shrinking, follows the reader's hand and never runs on a timer.
 
 ## Imagery
 
@@ -300,8 +343,11 @@ English.
 
 ### Don't
 
-- Generic SaaS looks: gradient heroes, glassmorphism, rounded cards with drop shadows,
-  dark mode with glow.
+- Generic SaaS looks: gradient heroes, glassmorphism (glass panels, glass cards, colored glows;
+  the paper island of the header is the one exception), rounded cards with drop shadows, dark
+  mode with glow.
+- A header that stands flush on the page's first line, or text that starts left of the
+  header's logo.
 - The unthemed look of the documentation framework bleeding into the brand surface.
 - Mark bronze for text or thin lines on paper.
 - Cinzel Hellenic for body text, buttons, or long headlines in small sizes.

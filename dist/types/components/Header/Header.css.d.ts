@@ -15,3 +15,9 @@ export declare const list: string;
 export declare const item: string;
 export declare const current: string;
 export declare const unavailable: string;
+/** The custom property behind `open`, without its `var()`, for the script that sets it. */
+export declare const openProperty: string;
+export declare const island: string;
+export declare const bold: string;
+/** The island's paper: lightened, translucent over what scrolls beneath, with a light inner edge. */
+export declare const sheet: string;

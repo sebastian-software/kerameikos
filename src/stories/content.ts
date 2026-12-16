@@ -1,12 +1,13 @@
 // Sample content for the stories: the Palamedes page of the draft, and the same at the length of a
 // German page. The components hold none of it.
 import palamedesEmblem from "../../marks/palamedes/mark-on-dark.svg"
+import palamedesSmallEmblem from "../../marks/palamedes/mark-small-on-dark.svg"
 import terminaroEmblem from "../../marks/terminaro/mark-on-dark.svg"
 import palamedesWordmark from "./assets/palamedes-wordmark.svg"
 import palamedesWordmarkOnDark from "./assets/palamedes-wordmark-on-dark.svg"
 import type { HeaderLanguage, HeaderLink } from "../components/Header/Header"
 
-export const emblems = { palamedes: palamedesEmblem, terminaro: terminaroEmblem }
+export const emblems = { palamedes: palamedesEmblem, palamedesSmall: palamedesSmallEmblem, terminaro: terminaroEmblem }
 export const wordmarks = { palamedes: palamedesWordmark, palamedesOnDark: palamedesWordmarkOnDark }
 
 export const links: HeaderLink[] = [

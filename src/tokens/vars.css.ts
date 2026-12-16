@@ -10,7 +10,7 @@
  * `theme/tokens.css`, so both stylesheets can be loaded on one page.
  */
 import { createGlobalTheme, createGlobalThemeContract, globalStyle } from "@vanilla-extract/css"
-import { overlay, palette, papyrusTile, clayTile, waxTile, stoneSurface } from "./values"
+import { media, overlay, palette, papyrusTile, clayTile, waxTile, stoneSurface } from "./values"
 
 export { palette, stoneSurface }
 
@@ -108,10 +108,18 @@ const contract = {
   layout: {
     /** The page column: 1400 px at the 18 px root. */
     page: "",
-    /** The side inset of header and footer from 960 px: 6 % of the column, at most 84 px. */
+    /**
+     * The side inset of header and footer from 960 px: 6 % of the column, at most 84 px. It is
+     * also the text line: where the header's logo starts, every page's text, labels, and title
+     * start. It reads the width of a size container as wide as the page column.
+     */
     inset: "",
-    /** The side margin on phones. */
+    /** The side margin on phones, on both sides of the text. */
     edge: "",
+    /** The room a page keeps clear above itself under the header's compact island. */
+    islandRoom: "",
+    /** The same under the bold island of a product's home page. */
+    islandRoomBold: "",
   },
   radius: { hair: "", chip: "", plate: "", tag: "", round: "" },
   shadow: { paper: "", card: "", menu: "", bubble: "", tag: "", plate: "", seal: "" },
@@ -171,7 +179,13 @@ createGlobalTheme(":root", vars, {
     "9": "calc(1rem * clamp(4.9334, 4.9334 + 3.8853 * var(--kr-type-progress), 8.8188))",
   },
   space: { xs: "0.4444rem", s: "0.8889rem", m: "1.3333rem", l: "1.7778rem", xl: "2.6667rem", xxl: "3.5556rem" },
-  layout: { page: "77.7778rem", inset: "min(6cqi, 4.6667rem)", edge: "1.1111rem" },
+  layout: {
+    page: "77.7778rem",
+    inset: "min(6cqi, 4.6667rem)",
+    edge: "1.1111rem",
+    islandRoom: "5.3rem",
+    islandRoomBold: "7.7056rem",
+  },
   radius: { hair: "2px", chip: "3px", plate: "0.5rem", tag: "0.55rem", round: "50%" },
   shadow: {
     paper: "0 1px 0 rgba(60, 40, 20, 0.16), 0 14px 22px -18px rgba(40, 26, 12, 0.5)",
@@ -208,5 +222,8 @@ createGlobalTheme(":root", vars, {
  * 960 px). The steps read it; it is a property of its own so that it is computed once.
  */
 globalStyle(":root", { vars: { "--kr-type-progress": "tan(atan2(100vw - 400px, 560px))" } })
+
+/** On phones the bold island is shorter, and so is the room it needs. */
+globalStyle(":root", { "@media": { [media.narrow]: { vars: { [vars.layout.islandRoomBold]: "6.1rem" } } } })
 
 export { media } from "./values"

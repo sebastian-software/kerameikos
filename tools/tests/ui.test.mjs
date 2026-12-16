@@ -45,6 +45,56 @@ test("the header and the lockup render their parts on the server", () => {
   for (const name of classes(markup)) assert.ok(css.includes(`.${name}`), `.${name} is not in dist/index.css`)
 })
 
+test("the header floats as an island when asked, and stands on the ground otherwise", () => {
+  const props = (island, children) => ({
+    lockup: h(ui.Lockup, { name: "Palamedes", emblem: "e.svg", size: "footer", href: "/" }),
+    links: [{ label: "Docs", href: "/docs/" }],
+    navLabel: "Palamedes",
+    island,
+    children,
+  })
+  const standing = renderToStaticMarkup(h(ui.Header, props()))
+  const compact = renderToStaticMarkup(h(ui.Header, props("compact", h("button", { type: "button" }, "Search"))))
+  const bold = renderToStaticMarkup(h(ui.Header, props("bold")))
+  // React puts a preload link for the emblem first; the header follows it.
+  const rootClasses = (markup) => markup.match(/<header class="([^"]+)"/)[1].split(" ")
+  // The standing header keeps its markup: the row sits right inside the header.
+  assert.equal(rootClasses(standing).length, 1)
+  assert.match(standing, /<header class="[^"]+"><div class="[^"]+"><a href="\/"/)
+  // The island adds one class, the bold island two, and the paper wraps the row and the site's controls.
+  assert.equal(rootClasses(compact).length, 2)
+  assert.equal(rootClasses(bold).length, 3)
+  assert.deepEqual(rootClasses(bold).slice(0, 2), rootClasses(compact))
+  assert.match(compact, /<header class="[^"]+"><div class="[^"]+"><div class="[^"]+"><a href="\/"/)
+  assert.match(compact, /<\/details><\/div><button type="button">Search<\/button><\/div><\/header>$/)
+  for (const markup of [compact, bold]) {
+    for (const name of classes(markup)) assert.ok(css.includes(`.${name}`), `.${name} is not in dist/index.css`)
+  }
+})
+
+test("the island's paper is translucent, and solid where the reader asks for less transparency", () => {
+  assert.match(css, /background: rgba\(251, 248, 241, 0\.7\);\s*backdrop-filter: blur\(18px\) saturate\(1\.3\);/)
+  assert.match(css, /border-radius: var\(--kr-radius-plate\);/)
+  assert.match(css, /@media \(prefers-reduced-transparency: reduce\) {[^@]*background: rgb\(250, 246, 239\);\s*backdrop-filter: none;/)
+  assert.match(css, /--kr-layout-island-room: 5\.3rem;/)
+  assert.match(css, /--kr-layout-island-room-bold: 7\.7056rem;/)
+  assert.equal(ui.vars.layout.islandRoom, "var(--kr-layout-island-room)")
+})
+
+test("the bold island follows the scroll position both ways, and switches halfway when still", () => {
+  assert.equal(ui.ISLAND_SHRINK, 80)
+  assert.equal(ui.islandOpen(0), 1)
+  assert.equal(ui.islandOpen(-30), 1)
+  assert.equal(ui.islandOpen(20), 0.75)
+  assert.equal(ui.islandOpen(40), 0.5)
+  assert.equal(ui.islandOpen(80), 0)
+  assert.equal(ui.islandOpen(500), 0)
+  // No timer and no memory: the same position gives the same size, whichever way the reader came.
+  assert.equal(ui.islandOpen(60), ui.islandOpen(60))
+  assert.equal(ui.islandOpen(39, true), 1)
+  assert.equal(ui.islandOpen(41, true), 0)
+})
+
 test("the footer, the sender band, and the sign-up form render their parts on the server", () => {
   const markup = renderToStaticMarkup(
     h("div", null, [
