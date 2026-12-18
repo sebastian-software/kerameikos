@@ -197,6 +197,15 @@ other hand holds a pair of dividers pointing down at his side. Accent: the
 temple model and the shoulder clasp in bronze. The dividers are navy.
 ```
 
+### Diometra, the plumb line
+
+A geometer in profile holds a single bronze plumb line beside a stone sill.
+Her long wavy hair falls behind her shoulder. Her free hand rests flat on
+the sill, a little to the left of the point. Keep the cord vertical and the
+space around it clear. Hermogen already carries the dividers.
+
+[Full drawing, edits and compact prompt](../../../../marks/diometra/prompts.md)
+
 ## Edit prompts
 
 Send the last image back and change little:

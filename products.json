@@ -86,5 +86,13 @@
     "status": "open-source",
     "license": null,
     "metrics": null
+  },
+  "diometra": {
+    "name": "Diometra",
+    "homepage": "https://diometra.dev",
+    "repository": "https://github.com/sebastian-software/diometra",
+    "status": "open-source",
+    "license": null,
+    "metrics": null
   }
 }

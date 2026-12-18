@@ -54,6 +54,11 @@
       "what": "A zero-runtime CSS-in-TypeScript styling engine that extracts typed style definitions into static stylesheets at build time.",
       "motif": "A vase painter applying a bronze band to an amphora",
       "stands": "styling and refining structure into finished form"
+    },
+    "diometra": {
+      "what": "A set of tools for measuring spacing, text wrapping and keyboard navigation in a running web application.",
+      "motif": "A geometer checking a stone doorway with a plumb line",
+      "stands": "checking alignment and spacing on a rendered page"
     }
   },
   "paletteUses": {

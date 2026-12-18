@@ -7,7 +7,7 @@ with the source file, image dimensions, and any references or custom crops.
 The Naos series follows one chamber from its first stone course to the roofed
 building, using the [shared ground plan](naos-wall.py) throughout.
 
-Plan eight images per product across the eleven product marks. Add a ninth or
+Plan eight images per product across the product marks. Add a ninth or
 tenth when a specific page has a use for it. Existing images count when they
 serve a defined role.
 
