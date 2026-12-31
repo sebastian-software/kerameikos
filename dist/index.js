@@ -144,45 +144,81 @@ import { useRef } from "react";
 // src/components/Header/useGround.ts
 import { useEffect } from "react";
 var IOS = "(-webkit-touch-callout: none)";
+var LEAD = 120;
+var MEMORY = 60;
 var isOpaque = (color) => color !== "transparent" && !color.startsWith("rgba(") && !color.includes("/");
-function isFixed(element) {
-  for (let at = element; at; at = at.parentElement) {
-    if (getComputedStyle(at).position === "fixed") return true;
-  }
-  return false;
-}
-function groundAt(y) {
+function readGrounds() {
   const width = document.documentElement.clientWidth;
-  for (const element of document.elementsFromPoint(width / 2, y)) {
-    const { backgroundColor } = getComputedStyle(element);
-    if (isOpaque(backgroundColor) && element.getBoundingClientRect().width > width - 1 && !isFixed(element)) return backgroundColor;
+  const grounds = [];
+  const visit = (element) => {
+    const box = element.getBoundingClientRect();
+    if (box.width > 0 && box.width <= width - 1) return;
+    const { backgroundColor, display, position } = getComputedStyle(element);
+    if (display === "none" || position === "fixed") return;
+    if (box.height > 0 && isOpaque(backgroundColor)) {
+      grounds.push({ top: box.top + window.scrollY, bottom: box.bottom + window.scrollY, color: backgroundColor });
+    }
+    for (const child of element.children) visit(child);
+  };
+  visit(document.documentElement);
+  return grounds;
+}
+function groundAt(grounds, y) {
+  for (let i = grounds.length - 1; i >= 0; i--) {
+    const { top, bottom, color } = grounds[i];
+    if (top <= y && y < bottom) return color;
   }
   return void 0;
 }
+function aheadOf(marks) {
+  const first = marks[0];
+  const last = marks[marks.length - 1];
+  return last.time > first.time ? last.y + (last.y - first.y) / (last.time - first.time) * LEAD : last.y;
+}
+function followGround(veil2) {
+  let frame2 = 0;
+  let grounds;
+  let middle = 0;
+  let marks = [];
+  const update = (time) => {
+    frame2 = 0;
+    if (!grounds) {
+      grounds = readGrounds();
+      middle = veil2.offsetHeight / 2;
+    }
+    const y = window.scrollY;
+    const last = marks[marks.length - 1];
+    if (last && Math.abs(y - last.y) > window.innerHeight) marks = [];
+    marks.push({ time, y });
+    marks = marks.filter((mark) => mark.time >= time - MEMORY);
+    const end = document.documentElement.scrollHeight - window.innerHeight;
+    const ground = groundAt(grounds, Math.max(0, Math.min(aheadOf(marks), end)) + middle) ?? "";
+    if (veil2.style.backgroundColor !== ground) veil2.style.backgroundColor = ground;
+    if (marks.some((mark) => mark.y !== y)) schedule();
+  };
+  const schedule = () => {
+    if (!frame2) frame2 = window.requestAnimationFrame(update);
+  };
+  const scrolled = () => {
+    if (!frame2) grounds = void 0;
+    schedule();
+  };
+  const resized = new ResizeObserver(() => {
+    grounds = void 0;
+    schedule();
+  });
+  window.addEventListener("scroll", scrolled, { passive: true });
+  resized.observe(document.body);
+  schedule();
+  return () => {
+    window.removeEventListener("scroll", scrolled);
+    resized.disconnect();
+    if (frame2) window.cancelAnimationFrame(frame2);
+    veil2.style.removeProperty("background-color");
+  };
+}
 function useGround(ref) {
-  useEffect(() => {
-    const veil2 = ref.current;
-    if (!veil2 || !CSS.supports(IOS)) return;
-    let frame2 = 0;
-    const update = () => {
-      frame2 = 0;
-      const ground = groundAt(veil2.offsetHeight / 2) ?? "";
-      if (veil2.style.backgroundColor !== ground) veil2.style.backgroundColor = ground;
-    };
-    const schedule = () => {
-      if (!frame2) frame2 = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    const resized = new ResizeObserver(schedule);
-    resized.observe(document.body);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      resized.disconnect();
-      if (frame2) window.cancelAnimationFrame(frame2);
-      veil2.style.removeProperty("background-color");
-    };
-  }, [ref]);
+  useEffect(() => ref.current && CSS.supports(IOS) ? followGround(ref.current) : void 0, [ref]);
 }
 
 // src/components/Header/HeaderVeil.tsx
@@ -815,10 +851,13 @@ export {
   StationLabel,
   Surface,
   Term,
+  aheadOf,
+  followGround,
   groundAt,
   islandOpen,
   media,
   palette,
+  readGrounds,
   surface,
   surfaceValues,
   vars

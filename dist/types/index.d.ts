@@ -6,7 +6,7 @@ export { Surface, type SurfaceProps } from "./components/Surface/Surface";
 export { Lockup, type LockupProps } from "./components/Lockup/Lockup";
 export { Header, type HeaderProps, type HeaderLink, type HeaderLanguage } from "./components/Header/Header";
 export { HeaderVeil } from "./components/Header/HeaderVeil";
-export { groundAt } from "./components/Header/useGround";
+export { aheadOf, followGround, groundAt, readGrounds } from "./components/Header/useGround";
 export { islandOpen, ISLAND_SHRINK } from "./components/Header/useIsland";
 export { GitHubMark } from "./components/Header/icons";
 export { Sign, Signs, type SignProps } from "./components/Sign/Sign";
