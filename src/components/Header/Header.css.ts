@@ -208,8 +208,7 @@ const blurred = (filter: string) => ({ WebkitBackdropFilter: filter, backdropFil
  * On iOS the page also runs on behind the clock, where Safari draws nothing that is fixed. Safari
  * fills that strip with a color instead, the `background-color` of a fixed element at the top edge,
  * as wide as the window and without a `backdrop-filter`. There the veil is that color, and
- * `useGround.ts` keeps it on the ground beneath. It must not have a transition: WebKit then stays on
- * the first color for good.
+ * `useGround.ts` keeps it on the ground beneath.
  */
 export const veil = style({
   position: "fixed",

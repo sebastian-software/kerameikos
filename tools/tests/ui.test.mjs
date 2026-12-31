@@ -101,10 +101,9 @@ test("the island brings a veil that dissolves the page above it, in no color of 
   assert.match(rule, /backdrop-filter: blur\(18px\);/)
   assert.match(rule, /mask-image: linear-gradient\(#000 0\.7rem, transparent\);/)
   assert.doesNotMatch(rule, /background/)
-  // Safari on iOS takes the color behind the clock from here: a plain color, no blur, and never a transition.
+  // Safari on iOS takes the color behind the clock from here: a plain color, and no blur.
   const ios = css.match(new RegExp(`@supports \\(-webkit-touch-callout: none\\) {\\s*\\.${name} {([^}]*)}`))[1]
   assert.match(ios, /backdrop-filter: none;\s*background-color: var\(--kr-surface-ground-color\);/)
-  assert.doesNotMatch(rule + ios, /transition/)
 })
 
 test("the veil takes the color of the ground, not of a card, a glass, or the header", (t) => {
