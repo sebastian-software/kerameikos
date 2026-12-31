@@ -73,12 +73,28 @@ test("the header floats as an island when asked, and stands on the ground otherw
 })
 
 test("the island's paper is translucent, and solid where the reader asks for less transparency", () => {
-  assert.match(css, /background: rgba\(251, 248, 241, 0\.7\);\s*backdrop-filter: blur\(18px\) saturate\(1\.3\);/)
+  assert.match(css, /background: rgba\(251, 248, 241, 0\.7\);\s*-webkit-backdrop-filter: blur\(18px\) saturate\(1\.3\);\s*backdrop-filter: blur\(18px\) saturate\(1\.3\);/)
   assert.match(css, /border-radius: var\(--kr-radius-plate\);/)
-  assert.match(css, /@media \(prefers-reduced-transparency: reduce\) {[^@]*background: rgb\(250, 246, 239\);\s*backdrop-filter: none;/)
+  assert.match(css, /@media \(prefers-reduced-transparency: reduce\) {[^@]*backdrop-filter: none;\s*background: rgb\(250, 246, 239\);/)
   assert.match(css, /--kr-layout-island-room: 5\.3rem;/)
   assert.match(css, /--kr-layout-island-room-bold: 7\.7056rem;/)
   assert.equal(ui.vars.layout.islandRoom, "var(--kr-layout-island-room)")
+})
+
+test("a blur keeps its standard property when a site minifies the stylesheet", () => {
+  // Lightning CSS keeps only the prefixed property when it comes last, and Chrome and Firefox ignore that one.
+  const prefixed = css.match(/-webkit-backdrop-filter: ([^;]+);/g)
+  const pairs = css.match(/-webkit-backdrop-filter: ([^;]+);\s*backdrop-filter: \1;/g)
+  assert.ok(prefixed.length > 0)
+  assert.equal(pairs.length, prefixed.length)
+})
+
+test("the page dissolves in the air above the island, in no color of its own", () => {
+  const strip = css.match(/::before {\s*content: "";\s*position: absolute;\s*z-index: -1;\s*top: 0;[^}]*}/)[0]
+  assert.match(strip, /width: 100vw;/)
+  assert.match(strip, /backdrop-filter: blur\(18px\);/)
+  assert.match(strip, /mask-image: linear-gradient\(#000 .+, transparent\);/)
+  assert.doesNotMatch(strip, /background/)
 })
 
 test("the bold island follows the scroll position both ways, and switches halfway when still", () => {
