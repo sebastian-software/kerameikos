@@ -106,29 +106,105 @@ test("the island brings a veil that dissolves the page above it, in no color of 
   assert.match(ios, /backdrop-filter: none;\s*background-color: var\(--kr-surface-ground-color\);/)
 })
 
-test("the veil takes the color of the ground, not of a card, a glass, or the header", (t) => {
-  const element = (backgroundColor, { width = 400, position = "static", parentElement = null } = {}) => ({
-    parentElement,
-    style: { backgroundColor, position },
-    getBoundingClientRect: () => ({ width }),
-  })
-  const header = element("rgba(0, 0, 0, 0)", { position: "fixed" })
-  const stack = [
-    element("rgb(1, 1, 1)", { parentElement: header }),
-    element("rgba(0, 0, 0, 0)"),
-    element("rgb(2, 2, 2)", { width: 364 }),
-    element("rgba(3, 3, 3, 0.7)"),
-    element("oklch(0.5 0.1 90 / 0.5)"),
-    element("rgb(44, 58, 37)"),
-    element("rgb(243, 238, 227)"),
-  ]
-  const before = { document: globalThis.document, getComputedStyle: globalThis.getComputedStyle }
+/** A page 400 px wide for the veil: a scroll position, frames run by hand, and elements with a box and a style. */
+const page = (t, scrollHeight) => {
+  const before = { document: globalThis.document, window: globalThis.window, getComputedStyle: globalThis.getComputedStyle, ResizeObserver: globalThis.ResizeObserver }
   t.after(() => Object.assign(globalThis, before))
-  globalThis.getComputedStyle = (element) => element.style
-  globalThis.document = { documentElement: { clientWidth: 400 }, elementsFromPoint: () => stack }
-  assert.equal(ui.groundAt(30), "rgb(44, 58, 37)")
-  stack.splice(5)
-  assert.equal(ui.groundAt(30), undefined)
+  let frame
+  let scrolled
+  let time = 0
+  const window = {
+    scrollY: 0,
+    innerHeight: 800,
+    addEventListener: (_, listener) => (scrolled = listener),
+    removeEventListener: () => (scrolled = undefined),
+    requestAnimationFrame: (callback) => ((frame = callback), 1),
+    cancelAnimationFrame: () => (frame = undefined),
+  }
+  const element = (top, height, backgroundColor, { width = 400, position = "static", display = "block" } = {}, children = []) => ({
+    children,
+    style: { backgroundColor, position, display },
+    getBoundingClientRect: () => ({ width, height, top: top - window.scrollY, bottom: top + height - window.scrollY }),
+  })
+  const root = { ...element(0, scrollHeight, "rgba(0, 0, 0, 0)"), clientWidth: 400, scrollHeight }
+  class ResizeObserver {
+    observe() {}
+    disconnect() {}
+  }
+  Object.assign(globalThis, { window, ResizeObserver, document: { documentElement: root, body: root }, getComputedStyle: (one) => one.style })
+  const veil = { offsetHeight: 68, style: { backgroundColor: "", removeProperty: () => (veil.style.backgroundColor = "") } }
+  /** The page at a height, one frame later. */
+  const to = (y) => {
+    if (y !== window.scrollY) {
+      window.scrollY = y
+      scrolled?.()
+    }
+    const run = frame
+    frame = undefined
+    run?.((time += 16))
+    return veil.style.backgroundColor
+  }
+  return { root, element, veil, to, isIdle: () => frame === undefined }
+}
+const stone = "rgb(243, 238, 227)"
+const grove = "rgb(44, 58, 37)"
+
+test("the veil takes the color of the ground, not of a card, a glass, or the header", (t) => {
+  const { root, element } = page(t, 3000)
+  globalThis.window.scrollY = 500
+  root.children = [
+    element(0, 0, "rgb(9, 9, 9)", { display: "none" }),
+    element(500, 60, "rgb(1, 1, 1)", { position: "fixed" }),
+    element(0, 3000, stone, {}, [
+      element(0, 0, "rgba(0, 0, 0, 0)", { width: 0, display: "contents" }, [element(1000, 800, grove)]),
+      element(1100, 200, "rgb(2, 2, 2)", { width: 364 }, [element(1100, 200, "rgb(3, 3, 3)")]),
+      element(1400, 200, "rgba(3, 3, 3, 0.7)"),
+      element(1400, 200, "oklch(0.5 0.1 90 / 0.5)"),
+    ]),
+  ]
+  const grounds = ui.readGrounds()
+  assert.deepEqual(grounds, [
+    { top: 0, bottom: 3000, color: stone },
+    { top: 1000, bottom: 1800, color: grove },
+  ])
+  assert.deepEqual([0, 999, 1000, 1150, 1450, 1799, 1800, 3000].map((y) => ui.groundAt(grounds, y)), [stone, stone, grove, grove, grove, grove, stone, undefined])
+})
+
+test("the veil changes ahead of the ground, by as long as Safari takes to show it", (t) => {
+  assert.equal(ui.aheadOf([{ time: 0, y: 100 }]), 100)
+  assert.equal(ui.aheadOf([{ time: 0, y: 100 }, { time: 50, y: 200 }]), 440)
+  assert.equal(ui.aheadOf([{ time: 0, y: 200 }, { time: 50, y: 100 }]), -140)
+
+  const { root, element, veil, to, isIdle } = page(t, 6000)
+  root.children = [element(0, 6000, stone, {}, [element(2000, 1000, grove)])]
+  const stop = ui.followGround(veil)
+  assert.equal(to(0), stone)
+  assert.ok(isIdle())
+
+  // 48 px a frame are 3 px a millisecond, so 360 px ahead. The veil's middle is 34 px down the window.
+  const change = (from, step) => {
+    const start = to(from)
+    let y = from
+    while (to((y += step)) === start) assert.ok(y > 0 && y < 6000)
+    return y
+  }
+  const down = change(960, 48)
+  assert.ok(down >= 2000 - 34 - 360 && down < 2000 - 34 - 360 + 48, `${down}`)
+  const up = change(4176, -48)
+  assert.ok(up <= 3000 - 34 + 360 && up > 3000 - 34 + 360 - 48, `${up}`)
+
+  // A scroll that stops short of the edge takes the color back, and then the veil rests.
+  assert.equal(veil.style.backgroundColor, grove)
+  for (let i = 0; i < 5; i++) to(up)
+  assert.equal(veil.style.backgroundColor, stone)
+  assert.ok(isIdle())
+
+  // A jump has no speed, and the page's end holds the look ahead.
+  assert.equal(to(1000), stone)
+  assert.equal(to(5150), stone)
+  assert.equal(to(5200), stone)
+  stop()
+  assert.equal(veil.style.backgroundColor, "")
 })
 
 test("the bold island follows the scroll position both ways, and switches halfway when still", () => {
