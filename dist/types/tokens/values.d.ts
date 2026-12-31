@@ -33,6 +33,8 @@ export declare const palette: {
 /** The roles of a ground; `surface.css.ts` has the other grounds. */
 export type SurfaceValues = Record<"ground" | "groundColor" | "ink" | "inkSoft" | "link" | "linkHover" | "label" | "accent" | "onAccent" | "accentHover" | "line" | "rule" | "focus" | "sign" | "signLine" | "signHover", string>;
 export declare const stoneSurface: SurfaceValues;
+/** Safari and every other browser on iOS and iPadOS, and nowhere else: a condition for `@supports`. */
+export declare const ios = "(-webkit-touch-callout: none)";
 /**
  * The breakpoints of the draft, in em so they follow the reader's font size. Media queries cannot
  * read custom properties, so these are constants.

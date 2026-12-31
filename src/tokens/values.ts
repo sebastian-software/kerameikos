@@ -60,6 +60,9 @@ export const stoneSurface: SurfaceValues = {
 }
 
 
+/** Safari and every other browser on iOS and iPadOS, and nowhere else: a condition for `@supports`. */
+export const ios = "(-webkit-touch-callout: none)"
+
 /**
  * The breakpoints of the draft, in em so they follow the reader's font size. Media queries cannot
  * read custom properties, so these are constants.

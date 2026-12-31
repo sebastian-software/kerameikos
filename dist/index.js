@@ -47,6 +47,7 @@ var stoneSurface = {
   signLine: "rgba(138, 61, 34, 0.38)",
   signHover: palette.ink
 };
+var ios = "(-webkit-touch-callout: none)";
 var media = {
   /** Phones and small tablets: one column. */
   narrow: "screen and (max-width: 59.9375em)",
@@ -111,7 +112,7 @@ function Lockup({ name: name3, emblem, wordmark, size: size2 = "header", href, l
 }
 
 // src/components/Header/Header.tsx
-import { useId, useRef as useRef2 } from "react";
+import { useId, useRef } from "react";
 
 // src/a11y.css.ts
 var visuallyHidden = "kr-19wc5ep0";
@@ -139,93 +140,8 @@ var unavailable = "kr-ny0k0ue";
 var veil = "kr-ny0k0ug";
 
 // src/components/Header/HeaderVeil.tsx
-import { useRef } from "react";
-
-// src/components/Header/useGround.ts
-import { useEffect } from "react";
-var IOS = "(-webkit-touch-callout: none)";
-var LEAD = 120;
-var MEMORY = 60;
-var isOpaque = (color) => color !== "transparent" && !color.startsWith("rgba(") && !color.includes("/");
-function readGrounds() {
-  const width = document.documentElement.clientWidth;
-  const grounds = [];
-  const visit = (element) => {
-    const box = element.getBoundingClientRect();
-    if (box.width > 0 && box.width <= width - 1) return;
-    const { backgroundColor, display, position } = getComputedStyle(element);
-    if (display === "none" || position === "fixed") return;
-    if (box.height > 0 && isOpaque(backgroundColor)) {
-      grounds.push({ top: box.top + window.scrollY, bottom: box.bottom + window.scrollY, color: backgroundColor });
-    }
-    for (const child of element.children) visit(child);
-  };
-  visit(document.documentElement);
-  return grounds;
-}
-function groundAt(grounds, y) {
-  for (let i = grounds.length - 1; i >= 0; i--) {
-    const { top, bottom, color } = grounds[i];
-    if (top <= y && y < bottom) return color;
-  }
-  return void 0;
-}
-function aheadOf(marks) {
-  const first = marks[0];
-  const last = marks[marks.length - 1];
-  return last.time > first.time ? last.y + (last.y - first.y) / (last.time - first.time) * LEAD : last.y;
-}
-function followGround(veil2) {
-  let frame2 = 0;
-  let grounds;
-  let middle = 0;
-  let marks = [];
-  const update = (time) => {
-    frame2 = 0;
-    if (!grounds) {
-      grounds = readGrounds();
-      middle = veil2.offsetHeight / 2;
-    }
-    const y = window.scrollY;
-    const last = marks[marks.length - 1];
-    if (last && Math.abs(y - last.y) > window.innerHeight) marks = [];
-    marks.push({ time, y });
-    marks = marks.filter((mark) => mark.time >= time - MEMORY);
-    const end = document.documentElement.scrollHeight - window.innerHeight;
-    const ground = groundAt(grounds, Math.max(0, Math.min(aheadOf(marks), end)) + middle) ?? "";
-    if (veil2.style.backgroundColor !== ground) veil2.style.backgroundColor = ground;
-    if (marks.some((mark) => mark.y !== y)) schedule();
-  };
-  const schedule = () => {
-    if (!frame2) frame2 = window.requestAnimationFrame(update);
-  };
-  const scrolled = () => {
-    if (!frame2) grounds = void 0;
-    schedule();
-  };
-  const resized = new ResizeObserver(() => {
-    grounds = void 0;
-    schedule();
-  });
-  window.addEventListener("scroll", scrolled, { passive: true });
-  resized.observe(document.body);
-  schedule();
-  return () => {
-    window.removeEventListener("scroll", scrolled);
-    resized.disconnect();
-    if (frame2) window.cancelAnimationFrame(frame2);
-    veil2.style.removeProperty("background-color");
-  };
-}
-function useGround(ref) {
-  useEffect(() => ref.current && CSS.supports(IOS) ? followGround(ref.current) : void 0, [ref]);
-}
-
-// src/components/Header/HeaderVeil.tsx
 function HeaderVeil() {
-  const ref = useRef(null);
-  useGround(ref);
-  return /* @__PURE__ */ jsx("div", { ref, className: veil, "aria-hidden": "true" });
+  return /* @__PURE__ */ jsx("div", { className: veil, "aria-hidden": "true" });
 }
 
 // src/components/Header/icons.tsx
@@ -246,9 +162,9 @@ function Globe() {
 }
 
 // src/components/Header/useDropdowns.ts
-import { useEffect as useEffect2 } from "react";
+import { useEffect } from "react";
 function useDropdowns(container) {
-  useEffect2(() => {
+  useEffect(() => {
     const root7 = container.current;
     if (!root7) return;
     const drops = () => [...root7.querySelectorAll("details")];
@@ -281,14 +197,14 @@ function useDropdowns(container) {
 }
 
 // src/components/Header/useIsland.ts
-import { useEffect as useEffect3 } from "react";
+import { useEffect as useEffect2 } from "react";
 var ISLAND_SHRINK = 80;
 function islandOpen(scrollY, still = false) {
   const share = Math.min(Math.max(1 - scrollY / ISLAND_SHRINK, 0), 1);
   return Math.round((still ? Math.round(share) : share) * 1e3) / 1e3;
 }
 function useIsland(ref, bold2, property) {
-  useEffect3(() => {
+  useEffect2(() => {
     const element = ref.current;
     if (!bold2 || !element) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -315,7 +231,7 @@ function useIsland(ref, bold2, property) {
 
 // src/components/Header/Header.tsx
 function Header({ lockup: lockup2, links, github, languages = [], navLabel, labels = {}, linkAs, island: island2, children, className }) {
-  const ref = useRef2(null);
+  const ref = useRef(null);
   useDropdowns(ref);
   useIsland(ref, island2 === "bold", openProperty);
   const group = useId();
@@ -474,7 +390,7 @@ function Footer({ lockup: lockup2, line, family: family2, signUp, columns, copyr
 }
 
 // src/components/Footer/SignUpForm.tsx
-import { useEffect as useEffect4, useId as useId3, useRef as useRef3, useState } from "react";
+import { useEffect as useEffect3, useId as useId3, useRef as useRef2, useState } from "react";
 
 // src/components/Footer/SignUpForm.css.ts
 var button = "kr-g2z7l85";
@@ -489,10 +405,10 @@ var row2 = "kr-g2z7l83";
 // src/components/Footer/SignUpForm.tsx
 function SignUpForm({ heading, closedNote, onSignUp, labels = {}, messages = {}, className }) {
   const id = useId3();
-  const field2 = useRef3(null);
+  const field2 = useRef2(null);
   const [ready, setReady] = useState(false);
   const [message2, setMessage] = useState({ text: "", error: false });
-  useEffect4(() => setReady(true), []);
+  useEffect3(() => setReady(true), []);
   const {
     empty = "Enter an email address first.",
     invalid = "That does not look like an email address.",
@@ -591,7 +507,7 @@ function Cards({ children, className }) {
 }
 
 // src/components/Bubble/Bubble.tsx
-import { useEffect as useEffect5, useRef as useRef4 } from "react";
+import { useEffect as useEffect4, useRef as useRef3 } from "react";
 
 // src/components/Bubble/Bubble.css.ts
 var body = "kr-tspsak3";
@@ -805,8 +721,8 @@ function tips(trigger, bubble2) {
 
 // src/components/Bubble/Bubble.tsx
 function Term({ bubble: bubble2, children, className, ...rest }) {
-  const ref = useRef4(null);
-  useEffect5(() => {
+  const ref = useRef3(null);
+  useEffect4(() => {
     const trigger = ref.current;
     const target = document.getElementById(bubble2);
     if (!trigger || !target) return;
@@ -851,13 +767,10 @@ export {
   StationLabel,
   Surface,
   Term,
-  aheadOf,
-  followGround,
-  groundAt,
+  ios,
   islandOpen,
   media,
   palette,
-  readGrounds,
   surface,
   surfaceValues,
   vars
