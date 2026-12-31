@@ -778,9 +778,30 @@ a.kr-ny0k0uc:focus-visible {
 }
 @supports (-webkit-touch-callout: none) {
   .kr-ny0k0ug {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    display: none;
+  }
+  .kr-ny0k0uh {
+    top: 0;
+    width: auto;
+    margin-inline: 0;
+    padding-inline: max(0px, (100% - var(--kr-layout-page)) / 2);
+    pointer-events: auto;
     background-color: var(--kr-surface-ground-color);
+    box-shadow: 0 1px 0 rgba(68, 81, 90, 0.16), 0 16px 30px -22px rgba(40, 26, 12, 0.55);
+  }
+  .kr-ny0k0uj {
+    margin-inline: var(--kr-layout-edge);
+  }
+  .kr-ny0k0uj::before {
+    display: none;
+  }
+  .kr-ny0k0uh .kr-ny0k0u1 {
+    padding-inline: 0;
+  }
+  @media screen and (min-width: 60em) {
+    .kr-ny0k0uj {
+      margin-inline: var(--kr-layout-inset);
+    }
   }
 }
 

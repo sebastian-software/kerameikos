@@ -260,15 +260,15 @@ saturate(1.3)`, with a light inner edge, a hairline outline, and a soft drop sha
 - The page dissolves in the air above the paper: a veil across the window, a blur 18 pixels
   strong and without a color of its own, fades out behind the island. Otherwise a line of text
   would show up again between the island and the window's edge.
-- On iOS the page also shows behind the clock, where Safari draws nothing that is fixed. There the
-  veil is a plain color, and Safari carries it on behind the clock. It is the color of the ground
-  the reader has scrolled to: the topmost opaque `background-color` that runs across the whole
-  page, so never a card's. It changes while the edge between two grounds is behind the bar.
-  Safari takes about 0.12 s to show a new color, so the veil looks ahead: it takes the ground
-  that will be behind the bar by then at the speed the page scrolls.
+- On iOS and iPadOS the island is docked: a plain sheet in the color of the page's ground, from the
+  window's top edge down and from side to side, with a hairline and the soft shadow below. The page
+  runs on behind the clock there, and Safari only ever fills that strip with one flat color, which
+  it takes from the header. So strip and header are one sheet that keeps its color over every band,
+  the same color Safari shows behind its own bar at the bottom.
 - Under `prefers-reduced-transparency` the paper is solid (`rgb(250, 246, 239)`), without blur,
-  and so is the veil above it; on iOS the veil keeps the ground's color.
-- A site that floats the header by itself puts `<HeaderVeil />` right before it.
+  and so is the veil above it.
+- A site that floats the header by itself puts `<HeaderVeil />` right before it, and docks its
+  island in `@supports` with the `ios` condition from `kerameikos/ui`.
 
 **Compact and bold.** Every page except a product's home page shows the compact island from the
 start: the small mark (`mark-small-on-dark.svg`) in a 3.5 rem bar. The home page opens with the

@@ -44,6 +44,7 @@ export type HeaderProps = {
      * with the small mark (`mark-small-on-dark.svg`). `bold` is for the home page alone: give it
      * the medallion (`mark-on-dark.svg`); it opens taller and shrinks to the compact island over
      * the first 80 px of scrolling. Without it the header stands on the page's ground.
+     * On iOS the island is docked: a plain sheet at the window's top edge, up behind the clock.
      *
      * The island takes no room of its own: the page keeps `vars.layout.islandRoom` clear above
      * itself, or `vars.layout.islandRoomBold` under the bold island.

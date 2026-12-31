@@ -1,8 +1,7 @@
 import { createVar, globalStyle, style } from "@vanilla-extract/css"
-import { media } from "../../tokens/values"
+import { ios, media } from "../../tokens/values"
 import { vars } from "../../tokens/vars.css"
 import * as lockup from "../Lockup/Lockup.css"
-import { IOS } from "./useGround"
 
 // The header of the draft's round 10: it stands free on the page ground, without a bar or a
 // shadow, with air above; emblem and wordmark on one axis on the left, the pages, GitHub and the
@@ -203,12 +202,7 @@ const blurred = (filter: string) => ({ WebkitBackdropFilter: filter, backdropFil
  * The veil over the window's top edge (`HeaderVeil`). The page scrolls on through the air above the
  * paper; the veil dissolves it there and lets go behind the bar, so no line of text shows up a
  * second time over the header. It is a blur without a color of its own, because the ground beneath
- * changes from band to band.
- *
- * On iOS the page also runs on behind the clock, where Safari draws nothing that is fixed. Safari
- * fills that strip with a color instead, the `background-color` of a fixed element at the top edge,
- * as wide as the window and without a `backdrop-filter`. There the veil is that color, and
- * `useGround.ts` keeps it on the ground beneath.
+ * changes from band to band. On iOS the island is docked (below), and there is no air to cover.
  */
 export const veil = style({
   position: "fixed",
@@ -223,10 +217,20 @@ export const veil = style({
     [lessTransparency]: { ...blurred("none"), background: solid },
   },
   "@supports": {
-    [IOS]: { ...blurred("none"), backgroundColor: vars.surface.groundColor },
+    [ios]: { display: "none" },
   },
 })
 
+/**
+ * The island over the page. On iOS it is docked instead: a plain sheet in the color of the page's
+ * ground, from the window's top edge down and from side to side.
+ *
+ * The page runs on behind the clock there, and Safari draws nothing that is fixed in that strip. It
+ * only fills it with one flat color, the `background-color` of a fixed element at the top edge, as
+ * wide as the window and without a `backdrop-filter`; `theme-color` does nothing since iOS 26. With
+ * the page's own ground the strip and the bar are one sheet, over whichever band the reader is. It
+ * is also the color Safari falls back to, above a pulled page and behind its own bar at the bottom.
+ */
 export const island = style({
   vars: { [open]: "0" },
   position: "fixed",
@@ -243,6 +247,18 @@ export const island = style({
   pointerEvents: "none",
   "@media": {
     [media.wide]: { paddingTop: 0, paddingBottom: 0, containerType: "inline-size" },
+  },
+  "@supports": {
+    [ios]: {
+      top: 0,
+      width: "auto",
+      // The sheet spans the window; what it holds stays as wide as the page column.
+      marginInline: 0,
+      paddingInline: `max(0px, (100% - ${vars.layout.page}) / 2)`,
+      pointerEvents: "auto",
+      backgroundColor: vars.surface.groundColor,
+      boxShadow: "0 1px 0 rgba(68, 81, 90, 0.16), 0 16px 30px -22px rgba(40, 26, 12, 0.55)",
+    },
   },
 })
 
@@ -276,6 +292,14 @@ export const sheet = style({
     // Where the reader asks for less transparency, the paper is solid.
     [lessTransparency]: { "::before": { ...blurred("none"), background: solid } },
   },
+  "@supports": {
+    // Docked, the header itself is the paper, and what it holds starts and ends on the text's lines.
+    [ios]: {
+      marginInline: vars.layout.edge,
+      "::before": { display: "none" },
+      "@media": { [media.wide]: { marginInline: vars.layout.inset } },
+    },
+  },
 })
 
 globalStyle(`${island} ${inner}`, {
@@ -293,6 +317,7 @@ globalStyle(`${island} ${inner}`, {
     },
     [tiny]: { paddingInline: "0.7rem 0.6rem", gap: "0.5rem" },
   },
+  "@supports": { [ios]: { paddingInline: 0 } },
 })
 
 // The lockup in the island lies flat: the small mark and a name the bar holds, or, in the bold
