@@ -263,8 +263,8 @@ saturate(1.3)`, with a light inner edge, a hairline outline, and a soft drop sha
 - On iOS the page also shows behind the clock, where Safari draws nothing that is fixed. There the
   veil is a plain color, and Safari carries it on behind the clock. It is the color of the ground
   the reader has scrolled to: the topmost opaque `background-color` that runs across the whole
-  page, so never a card's. It changes while the edge between two grounds is behind the bar, and at once, because Safari does
-  not follow a transition.
+  page, so never a card's. It changes while the edge between two grounds is behind the bar, and
+  at once, because Safari does not follow a transition.
 - Under `prefers-reduced-transparency` the paper is solid (`rgb(250, 246, 239)`), without blur,
   and so is the veil above it; on iOS the veil keeps the ground's color.
 - A site that floats the header by itself puts `<HeaderVeil />` right before it.
