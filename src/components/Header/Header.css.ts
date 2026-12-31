@@ -188,6 +188,8 @@ const tiny = "screen and (max-width: 22em)"
 const air = by("0.7rem", "1rem")
 const bar = by("3.5rem", "5rem")
 const barNarrow = by("3.5rem", "4.2rem")
+/** A share of `alpha` that grows as the island closes: none of it at the top of the home page. */
+const risen = (alpha: number) => `calc(${alpha} * (1 - ${open}))`
 /** Paper without transparency, for readers who ask for less of it. */
 const solid = "rgb(250, 246, 239)"
 const lessTransparency = "(prefers-reduced-transparency: reduce)"
@@ -257,7 +259,8 @@ export const island = style({
       paddingInline: `max(0px, (100% - ${vars.layout.page}) / 2)`,
       pointerEvents: "auto",
       backgroundColor: vars.surface.groundColor,
-      boxShadow: "0 1px 0 rgba(68, 81, 90, 0.16), 0 16px 30px -22px rgba(40, 26, 12, 0.55)",
+      // The bold sheet starts out as part of the page and rises from it while the page scrolls.
+      boxShadow: `0 1px 0 rgba(68, 81, 90, ${risen(0.16)}), 0 16px 30px -22px rgba(40, 26, 12, ${risen(0.55)})`,
     },
   },
 })
