@@ -2,6 +2,7 @@ import { createVar, globalStyle, style } from "@vanilla-extract/css"
 import { media } from "../../tokens/values"
 import { vars } from "../../tokens/vars.css"
 import * as lockup from "../Lockup/Lockup.css"
+import { IOS } from "./useGround"
 
 // The header of the draft's round 10: it stands free on the page ground, without a bar or a
 // shadow, with air above; emblem and wordmark on one axis on the left, the pages, GitHub and the
@@ -198,38 +199,50 @@ const lessTransparency = "(prefers-reduced-transparency: reduce)"
  */
 const blurred = (filter: string) => ({ WebkitBackdropFilter: filter, backdropFilter: filter }) as const
 
+/**
+ * The veil over the window's top edge (`HeaderVeil`). The page scrolls on through the air above the
+ * paper; the veil dissolves it there and lets go behind the bar, so no line of text shows up a
+ * second time over the header. It is a blur without a color of its own, because the ground beneath
+ * changes from band to band.
+ *
+ * On iOS the page also runs on behind the clock, where Safari draws nothing that is fixed. Safari
+ * fills that strip with a color instead, the `background-color` of a fixed element at the top edge,
+ * as wide as the window and without a `backdrop-filter`. There the veil is that color, and
+ * `useGround.ts` keeps it on the ground beneath.
+ */
+export const veil = style({
+  position: "fixed",
+  zIndex: 99,
+  insetInline: 0,
+  top: 0,
+  height: "calc(0.7rem + 3.5rem)",
+  pointerEvents: "none",
+  ...blurred("blur(18px)"),
+  maskImage: "linear-gradient(#000 0.7rem, transparent)",
+  "@media": {
+    [lessTransparency]: { ...blurred("none"), background: solid },
+  },
+  "@supports": {
+    [IOS]: { ...blurred("none"), backgroundColor: vars.surface.groundColor },
+  },
+})
+
 export const island = style({
   vars: { [open]: "0" },
   position: "fixed",
   zIndex: 100,
   insetInline: 0,
-  top: 0,
+  // The air is an offset and not a padding: at the window's top edge lies the veil alone.
+  top: air,
   width: `min(${vars.layout.page}, 100%)`,
   marginInline: "auto",
   // The island is the container the text line is measured in, as wide as the page column.
   containerType: "inline-size",
-  paddingTop: air,
+  paddingTop: 0,
   paddingBottom: 0,
   pointerEvents: "none",
-  // The page scrolls on through the air above the paper. A blur across the window dissolves it
-  // there and lets go behind the paper, so no line of text shows up a second time over the header.
-  // It has no color of its own, because the ground beneath changes from band to band.
-  "::before": {
-    content: '""',
-    position: "absolute",
-    zIndex: -1,
-    top: 0,
-    left: "50%",
-    width: "100vw",
-    height: `calc(${air} + ${bar})`,
-    transform: "translateX(-50%)",
-    ...blurred("blur(18px)"),
-    maskImage: `linear-gradient(#000 ${air}, transparent)`,
-  },
   "@media": {
-    [media.wide]: { paddingTop: air, paddingBottom: 0, containerType: "inline-size" },
-    [media.narrow]: { "::before": { height: `calc(${air} + ${barNarrow})` } },
-    [lessTransparency]: { "::before": { ...blurred("none"), background: solid } },
+    [media.wide]: { paddingTop: 0, paddingBottom: 0, containerType: "inline-size" },
   },
 })
 

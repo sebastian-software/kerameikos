@@ -89,12 +89,46 @@ test("a blur keeps its standard property when a site minifies the stylesheet", (
   assert.equal(pairs.length, prefixed.length)
 })
 
-test("the page dissolves in the air above the island, in no color of its own", () => {
-  const strip = css.match(/::before {\s*content: "";\s*position: absolute;\s*z-index: -1;\s*top: 0;[^}]*}/)[0]
-  assert.match(strip, /width: 100vw;/)
-  assert.match(strip, /backdrop-filter: blur\(18px\);/)
-  assert.match(strip, /mask-image: linear-gradient\(#000 .+, transparent\);/)
-  assert.doesNotMatch(strip, /background/)
+test("the island brings a veil that dissolves the page above it, in no color of its own", () => {
+  const veil = /<div class="([^"]+)" aria-hidden="true"><\/div>/
+  const header = (island) => renderToStaticMarkup(h(ui.Header, { lockup: "Palamedes", links: [], navLabel: "Palamedes", island }))
+  assert.doesNotMatch(header(), veil)
+  assert.match(header("compact"), new RegExp(`^${veil.source}<header`))
+  assert.match(header("bold"), new RegExp(`^${veil.source}<header`))
+  const name = renderToStaticMarkup(h(ui.HeaderVeil)).match(veil)[1]
+  const rule = css.match(new RegExp(`\\n\\.${name} {[^}]*}`))[0]
+  assert.match(rule, /position: fixed;/)
+  assert.match(rule, /backdrop-filter: blur\(18px\);/)
+  assert.match(rule, /mask-image: linear-gradient\(#000 0\.7rem, transparent\);/)
+  assert.doesNotMatch(rule, /background/)
+  // Safari on iOS takes the color behind the clock from here: a plain color, and no blur.
+  const ios = css.match(new RegExp(`@supports \\(-webkit-touch-callout: none\\) {\\s*\\.${name} {([^}]*)}`))[1]
+  assert.match(ios, /backdrop-filter: none;\s*background-color: var\(--kr-surface-ground-color\);/)
+})
+
+test("the veil takes the color of the ground, not of a card, a glass, or the header", (t) => {
+  const element = (backgroundColor, { width = 400, position = "static", parentElement = null } = {}) => ({
+    parentElement,
+    style: { backgroundColor, position },
+    getBoundingClientRect: () => ({ width }),
+  })
+  const header = element("rgba(0, 0, 0, 0)", { position: "fixed" })
+  const stack = [
+    element("rgb(1, 1, 1)", { parentElement: header }),
+    element("rgba(0, 0, 0, 0)"),
+    element("rgb(2, 2, 2)", { width: 364 }),
+    element("rgba(3, 3, 3, 0.7)"),
+    element("oklch(0.5 0.1 90 / 0.5)"),
+    element("rgb(44, 58, 37)"),
+    element("rgb(243, 238, 227)"),
+  ]
+  const before = { document: globalThis.document, getComputedStyle: globalThis.getComputedStyle }
+  t.after(() => Object.assign(globalThis, before))
+  globalThis.getComputedStyle = (element) => element.style
+  globalThis.document = { documentElement: { clientWidth: 400 }, elementsFromPoint: () => stack }
+  assert.equal(ui.groundAt(30), "rgb(44, 58, 37)")
+  stack.splice(5)
+  assert.equal(ui.groundAt(30), undefined)
 })
 
 test("the bold island follows the scroll position both ways, and switches halfway when still", () => {

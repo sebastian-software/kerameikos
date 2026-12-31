@@ -257,11 +257,16 @@ at the top while the reader scrolls (`<Header island="compact" />`).
   corners. Its paper starts 1.1 rem before the text line, so the logo inside starts on it.
 - The paper is translucent: `rgba(251, 248, 241, 0.7)` under `backdrop-filter: blur(18px)
 saturate(1.3)`, with a light inner edge, a hairline outline, and a soft drop shadow.
-- The page dissolves in the air above the paper: a blur across the window, 18 pixels strong and
-  without a color of its own, fades out behind the island. Otherwise a line of text would show
-  up again between the island and the window's edge.
+- The page dissolves in the air above the paper: a veil across the window, a blur 18 pixels
+  strong and without a color of its own, fades out behind the island. Otherwise a line of text
+  would show up again between the island and the window's edge.
+- On iOS the page also shows behind the clock, where Safari draws nothing that is fixed. There the
+  veil is a plain color, and Safari carries it on behind the clock. It is the color of the ground
+  the reader has scrolled to: the topmost opaque `background-color` that runs across the whole
+  page, so never a card's. It changes while the edge between two grounds is behind the bar.
 - Under `prefers-reduced-transparency` the paper is solid (`rgb(250, 246, 239)`), without blur,
-  and so is the strip above it.
+  and so is the veil above it; on iOS the veil keeps the ground's color.
+- A site that floats the header by itself puts `<HeaderVeil />` right before it.
 
 **Compact and bold.** Every page except a product's home page shows the compact island from the
 start: the small mark (`mark-small-on-dark.svg`) in a 3.5 rem bar. The home page opens with the
