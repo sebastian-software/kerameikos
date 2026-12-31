@@ -72,3 +72,8 @@ test("Cinzel Hellenic is never shown in a bold the browser imitates", () => {
   assert.match(ardo, /:where\(h1, h2, h3, h4, h5, h6\) \{\n  font-weight: 400;\n  letter-spacing: normal;\n\}/)
   assert.doesNotMatch(ardo, /@layer/)
 })
+
+test("Ardo's documentation header is opaque and not blurred, so Safari on iOS takes its color", () => {
+  assert.match(read("components.css"), /header\.ardo-header {\s*-webkit-backdrop-filter: none;\s*backdrop-filter: none;\s*}/)
+  assert.equal(read("ardo.js").match(/"headerBg": "var\(--ardo-color-bg\)"/g).length, 2)
+})

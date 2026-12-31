@@ -559,3 +559,14 @@
     grid-column: 2;
   }
 }
+
+/*
+ * Ardo blurs what lies behind its own documentation header. The theme's header is opaque
+ * (`headerBg`), so the blur never shows, but Safari on iOS gives up on a blurred header: it leaves
+ * the strip behind the clock open and the page shows through there. Without the blur it carries on
+ * the header's color.
+ */
+header.ardo-header {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
