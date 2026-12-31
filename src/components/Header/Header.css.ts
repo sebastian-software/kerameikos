@@ -184,6 +184,19 @@ const by = (compact: string, bold: string) => `calc(${compact} + (${bold} - ${co
 /** From the paper's edge to the logo: the text line lies this far inside the paper. */
 const lead = "1.1rem"
 const tiny = "screen and (max-width: 22em)"
+/** The air between the window's top edge and the paper. */
+const air = by("0.7rem", "1rem")
+const bar = by("3.5rem", "5rem")
+const barNarrow = by("3.5rem", "4.2rem")
+/** Paper without transparency, for readers who ask for less of it. */
+const solid = "rgb(250, 246, 239)"
+const lessTransparency = "(prefers-reduced-transparency: reduce)"
+
+/**
+ * A blur of what lies behind. The prefixed property comes first: Lightning CSS, which builds the
+ * sites, otherwise keeps it alone, and only Safari knows it.
+ */
+const blurred = (filter: string) => ({ WebkitBackdropFilter: filter, backdropFilter: filter }) as const
 
 export const island = style({
   vars: { [open]: "0" },
@@ -195,10 +208,29 @@ export const island = style({
   marginInline: "auto",
   // The island is the container the text line is measured in, as wide as the page column.
   containerType: "inline-size",
-  paddingTop: by("0.7rem", "1rem"),
+  paddingTop: air,
   paddingBottom: 0,
   pointerEvents: "none",
-  "@media": { [media.wide]: { paddingTop: by("0.7rem", "1rem"), paddingBottom: 0, containerType: "inline-size" } },
+  // The page scrolls on through the air above the paper. A blur across the window dissolves it
+  // there and lets go behind the paper, so no line of text shows up a second time over the header.
+  // It has no color of its own, because the ground beneath changes from band to band.
+  "::before": {
+    content: '""',
+    position: "absolute",
+    zIndex: -1,
+    top: 0,
+    left: "50%",
+    width: "100vw",
+    height: `calc(${air} + ${bar})`,
+    transform: "translateX(-50%)",
+    ...blurred("blur(18px)"),
+    maskImage: `linear-gradient(#000 ${air}, transparent)`,
+  },
+  "@media": {
+    [media.wide]: { paddingTop: air, paddingBottom: 0, containerType: "inline-size" },
+    [media.narrow]: { "::before": { height: `calc(${air} + ${barNarrow})` } },
+    [lessTransparency]: { "::before": { ...blurred("none"), background: solid } },
+  },
 })
 
 export const bold = style({ vars: { [open]: "1" } })
@@ -218,8 +250,7 @@ export const sheet = style({
     zIndex: -1,
     borderRadius: vars.radius.plate,
     background: "rgba(251, 248, 241, 0.7)",
-    backdropFilter: "blur(18px) saturate(1.3)",
-    WebkitBackdropFilter: "blur(18px) saturate(1.3)",
+    ...blurred("blur(18px) saturate(1.3)"),
     boxShadow: [
       "inset 0 0 0 1px rgba(255, 255, 255, 0.55)",
       "0 0 0 1px rgba(68, 81, 90, 0.12)",
@@ -230,9 +261,7 @@ export const sheet = style({
     [media.wide]: { marginInline: `calc(${vars.layout.inset} - ${lead})` },
     [tiny]: { marginInline: "0.5rem" },
     // Where the reader asks for less transparency, the paper is solid.
-    "(prefers-reduced-transparency: reduce)": {
-      "::before": { background: "rgb(250, 246, 239)", backdropFilter: "none", WebkitBackdropFilter: "none" },
-    },
+    [lessTransparency]: { "::before": { ...blurred("none"), background: solid } },
   },
 })
 
@@ -241,12 +270,12 @@ globalStyle(`${island} ${inner}`, {
   minWidth: 0,
   maxWidth: "none",
   marginInline: 0,
-  height: by("3.5rem", "5rem"),
+  height: bar,
   paddingInline: `${by(lead, "1.4rem")} ${by("1rem", "1.3rem")}`,
   gap: "0.9rem",
   "@media": {
     [media.narrow]: {
-      height: by("3.5rem", "4.2rem"),
+      height: barNarrow,
       paddingInline: `${by(lead, "1rem")} ${by("1rem", "0.9rem")}`,
     },
     [tiny]: { paddingInline: "0.7rem 0.6rem", gap: "0.5rem" },
