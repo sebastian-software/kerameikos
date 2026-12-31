@@ -15,14 +15,15 @@ function isFixed(element: Element): boolean {
 }
 
 /**
- * The color of the ground at a height in the window: the topmost opaque background as wide as the
- * page. Cards and photos are narrower or have no color, and what is fixed to the window is skipped.
+ * The color of the ground at a height in the window: the topmost opaque background that runs across
+ * the whole page. A card stops short of the edges, on a phone by its margins alone, and what is
+ * fixed to the window is skipped.
  */
 export function groundAt(y: number): string | undefined {
   const width = document.documentElement.clientWidth
   for (const element of document.elementsFromPoint(width / 2, y)) {
     const { backgroundColor } = getComputedStyle(element)
-    if (isOpaque(backgroundColor) && element.getBoundingClientRect().width >= width * 0.9 && !isFixed(element)) return backgroundColor
+    if (isOpaque(backgroundColor) && element.getBoundingClientRect().width > width - 1 && !isFixed(element)) return backgroundColor
   }
   return undefined
 }

@@ -117,7 +117,7 @@ test("the veil takes the color of the ground, not of a card, a glass, or the hea
   const stack = [
     element("rgb(1, 1, 1)", { parentElement: header }),
     element("rgba(0, 0, 0, 0)"),
-    element("rgb(2, 2, 2)", { width: 340 }),
+    element("rgb(2, 2, 2)", { width: 364 }),
     element("rgba(3, 3, 3, 0.7)"),
     element("oklch(0.5 0.1 90 / 0.5)"),
     element("rgb(44, 58, 37)"),

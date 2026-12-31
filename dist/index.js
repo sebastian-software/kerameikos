@@ -155,7 +155,7 @@ function groundAt(y) {
   const width = document.documentElement.clientWidth;
   for (const element of document.elementsFromPoint(width / 2, y)) {
     const { backgroundColor } = getComputedStyle(element);
-    if (isOpaque(backgroundColor) && element.getBoundingClientRect().width >= width * 0.9 && !isFixed(element)) return backgroundColor;
+    if (isOpaque(backgroundColor) && element.getBoundingClientRect().width > width - 1 && !isFixed(element)) return backgroundColor;
   }
   return void 0;
 }

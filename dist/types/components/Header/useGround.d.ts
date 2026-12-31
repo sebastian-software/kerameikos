@@ -2,8 +2,9 @@ import { type RefObject } from "react";
 /** True in Safari and every other browser on iOS, and nowhere else. `Header.css.ts` asks the same. */
 export declare const IOS = "(-webkit-touch-callout: none)";
 /**
- * The color of the ground at a height in the window: the topmost opaque background as wide as the
- * page. Cards and photos are narrower or have no color, and what is fixed to the window is skipped.
+ * The color of the ground at a height in the window: the topmost opaque background that runs across
+ * the whole page. A card stops short of the edges, on a phone by its margins alone, and what is
+ * fixed to the window is skipped.
  */
 export declare function groundAt(y: number): string | undefined;
 /**
