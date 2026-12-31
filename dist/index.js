@@ -111,18 +111,18 @@ function Lockup({ name: name3, emblem, wordmark, size: size2 = "header", href, l
 }
 
 // src/components/Header/Header.tsx
-import { useId, useRef } from "react";
+import { useId, useRef as useRef2 } from "react";
 
 // src/a11y.css.ts
 var visuallyHidden = "kr-19wc5ep0";
 
 // src/components/Header/Header.css.ts
-var bold = "kr-ny0k0uh";
+var bold = "kr-ny0k0ui";
 var current = "kr-ny0k0ud";
 var drop = "kr-ny0k0u5";
 var icon = "kr-ny0k0u4";
 var inner = "kr-ny0k0u1";
-var island = "kr-ny0k0ug";
+var island = "kr-ny0k0uh";
 var item = "kr-ny0k0uc";
 var language = "kr-ny0k0u6";
 var list = "kr-ny0k0ub";
@@ -133,9 +133,64 @@ var nav = "kr-ny0k0u2";
 var navLink = "kr-ny0k0u3";
 var openProperty = "--kr-ny0k0uf";
 var root2 = "kr-ny0k0u0";
-var sheet = "kr-ny0k0ui";
+var sheet = "kr-ny0k0uj";
 var summary = "kr-ny0k0u8";
 var unavailable = "kr-ny0k0ue";
+var veil = "kr-ny0k0ug";
+
+// src/components/Header/HeaderVeil.tsx
+import { useRef } from "react";
+
+// src/components/Header/useGround.ts
+import { useEffect } from "react";
+var IOS = "(-webkit-touch-callout: none)";
+var isOpaque = (color) => color !== "transparent" && !color.startsWith("rgba(") && !color.includes("/");
+function isFixed(element) {
+  for (let at = element; at; at = at.parentElement) {
+    if (getComputedStyle(at).position === "fixed") return true;
+  }
+  return false;
+}
+function groundAt(y) {
+  const width = document.documentElement.clientWidth;
+  for (const element of document.elementsFromPoint(width / 2, y)) {
+    const { backgroundColor } = getComputedStyle(element);
+    if (isOpaque(backgroundColor) && element.getBoundingClientRect().width >= width * 0.9 && !isFixed(element)) return backgroundColor;
+  }
+  return void 0;
+}
+function useGround(ref) {
+  useEffect(() => {
+    const veil2 = ref.current;
+    if (!veil2 || !CSS.supports(IOS)) return;
+    let frame2 = 0;
+    const update = () => {
+      frame2 = 0;
+      const ground = groundAt(veil2.offsetHeight / 2) ?? "";
+      if (veil2.style.backgroundColor !== ground) veil2.style.backgroundColor = ground;
+    };
+    const schedule = () => {
+      if (!frame2) frame2 = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    const resized = new ResizeObserver(schedule);
+    resized.observe(document.body);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      resized.disconnect();
+      if (frame2) window.cancelAnimationFrame(frame2);
+      veil2.style.removeProperty("background-color");
+    };
+  }, [ref]);
+}
+
+// src/components/Header/HeaderVeil.tsx
+function HeaderVeil() {
+  const ref = useRef(null);
+  useGround(ref);
+  return /* @__PURE__ */ jsx("div", { ref, className: veil, "aria-hidden": "true" });
+}
 
 // src/components/Header/icons.tsx
 function GitHubMark() {
@@ -155,9 +210,9 @@ function Globe() {
 }
 
 // src/components/Header/useDropdowns.ts
-import { useEffect } from "react";
+import { useEffect as useEffect2 } from "react";
 function useDropdowns(container) {
-  useEffect(() => {
+  useEffect2(() => {
     const root7 = container.current;
     if (!root7) return;
     const drops = () => [...root7.querySelectorAll("details")];
@@ -190,14 +245,14 @@ function useDropdowns(container) {
 }
 
 // src/components/Header/useIsland.ts
-import { useEffect as useEffect2 } from "react";
+import { useEffect as useEffect3 } from "react";
 var ISLAND_SHRINK = 80;
 function islandOpen(scrollY, still = false) {
   const share = Math.min(Math.max(1 - scrollY / ISLAND_SHRINK, 0), 1);
   return Math.round((still ? Math.round(share) : share) * 1e3) / 1e3;
 }
 function useIsland(ref, bold2, property) {
-  useEffect2(() => {
+  useEffect3(() => {
     const element = ref.current;
     if (!bold2 || !element) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -224,7 +279,7 @@ function useIsland(ref, bold2, property) {
 
 // src/components/Header/Header.tsx
 function Header({ lockup: lockup2, links, github, languages = [], navLabel, labels = {}, linkAs, island: island2, children, className }) {
-  const ref = useRef(null);
+  const ref = useRef2(null);
   useDropdowns(ref);
   useIsland(ref, island2 === "bold", openProperty);
   const group = useId();
@@ -232,41 +287,44 @@ function Header({ lockup: lockup2, links, github, languages = [], navLabel, labe
   const { language: languageWord = "Language", unavailable: unavailable2 = "not available yet", menu: menu2 = "Menu" } = labels;
   const current2 = languages.find((language2) => language2.current) ?? languages[0];
   const githubLabel = github?.label ?? "GitHub";
-  return /* @__PURE__ */ jsx("header", { ref, className: cx(root2, island2 && island, island2 === "bold" && bold, className), children: /* @__PURE__ */ jsxs(Sheet, { floating: island2 !== void 0, children: [
-    /* @__PURE__ */ jsxs("div", { className: inner, children: [
-      lockup2,
-      /* @__PURE__ */ jsxs("nav", { className: nav, "aria-label": navLabel, children: [
-        links.map((link2) => /* @__PURE__ */ jsx(Link, { className: navLink, href: link2.href, children: link2.label }, link2.href)),
-        github && /* @__PURE__ */ jsxs("a", { className: navLink, href: github.href, rel: "noopener", children: [
-          /* @__PURE__ */ jsx(GitHubMark, {}),
-          /* @__PURE__ */ jsx("span", { children: githubLabel })
-        ] })
-      ] }),
-      languages.length > 1 && current2 && /* @__PURE__ */ jsxs("details", { className: cx(drop, language), name: group, children: [
-        /* @__PURE__ */ jsxs("summary", { className: summary, children: [
-          /* @__PURE__ */ jsx(Globe, {}),
-          /* @__PURE__ */ jsx("span", { children: current2.code.toUpperCase() }),
-          /* @__PURE__ */ jsx("span", { className: visuallyHidden, children: `, ${languageWord}: ${current2.label}` })
-        ] }),
-        /* @__PURE__ */ jsx("ul", { className: list, children: languages.map((language2) => /* @__PURE__ */ jsx("li", { children: language2 === current2 ? /* @__PURE__ */ jsx("span", { className: cx(item, current), "aria-current": "true", lang: language2.code, children: language2.label }) : language2.href ? /* @__PURE__ */ jsx("a", { className: item, href: language2.href, hrefLang: language2.code, lang: language2.code, children: language2.label }) : /* @__PURE__ */ jsxs("span", { className: cx(item, unavailable), "aria-disabled": "true", children: [
-          /* @__PURE__ */ jsx("span", { lang: language2.code, children: language2.label }),
-          " ",
-          /* @__PURE__ */ jsx("small", { children: unavailable2 })
-        ] }) }, language2.code)) })
-      ] }),
-      /* @__PURE__ */ jsxs("details", { className: cx(drop, menu), name: group, children: [
-        /* @__PURE__ */ jsx("summary", { className: cx(summary, menuSummary), children: /* @__PURE__ */ jsx("span", { className: menuWord, children: menu2 }) }),
-        /* @__PURE__ */ jsxs("ul", { className: list, children: [
-          links.map((link2) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, { className: item, href: link2.href, children: link2.label }) }, link2.href)),
-          github && /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("a", { className: item, href: github.href, rel: "noopener", children: [
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    island2 && /* @__PURE__ */ jsx(HeaderVeil, {}),
+    /* @__PURE__ */ jsx("header", { ref, className: cx(root2, island2 && island, island2 === "bold" && bold, className), children: /* @__PURE__ */ jsxs(Sheet, { floating: island2 !== void 0, children: [
+      /* @__PURE__ */ jsxs("div", { className: inner, children: [
+        lockup2,
+        /* @__PURE__ */ jsxs("nav", { className: nav, "aria-label": navLabel, children: [
+          links.map((link2) => /* @__PURE__ */ jsx(Link, { className: navLink, href: link2.href, children: link2.label }, link2.href)),
+          github && /* @__PURE__ */ jsxs("a", { className: navLink, href: github.href, rel: "noopener", children: [
             /* @__PURE__ */ jsx(GitHubMark, {}),
-            githubLabel
-          ] }) })
+            /* @__PURE__ */ jsx("span", { children: githubLabel })
+          ] })
+        ] }),
+        languages.length > 1 && current2 && /* @__PURE__ */ jsxs("details", { className: cx(drop, language), name: group, children: [
+          /* @__PURE__ */ jsxs("summary", { className: summary, children: [
+            /* @__PURE__ */ jsx(Globe, {}),
+            /* @__PURE__ */ jsx("span", { children: current2.code.toUpperCase() }),
+            /* @__PURE__ */ jsx("span", { className: visuallyHidden, children: `, ${languageWord}: ${current2.label}` })
+          ] }),
+          /* @__PURE__ */ jsx("ul", { className: list, children: languages.map((language2) => /* @__PURE__ */ jsx("li", { children: language2 === current2 ? /* @__PURE__ */ jsx("span", { className: cx(item, current), "aria-current": "true", lang: language2.code, children: language2.label }) : language2.href ? /* @__PURE__ */ jsx("a", { className: item, href: language2.href, hrefLang: language2.code, lang: language2.code, children: language2.label }) : /* @__PURE__ */ jsxs("span", { className: cx(item, unavailable), "aria-disabled": "true", children: [
+            /* @__PURE__ */ jsx("span", { lang: language2.code, children: language2.label }),
+            " ",
+            /* @__PURE__ */ jsx("small", { children: unavailable2 })
+          ] }) }, language2.code)) })
+        ] }),
+        /* @__PURE__ */ jsxs("details", { className: cx(drop, menu), name: group, children: [
+          /* @__PURE__ */ jsx("summary", { className: cx(summary, menuSummary), children: /* @__PURE__ */ jsx("span", { className: menuWord, children: menu2 }) }),
+          /* @__PURE__ */ jsxs("ul", { className: list, children: [
+            links.map((link2) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, { className: item, href: link2.href, children: link2.label }) }, link2.href)),
+            github && /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs("a", { className: item, href: github.href, rel: "noopener", children: [
+              /* @__PURE__ */ jsx(GitHubMark, {}),
+              githubLabel
+            ] }) })
+          ] })
         ] })
-      ] })
-    ] }),
-    children
-  ] }) });
+      ] }),
+      children
+    ] }) })
+  ] });
 }
 function Sheet({ floating, children }) {
   return floating ? /* @__PURE__ */ jsx("div", { className: sheet, children }) : /* @__PURE__ */ jsx(Fragment, { children });
@@ -380,7 +438,7 @@ function Footer({ lockup: lockup2, line, family: family2, signUp, columns, copyr
 }
 
 // src/components/Footer/SignUpForm.tsx
-import { useEffect as useEffect3, useId as useId3, useRef as useRef2, useState } from "react";
+import { useEffect as useEffect4, useId as useId3, useRef as useRef3, useState } from "react";
 
 // src/components/Footer/SignUpForm.css.ts
 var button = "kr-g2z7l85";
@@ -395,10 +453,10 @@ var row2 = "kr-g2z7l83";
 // src/components/Footer/SignUpForm.tsx
 function SignUpForm({ heading, closedNote, onSignUp, labels = {}, messages = {}, className }) {
   const id = useId3();
-  const field2 = useRef2(null);
+  const field2 = useRef3(null);
   const [ready, setReady] = useState(false);
   const [message2, setMessage] = useState({ text: "", error: false });
-  useEffect3(() => setReady(true), []);
+  useEffect4(() => setReady(true), []);
   const {
     empty = "Enter an email address first.",
     invalid = "That does not look like an email address.",
@@ -497,7 +555,7 @@ function Cards({ children, className }) {
 }
 
 // src/components/Bubble/Bubble.tsx
-import { useEffect as useEffect4, useRef as useRef3 } from "react";
+import { useEffect as useEffect5, useRef as useRef4 } from "react";
 
 // src/components/Bubble/Bubble.css.ts
 var body = "kr-tspsak3";
@@ -711,8 +769,8 @@ function tips(trigger, bubble2) {
 
 // src/components/Bubble/Bubble.tsx
 function Term({ bubble: bubble2, children, className, ...rest }) {
-  const ref = useRef3(null);
-  useEffect4(() => {
+  const ref = useRef4(null);
+  useEffect5(() => {
     const trigger = ref.current;
     const target = document.getElementById(bubble2);
     if (!trigger || !target) return;
@@ -747,6 +805,7 @@ export {
   Footer,
   GitHubMark,
   Header,
+  HeaderVeil,
   ISLAND_SHRINK,
   Lockup,
   Sender,
@@ -756,6 +815,7 @@ export {
   StationLabel,
   Surface,
   Term,
+  groundAt,
   islandOpen,
   media,
   palette,
