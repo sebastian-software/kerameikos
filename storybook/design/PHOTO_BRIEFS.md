@@ -161,3 +161,17 @@ A graceful young adult Athenian woman paints a restrained bronze-colored band on
 - **Tools**: Plain and painted terracotta samples, a fine brush and a shallow pigment cup on a pale work surface.
 - **Finished**: The painter inspects the finished dark amphora in window light. One continuous bronze-colored band follows its shape, and natural light brings out the matte finish.
 - **History**: A Greek vase painter in profile applies a band to a small vessel. Show the quiet workshop gesture in shallow relief on warm, unpainted limestone.
+
+### Apello
+
+An artisan with swept hair, a bronze fillet and a clipped beard works in a
+courtyard. His subject is a woman in profile on a round bronze plaque.
+
+- **Hero** · Folded linen and the edge of a bronze portrait frame a pale center.
+- **Lead** · Introduce the artisan and the plaque at his bench.
+- **Action** · Move close to the linen touching the cheek.
+- **Detail** · Show the eye emerging through the patina.
+- **Chapter** · Look across the courtyard toward the workbench.
+- **Tools** · Lay out the cloth, burnisher, powder and plaque on limestone.
+- **Finished** · Let the polished portrait catch the light beside the folded linen.
+- **History** · Imagine the polishing gesture carved into a limestone slab.

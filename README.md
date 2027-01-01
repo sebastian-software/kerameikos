@@ -1,7 +1,7 @@
 # Kerameikos
 
 The shared identity of Sebastian Software's products with ancient-Greek names: Palamedes,
-Tereon, Stentaro, Terminaro, Gramano, Curano, Agoros, Naos, Hermogen, Talros, and Cassia. Each has a mark that shows a
+Tereon, Stentaro, Terminaro, Gramano, Curano, Agoros, Naos, Hermogen, Talros, Cassia, and Apello. Each has a mark that shows a
 figure from the Greek world at work, drawn like the painting on a Greek vase, in navy and bronze
 on paper inside one shared ring. This repository is the single source for those marks, their
 small versions and lockups, the typeface, the palette, and the style guide; the products take
@@ -320,6 +320,7 @@ What the marks so far have taught:
 | [Hermogen](marks/hermogen/README.md)   | A young architect drafting a plan with dividers    | Reducing complexity to clean geometric primitives  |
 | [Talros](marks/talros/README.md)       | Talos holding a boulder above the approaching Argo  | A guardian at the entrance to the harbor           |
 | [Cassia](marks/cassia/README.md)       | A vase painter applying a bronze band to an amphora | Styling and refining structure into finished form  |
+| [Apello](marks/apello/README.md)       | An artisan polishing a bronze portrait with linen | Bringing a familiar face back into view |
 
 Each product's page records the idea behind its mark, what the colors mean, and what was tried
 and dropped.
@@ -404,8 +405,9 @@ The marks start as a drawn emblem (a raster image with its own ring).
 1. It separates navy, bronze, and paper, fits the drawn ring, and drops it.
 2. It smooths both shapes, removes specks and pinholes, and lets bronze run under the navy that
    borders it, so no paper shows between the two.
-3. It traces the shapes with potrace into few, smooth curves and sets them into the frame,
-   scaled relative to the drawn ring.
+3. It traces the shapes with Potrace by default and sets them into the frame at the chosen scale.
+   Set `HERMOGEN` to the Hermogen executable to trace separate antialiased masks with ImageMagick.
+   [Apello](marks/apello/README.md#building-the-mark) uses this route for both sizes.
 
 ```sh
 python3 tools/trace-mark.py drawing.png marks/<product> <Name> 0.96
@@ -413,7 +415,8 @@ python3 tools/trace-mark.py drawing.png marks/<product> <Name> 0.96
 
 The last number is the size relative to the drawing; a fifth and sixth move the motif right and
 down in frame units. It needs Python with numpy, scipy, and Pillow, and the `potrace` and `npx`
-commands. The drawing a mark was traced from lies beside it as `drawing.webp`. A file given in
+commands for the default route. The full and compact drawings live beside each mark as
+`drawing.webp` (Apello uses `drawing.png`) and `drawing-small.png`. A file given in
 `CLEAN_EDIT` can change the color areas before tracing; Gramano uses one.
 
 ## History
