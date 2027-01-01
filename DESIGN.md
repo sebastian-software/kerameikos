@@ -278,6 +278,12 @@ phones.
 
 - The bold island shrinks to the compact one over the first 80 pixels of scrolling, tied to the
   scroll position, with no timed transition, so it grows back along the same path.
+- Emblem and wordmark shrink as one picture, to 0.75 of their bold size, 0.8 on phones. The island
+  scales the lockup and never gives its images a new width or height while the page scrolls: Safari
+  draws an SVG image at whole pixels only, so it would stand still, drift, and jump. On iOS the
+  scroll position drives that scale by itself (`animation-timeline`), without the script.
+- Windows up to 24 em wide show the compact lockup from the start; the bold one does not fit beside
+  the language and the menu.
 - Under `prefers-reduced-motion` it switches between the two sizes at the halfway point.
 
 **Room below the header.** The island takes no room of its own. A page keeps

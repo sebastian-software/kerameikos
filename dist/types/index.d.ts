@@ -1,12 +1,12 @@
 export { vars } from "./tokens/vars.css";
-export { palette, media, ios } from "./tokens/values";
+export { ios, ISLAND_SHRINK, media, palette } from "./tokens/values";
 export { surface, surfaceValues, type SurfaceTone } from "./tokens/surface.css";
 export { FONT_HOST } from "./tokens/fonts.css";
 export { Surface, type SurfaceProps } from "./components/Surface/Surface";
 export { Lockup, type LockupProps } from "./components/Lockup/Lockup";
 export { Header, type HeaderProps, type HeaderLink, type HeaderLanguage } from "./components/Header/Header";
 export { HeaderVeil } from "./components/Header/HeaderVeil";
-export { islandOpen, ISLAND_SHRINK } from "./components/Header/useIsland";
+export { islandOpen } from "./components/Header/useIsland";
 export { GitHubMark } from "./components/Header/icons";
 export { Sign, Signs, type SignProps } from "./components/Sign/Sign";
 export { Sender, type SenderProps, type SenderCompany } from "./components/Sender/Sender";

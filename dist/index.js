@@ -48,6 +48,7 @@ var stoneSurface = {
   signHover: palette.ink
 };
 var ios = "(-webkit-touch-callout: none)";
+var ISLAND_SHRINK = 80;
 var media = {
   /** Phones and small tablets: one column. */
   narrow: "screen and (max-width: 59.9375em)",
@@ -198,7 +199,6 @@ function useDropdowns(container) {
 
 // src/components/Header/useIsland.ts
 import { useEffect as useEffect2 } from "react";
-var ISLAND_SHRINK = 80;
 function islandOpen(scrollY, still = false) {
   const share = Math.min(Math.max(1 - scrollY / ISLAND_SHRINK, 0), 1);
   return Math.round((still ? Math.round(share) : share) * 1e3) / 1e3;

@@ -35,6 +35,8 @@ export type SurfaceValues = Record<"ground" | "groundColor" | "ink" | "inkSoft" 
 export declare const stoneSurface: SurfaceValues;
 /** Safari and every other browser on iOS and iPadOS, and nowhere else: a condition for `@supports`. */
 export declare const ios = "(-webkit-touch-callout: none)";
+/** How far a page scrolls while the bold island shrinks to the compact one, in CSS pixels. */
+export declare const ISLAND_SHRINK = 80;
 /**
  * The breakpoints of the draft, in em so they follow the reader's font size. Media queries cannot
  * read custom properties, so these are constants.

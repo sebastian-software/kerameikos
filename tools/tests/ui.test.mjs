@@ -135,6 +135,21 @@ test("the bold island follows the scroll position both ways, and switches halfwa
   assert.equal(ui.islandOpen(41, true), 0)
 })
 
+test("the bold island scales its lockup as one picture, and the page drives it on iOS", () => {
+  const lockup = h(ui.Lockup, { name: "Palamedes", emblem: "e.svg", wordmark: "w.svg", href: "/" })
+  const markup = renderToStaticMarkup(h(ui.Header, { lockup, links: [], navLabel: "Palamedes", island: "bold" }))
+  const bold = markup.match(/<header class="([^"]+)"/)[1].split(" ").at(-1)
+  const [root] = markup.match(/<a href="\/"[^>]* class="([^"]+)"/)[1].split(" ")
+  const rules = [...css.matchAll(new RegExp(`\\.${bold}[^ ]* \\.${root} {([^}]*)}`, "g"))].map((match) => match[1])
+  assert.match(rules[0], /scale: calc\(0\.75 \+ 0\.25 \* var\(--[^)]+\)\);/)
+  // Safari draws an SVG image at whole pixels only: no length of the lockup may follow the scrolling.
+  const open = rules[0].match(/scale: [^;]*var\((--[^)]+)\)/)[1]
+  for (const rule of css.matchAll(new RegExp(`\\.${root} {([^}]*)}`, "g")))
+    for (const line of rule[1].split(";")) if (line.includes(open)) assert.match(line.trim(), /^scale:/)
+  const driven = css.slice(css.indexOf("@supports (-webkit-touch-callout: none) and (animation-timeline: scroll())"))
+  assert.match(driven, new RegExp(`animation-timeline: scroll\\(root\\);\\s*animation-range: 0 ${ui.ISLAND_SHRINK}px;`))
+})
+
 test("the footer, the sender band, and the sign-up form render their parts on the server", () => {
   const markup = renderToStaticMarkup(
     h("div", null, [
