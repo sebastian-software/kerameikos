@@ -75,5 +75,12 @@
     "austausch": "Two potters examine a pigment sample in the doorway",
     "einsatz": "A drink poured from the amphora at a courtyard table",
     "hochformat": "A vase painter at her bench in soft window light"
+  },
+  "diometra": {
+    "standort": "A stone path leads up to the doorway above the bay",
+    "schulterblick": "The geometer checks the line from above the threshold",
+    "austausch": "The geometer points out a gap to a stoneworker",
+    "einsatz": "A potter carries a jar through the finished doorway",
+    "hochformat": "A bronze weight hangs in the sunlight at the threshold"
   }
 }

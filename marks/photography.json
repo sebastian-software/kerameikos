@@ -97,5 +97,14 @@
     "tools": "Plain and painted terracotta tiles, a pigment cup and a fine brush",
     "finished": "The finished amphora has a single continuous bronze-colored band",
     "history": "An imagined limestone relief of a vase painter at work in the Kerameikos tradition"
+  },
+  "diometra": {
+    "lead": "A geometer checks a doorway on a limestone terrace",
+    "action": "A geometer holds a plumb line beside a carved doorjamb",
+    "detail": "The point of a bronze plumb bob hangs just above a mark on the stone",
+    "chapter": "An unfinished doorway in the shade of an olive tree above the Aegean",
+    "tools": "A bronze plumb bob, linen cord, charcoal and a scrap of blue cloth",
+    "finished": "An open stone doorway frames the sea horizon",
+    "history": "An imagined relief of a geometer checking a doorway with a plumb line"
   }
 }

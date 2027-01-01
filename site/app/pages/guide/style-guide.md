@@ -9,7 +9,7 @@ lastUpdated: false
 # The style guide
 
 The products with ancient-Greek names (Palamedes, Tereon, Stentaro, Terminaro, Gramano, Curano,
-Agoros, Naos, Hermogen, Talros, and Cassia) share one identity: the marks, the lockups, the
+Agoros, Naos, Hermogen, Talros, Cassia, and Diometra) share one identity: the marks, the lockups, the
 typeface for their names, the palette, and the page style of their websites. This guide says
 how to use them. Each chapter in the sidebar owns one part; this page sets the scope, the
 principles, and where each fact lives.
