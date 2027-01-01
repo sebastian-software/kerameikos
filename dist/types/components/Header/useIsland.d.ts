@@ -1,6 +1,4 @@
 import { type RefObject } from "react";
-/** How far a page scrolls while the bold island shrinks to the compact one, in CSS pixels. */
-export declare const ISLAND_SHRINK = 80;
 /**
  * How open the bold island is at a scroll position: 1 at the top, 0 from `ISLAND_SHRINK` pixels
  * down, and the same share in between whichever way the reader scrolls. Under reduced motion it

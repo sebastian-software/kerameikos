@@ -1,7 +1,5 @@
 import { useEffect, type RefObject } from "react"
-
-/** How far a page scrolls while the bold island shrinks to the compact one, in CSS pixels. */
-export const ISLAND_SHRINK = 80
+import { ISLAND_SHRINK } from "../../tokens/values"
 
 /**
  * How open the bold island is at a scroll position: 1 at the top, 0 from `ISLAND_SHRINK` pixels

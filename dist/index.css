@@ -494,6 +494,22 @@
 }
 
 /* src/components/Header/Header.css.ts */
+@keyframes kr-ny0k0uk {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 0.75;
+  }
+}
+@keyframes kr-ny0k0ul {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 0.8;
+  }
+}
 .kr-ny0k0u0 {
   position: relative;
   z-index: 6;
@@ -679,13 +695,20 @@ a.kr-ny0k0uc:focus-visible {
   gap: 0.9rem;
 }
 .kr-ny0k0uh .kr-14fl5up3 {
-  --kr-14fl5up0: calc(2.55rem + (3.6rem - 2.55rem) * var(--kr-ny0k0uf));
-  --kr-14fl5up1: calc(0.95rem + (1.2rem - 0.95rem) * var(--kr-ny0k0uf));
-  --kr-14fl5up2: calc(0.75rem + (1rem - 0.75rem) * var(--kr-ny0k0uf));
+  --kr-14fl5up0: 2.55rem;
+  --kr-14fl5up1: 0.95rem;
+  --kr-14fl5up2: 0.75rem;
 }
 .kr-ny0k0uh .kr-14fl5up7 {
   filter: none;
   translate: none;
+}
+.kr-ny0k0ui .kr-14fl5up3 {
+  --kr-14fl5up0: calc(2.55rem / 0.75);
+  --kr-14fl5up1: calc(0.95rem / 0.75);
+  --kr-14fl5up2: calc(0.75rem / 0.75);
+  transform-origin: 0 50%;
+  scale: calc(0.75 + 0.25 * var(--kr-ny0k0uf));
 }
 @media screen and (min-width: 60em) {
   .kr-ny0k0u0 {
@@ -739,9 +762,15 @@ a.kr-ny0k0uc:focus-visible {
     padding-inline: calc(1.1rem + (1rem - 1.1rem) * var(--kr-ny0k0uf)) calc(1rem + (0.9rem - 1rem) * var(--kr-ny0k0uf));
   }
   .kr-ny0k0uh .kr-14fl5up3 {
-    --kr-14fl5up0: calc(2.3rem + (3rem - 2.3rem) * var(--kr-ny0k0uf));
-    --kr-14fl5up1: calc(0.8rem + (0.95rem - 0.8rem) * var(--kr-ny0k0uf));
-    --kr-14fl5up2: calc(0.6rem + (0.75rem - 0.6rem) * var(--kr-ny0k0uf));
+    --kr-14fl5up0: 2.3rem;
+    --kr-14fl5up1: 0.8rem;
+    --kr-14fl5up2: 0.6rem;
+  }
+  .kr-ny0k0ui .kr-14fl5up3 {
+    --kr-14fl5up0: calc(2.3rem / 0.8);
+    --kr-14fl5up1: calc(0.8rem / 0.8);
+    --kr-14fl5up2: calc(0.6rem / 0.8);
+    scale: calc(0.8 + 0.2 * var(--kr-ny0k0uf));
   }
 }
 @media screen and (max-width: 63.9375em) {
@@ -801,6 +830,35 @@ a.kr-ny0k0uc:focus-visible {
   @media screen and (min-width: 60em) {
     .kr-ny0k0uj {
       margin-inline: var(--kr-layout-inset);
+    }
+  }
+}
+@media screen and (max-width: 24em) {
+  .kr-ny0k0ui .kr-14fl5up3 {
+    --kr-14fl5up0: 2.3rem;
+    --kr-14fl5up1: 0.8rem;
+    --kr-14fl5up2: 0.6rem;
+    scale: none;
+  }
+}
+@supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .kr-ny0k0ui:not([data-kr-motion=still] *) .kr-14fl5up3 {
+      animation-name: kr-ny0k0uk;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80px;
+    }
+  }
+  @media screen and (max-width: 59.9375em) and (prefers-reduced-motion: no-preference) {
+    .kr-ny0k0ui:not([data-kr-motion=still] *) .kr-14fl5up3 {
+      animation-name: kr-ny0k0ul;
+    }
+  }
+  @media screen and (max-width: 24em) and (prefers-reduced-motion: no-preference) {
+    .kr-ny0k0ui:not([data-kr-motion=still] *) .kr-14fl5up3 {
+      animation-name: none;
     }
   }
 }

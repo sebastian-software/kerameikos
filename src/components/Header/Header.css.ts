@@ -1,5 +1,5 @@
-import { createVar, globalStyle, style } from "@vanilla-extract/css"
-import { ios, media } from "../../tokens/values"
+import { createVar, globalStyle, keyframes, style } from "@vanilla-extract/css"
+import { ios, ISLAND_SHRINK, media } from "../../tokens/values"
 import { vars } from "../../tokens/vars.css"
 import * as lockup from "../Lockup/Lockup.css"
 
@@ -323,22 +323,61 @@ globalStyle(`${island} ${inner}`, {
   "@supports": { [ios]: { paddingInline: 0 } },
 })
 
-// The lockup in the island lies flat: the small mark and a name the bar holds, or, in the bold
-// island, the medallion and a larger name, by the same share `open`.
+/** The lockup's three lengths, divided by `share` for the bold island. */
+const lockupSize = (emblem: string, cap: string, gap: string, share?: number) => {
+  const length = (value: string) => (share === undefined ? value : `calc(${value} / ${share})`)
+  return { [lockup.emblem]: length(emblem), [lockup.cap]: length(cap), [lockup.gap]: length(gap) }
+}
+const size = ["2.55rem", "0.95rem", "0.75rem"] as const
+const sizeNarrow = ["2.3rem", "0.8rem", "0.6rem"] as const
+
+// The lockup in the island lies flat: the small mark and a name the bar holds.
 globalStyle(`${island} ${lockup.root}`, {
-  vars: {
-    [lockup.emblem]: by("2.55rem", "3.6rem"),
-    [lockup.cap]: by("0.95rem", "1.2rem"),
-    [lockup.gap]: by("0.75rem", "1rem"),
-  },
+  vars: lockupSize(...size),
+  "@media": { [media.narrow]: { vars: lockupSize(...sizeNarrow) } },
+})
+globalStyle(`${island} ${lockup.seal}`, { filter: "none", translate: "none" })
+
+// The bold island holds the medallion and the name larger, and shrinks the two as one picture. It
+// scales them and leaves their lengths alone: Safari draws an SVG image at whole pixels only, so a
+// wordmark that gets a new height in every frame keeps its size for a while, drifts, and jumps.
+
+/** Small phones, where the bold lockup, the language and the menu do not fit in one row. */
+const small = "screen and (max-width: 24em)"
+/** The compact lockup's size as a share of the bold one's. */
+const shrunk = 0.75
+const shrunkNarrow = 0.8
+/** The lockup's scale `open` of the way from the compact size to the bold one. */
+const scaled = (share: number) => `calc(${share} + ${Number((1 - share).toFixed(4))} * ${open})`
+const shrink = keyframes({ from: { scale: "1" }, to: { scale: String(shrunk) } })
+const shrinkNarrow = keyframes({ from: { scale: "1" }, to: { scale: String(shrunkNarrow) } })
+
+globalStyle(`${bold} ${lockup.root}`, {
+  vars: lockupSize(...size, shrunk),
+  transformOrigin: "0 50%",
+  scale: scaled(shrunk),
   "@media": {
-    [media.narrow]: {
-      vars: {
-        [lockup.emblem]: by("2.3rem", "3rem"),
-        [lockup.cap]: by("0.8rem", "0.95rem"),
-        [lockup.gap]: by("0.6rem", "0.75rem"),
+    [media.narrow]: { vars: lockupSize(...sizeNarrow, shrunkNarrow), scale: scaled(shrunkNarrow) },
+    [small]: { vars: lockupSize(...sizeNarrow), scale: "none" },
+  },
+})
+
+// On iOS the scroll position drives the scale without the script. Safari then runs it beside the
+// scrolling itself, at the screen's full rate and also while the page is busy.
+globalStyle(`${bold}:not([data-kr-motion="still"] *) ${lockup.root}`, {
+  "@supports": {
+    [`${ios} and (animation-timeline: scroll())`]: {
+      "@media": {
+        [media.motionOk]: {
+          animationName: shrink,
+          animationTimingFunction: "linear",
+          animationFillMode: "both",
+          animationTimeline: "scroll(root)",
+          animationRange: `0 ${ISLAND_SHRINK}px`,
+        },
+        [`${media.narrow} and ${media.motionOk}`]: { animationName: shrinkNarrow },
+        [`${small} and ${media.motionOk}`]: { animationName: "none" },
       },
     },
   },
 })
-globalStyle(`${island} ${lockup.seal}`, { filter: "none", translate: "none" })
