@@ -167,7 +167,7 @@ A graceful young adult Athenian woman paints a restrained bronze-colored band on
 An artisan with swept hair, a bronze fillet and a clipped beard works in a
 courtyard. His subject is a woman in profile on a round bronze plaque.
 
-- **Hero** · Folded linen and the edge of a bronze portrait frame a pale center.
+- **Hero** · A bronze portrait rests on a stone bench at left. Cypress trees overlook a hillside harbor at right. Let the bay fade into ivory at the center.
 - **Lead** · Introduce the artisan and the plaque at his bench.
 - **Action** · Move close to the linen touching the cheek.
 - **Detail** · Show the eye emerging through the patina.

@@ -3,6 +3,11 @@
  * package; what remains here (.ks-*) arranges this one page, with the tokens only.
  */
 
+/* Keep the bench and harbor visible on wide screens without moving the radial fade. */
+.kr-hero-doc[data-mark="apello"] .ardo-content-header {
+  background-position: center, center 75%;
+}
+
 .ks-visually-hidden {
   position: absolute;
   width: 1px;
