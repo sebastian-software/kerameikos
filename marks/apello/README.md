@@ -34,11 +34,11 @@ NumPy, Pillow, SciPy and SVGO 4. Set `SVGO` to a local binary to skip npx.
 (
   export HERMOGEN=hermogen CLEAN_SIGMA=1.6 CLEAN_MONO_CUTOUT=1
   export CLEAN_EDIT=marks/apello/trace-edit.py
-  CLEAN_ARCS=60:81,106:175 python3 tools/trace-mark.py marks/apello/drawing.png marks/apello Apello 1 0 2
+  python3 tools/trace-mark.py marks/apello/drawing.png marks/apello Apello 1 0 2
   CLEAN_SMALL=1 python3 tools/trace-mark.py marks/apello/drawing-small.png marks/apello Apello 1 0 2
 )
 ```
 
-The two arcs close the forearms along the full mark’s circular window.
+The forearms end at the circular window. Leave both cuts open.
 Regenerate the [lockups](../../tools/build-lockups.py) and then the
 [icons and PNGs](../../tools/build-icons.mjs) after tracing.
