@@ -2,12 +2,12 @@
 
 The [photography briefs](PHOTO_BRIEFS.md) capture the direction for a new
 Gemini Nano Banana 3 series. The [generation record](photo-generation.jsonl)
-records the exact Gemini prompt for each of the 88 published images, along
+records the exact Gemini prompt for each published image, along
 with the source file, image dimensions, and any references or custom crops.
 The Naos series follows one chamber from its first stone course to the roofed
 building, using the [shared ground plan](naos-wall.py) throughout.
 
-Plan eight images per product across the eleven product marks. Add a ninth or
+Plan eight images per product across the family. Add a ninth or
 tenth when a specific page has a use for it. Existing images count when they
 serve a defined role.
 

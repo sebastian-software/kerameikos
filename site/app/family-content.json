@@ -54,6 +54,11 @@
       "what": "A zero-runtime CSS-in-TypeScript styling engine that extracts typed style definitions into static stylesheets at build time.",
       "motif": "A vase painter applying a bronze band to an amphora",
       "stands": "styling and refining structure into finished form"
+    },
+    "apello": {
+      "what": "Apello restores faded and damaged family photographs while preserving the faces people remember.",
+      "motif": "An artisan polishing a bronze portrait with linen",
+      "stands": "bringing a familiar face back into view"
     }
   },
   "paletteUses": {

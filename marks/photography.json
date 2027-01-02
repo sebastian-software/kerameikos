@@ -97,5 +97,14 @@
     "tools": "Plain and painted terracotta tiles, a pigment cup and a fine brush",
     "finished": "The finished amphora has a single continuous bronze-colored band",
     "history": "An imagined limestone relief of a vase painter at work in the Kerameikos tradition"
+  },
+  "apello": {
+    "lead": "A craftsman studies a bronze portrait in the light of his workshop",
+    "action": "Folded linen touches the cheek of the woman on the plaque",
+    "detail": "Light catches the eye and brow through the dark patina",
+    "chapter": "A bronze workshop opens onto a limestone courtyard",
+    "tools": "Linen, a portrait plaque, a wooden burnisher and polishing powder",
+    "finished": "The polished portrait rests against a block of stone",
+    "history": "An imagined limestone relief of an artisan polishing a bronze portrait"
   }
 }

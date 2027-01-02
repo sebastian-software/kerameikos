@@ -75,5 +75,12 @@
     "austausch": "Two potters examine a pigment sample in the doorway",
     "einsatz": "A drink poured from the amphora at a courtyard table",
     "hochformat": "A vase painter at her bench in soft window light"
+  },
+  "apello": {
+    "standort": "The workshop seen through open timber doors",
+    "schulterblick": "The portrait seen over the craftsman’s shoulder",
+    "austausch": "A visitor and the artisan study the plaque together",
+    "einsatz": "A woman studies the finished portrait in her doorway",
+    "hochformat": "The artisan holds the portrait upright in his palm"
   }
 }

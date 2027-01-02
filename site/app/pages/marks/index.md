@@ -39,3 +39,4 @@ What the marks so far have taught:
 - [Hermogen](/marks/hermogen/): a young architect drafting a plan with dividers.
 - [Talros](/marks/talros/): talos holding a boulder above the approaching Argo.
 - [Cassia](/marks/cassia/): a vase painter applying a bronze band to an amphora.
+- [Apello](/marks/apello/): an artisan polishing a bronze portrait with linen.
